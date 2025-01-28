@@ -1,0 +1,20 @@
+{
+  "_vendor-634f82bd.js": {
+    "file": "assets/vendor-634f82bd.js"
+  },
+  "ts/admin/index.css": {
+    "file": "assets/index-fa3cf9da.css",
+    "src": "ts/admin/index.css"
+  },
+  "ts/admin/index.ts": {
+    "css": [
+      "assets/index-fa3cf9da.css"
+    ],
+    "file": "assets/index-7a28fbc3.js",
+    "imports": [
+      "_vendor-634f82bd.js"
+    ],
+    "isEntry": true,
+    "src": "ts/admin/index.ts"
+  }
+}

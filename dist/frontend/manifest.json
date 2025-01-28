@@ -1,0 +1,20 @@
+{
+  "_vendor-c51cf506.js": {
+    "file": "assets/vendor-c51cf506.js"
+  },
+  "ts/frontend/index.css": {
+    "file": "assets/index-d1e49899.css",
+    "src": "ts/frontend/index.css"
+  },
+  "ts/frontend/index.ts": {
+    "css": [
+      "assets/index-d1e49899.css"
+    ],
+    "file": "assets/index-f9ed2b70.js",
+    "imports": [
+      "_vendor-c51cf506.js"
+    ],
+    "isEntry": true,
+    "src": "ts/frontend/index.ts"
+  }
+}
