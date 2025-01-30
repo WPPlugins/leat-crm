@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'leat/plugin',
-        'pretty_version' => '0.5.13',
-        'version' => '0.5.13.0',
-        'reference' => '634705c585c877fcf87ceb9bc37056fbc5ec3137',
+        'pretty_version' => '0.6.0',
+        'version' => '0.6.0.0',
+        'reference' => '379edcb4c095c13bca44324eeaf941e81ce2a5cd',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -47,9 +47,9 @@
             'dev_requirement' => false,
         ),
         'leat/plugin' => array(
-            'pretty_version' => '0.5.13',
-            'version' => '0.5.13.0',
-            'reference' => '634705c585c877fcf87ceb9bc37056fbc5ec3137',
+            'pretty_version' => '0.6.0',
+            'version' => '0.6.0.0',
+            'reference' => '379edcb4c095c13bca44324eeaf941e81ce2a5cd',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -65,9 +65,9 @@
             'dev_requirement' => false,
         ),
         'piggy/piggy-php-sdk' => array(
-            'pretty_version' => '3.11.2',
-            'version' => '3.11.2.0',
-            'reference' => '058a0e92fb048e014bf27fb59ea0bd3fc614ec8f',
+            'pretty_version' => '3.12.0',
+            'version' => '3.12.0.0',
+            'reference' => '0e9a680c70a006e801b02141ded7785f54c3428a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../piggy/piggy-php-sdk',
             'aliases' => array(),

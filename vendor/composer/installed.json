@@ -454,17 +454,17 @@
         },
         {
             "name": "piggy/piggy-php-sdk",
-            "version": "3.11.2",
-            "version_normalized": "3.11.2.0",
+            "version": "3.12.0",
+            "version_normalized": "3.12.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Piggy-Loyalty/piggy-php-sdk.git",
-                "reference": "058a0e92fb048e014bf27fb59ea0bd3fc614ec8f"
+                "reference": "0e9a680c70a006e801b02141ded7785f54c3428a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Piggy-Loyalty/piggy-php-sdk/zipball/058a0e92fb048e014bf27fb59ea0bd3fc614ec8f",
-                "reference": "058a0e92fb048e014bf27fb59ea0bd3fc614ec8f",
+                "url": "https://api.github.com/repos/Piggy-Loyalty/piggy-php-sdk/zipball/0e9a680c70a006e801b02141ded7785f54c3428a",
+                "reference": "0e9a680c70a006e801b02141ded7785f54c3428a",
                 "shasum": ""
             },
             "require": {
@@ -477,7 +477,7 @@
                 "phpstan/phpstan": "^1.10",
                 "phpunit/phpunit": "^5.7 || ^6.5 || ^7.1 || ^8.5"
             },
-            "time": "2024-11-14T15:16:34+00:00",
+            "time": "2025-01-23T14:09:23+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -509,7 +509,7 @@
             "description": "php sdk piggy",
             "support": {
                 "issues": "https://github.com/Piggy-Loyalty/piggy-php-sdk/issues",
-                "source": "https://github.com/Piggy-Loyalty/piggy-php-sdk/tree/3.11.2"
+                "source": "https://github.com/Piggy-Loyalty/piggy-php-sdk/tree/3.12.0"
             },
             "install-path": "../piggy/piggy-php-sdk"
         },
