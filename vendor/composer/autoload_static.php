@@ -10,7 +10,6 @@ class ComposerStaticInitLeatWP
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
         '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
-        'b7e1c4cbafbabee94a69519a450ea263' => __DIR__ . '/..' . '/kucrut/vite-for-wp/vite-for-wp.php',
         'ed8e7c2f3110bcc0d5424c61c3c205b2' => __DIR__ . '/..' . '/piggy/piggy-php-sdk/src/helpers.php',
     );
 
@@ -211,6 +210,7 @@ class ComposerStaticInitLeatWP
         'Leat\\AssetsController' => __DIR__ . '/../..' . '/src/AssetsController.php',
         'Leat\\Assets\\Api' => __DIR__ . '/../..' . '/src/Assets/Api.php',
         'Leat\\Assets\\AssetDataRegistry' => __DIR__ . '/../..' . '/src/Assets/AssetDataRegistry.php',
+        'Leat\\Assets\\Vite' => __DIR__ . '/../..' . '/src/Assets/Vite.php',
         'Leat\\Domain\\Bootstrap' => __DIR__ . '/../..' . '/src/Domain/Bootstrap.php',
         'Leat\\Domain\\Package' => __DIR__ . '/../..' . '/src/Domain/Package.php',
         'Leat\\Domain\\Services\\AbstractSync' => __DIR__ . '/../..' . '/src/Domain/Services/AbstractSync.php',

@@ -143,6 +143,7 @@ return array(
     'Leat\\AssetsController' => $baseDir . '/src/AssetsController.php',
     'Leat\\Assets\\Api' => $baseDir . '/src/Assets/Api.php',
     'Leat\\Assets\\AssetDataRegistry' => $baseDir . '/src/Assets/AssetDataRegistry.php',
+    'Leat\\Assets\\Vite' => $baseDir . '/src/Assets/Vite.php',
     'Leat\\Domain\\Bootstrap' => $baseDir . '/src/Domain/Bootstrap.php',
     'Leat\\Domain\\Package' => $baseDir . '/src/Domain/Package.php',
     'Leat\\Domain\\Services\\AbstractSync' => $baseDir . '/src/Domain/Services/AbstractSync.php',

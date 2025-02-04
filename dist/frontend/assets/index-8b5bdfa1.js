@@ -2588,7 +2588,7 @@ function create_else_block_1(ctx) {
       span = element("span");
       t1 = text(t1_value);
       t2 = text(t2_value);
-      attr(span, "class", "credits");
+      attr(span, "class", "leat-credits");
     },
     m(target, anchor) {
       insert(target, t0, anchor);
@@ -2688,7 +2688,7 @@ function create_else_block$1(ctx) {
       span = element("span");
       t1 = text(t1_value);
       t2 = text(t2_value);
-      attr(span, "class", "credits");
+      attr(span, "class", "leat-credits");
     },
     m(target, anchor) {
       insert(target, t0, anchor);
