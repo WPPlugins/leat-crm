@@ -4,13 +4,13 @@
  * Plugin Name: Leat CRM
  * Plugin URI: https://github.com/woocommerce/woocommerce-gutenberg-products-block
  * Description: Customer loyalty & Email marketing that works in-store and online.
- * Version: 0.6.2
+ * Version: 0.6.3
  * Author: rensleat, chrisjayden
  * Author URI: https://leat.com
  * Text Domain: leat-crm
  * Requires at least: 5.9
  * Domain Path: /languages
- * Stable tag: 0.6.2
+ * Stable tag: 0.6.3
  * Requires PHP: 8.0
  * Requires PHP Architecture: 64 bits
  * Requires Plugins: woocommerce
@@ -33,7 +33,7 @@ if (! defined('LEAT_URL')) {
 }
 
 if (! defined('LEAT_VERSION')) {
-	define('LEAT_VERSION', '0.6.2');
+	define('LEAT_VERSION', '0.6.3');
 }
 
 /**
@@ -50,8 +50,6 @@ add_action(
 
 /**
  * Whether notices must be displayed in the current page (plugins and WooCommerce pages).
- *
- * @since 2.5.0
  */
 function leat_should_display_compatibility_notices()
 {
@@ -74,8 +72,6 @@ function leat_should_display_compatibility_notices()
 if (version_compare($GLOBALS['wp_version'], $minimum_wp_version, '<')) {
 	/**
 	 * Outputs for an admin notice about running Leat on outdated WordPress.
-	 *
-	 * @since 2.5.0
 	 */
 	function leat_admin_unsupported_wp_notice()
 	{

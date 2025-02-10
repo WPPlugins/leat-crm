@@ -2,7 +2,6 @@
 
 namespace Leat\Api;
 
-use Error;
 use Piggy\Api\RegisterClient;
 use Piggy\Api\ApiClient;
 use Piggy\Api\Models\Loyalty\Rewards\Reward;
@@ -13,7 +12,6 @@ use Piggy\Api\Models\Loyalty\Receptions\CreditReception;
 use Piggy\Api\Models\Loyalty\Receptions\RewardReception;
 use Piggy\Api\Exceptions\PiggyRequestException;
 use Leat\Domain\Services\SpendRules;
-use Leat\Domain\Services\PromotionRules;
 use Leat\Utils\Logger;
 use Leat\Utils\Users;
 use Piggy\Api\Models\Giftcards\Giftcard;
@@ -62,6 +60,43 @@ class Connection
 		$this->spend_rules_service = new SpendRules();
 
 		$this->logger = new Logger();
+	}
+
+
+	/**
+	 * Log API errors.
+	 *
+	 * @param \Exception $e The exception to log.
+	 * @param string     $context Additional context for the error.
+	 */
+	private function log_exception(\Exception $e, string $context = '')
+	{
+		if ($e instanceof PiggyRequestException) {
+			$error_bag = $e->getErrorBag();
+			$this->logger->error(
+				'API Error Details: ' .
+					wp_json_encode(
+						[
+							'message'     => $e->getMessage(),
+							'code'        => $e->getCode(),
+							'error_bag'   => $error_bag ? wp_json_encode($error_bag->all()) : null,
+							'first_error' => $error_bag ? wp_json_encode($error_bag->first()) : null,
+							'context'     => $context,
+						],
+						JSON_PRETTY_PRINT,
+					),
+			);
+		} else {
+			$this->logger->error(
+				$context . ': ' .
+					wp_json_encode(
+						[
+							'error' => $e->getMessage(),
+							'trace' => $e->getTraceAsString(),
+						]
+					),
+			);
+		}
 	}
 
 	/**
@@ -165,25 +200,43 @@ class Connection
 	 * Get a contact.
 	 *
 	 * @param string $wp_user_id The WordPress user ID.
-	 * @return array
+	 * @return array|null
 	 */
-	public function get_contact_by_wp_id(string $wp_user_id)
+	public function get_contact_by_wp_id(string $wp_user_id, bool $create = true)
 	{
-		$client = $this->init_client();
+		try {
+			$client = $this->init_client();
 
-		if (! $client) {
+			if (! $client) {
+				$this->logger->error('Failed to initialize client in get_contact_by_wp_id');
+				return null;
+			}
+
+			$wp_user = get_user_by('id', $wp_user_id);
+			if (! $wp_user) {
+				$this->logger->error('WordPress user not found', ['wp_user_id' => $wp_user_id]);
+				return null;
+			}
+
+			if ($create) {
+				$contact = Contact::findOrCreate(['email' => $wp_user->user_email]);
+			} else {
+				$contact = Contact::findOneBy(['email' => $wp_user->user_email]);
+			}
+
+			if (! $contact) {
+				$this->logger->error('Failed to find or create contact', [
+					'wp_user_id' => $wp_user_id,
+					'email' => $wp_user->user_email
+				]);
+				return null;
+			}
+
+			return $this->format_contact($contact);
+		} catch (\Throwable $th) {
+			$this->log_exception($th, 'Get Contact By WP ID Error');
 			return null;
 		}
-
-		$wp_user = get_user_by('id', $wp_user_id);
-
-		$contact = Contact::findOrCreate(['email' => $wp_user->user_email]);
-
-		if (! $contact) {
-			return null;
-		}
-
-		return $this->format_contact($contact);
 	}
 
 	/**
@@ -194,19 +247,26 @@ class Connection
 	 */
 	public function get_contact_by_uuid(string $uuid)
 	{
-		$client = $this->init_client();
+		try {
+			$client = $this->init_client();
 
-		if (! $client) {
+			if (! $client) {
+				$this->logger->error('Failed to initialize client in get_contact_by_uuid');
+				return null;
+			}
+
+			$contact = Contact::get($uuid);
+
+			if (! $contact) {
+				$this->logger->error('Contact not found', ['uuid' => $uuid]);
+				return null;
+			}
+
+			return $this->format_contact($contact);
+		} catch (\Throwable $th) {
+			$this->log_exception($th, 'Get Contact By UUID Error');
 			return null;
 		}
-
-		$contact = Contact::get($uuid);
-
-		if (! $contact) {
-			return null;
-		}
-
-		return $this->format_contact($contact);
 	}
 
 	/**
@@ -370,19 +430,24 @@ class Connection
 			return null;
 		}
 
-		$results = Shop::list();
+		try {
+			$results = Shop::list();
 
-		if (! $results) {
+			if (! $results) {
+				return null;
+			}
+
+			$shops = [];
+
+			foreach ($results as $shop) {
+				$shops[] = $this->format_shop($shop);
+			}
+
+			return $shops;
+		} catch (\Throwable $th) {
+			$this->log_exception($th, 'Get Shops Error');
 			return null;
 		}
-
-		$shops = [];
-
-		foreach ($results as $shop) {
-			$shops[] = $this->format_shop($shop);
-		}
-
-		return $shops;
 	}
 
 	/**
@@ -400,13 +465,18 @@ class Connection
 			return null;
 		}
 
-		$shop = Shop::get($id);
+		try {
+			$shop = Shop::get($id);
 
-		if (! $shop) {
+			if (! $shop) {
+				return null;
+			}
+
+			return $this->format_shop($shop);
+		} catch (\Throwable $th) {
+			$this->log_exception($th, 'Get Shop Error');
 			return null;
 		}
-
-		return $this->format_shop($shop);
 	}
 
 	/**
@@ -427,7 +497,7 @@ class Connection
 		return [
 			'uuid'            => $reward->getUuid(),
 			'title'           => $reward->getTitle(),
-			'requiredCredits' => $reward->getRequiredCredits(),
+			'required_credits' => $reward->getRequiredCredits(),
 			'type'            => $reward->getRewardType(),
 			'active'          => $reward->isActive(),
 			'attributes'      => $reward->getAttributes(),
@@ -517,19 +587,24 @@ class Connection
 			return null;
 		}
 
-		$results = Reward::list();
+		try {
+			$results = Reward::list();
 
-		if (! $results) {
+			if (! $results) {
+				return null;
+			}
+
+			$rewards = [];
+
+			foreach ($results as $reward) {
+				$rewards[] = $this->format_reward($reward);
+			}
+
+			return $rewards;
+		} catch (\Throwable $th) {
+			$this->log_exception($th, 'Get Rewards Error');
 			return null;
 		}
-
-		$rewards = [];
-
-		foreach ($results as $reward) {
-			$rewards[] = $this->format_reward($reward);
-		}
-
-		return $rewards;
 	}
 
 	public function get_promotions()
@@ -540,16 +615,20 @@ class Connection
 			return null;
 		}
 
-		$results = Promotion::list();
+		try {
+			$results = Promotion::list();
 
-		$promotions = array();
+			$promotions = array();
 
-		foreach ($results as $promotion) {
+			foreach ($results as $promotion) {
+				$promotions[] = $this->format_promotion($promotion);
+			}
 
-			$promotions[] = $this->format_promotion($promotion);
+			return $promotions;
+		} catch (\Throwable $th) {
+			$this->log_exception($th, 'Get Promotions Error');
+			return null;
 		}
-
-		return $promotions;
 	}
 
 	public function apply_credits(string $contact_uuid, ?int $credits = null, ?float $unit_value = null, ?string $unit_name = null)
@@ -586,7 +665,12 @@ class Connection
 			return false;
 		}
 
-		$reception = CreditReception::create($params);
+		try {
+			$reception = CreditReception::create($params);
+		} catch (\Throwable $th) {
+			$this->log_exception($th, 'Apply Credits Error');
+			return false;
+		}
 
 		return $reception ?: false;
 	}
@@ -602,10 +686,15 @@ class Connection
 		$uuid = get_user_meta($wp_id, 'leat_uuid', true);
 
 		if (! $uuid && $create) {
-			$contact = $this->create_contact(get_the_author_meta('email', $wp_id));
-			$uuid    = $contact['uuid'];
+			try {
+				$contact = $this->create_contact(get_the_author_meta('email', $wp_id));
+				$uuid    = $contact['uuid'];
 
-			$this->sync_user_attributes($wp_id, $uuid);
+				$this->sync_user_attributes($wp_id, $uuid);
+			} catch (\Throwable $th) {
+				$this->log_exception($th, 'Get Contact UUID by WP ID Error');
+				return null;
+			}
 
 			return $uuid;
 		}
@@ -1143,93 +1232,6 @@ class Connection
 		return false !== $inserted;
 	}
 
-	/**
-	 * Syncs rewards in Leat with the spend rules CPT.
-	 *
-	 * @return bool
-	 */
-	public function sync_rewards_with_spend_rules()
-	{
-		$client = $this->init_client();
-		if (! $client) {
-			$this->logger->error('Failed to initialize client for reward sync');
-			return false;
-		}
-
-		$rewards = $this->get_rewards();
-		if (! $rewards) {
-			$this->logger->error('Failed to retrieve rewards from Leat');
-			return false;
-		}
-
-		$this->logger->info('Starting reward sync. Total rewards retrieved: ' . count($rewards));
-
-		$prepared_args = [
-			'post_type'      => 'leat_spend_rule',
-			'posts_per_page' => -1,
-			'post_status'    => ['publish', 'draft', 'pending'],
-		];
-
-		$current_spend_rules = get_posts($prepared_args);
-		$this->logger->info('Current spend rules in WordPress: ' . count($current_spend_rules));
-
-		// Collect existing Leat UUIDs from CPT.
-		$existing_uuids = array_column($current_spend_rules, '_leat_reward_uuid', 'ID');
-
-		// Sync Leat rewards with CPT (add/update).
-		$processed_uuids = [];
-		$updated_count   = 0;
-		$created_count   = 0;
-
-		foreach ($rewards as $reward) {
-			$mapped_reward = [
-				'title'           => $reward['title'],
-				'requiredCredits' => $reward['requiredCredits'],
-				'type'            => 'ORDER_DISCOUNT',
-				'uuid'            => $reward['uuid'],
-				'active'          => $reward['active'],
-				'selectedReward'  => $reward['uuid'],
-			];
-
-			if (isset($reward['media'])) {
-				$mapped_reward['image'] = $reward['media']['value'];
-			}
-
-			// Check if the reward already exists in CPT.
-			$existing_post_id = array_search($reward['uuid'], $existing_uuids, true);
-
-			if (false !== $existing_post_id) {
-				// Update existing spend rule.
-				$this->logger->info('Updating existing spend rule: ' . $existing_post_id . ' (UUID: ' . $reward['uuid'] . ')');
-
-				$this->spend_rules_service->create_or_update_spend_rule_from_reward($mapped_reward, $existing_post_id);
-				$updated_count++;
-			} else {
-				// Create new spend rule.
-				$this->logger->info('Creating new spend rule for UUID: ' . $reward['uuid']);
-
-				$this->spend_rules_service->create_or_update_spend_rule_from_reward($mapped_reward);
-				$created_count++;
-			}
-
-			$processed_uuids[] = $reward['uuid'];
-		}
-
-		// Delete spend rules that no longer exist in Leat.
-		$uuids_to_delete = array_diff($existing_uuids, $processed_uuids);
-		$delete_count    = count($uuids_to_delete);
-		$this->logger->info('Deleting ' . $delete_count . ' spend rules that no longer exist in Leat');
-		$this->spend_rules_service->delete_spend_rules_by_uuids($uuids_to_delete);
-
-		// Handle duplicated UUIDs.
-		$this->logger->info('Handling any duplicated spend rules');
-		$this->spend_rules_service->handle_duplicated_spend_rules($processed_uuids);
-
-		$this->logger->info("Reward sync completed. Updated: $updated_count, Created: $created_count, Deleted: $delete_count");
-
-		return true;
-	}
-
 	public function create_reward_reception($contact_uuid, $reward_uuid)
 	{
 		$client = $this->init_client();
@@ -1245,15 +1247,20 @@ class Connection
 			return;
 		}
 
-		$reception = RewardReception::create(
-			[
-				'contact_uuid' => $contact_uuid,
-				'reward_uuid'  => $reward_uuid,
-				'shop_uuid'    => $shop_uuid,
-			]
-		);
+		try {
+			$reception = RewardReception::create(
+				[
+					'contact_uuid' => $contact_uuid,
+					'reward_uuid'  => $reward_uuid,
+					'shop_uuid'    => $shop_uuid,
+				]
+			);
 
-		return $reception ?: false;
+			return $reception ?: false;
+		} catch (\Throwable $th) {
+			$this->log_exception($th, 'Create Reward Reception Error');
+			return false;
+		}
 	}
 
 	public function refund_credits_full($credit_reception_uuid)
@@ -1397,42 +1404,6 @@ class Connection
 			'calculator_flow'     => $program->getCalculatorFlow(),
 			'expiration_days'     => $program->getExpirationDays(),
 		];
-	}
-
-	/**
-	 * Log API errors.
-	 *
-	 * @param \Exception $e The exception to log.
-	 * @param string     $context Additional context for the error.
-	 */
-	private function log_exception(\Exception $e, string $context = '')
-	{
-		if ($e instanceof PiggyRequestException) {
-			$error_bag = $e->getErrorBag();
-			$this->logger->error(
-				'API Error Details: ' .
-					wp_json_encode(
-						[
-							'message'     => $e->getMessage(),
-							'code'        => $e->getCode(),
-							'error_bag'   => $error_bag ? wp_json_encode($error_bag->all()) : null,
-							'first_error' => $error_bag ? wp_json_encode($error_bag->first()) : null,
-							'context'     => $context,
-						],
-						JSON_PRETTY_PRINT,
-					),
-			);
-		} else {
-			$this->logger->error(
-				$context . ': ' .
-					wp_json_encode(
-						[
-							'error' => $e->getMessage(),
-							'trace' => $e->getTraceAsString(),
-						]
-					),
-			);
-		}
 	}
 
 	public function create_giftcard($giftcard_program_uuid)
@@ -1603,6 +1574,8 @@ class Connection
 		switch ($action_name) {
 			case 'sync_promotions':
 				return $this->get_promotions();
+			case 'sync_spend_rules':
+				return $this->get_rewards();
 			default:
 				throw new \Exception("Invalid action name: {$action_name}");
 		}

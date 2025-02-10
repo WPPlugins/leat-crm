@@ -707,9 +707,6 @@ video {
 .col-span-3 {
   grid-column: span 3 / span 3;
 }
-.col-span-6 {
-  grid-column: span 6 / span 6;
-}
 .col-span-8 {
   grid-column: span 8 / span 8;
 }
@@ -1404,9 +1401,6 @@ video {
 }
 .grid-cols-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.grid-cols-6 {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 .grid-cols-8 {
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -3497,16 +3491,8 @@ li {
     order: 2;
   }
 
-  .sm\:col-span-1 {
-    grid-column: span 1 / span 1;
-  }
-
   .sm\:col-span-2 {
     grid-column: span 2 / span 2;
-  }
-
-  .sm\:col-span-5 {
-    grid-column: span 5 / span 5;
   }
 
   .sm\:col-span-6 {
@@ -3675,6 +3661,13 @@ li {
 }
 .\[\&\:has\(\[role\=checkbox\]\)\]\:pr-0:has([role=checkbox]) {
   padding-right: 0px;
+}
+.\[\&\>a\]\:text-leat-primary-600>a {
+  --tw-text-opacity: 1;
+  color: rgb(52 48 255 / var(--tw-text-opacity, 1));
+}
+.\[\&\>a\]\:hover\:underline:hover>a {
+  text-decoration-line: underline;
 }
 .\[\&\>span\]\:line-clamp-1>span {
   overflow: hidden;

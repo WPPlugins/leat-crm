@@ -120,6 +120,7 @@ const initialWcSettingsState = {
     priceFormat: "%1$s%2$s",
     thousandSeparator: ","
   },
+  canUserRegister: false,
   currentUserIsAdmin: false,
   homeUrl: "",
   locale: {
@@ -2530,10 +2531,10 @@ class Dashboard_earn extends SvelteComponent {
 const dashboardHeaderPts_svelte_svelte_type_style_lang = "";
 function get_each_context$1(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[10] = list[i].icon;
-  child_ctx[11] = list[i].text;
-  child_ctx[12] = list[i].id;
-  child_ctx[13] = list[i].show;
+  child_ctx[11] = list[i].icon;
+  child_ctx[12] = list[i].text;
+  child_ctx[13] = list[i].id;
+  child_ctx[14] = list[i].show;
   return child_ctx;
 }
 function get_else_ctx(ctx) {
@@ -2541,7 +2542,7 @@ function get_else_ctx(ctx) {
   const child_ctx = ctx.slice();
   const constants_0 = (
     /*getHeaderTitle*/
-    child_ctx[6](
+    child_ctx[7](
       getTranslatedText(
         /*$pluginSettings*/
         child_ctx[3].dashboard_title_logged_in
@@ -2550,36 +2551,36 @@ function get_else_ctx(ctx) {
       ((_c = (_b = (_a2 = child_ctx[4]) == null ? void 0 : _a2.contact) == null ? void 0 : _b.balance) == null ? void 0 : _c.credits) ?? 0
     )
   );
-  child_ctx[16] = constants_0;
+  child_ctx[17] = constants_0;
   return child_ctx;
 }
 function get_else_ctx_1(ctx) {
   const child_ctx = ctx.slice();
   const constants_0 = (
     /*getHeaderTitle*/
-    child_ctx[6](getTranslatedText(
+    child_ctx[7](getTranslatedText(
       /*$pluginSettings*/
       child_ctx[3].dashboard_title_logged_out
     ) ?? "", 400)
   );
-  child_ctx[16] = constants_0;
+  child_ctx[17] = constants_0;
   return child_ctx;
 }
 function create_else_block_1(ctx) {
   let t0_value = (
     /*title*/
-    ctx[16].before + ""
+    ctx[17].before + ""
   );
   let t0;
   let span;
   let t1_value = (
     /*title*/
-    ctx[16].credits + ""
+    ctx[17].credits + ""
   );
   let t1;
   let t2_value = (
     /*title*/
-    ctx[16].after + ""
+    ctx[17].after + ""
   );
   let t2;
   return {
@@ -2599,15 +2600,15 @@ function create_else_block_1(ctx) {
     p(ctx2, dirty) {
       if (dirty & /*$pluginSettings*/
       8 && t0_value !== (t0_value = /*title*/
-      ctx2[16].before + ""))
+      ctx2[17].before + ""))
         set_data(t0, t0_value);
       if (dirty & /*$pluginSettings*/
       8 && t1_value !== (t1_value = /*title*/
-      ctx2[16].credits + ""))
+      ctx2[17].credits + ""))
         set_data(t1, t1_value);
       if (dirty & /*$pluginSettings*/
       8 && t2_value !== (t2_value = /*title*/
-      ctx2[16].after + ""))
+      ctx2[17].after + ""))
         set_data(t2, t2_value);
     },
     d(detaching) {
@@ -2619,14 +2620,14 @@ function create_else_block_1(ctx) {
     }
   };
 }
-function create_if_block_6$1(ctx) {
+function create_if_block_8(ctx) {
   let if_block_anchor;
   function select_block_type_1(ctx2, dirty) {
     if (
       /*isContactNull*/
       ctx2[1]
     )
-      return create_if_block_7$1;
+      return create_if_block_9;
     return create_else_block$1;
   }
   function select_block_ctx(ctx2, type) {
@@ -2668,18 +2669,18 @@ function create_if_block_6$1(ctx) {
 function create_else_block$1(ctx) {
   let t0_value = (
     /*title*/
-    ctx[16].before + ""
+    ctx[17].before + ""
   );
   let t0;
   let span;
   let t1_value = (
     /*title*/
-    ctx[16].credits + ""
+    ctx[17].credits + ""
   );
   let t1;
   let t2_value = (
     /*title*/
-    ctx[16].after + ""
+    ctx[17].after + ""
   );
   let t2;
   return {
@@ -2699,15 +2700,15 @@ function create_else_block$1(ctx) {
     p(ctx2, dirty) {
       if (dirty & /*$pluginSettings, $contactStore*/
       24 && t0_value !== (t0_value = /*title*/
-      ctx2[16].before + ""))
+      ctx2[17].before + ""))
         set_data(t0, t0_value);
       if (dirty & /*$pluginSettings, $contactStore*/
       24 && t1_value !== (t1_value = /*title*/
-      ctx2[16].credits + ""))
+      ctx2[17].credits + ""))
         set_data(t1, t1_value);
       if (dirty & /*$pluginSettings, $contactStore*/
       24 && t2_value !== (t2_value = /*title*/
-      ctx2[16].after + ""))
+      ctx2[17].after + ""))
         set_data(t2, t2_value);
     },
     d(detaching) {
@@ -2719,7 +2720,7 @@ function create_else_block$1(ctx) {
     }
   };
 }
-function create_if_block_7$1(ctx) {
+function create_if_block_9(ctx) {
   let t_value = getTranslatedText(
     /*$pluginSettings*/
     ctx[3].dashboard_title_join_program
@@ -2747,92 +2748,97 @@ function create_if_block_7$1(ctx) {
     }
   };
 }
-function create_if_block_4$1(ctx) {
+function create_if_block_5$1(ctx) {
   let div;
-  let button;
   let t;
   let current;
-  button = new Button({
-    props: {
-      variant: "primary",
-      loading: (
-        /*$joinProgramMutation*/
-        ctx[2].isPending
-      ),
-      $$slots: { default: [create_default_slot_2] },
-      $$scope: { ctx }
-    }
-  });
-  button.$on(
-    "click",
-    /*handleJoinProgram*/
-    ctx[8]
+  let if_block0 = (
+    /*$pluginSettings*/
+    ctx[3].dashboard_show_join_program_cta === "on" && /*$wcSettings*/
+    ctx[5].canUserRegister && create_if_block_7$1(ctx)
   );
-  let if_block = (
+  let if_block1 = (
     /*$joinProgramMutation*/
-    ctx[2].isError && create_if_block_5$1(ctx)
+    ctx[2].isError && create_if_block_6$1(ctx)
   );
   return {
     c() {
       div = element("div");
-      create_component(button.$$.fragment);
+      if (if_block0)
+        if_block0.c();
       t = space();
-      if (if_block)
-        if_block.c();
+      if (if_block1)
+        if_block1.c();
       attr(div, "class", "leat-dashboard__cta svelte-s6niyu");
     },
     m(target, anchor) {
       insert(target, div, anchor);
-      mount_component(button, div, null);
+      if (if_block0)
+        if_block0.m(div, null);
       append(div, t);
-      if (if_block)
-        if_block.m(div, null);
+      if (if_block1)
+        if_block1.m(div, null);
       current = true;
     },
     p(ctx2, dirty) {
-      const button_changes = {};
-      if (dirty & /*$joinProgramMutation*/
-      4)
-        button_changes.loading = /*$joinProgramMutation*/
-        ctx2[2].isPending;
-      if (dirty & /*$$scope, $pluginSettings*/
-      131080) {
-        button_changes.$$scope = { dirty, ctx: ctx2 };
+      if (
+        /*$pluginSettings*/
+        ctx2[3].dashboard_show_join_program_cta === "on" && /*$wcSettings*/
+        ctx2[5].canUserRegister
+      ) {
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
+          if (dirty & /*$pluginSettings, $wcSettings*/
+          40) {
+            transition_in(if_block0, 1);
+          }
+        } else {
+          if_block0 = create_if_block_7$1(ctx2);
+          if_block0.c();
+          transition_in(if_block0, 1);
+          if_block0.m(div, t);
+        }
+      } else if (if_block0) {
+        group_outros();
+        transition_out(if_block0, 1, 1, () => {
+          if_block0 = null;
+        });
+        check_outros();
       }
-      button.$set(button_changes);
       if (
         /*$joinProgramMutation*/
         ctx2[2].isError
       ) {
-        if (if_block) {
-          if_block.p(ctx2, dirty);
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_5$1(ctx2);
-          if_block.c();
-          if_block.m(div, null);
+          if_block1 = create_if_block_6$1(ctx2);
+          if_block1.c();
+          if_block1.m(div, null);
         }
-      } else if (if_block) {
-        if_block.d(1);
-        if_block = null;
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
       }
     },
     i(local) {
       if (current)
         return;
-      transition_in(button.$$.fragment, local);
+      transition_in(if_block0);
       current = true;
     },
     o(local) {
-      transition_out(button.$$.fragment, local);
+      transition_out(if_block0);
       current = false;
     },
     d(detaching) {
       if (detaching) {
         detach(div);
       }
-      destroy_component(button);
-      if (if_block)
-        if_block.d();
+      if (if_block0)
+        if_block0.d();
+      if (if_block1)
+        if_block1.d();
     }
   };
 }
@@ -2878,6 +2884,60 @@ function create_if_block_2$2(ctx) {
     }
   };
 }
+function create_if_block_7$1(ctx) {
+  let button;
+  let current;
+  button = new Button({
+    props: {
+      variant: "primary",
+      loading: (
+        /*$joinProgramMutation*/
+        ctx[2].isPending
+      ),
+      $$slots: { default: [create_default_slot_2] },
+      $$scope: { ctx }
+    }
+  });
+  button.$on(
+    "click",
+    /*handleJoinProgram*/
+    ctx[9]
+  );
+  return {
+    c() {
+      create_component(button.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(button, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const button_changes = {};
+      if (dirty & /*$joinProgramMutation*/
+      4)
+        button_changes.loading = /*$joinProgramMutation*/
+        ctx2[2].isPending;
+      if (dirty & /*$$scope, $pluginSettings*/
+      262152) {
+        button_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      button.$set(button_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(button.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(button.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(button, detaching);
+    }
+  };
+}
 function create_default_slot_2(ctx) {
   let t_value = getTranslatedText(
     /*$pluginSettings*/
@@ -2906,7 +2966,7 @@ function create_default_slot_2(ctx) {
     }
   };
 }
-function create_if_block_5$1(ctx) {
+function create_if_block_6$1(ctx) {
   let p;
   let t_value = (
     /*$joinProgramMutation*/
@@ -2937,22 +2997,18 @@ function create_if_block_5$1(ctx) {
   };
 }
 function create_if_block_3$1(ctx) {
-  var _a2, _b;
-  let button0;
+  var _a2;
   let t;
-  let button1;
+  let button;
   let current;
-  button0 = new Button({
+  let if_block = (
+    /*$pluginSettings*/
+    ctx[3].dashboard_show_join_program_cta === "on" && /*$wcSettings*/
+    ctx[5].canUserRegister && create_if_block_4$1(ctx)
+  );
+  button = new Button({
     props: {
       href: (_a2 = window.leatWcSettings.storePages.myaccount) == null ? void 0 : _a2.permalink,
-      variant: "primary",
-      $$slots: { default: [create_default_slot_1] },
-      $$scope: { ctx }
-    }
-  });
-  button1 = new Button({
-    props: {
-      href: (_b = window.leatWcSettings.storePages.myaccount) == null ? void 0 : _b.permalink,
       variant: "primary",
       $$slots: { default: [create_default_slot$2] },
       $$scope: { ctx }
@@ -2960,48 +3016,112 @@ function create_if_block_3$1(ctx) {
   });
   return {
     c() {
-      create_component(button0.$$.fragment);
+      if (if_block)
+        if_block.c();
       t = space();
-      create_component(button1.$$.fragment);
+      create_component(button.$$.fragment);
     },
     m(target, anchor) {
-      mount_component(button0, target, anchor);
+      if (if_block)
+        if_block.m(target, anchor);
       insert(target, t, anchor);
-      mount_component(button1, target, anchor);
+      mount_component(button, target, anchor);
       current = true;
     },
     p(ctx2, dirty) {
-      const button0_changes = {};
-      if (dirty & /*$$scope, $pluginSettings*/
-      131080) {
-        button0_changes.$$scope = { dirty, ctx: ctx2 };
+      if (
+        /*$pluginSettings*/
+        ctx2[3].dashboard_show_join_program_cta === "on" && /*$wcSettings*/
+        ctx2[5].canUserRegister
+      ) {
+        if (if_block) {
+          if_block.p(ctx2, dirty);
+          if (dirty & /*$pluginSettings, $wcSettings*/
+          40) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block_4$1(ctx2);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(t.parentNode, t);
+        }
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
+        check_outros();
       }
-      button0.$set(button0_changes);
-      const button1_changes = {};
+      const button_changes = {};
       if (dirty & /*$$scope, $pluginSettings*/
-      131080) {
-        button1_changes.$$scope = { dirty, ctx: ctx2 };
+      262152) {
+        button_changes.$$scope = { dirty, ctx: ctx2 };
       }
-      button1.$set(button1_changes);
+      button.$set(button_changes);
     },
     i(local) {
       if (current)
         return;
-      transition_in(button0.$$.fragment, local);
-      transition_in(button1.$$.fragment, local);
+      transition_in(if_block);
+      transition_in(button.$$.fragment, local);
       current = true;
     },
     o(local) {
-      transition_out(button0.$$.fragment, local);
-      transition_out(button1.$$.fragment, local);
+      transition_out(if_block);
+      transition_out(button.$$.fragment, local);
       current = false;
     },
     d(detaching) {
       if (detaching) {
         detach(t);
       }
-      destroy_component(button0, detaching);
-      destroy_component(button1, detaching);
+      if (if_block)
+        if_block.d(detaching);
+      destroy_component(button, detaching);
+    }
+  };
+}
+function create_if_block_4$1(ctx) {
+  var _a2;
+  let button;
+  let current;
+  button = new Button({
+    props: {
+      href: (_a2 = window.leatWcSettings.storePages.myaccount) == null ? void 0 : _a2.permalink,
+      variant: "primary",
+      $$slots: { default: [create_default_slot_1] },
+      $$scope: { ctx }
+    }
+  });
+  return {
+    c() {
+      create_component(button.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(button, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const button_changes = {};
+      if (dirty & /*$$scope, $pluginSettings*/
+      262152) {
+        button_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      button.$set(button_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(button.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(button.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(button, detaching);
     }
   };
 }
@@ -3098,7 +3218,7 @@ function create_if_block$2(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*handleScrollNavigation, navItems, getNavItemText*/
-      129) {
+      257) {
         each_value = ensure_array_like(
           /*navItems*/
           ctx2[0]
@@ -3153,9 +3273,9 @@ function create_if_block_1$2(ctx) {
   let t0;
   let t1_value = (
     /*getNavItemText*/
-    ctx[7](
+    ctx[8](
       /*text*/
-      ctx[11]
+      ctx[12]
     ) + ""
   );
   let t1;
@@ -3165,7 +3285,7 @@ function create_if_block_1$2(ctx) {
   let dispose;
   var switch_value = (
     /*icon*/
-    ctx[10]
+    ctx[11]
   );
   function switch_props(ctx2, dirty) {
     return { props: { size: 24 } };
@@ -3197,11 +3317,11 @@ function create_if_block_1$2(ctx) {
         dispose = listen(button, "click", function() {
           if (is_function(handleScrollNavigation(
             /*id*/
-            ctx[12]
+            ctx[13]
           )))
             handleScrollNavigation(
               /*id*/
-              ctx[12]
+              ctx[13]
             ).apply(this, arguments);
         });
         mounted = true;
@@ -3211,7 +3331,7 @@ function create_if_block_1$2(ctx) {
       ctx = new_ctx;
       if (dirty & /*navItems*/
       1 && switch_value !== (switch_value = /*icon*/
-      ctx[10])) {
+      ctx[11])) {
         if (switch_instance) {
           group_outros();
           const old_component = switch_instance;
@@ -3231,9 +3351,9 @@ function create_if_block_1$2(ctx) {
       }
       if ((!current || dirty & /*navItems*/
       1) && t1_value !== (t1_value = /*getNavItemText*/
-      ctx[7](
+      ctx[8](
         /*text*/
-        ctx[11]
+        ctx[12]
       ) + ""))
         set_data(t1, t1_value);
     },
@@ -3265,7 +3385,7 @@ function create_each_block$1(ctx) {
   let current;
   let if_block = (
     /*show*/
-    ctx[13] && create_if_block_1$2(ctx)
+    ctx[14] && create_if_block_1$2(ctx)
   );
   return {
     c() {
@@ -3282,7 +3402,7 @@ function create_each_block$1(ctx) {
     p(ctx2, dirty) {
       if (
         /*show*/
-        ctx2[13]
+        ctx2[14]
       ) {
         if (if_block) {
           if_block.p(ctx2, dirty);
@@ -3333,7 +3453,7 @@ function create_fragment$4(ctx) {
   let current;
   function select_block_type(ctx2, dirty) {
     if (isLoggedIn)
-      return create_if_block_6$1;
+      return create_if_block_8;
     return create_else_block_1;
   }
   function select_block_ctx(ctx2, type) {
@@ -3343,7 +3463,7 @@ function create_fragment$4(ctx) {
   }
   let current_block_type = select_block_type();
   let if_block0 = current_block_type(select_block_ctx(ctx, current_block_type));
-  const if_block_creators = [create_if_block_2$2, create_if_block_4$1];
+  const if_block_creators = [create_if_block_2$2, create_if_block_5$1];
   const if_blocks = [];
   function select_block_type_2(ctx2, dirty) {
     if (!isLoggedIn)
@@ -3478,9 +3598,11 @@ function instance$4($$self, $$props, $$invalidate) {
   let $joinProgramMutation;
   let $pluginSettings;
   let $contactStore;
-  component_subscribe($$self, hasLeatAccount, ($$value) => $$invalidate(9, $hasLeatAccount = $$value));
+  let $wcSettings;
+  component_subscribe($$self, hasLeatAccount, ($$value) => $$invalidate(10, $hasLeatAccount = $$value));
   component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(3, $pluginSettings = $$value));
   component_subscribe($$self, contactStore, ($$value) => $$invalidate(4, $contactStore = $$value));
+  component_subscribe($$self, wcSettings, ($$value) => $$invalidate(5, $wcSettings = $$value));
   let { navItems } = $$props;
   const joinProgramMutation = createMutation({
     mutationKey: [MutationKeys.joinProgram],
@@ -3536,7 +3658,7 @@ function instance$4($$self, $$props, $$invalidate) {
   };
   $$self.$$.update = () => {
     if ($$self.$$.dirty & /*$hasLeatAccount*/
-    512) {
+    1024) {
       $$invalidate(1, isContactNull = isLoggedIn && !$hasLeatAccount);
     }
   };
@@ -3546,6 +3668,7 @@ function instance$4($$self, $$props, $$invalidate) {
     $joinProgramMutation,
     $pluginSettings,
     $contactStore,
+    $wcSettings,
     joinProgramMutation,
     getHeaderTitle,
     getNavItemText,
@@ -3568,7 +3691,7 @@ function create_if_block_7(ctx) {
       div = element("div");
       t = text(
         /*creditsRequired*/
-        ctx[1]
+        ctx[2]
       );
       attr(div, "class", "leat-dashboard-reward-card__badge svelte-1p3mrfx");
     },
@@ -3578,11 +3701,11 @@ function create_if_block_7(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*creditsRequired*/
-      2)
+      4)
         set_data(
           t,
           /*creditsRequired*/
-          ctx2[1]
+          ctx2[2]
         );
     },
     d(detaching) {
@@ -3660,7 +3783,7 @@ function create_if_block_5(ctx) {
     /*rule*/
     ctx[0].creditCost.value,
     /*$creditsName*/
-    ctx[3],
+    ctx[4],
     /*rule*/
     ctx[0].discountValue.value,
     /*rule*/
@@ -3676,7 +3799,7 @@ function create_if_block_5(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*rule, $creditsName*/
-      9 && t_value !== (t_value = getSpendRuleLabel(
+      17 && t_value !== (t_value = getSpendRuleLabel(
         getTranslatedText(
           /*rule*/
           ctx2[0].label.value
@@ -3684,7 +3807,7 @@ function create_if_block_5(ctx) {
         /*rule*/
         ctx2[0].creditCost.value,
         /*$creditsName*/
-        ctx2[3],
+        ctx2[4],
         /*rule*/
         ctx2[0].discountValue.value,
         /*rule*/
@@ -3702,13 +3825,13 @@ function create_if_block_5(ctx) {
 function create_if_block_4(ctx) {
   let t_value = (
     /*getDescription*/
-    ctx[10](
+    ctx[11](
       getTranslatedText(
         /*rule*/
         ctx[0].description.value
       ),
       /*creditsRequired*/
-      ctx[1]
+      ctx[2]
     ) + ""
   );
   let t;
@@ -3721,14 +3844,14 @@ function create_if_block_4(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*rule, creditsRequired*/
-      3 && t_value !== (t_value = /*getDescription*/
-      ctx2[10](
+      5 && t_value !== (t_value = /*getDescription*/
+      ctx2[11](
         getTranslatedText(
           /*rule*/
           ctx2[0].description.value
         ),
         /*creditsRequired*/
-        ctx2[1]
+        ctx2[2]
       ) + ""))
         set_data(t, t_value);
     },
@@ -3745,7 +3868,8 @@ function create_if_block_2$1(ctx) {
   let t;
   let if_block = (
     /*$pluginSettings*/
-    ctx[5].credits_spend_rule_progress && create_if_block_3(ctx)
+    ctx[6].credits_spend_rule_progress && /*creditsAccumulated*/
+    ctx[1] && create_if_block_3(ctx)
   );
   return {
     c() {
@@ -3755,7 +3879,7 @@ function create_if_block_2$1(ctx) {
       if (if_block)
         if_block.c();
       progress_1.value = /*$progress*/
-      ctx[4];
+      ctx[5];
       attr(progress_1, "class", "svelte-1p3mrfx");
       attr(div, "class", "leat-dashboard-reward-card__progress svelte-1p3mrfx");
     },
@@ -3768,13 +3892,14 @@ function create_if_block_2$1(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*$progress*/
-      16) {
+      32) {
         progress_1.value = /*$progress*/
-        ctx2[4];
+        ctx2[5];
       }
       if (
         /*$pluginSettings*/
-        ctx2[5].credits_spend_rule_progress
+        ctx2[6].credits_spend_rule_progress && /*creditsAccumulated*/
+        ctx2[1]
       ) {
         if (if_block) {
           if_block.p(ctx2, dirty);
@@ -3801,13 +3926,13 @@ function create_if_block_3(ctx) {
   let p;
   let t_value = (
     /*getProgressText*/
-    ctx[11](
+    ctx[12](
       getTranslatedText(
         /*$pluginSettings*/
-        ctx[5].credits_spend_rule_progress
+        ctx[6].credits_spend_rule_progress
       ),
       /*creditsRequired*/
-      ctx[1]
+      ctx[2]
     ) + ""
   );
   let t;
@@ -3823,14 +3948,14 @@ function create_if_block_3(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*$pluginSettings, creditsRequired*/
-      34 && t_value !== (t_value = /*getProgressText*/
-      ctx2[11](
+      68 && t_value !== (t_value = /*getProgressText*/
+      ctx2[12](
         getTranslatedText(
           /*$pluginSettings*/
-          ctx2[5].credits_spend_rule_progress
+          ctx2[6].credits_spend_rule_progress
         ),
         /*creditsRequired*/
-        ctx2[1]
+        ctx2[2]
       ) + ""))
         set_data(t, t_value);
     },
@@ -3850,12 +3975,12 @@ function create_if_block$1(ctx) {
     props: {
       loading: (
         /*$claimSpendRuleMutation*/
-        ctx[7].isPending
+        ctx[8].isPending
       ),
       disabled: (
         /*$claimSpendRuleMutation*/
-        ctx[7].isPending || !/*hasEnoughCredits*/
-        ctx[2]
+        ctx[8].isPending || !/*hasEnoughCredits*/
+        ctx[3]
       ),
       variant: "primary",
       $$slots: { default: [create_default_slot$1] },
@@ -3869,7 +3994,7 @@ function create_if_block$1(ctx) {
   );
   let if_block = (
     /*$claimSpendRuleMutation*/
-    ctx[7].isError && create_if_block_1$1(ctx)
+    ctx[8].isError && create_if_block_1$1(ctx)
   );
   return {
     c() {
@@ -3891,22 +4016,22 @@ function create_if_block$1(ctx) {
     p(ctx2, dirty) {
       const button_changes = {};
       if (dirty & /*$claimSpendRuleMutation*/
-      128)
+      256)
         button_changes.loading = /*$claimSpendRuleMutation*/
-        ctx2[7].isPending;
+        ctx2[8].isPending;
       if (dirty & /*$claimSpendRuleMutation, hasEnoughCredits*/
-      132)
+      264)
         button_changes.disabled = /*$claimSpendRuleMutation*/
-        ctx2[7].isPending || !/*hasEnoughCredits*/
-        ctx2[2];
+        ctx2[8].isPending || !/*hasEnoughCredits*/
+        ctx2[3];
       if (dirty & /*$$scope, $pluginSettings*/
-      131104) {
+      131136) {
         button_changes.$$scope = { dirty, ctx: ctx2 };
       }
       button.$set(button_changes);
       if (
         /*$claimSpendRuleMutation*/
-        ctx2[7].isError
+        ctx2[8].isError
       ) {
         if (if_block) {
           if_block.p(ctx2, dirty);
@@ -3943,7 +4068,7 @@ function create_if_block$1(ctx) {
 function create_default_slot$1(ctx) {
   let t_value = getTranslatedText(
     /*$pluginSettings*/
-    ctx[5].dashboard_spend_cta
+    ctx[6].dashboard_spend_cta
   ) + "";
   let t;
   return {
@@ -3955,9 +4080,9 @@ function create_default_slot$1(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*$pluginSettings*/
-      32 && t_value !== (t_value = getTranslatedText(
+      64 && t_value !== (t_value = getTranslatedText(
         /*$pluginSettings*/
-        ctx2[5].dashboard_spend_cta
+        ctx2[6].dashboard_spend_cta
       ) + ""))
         set_data(t, t_value);
     },
@@ -3972,7 +4097,7 @@ function create_if_block_1$1(ctx) {
   let div;
   let t_value = (
     /*$claimSpendRuleMutation*/
-    ctx[7].error.message + ""
+    ctx[8].error.message + ""
   );
   let t;
   return {
@@ -3989,8 +4114,8 @@ function create_if_block_1$1(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*$claimSpendRuleMutation*/
-      128 && t_value !== (t_value = /*$claimSpendRuleMutation*/
-      ctx2[7].error.message + ""))
+      256 && t_value !== (t_value = /*$claimSpendRuleMutation*/
+      ctx2[8].error.message + ""))
         set_data(t, t_value);
     },
     d(detaching) {
@@ -4015,7 +4140,7 @@ function create_fragment$3(ctx) {
   let current;
   let if_block0 = (
     /*creditsRequired*/
-    ctx[1] && create_if_block_7(ctx)
+    ctx[2] && create_if_block_7(ctx)
   );
   const if_block_creators = [create_if_block_6, create_else_block];
   const if_blocks = [];
@@ -4040,10 +4165,10 @@ function create_fragment$3(ctx) {
   );
   let if_block4 = (
     /*creditsRequired*/
-    ctx[1] && isLoggedIn && create_if_block_2$1(ctx)
+    ctx[2] && isLoggedIn && create_if_block_2$1(ctx)
   );
   let if_block5 = isLoggedIn && /*$hasLeatAccount*/
-  ctx[6] && create_if_block$1(ctx);
+  ctx[7] && create_if_block$1(ctx);
   return {
     c() {
       div1 = element("div");
@@ -4097,7 +4222,7 @@ function create_fragment$3(ctx) {
     p(ctx2, [dirty]) {
       if (
         /*creditsRequired*/
-        ctx2[1]
+        ctx2[2]
       ) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
@@ -4162,7 +4287,7 @@ function create_fragment$3(ctx) {
       }
       if (
         /*creditsRequired*/
-        ctx2[1] && isLoggedIn
+        ctx2[2] && isLoggedIn
       ) {
         if (if_block4) {
           if_block4.p(ctx2, dirty);
@@ -4176,11 +4301,11 @@ function create_fragment$3(ctx) {
         if_block4 = null;
       }
       if (isLoggedIn && /*$hasLeatAccount*/
-      ctx2[6]) {
+      ctx2[7]) {
         if (if_block5) {
           if_block5.p(ctx2, dirty);
           if (dirty & /*$hasLeatAccount*/
-          64) {
+          128) {
             transition_in(if_block5, 1);
           }
         } else {
@@ -4237,13 +4362,13 @@ function instance$3($$self, $$props, $$invalidate) {
   let $pluginSettings;
   let $hasLeatAccount;
   let $claimSpendRuleMutation;
-  component_subscribe($$self, creditsName, ($$value) => $$invalidate(3, $creditsName = $$value));
+  component_subscribe($$self, creditsName, ($$value) => $$invalidate(4, $creditsName = $$value));
   component_subscribe($$self, contactStore, ($$value) => $$invalidate(13, $contactStore = $$value));
-  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(5, $pluginSettings = $$value));
-  component_subscribe($$self, hasLeatAccount, ($$value) => $$invalidate(6, $hasLeatAccount = $$value));
+  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(6, $pluginSettings = $$value));
+  component_subscribe($$self, hasLeatAccount, ($$value) => $$invalidate(7, $hasLeatAccount = $$value));
   let { rule } = $$props;
   const progress = tweened(0, { duration: 450, easing: cubicOut });
-  component_subscribe($$self, progress, (value) => $$invalidate(4, $progress = value));
+  component_subscribe($$self, progress, (value) => $$invalidate(5, $progress = value));
   const client = useQueryClient();
   const claimSpendRuleMutation = createMutation({
     mutationKey: [MutationKeys.claimSpendRule],
@@ -4251,9 +4376,13 @@ function instance$3($$self, $$props, $$invalidate) {
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: [QueryKeys.coupons] });
       await client.refetchQueries({ queryKey: [QueryKeys.coupons] });
+      const couponsSection = document.querySelector(".leat-dashboard-coupons");
+      if (couponsSection) {
+        couponsSection.scrollIntoView({ behavior: "smooth" });
+      }
     }
   });
-  component_subscribe($$self, claimSpendRuleMutation, (value) => $$invalidate(7, $claimSpendRuleMutation = value));
+  component_subscribe($$self, claimSpendRuleMutation, (value) => $$invalidate(8, $claimSpendRuleMutation = value));
   function handleClaim(id) {
     return leatService.claimSpendRule(id, window.leatMiddlewareConfig.userId);
   }
@@ -4289,25 +4418,26 @@ function instance$3($$self, $$props, $$invalidate) {
     var _a2, _b;
     if ($$self.$$.dirty & /*$contactStore*/
     8192) {
-      $$invalidate(12, creditsAccumulated = ((_b = (_a2 = $contactStore == null ? void 0 : $contactStore.contact) == null ? void 0 : _a2.balance) == null ? void 0 : _b.credits) ?? 0);
+      $$invalidate(1, creditsAccumulated = ((_b = (_a2 = $contactStore == null ? void 0 : $contactStore.contact) == null ? void 0 : _a2.balance) == null ? void 0 : _b.credits) ?? 0);
     }
     if ($$self.$$.dirty & /*rule*/
     1) {
-      $$invalidate(1, creditsRequired = rule.creditCost.value);
+      $$invalidate(2, creditsRequired = rule.creditCost.value);
     }
     if ($$self.$$.dirty & /*creditsRequired, creditsAccumulated*/
-    4098) {
+    6) {
       if (creditsRequired) {
         progress.set(creditsAccumulated / creditsRequired);
       }
     }
     if ($$self.$$.dirty & /*creditsAccumulated, creditsRequired*/
-    4098) {
-      $$invalidate(2, hasEnoughCredits = creditsAccumulated >= (creditsRequired ?? 0));
+    6) {
+      $$invalidate(3, hasEnoughCredits = creditsAccumulated >= (creditsRequired ?? 0));
     }
   };
   return [
     rule,
+    creditsAccumulated,
     creditsRequired,
     hasEnoughCredits,
     $creditsName,
@@ -4319,7 +4449,6 @@ function instance$3($$self, $$props, $$invalidate) {
     claimSpendRuleMutation,
     getDescription,
     getProgressText,
-    creditsAccumulated,
     $contactStore,
     click_handler
   ];
