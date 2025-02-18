@@ -2566,7 +2566,121 @@ function get_else_ctx_1(ctx) {
   child_ctx[17] = constants_0;
   return child_ctx;
 }
-function create_else_block_1(ctx) {
+function create_else_block_2(ctx) {
+  let if_block_anchor;
+  function select_block_type_3(ctx2, dirty) {
+    if (
+      /*title*/
+      ctx2[17].credits && /*title*/
+      ctx2[17].after
+    )
+      return create_if_block_11;
+    return create_else_block_3;
+  }
+  let current_block_type = select_block_type_3(ctx);
+  let if_block = current_block_type(ctx);
+  return {
+    c() {
+      if_block.c();
+      if_block_anchor = empty();
+    },
+    m(target, anchor) {
+      if_block.m(target, anchor);
+      insert(target, if_block_anchor, anchor);
+    },
+    p(ctx2, dirty) {
+      if (current_block_type === (current_block_type = select_block_type_3(ctx2)) && if_block) {
+        if_block.p(ctx2, dirty);
+      } else {
+        if_block.d(1);
+        if_block = current_block_type(ctx2);
+        if (if_block) {
+          if_block.c();
+          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+        }
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(if_block_anchor);
+      }
+      if_block.d(detaching);
+    }
+  };
+}
+function create_if_block_8(ctx) {
+  let if_block_anchor;
+  function select_block_type_1(ctx2, dirty) {
+    if (
+      /*isContactNull*/
+      ctx2[1]
+    )
+      return create_if_block_9;
+    return create_else_block$1;
+  }
+  function select_block_ctx(ctx2, type) {
+    if (type === create_else_block$1)
+      return get_else_ctx(ctx2);
+    return ctx2;
+  }
+  let current_block_type = select_block_type_1(ctx);
+  let if_block = current_block_type(select_block_ctx(ctx, current_block_type));
+  return {
+    c() {
+      if_block.c();
+      if_block_anchor = empty();
+    },
+    m(target, anchor) {
+      if_block.m(target, anchor);
+      insert(target, if_block_anchor, anchor);
+    },
+    p(ctx2, dirty) {
+      if (current_block_type === (current_block_type = select_block_type_1(ctx2)) && if_block) {
+        if_block.p(select_block_ctx(ctx2, current_block_type), dirty);
+      } else {
+        if_block.d(1);
+        if_block = current_block_type(select_block_ctx(ctx2, current_block_type));
+        if (if_block) {
+          if_block.c();
+          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+        }
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(if_block_anchor);
+      }
+      if_block.d(detaching);
+    }
+  };
+}
+function create_else_block_3(ctx) {
+  let t_value = (
+    /*title*/
+    ctx[17].before + ""
+  );
+  let t;
+  return {
+    c() {
+      t = text(t_value);
+    },
+    m(target, anchor) {
+      insert(target, t, anchor);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*$pluginSettings*/
+      8 && t_value !== (t_value = /*title*/
+      ctx2[17].before + ""))
+        set_data(t, t_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(t);
+      }
+    }
+  };
+}
+function create_if_block_11(ctx) {
   let t0_value = (
     /*title*/
     ctx[17].before + ""
@@ -2620,23 +2734,18 @@ function create_else_block_1(ctx) {
     }
   };
 }
-function create_if_block_8(ctx) {
+function create_else_block$1(ctx) {
   let if_block_anchor;
-  function select_block_type_1(ctx2, dirty) {
+  function select_block_type_2(ctx2, dirty) {
     if (
-      /*isContactNull*/
-      ctx2[1]
+      /*title*/
+      ctx2[17].credits
     )
-      return create_if_block_9;
-    return create_else_block$1;
+      return create_if_block_10;
+    return create_else_block_1;
   }
-  function select_block_ctx(ctx2, type) {
-    if (type === create_else_block$1)
-      return get_else_ctx(ctx2);
-    return ctx2;
-  }
-  let current_block_type = select_block_type_1(ctx);
-  let if_block = current_block_type(select_block_ctx(ctx, current_block_type));
+  let current_block_type = select_block_type_2(ctx);
+  let if_block = current_block_type(ctx);
   return {
     c() {
       if_block.c();
@@ -2647,11 +2756,11 @@ function create_if_block_8(ctx) {
       insert(target, if_block_anchor, anchor);
     },
     p(ctx2, dirty) {
-      if (current_block_type === (current_block_type = select_block_type_1(ctx2)) && if_block) {
-        if_block.p(select_block_ctx(ctx2, current_block_type), dirty);
+      if (current_block_type === (current_block_type = select_block_type_2(ctx2)) && if_block) {
+        if_block.p(ctx2, dirty);
       } else {
         if_block.d(1);
-        if_block = current_block_type(select_block_ctx(ctx2, current_block_type));
+        if_block = current_block_type(ctx2);
         if (if_block) {
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -2666,7 +2775,61 @@ function create_if_block_8(ctx) {
     }
   };
 }
-function create_else_block$1(ctx) {
+function create_if_block_9(ctx) {
+  let t_value = getTranslatedText(
+    /*$pluginSettings*/
+    ctx[3].dashboard_title_join_program
+  ) + "";
+  let t;
+  return {
+    c() {
+      t = text(t_value);
+    },
+    m(target, anchor) {
+      insert(target, t, anchor);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*$pluginSettings*/
+      8 && t_value !== (t_value = getTranslatedText(
+        /*$pluginSettings*/
+        ctx2[3].dashboard_title_join_program
+      ) + ""))
+        set_data(t, t_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(t);
+      }
+    }
+  };
+}
+function create_else_block_1(ctx) {
+  let t_value = (
+    /*title*/
+    ctx[17].before + ""
+  );
+  let t;
+  return {
+    c() {
+      t = text(t_value);
+    },
+    m(target, anchor) {
+      insert(target, t, anchor);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*$pluginSettings, $contactStore*/
+      24 && t_value !== (t_value = /*title*/
+      ctx2[17].before + ""))
+        set_data(t, t_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(t);
+      }
+    }
+  };
+}
+function create_if_block_10(ctx) {
   let t0_value = (
     /*title*/
     ctx[17].before + ""
@@ -2716,34 +2879,6 @@ function create_else_block$1(ctx) {
         detach(t0);
         detach(span);
         detach(t2);
-      }
-    }
-  };
-}
-function create_if_block_9(ctx) {
-  let t_value = getTranslatedText(
-    /*$pluginSettings*/
-    ctx[3].dashboard_title_join_program
-  ) + "";
-  let t;
-  return {
-    c() {
-      t = text(t_value);
-    },
-    m(target, anchor) {
-      insert(target, t, anchor);
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*$pluginSettings*/
-      8 && t_value !== (t_value = getTranslatedText(
-        /*$pluginSettings*/
-        ctx2[3].dashboard_title_join_program
-      ) + ""))
-        set_data(t, t_value);
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(t);
       }
     }
   };
@@ -3454,10 +3589,10 @@ function create_fragment$4(ctx) {
   function select_block_type(ctx2, dirty) {
     if (isLoggedIn)
       return create_if_block_8;
-    return create_else_block_1;
+    return create_else_block_2;
   }
   function select_block_ctx(ctx2, type) {
-    if (type === create_else_block_1)
+    if (type === create_else_block_2)
       return get_else_ctx_1(ctx2);
     return ctx2;
   }
@@ -3465,7 +3600,7 @@ function create_fragment$4(ctx) {
   let if_block0 = current_block_type(select_block_ctx(ctx, current_block_type));
   const if_block_creators = [create_if_block_2$2, create_if_block_5$1];
   const if_blocks = [];
-  function select_block_type_2(ctx2, dirty) {
+  function select_block_type_4(ctx2, dirty) {
     if (!isLoggedIn)
       return 0;
     if (
@@ -3475,7 +3610,7 @@ function create_fragment$4(ctx) {
       return 1;
     return -1;
   }
-  if (~(current_block_type_index = select_block_type_2(ctx))) {
+  if (~(current_block_type_index = select_block_type_4(ctx))) {
     if_block1 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   }
   let if_block2 = isLoggedIn && !/*isContactNull*/
@@ -3510,7 +3645,7 @@ function create_fragment$4(ctx) {
     p(ctx2, [dirty]) {
       if_block0.p(select_block_ctx(ctx2, current_block_type), dirty);
       let previous_block_index = current_block_type_index;
-      current_block_type_index = select_block_type_2(ctx2);
+      current_block_type_index = select_block_type_4(ctx2);
       if (current_block_type_index === previous_block_index) {
         if (~current_block_type_index) {
           if_blocks[current_block_type_index].p(ctx2, dirty);
