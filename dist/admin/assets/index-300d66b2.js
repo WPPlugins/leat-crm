@@ -4148,7 +4148,7 @@ async function request(method = "GET", path, data, options) {
       let errorData;
       try {
         errorData = JSON.parse(errorText);
-      } catch (e) {
+      } catch {
         errorData = errorText;
       }
       return {
@@ -4285,7 +4285,7 @@ class SettingsAdminService {
     return data;
   }
   async getSpendRules() {
-    const { data, error } = await api.get("/leat/v1/spend-rules?status=draft,publish");
+    const { data, error } = await api.get("/leat/private/spend-rules?status=draft,publish");
     if (error ?? !data) {
       if (error) {
         throw new SettingsAdminApiError(error.status, error.statusText, error.data);
@@ -4295,7 +4295,7 @@ class SettingsAdminService {
     return data;
   }
   async upsertSpendRule(spendRule) {
-    const { data, error } = await api.post("/leat/v1/spend-rules", spendRule);
+    const { data, error } = await api.post("/leat/private/spend-rules", spendRule);
     if (error ?? !data) {
       if (error) {
         throw new SettingsAdminApiError(error.status, error.statusText, error.data);
@@ -4305,7 +4305,7 @@ class SettingsAdminService {
     return data;
   }
   async getSpendRuleById({ id }) {
-    const { data, error } = await api.get(`/leat/v1/spend-rules/?id=${id}&status=publish,draft`);
+    const { data, error } = await api.get(`/leat/private/spend-rules/?id=${id}&status=publish,draft`);
     if (error ?? !data) {
       if (error) {
         throw new SettingsAdminApiError(error.status, error.statusText, error.data);
@@ -19351,16 +19351,6 @@ class LeatAdminService {
     }
     return data;
   }
-  async getRewards() {
-    const { data, error } = await api.get("/leat/private/rewards");
-    if (error ?? !data) {
-      if (error) {
-        throw new LeatApiError(error.status, error.statusText, error.data);
-      }
-      throw new Error("No data returned");
-    }
-    return data;
-  }
   async searchCategories(term) {
     const { data, error } = await api.post(`/leat/private/wc-categories`, {
       term
@@ -22489,7 +22479,8 @@ var zPromotionRuleValueItem = z.object({
   minimumPurchaseAmount: zNumber,
   voucherLimit: zNumber,
   limitPerContact: zNumber,
-  expirationDuration: zNumber
+  expirationDuration: zNumber,
+  redemptionsPerVoucher: zNumber
 });
 zSettingsBaseField.extend({
   type: z.literal("promotion_rules"),
@@ -30075,15 +30066,15 @@ function create_if_block_1$1(ctx) {
       title: wp.i18n.__("Sync vouchers", "leat"),
       mutationFn: (
         /*func_1*/
-        ctx[21]
+        ctx[22]
       ),
       queryFn: (
         /*func_2*/
-        ctx[22]
+        ctx[23]
       ),
       onMutationSuccess: (
         /*func_3*/
-        ctx[23]
+        ctx[24]
       ),
       disabled: (
         /*$rule*/
@@ -30185,7 +30176,7 @@ function create_if_block_1$1(ctx) {
     p(ctx2, dirty) {
       const button0_changes = {};
       if (dirty & /*$$scope*/
-      33554432) {
+      67108864) {
         button0_changes.$$scope = { dirty, ctx: ctx2 };
       }
       button0.$set(button0_changes);
@@ -30199,7 +30190,7 @@ function create_if_block_1$1(ctx) {
         badge_changes.variant = /*$rule*/
         ctx2[2].status.value === "publish" ? "default" : "secondary";
       if (dirty & /*$$scope, $rule*/
-      33554436) {
+      67108868) {
         badge_changes.$$scope = { dirty, ctx: ctx2 };
       }
       badge.$set(badge_changes);
@@ -30213,19 +30204,19 @@ function create_if_block_1$1(ctx) {
         button1_changes.disabled = /*$mutate*/
         ctx2[1].isPending;
       if (dirty & /*$$scope*/
-      33554432) {
+      67108864) {
         button1_changes.$$scope = { dirty, ctx: ctx2 };
       }
       button1.$set(button1_changes);
       const card_root0_changes = {};
       if (dirty & /*$$scope, $rule*/
-      33554436) {
+      67108868) {
         card_root0_changes.$$scope = { dirty, ctx: ctx2 };
       }
       card_root0.$set(card_root0_changes);
       const card_root1_changes = {};
       if (dirty & /*$$scope, $rule*/
-      33554436) {
+      67108868) {
         card_root1_changes.$$scope = { dirty, ctx: ctx2 };
       }
       card_root1.$set(card_root1_changes);
@@ -30233,15 +30224,15 @@ function create_if_block_1$1(ctx) {
       if (dirty & /*$params*/
       8)
         settingssyncstatus_changes.mutationFn = /*func_1*/
-        ctx2[21];
+        ctx2[22];
       if (dirty & /*$params*/
       8)
         settingssyncstatus_changes.queryFn = /*func_2*/
-        ctx2[22];
+        ctx2[23];
       if (dirty & /*$query*/
       1)
         settingssyncstatus_changes.onMutationSuccess = /*func_3*/
-        ctx2[23];
+        ctx2[24];
       if (dirty & /*$rule*/
       4)
         settingssyncstatus_changes.disabled = /*$rule*/
@@ -30272,7 +30263,7 @@ function create_if_block_1$1(ctx) {
         button2_changes.disabled = /*$mutate*/
         ctx2[1].isPending;
       if (dirty & /*$$scope*/
-      33554432) {
+      67108864) {
         button2_changes.$$scope = { dirty, ctx: ctx2 };
       }
       button2.$set(button2_changes);
@@ -30473,7 +30464,7 @@ function create_default_slot_7$1(ctx) {
     p(ctx2, dirty) {
       const card_title_changes = {};
       if (dirty & /*$$scope*/
-      33554432) {
+      67108864) {
         card_title_changes.$$scope = { dirty, ctx: ctx2 };
       }
       card_title.$set(card_title_changes);
@@ -30510,13 +30501,16 @@ function create_default_slot_6$1(ctx) {
   let settingsinput3;
   let updating_value_4;
   let t4;
-  let settingsswitch;
+  let settingsinput4;
   let updating_value_5;
   let t5;
+  let settingsswitch;
+  let updating_value_6;
+  let t6;
   let promotionruleproductdiscountfields;
   let updating_discountType;
   let updating_discountValue;
-  let t6;
+  let t7;
   let promotionruleproductselect;
   let current;
   const settingsinput0_spread_levels = [
@@ -30583,7 +30577,7 @@ function create_default_slot_6$1(ctx) {
   binding_callbacks.push(() => bind(settingsinput1, "value", settingsinput1_value_binding));
   const settingsinput2_spread_levels = [
     /*$rule*/
-    ctx[2].limitPerContact,
+    ctx[2].redemptionsPerVoucher,
     { readonly: true }
   ];
   function settingsinput2_value_binding(value) {
@@ -30595,18 +30589,17 @@ function create_default_slot_6$1(ctx) {
   }
   if (
     /*$rule*/
-    ctx[2].limitPerContact.value !== void 0
+    ctx[2].redemptionsPerVoucher.value !== void 0
   ) {
     settingsinput2_props.value = /*$rule*/
-    ctx[2].limitPerContact.value;
+    ctx[2].redemptionsPerVoucher.value;
   }
   settingsinput2 = new Settings_input({ props: settingsinput2_props });
   binding_callbacks.push(() => bind(settingsinput2, "value", settingsinput2_value_binding));
   const settingsinput3_spread_levels = [
     /*$rule*/
-    ctx[2].minimumPurchaseAmount,
-    { type: "number" },
-    { attributes: { min: 0 } }
+    ctx[2].limitPerContact,
+    { readonly: true }
   ];
   function settingsinput3_value_binding(value) {
     ctx[16](value);
@@ -30617,20 +30610,42 @@ function create_default_slot_6$1(ctx) {
   }
   if (
     /*$rule*/
-    ctx[2].minimumPurchaseAmount.value !== void 0
+    ctx[2].limitPerContact.value !== void 0
   ) {
     settingsinput3_props.value = /*$rule*/
-    ctx[2].minimumPurchaseAmount.value;
+    ctx[2].limitPerContact.value;
   }
   settingsinput3 = new Settings_input({ props: settingsinput3_props });
   binding_callbacks.push(() => bind(settingsinput3, "value", settingsinput3_value_binding));
+  const settingsinput4_spread_levels = [
+    /*$rule*/
+    ctx[2].minimumPurchaseAmount,
+    { type: "number" },
+    { attributes: { min: 0 } }
+  ];
+  function settingsinput4_value_binding(value) {
+    ctx[17](value);
+  }
+  let settingsinput4_props = {};
+  for (let i = 0; i < settingsinput4_spread_levels.length; i += 1) {
+    settingsinput4_props = assign(settingsinput4_props, settingsinput4_spread_levels[i]);
+  }
+  if (
+    /*$rule*/
+    ctx[2].minimumPurchaseAmount.value !== void 0
+  ) {
+    settingsinput4_props.value = /*$rule*/
+    ctx[2].minimumPurchaseAmount.value;
+  }
+  settingsinput4 = new Settings_input({ props: settingsinput4_props });
+  binding_callbacks.push(() => bind(settingsinput4, "value", settingsinput4_value_binding));
   const settingsswitch_spread_levels = [
     /*$rule*/
     ctx[2].individualUse,
     { showErrors: false }
   ];
   function settingsswitch_value_binding(value) {
-    ctx[17](value);
+    ctx[18](value);
   }
   let settingsswitch_props = {};
   for (let i = 0; i < settingsswitch_spread_levels.length; i += 1) {
@@ -30646,10 +30661,10 @@ function create_default_slot_6$1(ctx) {
   settingsswitch = new Settings_switch({ props: settingsswitch_props });
   binding_callbacks.push(() => bind(settingsswitch, "value", settingsswitch_value_binding));
   function promotionruleproductdiscountfields_discountType_binding(value) {
-    ctx[18](value);
+    ctx[19](value);
   }
   function promotionruleproductdiscountfields_discountValue_binding(value) {
-    ctx[19](value);
+    ctx[20](value);
   }
   let promotionruleproductdiscountfields_props = {};
   if (
@@ -30692,10 +30707,12 @@ function create_default_slot_6$1(ctx) {
       t3 = space();
       create_component(settingsinput3.$$.fragment);
       t4 = space();
-      create_component(settingsswitch.$$.fragment);
+      create_component(settingsinput4.$$.fragment);
       t5 = space();
-      create_component(promotionruleproductdiscountfields.$$.fragment);
+      create_component(settingsswitch.$$.fragment);
       t6 = space();
+      create_component(promotionruleproductdiscountfields.$$.fragment);
+      t7 = space();
       create_component(promotionruleproductselect.$$.fragment);
       attr(div, "class", "grid gap-6");
     },
@@ -30711,10 +30728,12 @@ function create_default_slot_6$1(ctx) {
       append(div, t3);
       mount_component(settingsinput3, div, null);
       append(div, t4);
-      mount_component(settingsswitch, div, null);
+      mount_component(settingsinput4, div, null);
       append(div, t5);
-      mount_component(promotionruleproductdiscountfields, div, null);
+      mount_component(settingsswitch, div, null);
       append(div, t6);
+      mount_component(promotionruleproductdiscountfields, div, null);
+      append(div, t7);
       mount_component(promotionruleproductselect, div, null);
       current = true;
     },
@@ -30768,7 +30787,7 @@ function create_default_slot_6$1(ctx) {
       4 ? get_spread_update(settingsinput2_spread_levels, [
         get_spread_object(
           /*$rule*/
-          ctx2[2].limitPerContact
+          ctx2[2].redemptionsPerVoucher
         ),
         settingsinput2_spread_levels[1]
       ]) : {};
@@ -30776,7 +30795,7 @@ function create_default_slot_6$1(ctx) {
       4) {
         updating_value_3 = true;
         settingsinput2_changes.value = /*$rule*/
-        ctx2[2].limitPerContact.value;
+        ctx2[2].redemptionsPerVoucher.value;
         add_flush_callback(() => updating_value_3 = false);
       }
       settingsinput2.$set(settingsinput2_changes);
@@ -30784,19 +30803,35 @@ function create_default_slot_6$1(ctx) {
       4 ? get_spread_update(settingsinput3_spread_levels, [
         get_spread_object(
           /*$rule*/
-          ctx2[2].minimumPurchaseAmount
+          ctx2[2].limitPerContact
         ),
-        settingsinput3_spread_levels[1],
-        settingsinput3_spread_levels[2]
+        settingsinput3_spread_levels[1]
       ]) : {};
       if (!updating_value_4 && dirty & /*$rule*/
       4) {
         updating_value_4 = true;
         settingsinput3_changes.value = /*$rule*/
-        ctx2[2].minimumPurchaseAmount.value;
+        ctx2[2].limitPerContact.value;
         add_flush_callback(() => updating_value_4 = false);
       }
       settingsinput3.$set(settingsinput3_changes);
+      const settingsinput4_changes = dirty & /*$rule*/
+      4 ? get_spread_update(settingsinput4_spread_levels, [
+        get_spread_object(
+          /*$rule*/
+          ctx2[2].minimumPurchaseAmount
+        ),
+        settingsinput4_spread_levels[1],
+        settingsinput4_spread_levels[2]
+      ]) : {};
+      if (!updating_value_5 && dirty & /*$rule*/
+      4) {
+        updating_value_5 = true;
+        settingsinput4_changes.value = /*$rule*/
+        ctx2[2].minimumPurchaseAmount.value;
+        add_flush_callback(() => updating_value_5 = false);
+      }
+      settingsinput4.$set(settingsinput4_changes);
       const settingsswitch_changes = dirty & /*$rule*/
       4 ? get_spread_update(settingsswitch_spread_levels, [
         get_spread_object(
@@ -30805,12 +30840,12 @@ function create_default_slot_6$1(ctx) {
         ),
         settingsswitch_spread_levels[1]
       ]) : {};
-      if (!updating_value_5 && dirty & /*$rule*/
+      if (!updating_value_6 && dirty & /*$rule*/
       4) {
-        updating_value_5 = true;
+        updating_value_6 = true;
         settingsswitch_changes.value = /*$rule*/
         ctx2[2].individualUse.value;
-        add_flush_callback(() => updating_value_5 = false);
+        add_flush_callback(() => updating_value_6 = false);
       }
       settingsswitch.$set(settingsswitch_changes);
       const promotionruleproductdiscountfields_changes = {};
@@ -30844,6 +30879,7 @@ function create_default_slot_6$1(ctx) {
       transition_in(settingsinput1.$$.fragment, local);
       transition_in(settingsinput2.$$.fragment, local);
       transition_in(settingsinput3.$$.fragment, local);
+      transition_in(settingsinput4.$$.fragment, local);
       transition_in(settingsswitch.$$.fragment, local);
       transition_in(promotionruleproductdiscountfields.$$.fragment, local);
       transition_in(promotionruleproductselect.$$.fragment, local);
@@ -30855,6 +30891,7 @@ function create_default_slot_6$1(ctx) {
       transition_out(settingsinput1.$$.fragment, local);
       transition_out(settingsinput2.$$.fragment, local);
       transition_out(settingsinput3.$$.fragment, local);
+      transition_out(settingsinput4.$$.fragment, local);
       transition_out(settingsswitch.$$.fragment, local);
       transition_out(promotionruleproductdiscountfields.$$.fragment, local);
       transition_out(promotionruleproductselect.$$.fragment, local);
@@ -30869,6 +30906,7 @@ function create_default_slot_6$1(ctx) {
       destroy_component(settingsinput1);
       destroy_component(settingsinput2);
       destroy_component(settingsinput3);
+      destroy_component(settingsinput4);
       destroy_component(settingsswitch);
       destroy_component(promotionruleproductdiscountfields);
       destroy_component(promotionruleproductselect);
@@ -30907,13 +30945,13 @@ function create_default_slot_5$1(ctx) {
     p(ctx2, dirty) {
       const card_header_changes = {};
       if (dirty & /*$$scope*/
-      33554432) {
+      67108864) {
         card_header_changes.$$scope = { dirty, ctx: ctx2 };
       }
       card_header.$set(card_header_changes);
       const card_content_changes = {};
       if (dirty & /*$$scope, $rule*/
-      33554436) {
+      67108868) {
         card_content_changes.$$scope = { dirty, ctx: ctx2 };
       }
       card_content.$set(card_content_changes);
@@ -30940,7 +30978,7 @@ function create_default_slot_5$1(ctx) {
   };
 }
 function create_default_slot_4$2(ctx) {
-  let t_value = wp.i18n.__("Details xqwreqwr", "leat") + "";
+  let t_value = wp.i18n.__("Details", "leat") + "";
   let t;
   return {
     c() {
@@ -30977,7 +31015,7 @@ function create_default_slot_3$2(ctx) {
     p(ctx2, dirty) {
       const card_title_changes = {};
       if (dirty & /*$$scope*/
-      33554432) {
+      67108864) {
         card_title_changes.$$scope = { dirty, ctx: ctx2 };
       }
       card_title.$set(card_title_changes);
@@ -31013,7 +31051,7 @@ function create_default_slot_2$3(ctx) {
     }
   ];
   function settingsselect_value_binding(value) {
-    ctx[20](value);
+    ctx[21](value);
   }
   let settingsselect_props = {};
   for (let i = 0; i < settingsselect_spread_levels.length; i += 1) {
@@ -31113,13 +31151,13 @@ function create_default_slot_1$3(ctx) {
     p(ctx2, dirty) {
       const card_header_changes = {};
       if (dirty & /*$$scope*/
-      33554432) {
+      67108864) {
         card_header_changes.$$scope = { dirty, ctx: ctx2 };
       }
       card_header.$set(card_header_changes);
       const card_content_changes = {};
       if (dirty & /*$$scope, $rule*/
-      33554436) {
+      67108868) {
         card_content_changes.$$scope = { dirty, ctx: ctx2 };
       }
       card_content.$set(card_content_changes);
@@ -31302,7 +31340,7 @@ function instance$7($$self, $$props, $$invalidate) {
   const rule = writable(null);
   component_subscribe($$self, rule, (value) => $$invalidate(2, $rule = value));
   function handleSave() {
-    var _a, _b, _c, _d, _e;
+    var _a, _b, _c, _d, _e, _f, _g, _h;
     if (!$rule) {
       return;
     }
@@ -31314,7 +31352,10 @@ function instance$7($$self, $$props, $$invalidate) {
       selectedProducts: (_b = $rule == null ? void 0 : $rule.selectedProducts) == null ? void 0 : _b.value,
       discountValue: (_c = $rule == null ? void 0 : $rule.discountValue) == null ? void 0 : _c.value,
       discountType: (_d = $rule == null ? void 0 : $rule.discountType) == null ? void 0 : _d.value,
-      minimumPurchaseAmount: (_e = $rule == null ? void 0 : $rule.minimumPurchaseAmount) == null ? void 0 : _e.value
+      minimumPurchaseAmount: (_e = $rule == null ? void 0 : $rule.minimumPurchaseAmount) == null ? void 0 : _e.value,
+      voucherLimit: (_f = $rule == null ? void 0 : $rule.voucherLimit) == null ? void 0 : _f.value,
+      limitPerContact: (_g = $rule == null ? void 0 : $rule.limitPerContact) == null ? void 0 : _g.value,
+      individualUse: (_h = $rule == null ? void 0 : $rule.individualUse) == null ? void 0 : _h.value
     };
     $mutate.mutate(data, {
       onSuccess: () => {
@@ -31342,12 +31383,18 @@ function instance$7($$self, $$props, $$invalidate) {
     }
   }
   function settingsinput2_value_binding(value) {
+    if ($$self.$$.not_equal($rule.redemptionsPerVoucher.value, value)) {
+      $rule.redemptionsPerVoucher.value = value;
+      rule.set($rule);
+    }
+  }
+  function settingsinput3_value_binding(value) {
     if ($$self.$$.not_equal($rule.limitPerContact.value, value)) {
       $rule.limitPerContact.value = value;
       rule.set($rule);
     }
   }
-  function settingsinput3_value_binding(value) {
+  function settingsinput4_value_binding(value) {
     if ($$self.$$.not_equal($rule.minimumPurchaseAmount.value, value)) {
       $rule.minimumPurchaseAmount.value = value;
       rule.set($rule);
@@ -31406,6 +31453,7 @@ function instance$7($$self, $$props, $$invalidate) {
     settingsinput1_value_binding,
     settingsinput2_value_binding,
     settingsinput3_value_binding,
+    settingsinput4_value_binding,
     settingsswitch_value_binding,
     promotionruleproductdiscountfields_discountType_binding,
     promotionruleproductdiscountfields_discountValue_binding,
@@ -34178,7 +34226,7 @@ function create_if_block(ctx) {
     props: {
       type: "info",
       title: wp.i18n.__("You're all set!"),
-      description: wp.i18n.__("You have successfully completed the onboarding process. You can now start using Leat.")
+      description: wp.i18n.__("You have successfully completed the onboarding process. Make sure you add the [leat_dashboard] shortcode to a page so your customers can start earning and redeeming rewards.")
     }
   });
   return {

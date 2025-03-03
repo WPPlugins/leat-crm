@@ -5,7 +5,7 @@ var __publicField = (obj, key, value) => {
   return value;
 };
 var _a;
-import { d as derived, w as writable, S as SvelteComponent, i as init, s as safe_not_equal, e as element, a as space, b as attr, t as toggle_class, c as insert, f as append, g as group_outros, h as transition_out, j as check_outros, k as transition_in, l as detach, m as component_subscribe, o as onMount, n as listen, G as Gift, p as create_component, q as mount_component, r as noop, u as destroy_component, v as src_url_equal, x as text, y as set_data, C as Copy, z as Check, A as empty, B as ensure_array_like, D as destroy_each, E as clsx, F as assign, H as Button$1, I as get_spread_update, J as get_spread_object, K as compute_rest_props, L as exclude_internal_props, M as bubble, N as create_slot, O as update_slot_base, P as get_all_dirty_from_scope, Q as get_slot_changes, R as svg_element, T as useQueryClient, U as createMutation, V as HtmlTag, W as CheckCircle, X as set_style, Y as construct_svelte_component, Z as is_function, _ as tweened, $ as cubicOut, a0 as createQuery, a1 as Tag, a2 as BadgeEuro, a3 as ShoppingBag, a4 as QueryClientProvider, a5 as MutationCache, a6 as QueryClient } from "./vendor-0bf0473f.js";
+import { d as derived, w as writable, S as SvelteComponent, i as init, s as safe_not_equal, e as element, a as space, b as attr, t as toggle_class, c as insert, f as append, g as group_outros, h as transition_out, j as check_outros, k as transition_in, l as detach, m as component_subscribe, o as onMount, n as text, p as set_data, q as listen, G as Gift, r as create_component, u as mount_component, v as noop, x as destroy_component, y as src_url_equal, C as Copy, z as Check, A as empty, B as ensure_array_like, D as destroy_each, E as clsx, F as assign, H as Button$1, I as get_spread_update, J as get_spread_object, K as compute_rest_props, L as exclude_internal_props, M as bubble, N as create_slot, O as update_slot_base, P as get_all_dirty_from_scope, Q as get_slot_changes, R as svg_element, T as useQueryClient, U as createMutation, V as HtmlTag, W as CheckCircle, X as set_style, Y as construct_svelte_component, Z as is_function, _ as tweened, $ as cubicOut, a0 as createQuery, a1 as Tag, a2 as BadgeEuro, a3 as ShoppingBag, a4 as QueryClientProvider, a5 as MutationCache, a6 as QueryClient } from "./vendor-26412999.js";
 function replaceStrings(text2, obj) {
   return obj.reduce((acc, replacementObj) => {
     Object.entries(replacementObj).forEach(([key, value]) => {
@@ -43,7 +43,7 @@ async function request(method = "GET", path, data, options) {
       let errorData;
       try {
         errorData = JSON.parse(errorText);
-      } catch (e) {
+      } catch {
         errorData = errorText;
       }
       return {
@@ -215,7 +215,7 @@ function getTranslatedText(tx) {
 function getSpendRuleLabel(text2, credits, creditsName2, discount, discountType) {
   if (!text2)
     return "";
-  const getDiscountType = () => {
+  const get_discount_type = () => {
     if (discountType === "percentage") {
       return `${discount}%`;
     } else if (discountType === "fixed") {
@@ -228,7 +228,7 @@ function getSpendRuleLabel(text2, credits, creditsName2, discount, discountType)
     {
       "{{ credits_currency }}": creditsName2 ?? "",
       "{{ credits }}": (credits == null ? void 0 : credits.toString()) ?? "0",
-      "{{ discount }}": getDiscountType()
+      "{{ discount }}": get_discount_type()
     }
   ]);
 }
@@ -261,7 +261,7 @@ function create_else_block_1$1(ctx) {
     }
   };
 }
-function create_if_block_4$2(ctx) {
+function create_if_block_5$2(ctx) {
   let img;
   let img_src_value;
   let img_alt_value;
@@ -273,7 +273,7 @@ function create_if_block_4$2(ctx) {
         attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*coupon*/
       ctx[0].code);
-      attr(img, "class", "svelte-1bx9gm1");
+      attr(img, "class", "svelte-q1xf6y");
     },
     m(target, anchor) {
       insert(target, img, anchor);
@@ -299,7 +299,7 @@ function create_if_block_4$2(ctx) {
     }
   };
 }
-function create_if_block_3$4(ctx) {
+function create_if_block_4$2(ctx) {
   let t_value = getTranslatedText(
     /*rule*/
     ctx[4].label.value
@@ -327,7 +327,7 @@ function create_if_block_3$4(ctx) {
     }
   };
 }
-function create_if_block_2$6(ctx) {
+function create_if_block_3$4(ctx) {
   var _a2;
   let t_value = getSpendRuleLabel(
     getTranslatedText(
@@ -379,6 +379,38 @@ function create_if_block_2$6(ctx) {
     }
   };
 }
+function create_if_block_2$6(ctx) {
+  let p;
+  let t_value = getTranslatedText(
+    /*rule*/
+    ctx[4].instructions.value
+  ) + "";
+  let t;
+  return {
+    c() {
+      p = element("p");
+      t = text(t_value);
+      attr(p, "class", "leat-dashboard-coupon-card__description svelte-q1xf6y");
+    },
+    m(target, anchor) {
+      insert(target, p, anchor);
+      append(p, t);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*rule*/
+      16 && t_value !== (t_value = getTranslatedText(
+        /*rule*/
+        ctx2[4].instructions.value
+      ) + ""))
+        set_data(t, t_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(p);
+      }
+    }
+  };
+}
 function create_if_block$7(ctx) {
   let button;
   let current_block_type_index;
@@ -402,7 +434,7 @@ function create_if_block$7(ctx) {
     c() {
       button = element("button");
       if_block.c();
-      attr(button, "class", "copy-button svelte-1bx9gm1");
+      attr(button, "class", "copy-button svelte-q1xf6y");
     },
     m(target, anchor) {
       insert(target, button, anchor);
@@ -518,12 +550,13 @@ function create_fragment$9(ctx) {
   let t0;
   let h4;
   let t1;
+  let t2;
   let div1;
   let input;
   let input_value_value;
-  let t2;
+  let t3;
   let current;
-  const if_block_creators = [create_if_block_4$2, create_else_block_1$1];
+  const if_block_creators = [create_if_block_5$2, create_else_block_1$1];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a2, _b;
@@ -541,16 +574,20 @@ function create_fragment$9(ctx) {
       /*type*/
       ctx2[3] === "spend_rule"
     )
-      return create_if_block_2$6;
+      return create_if_block_3$4;
     if (
       /*type*/
       ctx2[3] === "promotion_rule"
     )
-      return create_if_block_3$4;
+      return create_if_block_4$2;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block1 = current_block_type && current_block_type(ctx);
   let if_block2 = (
+    /*rule*/
+    ctx[4].instructions.value && create_if_block_2$6(ctx)
+  );
+  let if_block3 = (
     /*isClipboardSupported*/
     ctx[2] && create_if_block$7(ctx)
   );
@@ -564,14 +601,17 @@ function create_fragment$9(ctx) {
       if (if_block1)
         if_block1.c();
       t1 = space();
-      div1 = element("div");
-      input = element("input");
-      t2 = space();
       if (if_block2)
         if_block2.c();
-      attr(div0, "class", "leat-dashboard-coupon-card__icon svelte-1bx9gm1");
-      attr(h4, "class", "leat-dashboard-coupon-card__header svelte-1bx9gm1");
-      attr(input, "class", "coupon-input svelte-1bx9gm1");
+      t2 = space();
+      div1 = element("div");
+      input = element("input");
+      t3 = space();
+      if (if_block3)
+        if_block3.c();
+      attr(div0, "class", "leat-dashboard-coupon-card__icon svelte-q1xf6y");
+      attr(h4, "class", "leat-dashboard-coupon-card__header svelte-q1xf6y");
+      attr(input, "class", "coupon-input svelte-q1xf6y");
       input.readOnly = true;
       input.value = input_value_value = /*coupon*/
       ctx[0].code;
@@ -581,8 +621,8 @@ function create_fragment$9(ctx) {
         /*isClipboardSupported*/
         ctx[2]
       );
-      attr(div1, "class", "coupon-input-wrapper svelte-1bx9gm1");
-      attr(div2, "class", "leat-dashboard-coupon-card svelte-1bx9gm1");
+      attr(div1, "class", "coupon-input-wrapper svelte-q1xf6y");
+      attr(div2, "class", "leat-dashboard-coupon-card svelte-q1xf6y");
     },
     m(target, anchor) {
       insert(target, div2, anchor);
@@ -593,11 +633,14 @@ function create_fragment$9(ctx) {
       if (if_block1)
         if_block1.m(h4, null);
       append(div2, t1);
+      if (if_block2)
+        if_block2.m(div2, null);
+      append(div2, t2);
       append(div2, div1);
       append(div1, input);
-      append(div1, t2);
-      if (if_block2)
-        if_block2.m(div1, null);
+      append(div1, t3);
+      if (if_block3)
+        if_block3.m(div1, null);
       current = true;
     },
     p(ctx2, [dirty]) {
@@ -632,6 +675,21 @@ function create_fragment$9(ctx) {
           if_block1.m(h4, null);
         }
       }
+      if (
+        /*rule*/
+        ctx2[4].instructions.value
+      ) {
+        if (if_block2) {
+          if_block2.p(ctx2, dirty);
+        } else {
+          if_block2 = create_if_block_2$6(ctx2);
+          if_block2.c();
+          if_block2.m(div2, t2);
+        }
+      } else if (if_block2) {
+        if_block2.d(1);
+        if_block2 = null;
+      }
       if (!current || dirty & /*coupon*/
       1 && input_value_value !== (input_value_value = /*coupon*/
       ctx2[0].code) && input.value !== input_value_value) {
@@ -650,22 +708,22 @@ function create_fragment$9(ctx) {
         /*isClipboardSupported*/
         ctx2[2]
       ) {
-        if (if_block2) {
-          if_block2.p(ctx2, dirty);
+        if (if_block3) {
+          if_block3.p(ctx2, dirty);
           if (dirty & /*isClipboardSupported*/
           4) {
-            transition_in(if_block2, 1);
+            transition_in(if_block3, 1);
           }
         } else {
-          if_block2 = create_if_block$7(ctx2);
-          if_block2.c();
-          transition_in(if_block2, 1);
-          if_block2.m(div1, null);
+          if_block3 = create_if_block$7(ctx2);
+          if_block3.c();
+          transition_in(if_block3, 1);
+          if_block3.m(div1, null);
         }
-      } else if (if_block2) {
+      } else if (if_block3) {
         group_outros();
-        transition_out(if_block2, 1, 1, () => {
-          if_block2 = null;
+        transition_out(if_block3, 1, 1, () => {
+          if_block3 = null;
         });
         check_outros();
       }
@@ -674,12 +732,12 @@ function create_fragment$9(ctx) {
       if (current)
         return;
       transition_in(if_block0);
-      transition_in(if_block2);
+      transition_in(if_block3);
       current = true;
     },
     o(local) {
       transition_out(if_block0);
-      transition_out(if_block2);
+      transition_out(if_block3);
       current = false;
     },
     d(detaching) {
@@ -692,6 +750,8 @@ function create_fragment$9(ctx) {
       }
       if (if_block2)
         if_block2.d();
+      if (if_block3)
+        if_block3.d();
     }
   };
 }
@@ -1553,16 +1613,6 @@ class LeatFrontendService {
     }
     return data;
   }
-  async getRewards() {
-    const { data, error } = await api.get("/leat/private/rewards");
-    if (error ?? !data) {
-      if (error) {
-        throw new LeatApiError(error.status, error.statusText, error.data);
-      }
-      throw new Error("No data returned");
-    }
-    return data;
-  }
   async getCoupons(userId) {
     const endpoint = "/leat/v1/coupons";
     const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
@@ -2181,6 +2231,7 @@ function create_if_block$3(ctx) {
   let current;
   let if_block = (
     /*earnRules*/
+    ctx[0] && /*earnRules*/
     ctx[0].length > 0 && create_if_block_1$3(ctx)
   );
   return {
@@ -2215,6 +2266,7 @@ function create_if_block$3(ctx) {
         set_data(t0, t0_value);
       if (
         /*earnRules*/
+        ctx2[0] && /*earnRules*/
         ctx2[0].length > 0
       ) {
         if (if_block) {
@@ -3958,6 +4010,7 @@ function create_if_block_5(ctx) {
   };
 }
 function create_if_block_4(ctx) {
+  let p;
   let t_value = (
     /*getDescription*/
     ctx[11](
@@ -3972,10 +4025,13 @@ function create_if_block_4(ctx) {
   let t;
   return {
     c() {
+      p = element("p");
       t = text(t_value);
+      attr(p, "class", "leat-dashboard-reward-card__description svelte-1p3mrfx");
     },
     m(target, anchor) {
-      insert(target, t, anchor);
+      insert(target, p, anchor);
+      append(p, t);
     },
     p(ctx2, dirty) {
       if (dirty & /*rule, creditsRequired*/
@@ -3992,7 +4048,7 @@ function create_if_block_4(ctx) {
     },
     d(detaching) {
       if (detaching) {
-        detach(t);
+        detach(p);
       }
     }
   };
@@ -4269,7 +4325,6 @@ function create_fragment$3(ctx) {
   let t1;
   let h4;
   let t2;
-  let p;
   let t3;
   let t4;
   let current;
@@ -4317,7 +4372,6 @@ function create_fragment$3(ctx) {
       if (if_block2)
         if_block2.c();
       t2 = space();
-      p = element("p");
       if (if_block3)
         if_block3.c();
       t3 = space();
@@ -4328,7 +4382,6 @@ function create_fragment$3(ctx) {
         if_block5.c();
       attr(div0, "class", "leat-dashboard-reward-card__icon svelte-1p3mrfx");
       attr(h4, "class", "leat-dashboard-reward-card__header svelte-1p3mrfx");
-      attr(p, "class", "leat-dashboard-reward-card__description svelte-1p3mrfx");
       attr(div1, "class", "leat-dashboard-reward-card svelte-1p3mrfx");
     },
     m(target, anchor) {
@@ -4343,9 +4396,8 @@ function create_fragment$3(ctx) {
       if (if_block2)
         if_block2.m(h4, null);
       append(div1, t2);
-      append(div1, p);
       if (if_block3)
-        if_block3.m(p, null);
+        if_block3.m(div1, null);
       append(div1, t3);
       if (if_block4)
         if_block4.m(div1, null);
@@ -4414,7 +4466,7 @@ function create_fragment$3(ctx) {
         } else {
           if_block3 = create_if_block_4(ctx2);
           if_block3.c();
-          if_block3.m(p, null);
+          if_block3.m(div1, t3);
         }
       } else if (if_block3) {
         if_block3.d(1);
@@ -4597,7 +4649,7 @@ class Dashboard_spend_rule_card extends SvelteComponent {
 const dashboardRewards_svelte_svelte_type_style_lang = "";
 function get_each_context(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[4] = list[i];
+  child_ctx[5] = list[i];
   return child_ctx;
 }
 function create_if_block(ctx) {
@@ -4616,7 +4668,7 @@ function create_if_block(ctx) {
   let div0;
   let current;
   let each_value = ensure_array_like(
-    /*spendRules*/
+    /*orderedSpendRules*/
     ctx[0]
   );
   let each_blocks = [];
@@ -4663,10 +4715,10 @@ function create_if_block(ctx) {
         ctx2[1].dashboard_nav_rewards
       )) + ""))
         set_data(t0, t0_value);
-      if (dirty & /*spendRules*/
+      if (dirty & /*orderedSpendRules*/
       1) {
         each_value = ensure_array_like(
-          /*spendRules*/
+          /*orderedSpendRules*/
           ctx2[0]
         );
         let i;
@@ -4717,7 +4769,7 @@ function create_each_block(ctx) {
   let current;
   dashboardspendrulecard = new Dashboard_spend_rule_card({ props: { rule: (
     /*rule*/
-    ctx[4]
+    ctx[5]
   ) } });
   return {
     c() {
@@ -4729,10 +4781,10 @@ function create_each_block(ctx) {
     },
     p(ctx2, dirty) {
       const dashboardspendrulecard_changes = {};
-      if (dirty & /*spendRules*/
+      if (dirty & /*orderedSpendRules*/
       1)
         dashboardspendrulecard_changes.rule = /*rule*/
-        ctx2[4];
+        ctx2[5];
       dashboardspendrulecard.$set(dashboardspendrulecard_changes);
     },
     i(local) {
@@ -4754,8 +4806,8 @@ function create_fragment$2(ctx) {
   let if_block_anchor;
   let current;
   let if_block = (
-    /*spendRules*/
-    ctx[0] && /*spendRules*/
+    /*orderedSpendRules*/
+    ctx[0] && /*orderedSpendRules*/
     ctx[0].length > 0 && create_if_block(ctx)
   );
   return {
@@ -4772,13 +4824,13 @@ function create_fragment$2(ctx) {
     },
     p(ctx2, [dirty]) {
       if (
-        /*spendRules*/
-        ctx2[0] && /*spendRules*/
+        /*orderedSpendRules*/
+        ctx2[0] && /*orderedSpendRules*/
         ctx2[0].length > 0
       ) {
         if (if_block) {
           if_block.p(ctx2, dirty);
-          if (dirty & /*spendRules*/
+          if (dirty & /*orderedSpendRules*/
           1) {
             transition_in(if_block, 1);
           }
@@ -4816,9 +4868,10 @@ function create_fragment$2(ctx) {
   };
 }
 function instance$2($$self, $$props, $$invalidate) {
+  let orderedSpendRules;
   let $creditsName;
   let $pluginSettings;
-  component_subscribe($$self, creditsName, ($$value) => $$invalidate(3, $creditsName = $$value));
+  component_subscribe($$self, creditsName, ($$value) => $$invalidate(4, $creditsName = $$value));
   component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(1, $pluginSettings = $$value));
   let { spendRules = void 0 } = $$props;
   function getNavItemText(text2) {
@@ -4832,14 +4885,20 @@ function instance$2($$self, $$props, $$invalidate) {
   }
   $$self.$$set = ($$props2) => {
     if ("spendRules" in $$props2)
-      $$invalidate(0, spendRules = $$props2.spendRules);
+      $$invalidate(3, spendRules = $$props2.spendRules);
   };
-  return [spendRules, $pluginSettings, getNavItemText];
+  $$self.$$.update = () => {
+    if ($$self.$$.dirty & /*spendRules*/
+    8) {
+      $$invalidate(0, orderedSpendRules = spendRules == null ? void 0 : spendRules.sort((a, b) => (b.creditCost.value ?? 0) - (a.creditCost.value ?? 0)));
+    }
+  };
+  return [orderedSpendRules, $pluginSettings, getNavItemText, spendRules];
 }
 class Dashboard_rewards extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$2, create_fragment$2, safe_not_equal, { spendRules: 0 });
+    init(this, options, instance$2, create_fragment$2, safe_not_equal, { spendRules: 3 });
   }
 }
 function create_fragment$1(ctx) {

@@ -1,18 +1,18 @@
 {
-  "_vendor-0bf0473f.js": {
-    "file": "assets/vendor-0bf0473f.js"
+  "_vendor-26412999.js": {
+    "file": "assets/vendor-26412999.js"
   },
   "ts/frontend/index.css": {
-    "file": "assets/index-1f7cd878.css",
+    "file": "assets/index-2229dedd.css",
     "src": "ts/frontend/index.css"
   },
   "ts/frontend/index.ts": {
     "css": [
-      "assets/index-1f7cd878.css"
+      "assets/index-2229dedd.css"
     ],
-    "file": "assets/index-4fdbdae6.js",
+    "file": "assets/index-70a2a5a5.js",
     "imports": [
-      "_vendor-0bf0473f.js"
+      "_vendor-26412999.js"
     ],
     "isEntry": true,
     "src": "ts/frontend/index.ts"
