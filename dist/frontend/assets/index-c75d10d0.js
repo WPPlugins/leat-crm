@@ -3033,7 +3033,7 @@ function create_if_block_2$2(ctx) {
   var _a2;
   let div;
   let current;
-  let if_block = ((_a2 = window.leatWcSettings.storePages.myaccount) == null ? void 0 : _a2.permalink) && create_if_block_3$1(ctx);
+  let if_block = ((_a2 = window.leatWcSettings.storePages.leat_dashboard) == null ? void 0 : _a2.permalink) && create_if_block_3$1(ctx);
   return {
     c() {
       div = element("div");
@@ -3049,7 +3049,7 @@ function create_if_block_2$2(ctx) {
     },
     p(ctx2, dirty) {
       var _a3;
-      if ((_a3 = window.leatWcSettings.storePages.myaccount) == null ? void 0 : _a3.permalink)
+      if ((_a3 = window.leatWcSettings.storePages.leat_dashboard) == null ? void 0 : _a3.permalink)
         if_block.p(ctx2, dirty);
     },
     i(local) {
@@ -3195,7 +3195,7 @@ function create_if_block_3$1(ctx) {
   );
   button = new Button({
     props: {
-      href: (_a2 = window.leatWcSettings.storePages.myaccount) == null ? void 0 : _a2.permalink,
+      href: (_a2 = window.leatWcSettings.storePages.leat_dashboard) == null ? void 0 : _a2.permalink,
       variant: "primary",
       $$slots: { default: [create_default_slot$2] },
       $$scope: { ctx }
@@ -3275,7 +3275,7 @@ function create_if_block_4$1(ctx) {
   let current;
   button = new Button({
     props: {
-      href: (_a2 = window.leatWcSettings.storePages.myaccount) == null ? void 0 : _a2.permalink,
+      href: (_a2 = window.leatWcSettings.storePages.leat_dashboard) == null ? void 0 : _a2.permalink,
       variant: "primary",
       $$slots: { default: [create_default_slot_1] },
       $$scope: { ctx }
@@ -5214,7 +5214,7 @@ function create_if_block_2(ctx) {
     c() {
       div = element("div");
       create_component(dashboard.$$.fragment);
-      attr(div, "class", "leat-dashboard svelte-15vpnc3");
+      attr(div, "class", "leat-dashboard svelte-1d6n3f");
     },
     m(target, anchor) {
       insert(target, div, anchor);

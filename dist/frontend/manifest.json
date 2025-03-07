@@ -3,14 +3,14 @@
     "file": "assets/vendor-26412999.js"
   },
   "ts/frontend/index.css": {
-    "file": "assets/index-2229dedd.css",
+    "file": "assets/index-5d08f28d.css",
     "src": "ts/frontend/index.css"
   },
   "ts/frontend/index.ts": {
     "css": [
-      "assets/index-2229dedd.css"
+      "assets/index-5d08f28d.css"
     ],
-    "file": "assets/index-70a2a5a5.js",
+    "file": "assets/index-c75d10d0.js",
     "imports": [
       "_vendor-26412999.js"
     ],

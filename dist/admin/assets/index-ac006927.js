@@ -4462,11 +4462,11 @@ function create_if_block_2$a(ctx) {
   let settingstranslateableinput1;
   let updating_value_1;
   let t1;
-  let div0;
-  let settingsswitch;
+  let settingstranslateableinput2;
   let updating_value_2;
   let t2;
-  let settingstranslateableinput2;
+  let div0;
+  let settingsswitch;
   let updating_value_3;
   let t3;
   let settingstranslateableinput3;
@@ -4501,11 +4501,14 @@ function create_if_block_2$a(ctx) {
   let t13;
   let settingstranslateableinput13;
   let updating_value_14;
+  let t14;
+  let settingstranslateableinput14;
+  let updating_value_15;
   let current;
   const settingstranslateableinput0_spread_levels = [
-    { class: "pb-4" },
+    { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_title_logged_in
+    ctx[1].dashboard_myaccount_title
   ];
   function settingstranslateableinput0_value_binding(value) {
     ctx[3](value);
@@ -4516,17 +4519,17 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_title_logged_in.value !== void 0
+    ctx[1].dashboard_myaccount_title.value !== void 0
   ) {
     settingstranslateableinput0_props.value = /*$settingsState*/
-    ctx[1].dashboard_title_logged_in.value;
+    ctx[1].dashboard_myaccount_title.value;
   }
   settingstranslateableinput0 = new Settings_translateable_input({ props: settingstranslateableinput0_props });
   binding_callbacks.push(() => bind(settingstranslateableinput0, "value", settingstranslateableinput0_value_binding));
   const settingstranslateableinput1_spread_levels = [
-    { class: "py-4" },
+    { class: "pb-4" },
     /*$settingsState*/
-    ctx[1].dashboard_title_logged_out
+    ctx[1].dashboard_title_logged_in
   ];
   function settingstranslateableinput1_value_binding(value) {
     ctx[4](value);
@@ -4537,19 +4540,40 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_title_logged_out.value !== void 0
+    ctx[1].dashboard_title_logged_in.value !== void 0
   ) {
     settingstranslateableinput1_props.value = /*$settingsState*/
-    ctx[1].dashboard_title_logged_out.value;
+    ctx[1].dashboard_title_logged_in.value;
   }
   settingstranslateableinput1 = new Settings_translateable_input({ props: settingstranslateableinput1_props });
   binding_callbacks.push(() => bind(settingstranslateableinput1, "value", settingstranslateableinput1_value_binding));
+  const settingstranslateableinput2_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].dashboard_title_logged_out
+  ];
+  function settingstranslateableinput2_value_binding(value) {
+    ctx[5](value);
+  }
+  let settingstranslateableinput2_props = {};
+  for (let i = 0; i < settingstranslateableinput2_spread_levels.length; i += 1) {
+    settingstranslateableinput2_props = assign(settingstranslateableinput2_props, settingstranslateableinput2_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].dashboard_title_logged_out.value !== void 0
+  ) {
+    settingstranslateableinput2_props.value = /*$settingsState*/
+    ctx[1].dashboard_title_logged_out.value;
+  }
+  settingstranslateableinput2 = new Settings_translateable_input({ props: settingstranslateableinput2_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput2, "value", settingstranslateableinput2_value_binding));
   const settingsswitch_spread_levels = [
     /*$settingsState*/
     ctx[1].dashboard_show_join_program_cta
   ];
   function settingsswitch_value_binding(value) {
-    ctx[5](value);
+    ctx[6](value);
   }
   let settingsswitch_props = {};
   for (let i = 0; i < settingsswitch_spread_levels.length; i += 1) {
@@ -4564,31 +4588,10 @@ function create_if_block_2$a(ctx) {
   }
   settingsswitch = new Settings_switch({ props: settingsswitch_props });
   binding_callbacks.push(() => bind(settingsswitch, "value", settingsswitch_value_binding));
-  const settingstranslateableinput2_spread_levels = [
-    { class: "py-4" },
-    /*$settingsState*/
-    ctx[1].dashboard_join_cta
-  ];
-  function settingstranslateableinput2_value_binding(value) {
-    ctx[6](value);
-  }
-  let settingstranslateableinput2_props = {};
-  for (let i = 0; i < settingstranslateableinput2_spread_levels.length; i += 1) {
-    settingstranslateableinput2_props = assign(settingstranslateableinput2_props, settingstranslateableinput2_spread_levels[i]);
-  }
-  if (
-    /*$settingsState*/
-    ctx[1].dashboard_join_cta.value !== void 0
-  ) {
-    settingstranslateableinput2_props.value = /*$settingsState*/
-    ctx[1].dashboard_join_cta.value;
-  }
-  settingstranslateableinput2 = new Settings_translateable_input({ props: settingstranslateableinput2_props });
-  binding_callbacks.push(() => bind(settingstranslateableinput2, "value", settingstranslateableinput2_value_binding));
   const settingstranslateableinput3_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_title_join_program
+    ctx[1].dashboard_join_cta
   ];
   function settingstranslateableinput3_value_binding(value) {
     ctx[7](value);
@@ -4599,17 +4602,17 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_title_join_program.value !== void 0
+    ctx[1].dashboard_join_cta.value !== void 0
   ) {
     settingstranslateableinput3_props.value = /*$settingsState*/
-    ctx[1].dashboard_title_join_program.value;
+    ctx[1].dashboard_join_cta.value;
   }
   settingstranslateableinput3 = new Settings_translateable_input({ props: settingstranslateableinput3_props });
   binding_callbacks.push(() => bind(settingstranslateableinput3, "value", settingstranslateableinput3_value_binding));
   const settingstranslateableinput4_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_join_program_cta
+    ctx[1].dashboard_title_join_program
   ];
   function settingstranslateableinput4_value_binding(value) {
     ctx[8](value);
@@ -4620,17 +4623,17 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_join_program_cta.value !== void 0
+    ctx[1].dashboard_title_join_program.value !== void 0
   ) {
     settingstranslateableinput4_props.value = /*$settingsState*/
-    ctx[1].dashboard_join_program_cta.value;
+    ctx[1].dashboard_title_join_program.value;
   }
   settingstranslateableinput4 = new Settings_translateable_input({ props: settingstranslateableinput4_props });
   binding_callbacks.push(() => bind(settingstranslateableinput4, "value", settingstranslateableinput4_value_binding));
   const settingstranslateableinput5_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_login_cta
+    ctx[1].dashboard_join_program_cta
   ];
   function settingstranslateableinput5_value_binding(value) {
     ctx[9](value);
@@ -4641,17 +4644,17 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_login_cta.value !== void 0
+    ctx[1].dashboard_join_program_cta.value !== void 0
   ) {
     settingstranslateableinput5_props.value = /*$settingsState*/
-    ctx[1].dashboard_login_cta.value;
+    ctx[1].dashboard_join_program_cta.value;
   }
   settingstranslateableinput5 = new Settings_translateable_input({ props: settingstranslateableinput5_props });
   binding_callbacks.push(() => bind(settingstranslateableinput5, "value", settingstranslateableinput5_value_binding));
   const settingstranslateableinput6_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_nav_coupons
+    ctx[1].dashboard_login_cta
   ];
   function settingstranslateableinput6_value_binding(value) {
     ctx[10](value);
@@ -4662,17 +4665,17 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_nav_coupons.value !== void 0
+    ctx[1].dashboard_login_cta.value !== void 0
   ) {
     settingstranslateableinput6_props.value = /*$settingsState*/
-    ctx[1].dashboard_nav_coupons.value;
+    ctx[1].dashboard_login_cta.value;
   }
   settingstranslateableinput6 = new Settings_translateable_input({ props: settingstranslateableinput6_props });
   binding_callbacks.push(() => bind(settingstranslateableinput6, "value", settingstranslateableinput6_value_binding));
   const settingstranslateableinput7_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_nav_coupons_empty_state
+    ctx[1].dashboard_nav_coupons
   ];
   function settingstranslateableinput7_value_binding(value) {
     ctx[11](value);
@@ -4683,17 +4686,17 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_nav_coupons_empty_state.value !== void 0
+    ctx[1].dashboard_nav_coupons.value !== void 0
   ) {
     settingstranslateableinput7_props.value = /*$settingsState*/
-    ctx[1].dashboard_nav_coupons_empty_state.value;
+    ctx[1].dashboard_nav_coupons.value;
   }
   settingstranslateableinput7 = new Settings_translateable_input({ props: settingstranslateableinput7_props });
   binding_callbacks.push(() => bind(settingstranslateableinput7, "value", settingstranslateableinput7_value_binding));
   const settingstranslateableinput8_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_coupons_loading_state
+    ctx[1].dashboard_nav_coupons_empty_state
   ];
   function settingstranslateableinput8_value_binding(value) {
     ctx[12](value);
@@ -4704,17 +4707,17 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_coupons_loading_state.value !== void 0
+    ctx[1].dashboard_nav_coupons_empty_state.value !== void 0
   ) {
     settingstranslateableinput8_props.value = /*$settingsState*/
-    ctx[1].dashboard_coupons_loading_state.value;
+    ctx[1].dashboard_nav_coupons_empty_state.value;
   }
   settingstranslateableinput8 = new Settings_translateable_input({ props: settingstranslateableinput8_props });
   binding_callbacks.push(() => bind(settingstranslateableinput8, "value", settingstranslateableinput8_value_binding));
   const settingstranslateableinput9_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_nav_earn
+    ctx[1].dashboard_coupons_loading_state
   ];
   function settingstranslateableinput9_value_binding(value) {
     ctx[13](value);
@@ -4725,17 +4728,17 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_nav_earn.value !== void 0
+    ctx[1].dashboard_coupons_loading_state.value !== void 0
   ) {
     settingstranslateableinput9_props.value = /*$settingsState*/
-    ctx[1].dashboard_nav_earn.value;
+    ctx[1].dashboard_coupons_loading_state.value;
   }
   settingstranslateableinput9 = new Settings_translateable_input({ props: settingstranslateableinput9_props });
   binding_callbacks.push(() => bind(settingstranslateableinput9, "value", settingstranslateableinput9_value_binding));
   const settingstranslateableinput10_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_nav_rewards
+    ctx[1].dashboard_nav_earn
   ];
   function settingstranslateableinput10_value_binding(value) {
     ctx[14](value);
@@ -4746,10 +4749,10 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_nav_rewards.value !== void 0
+    ctx[1].dashboard_nav_earn.value !== void 0
   ) {
     settingstranslateableinput10_props.value = /*$settingsState*/
-    ctx[1].dashboard_nav_rewards.value;
+    ctx[1].dashboard_nav_earn.value;
   }
   settingstranslateableinput10 = new Settings_translateable_input({
     props: settingstranslateableinput10_props
@@ -4758,7 +4761,7 @@ function create_if_block_2$a(ctx) {
   const settingstranslateableinput11_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_nav_activity
+    ctx[1].dashboard_nav_rewards
   ];
   function settingstranslateableinput11_value_binding(value) {
     ctx[15](value);
@@ -4769,10 +4772,10 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_nav_activity.value !== void 0
+    ctx[1].dashboard_nav_rewards.value !== void 0
   ) {
     settingstranslateableinput11_props.value = /*$settingsState*/
-    ctx[1].dashboard_nav_activity.value;
+    ctx[1].dashboard_nav_rewards.value;
   }
   settingstranslateableinput11 = new Settings_translateable_input({
     props: settingstranslateableinput11_props
@@ -4781,7 +4784,7 @@ function create_if_block_2$a(ctx) {
   const settingstranslateableinput12_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_earn_cta
+    ctx[1].dashboard_nav_activity
   ];
   function settingstranslateableinput12_value_binding(value) {
     ctx[16](value);
@@ -4792,10 +4795,10 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_earn_cta.value !== void 0
+    ctx[1].dashboard_nav_activity.value !== void 0
   ) {
     settingstranslateableinput12_props.value = /*$settingsState*/
-    ctx[1].dashboard_earn_cta.value;
+    ctx[1].dashboard_nav_activity.value;
   }
   settingstranslateableinput12 = new Settings_translateable_input({
     props: settingstranslateableinput12_props
@@ -4804,7 +4807,7 @@ function create_if_block_2$a(ctx) {
   const settingstranslateableinput13_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_spend_cta
+    ctx[1].dashboard_earn_cta
   ];
   function settingstranslateableinput13_value_binding(value) {
     ctx[17](value);
@@ -4815,15 +4818,38 @@ function create_if_block_2$a(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_spend_cta.value !== void 0
+    ctx[1].dashboard_earn_cta.value !== void 0
   ) {
     settingstranslateableinput13_props.value = /*$settingsState*/
-    ctx[1].dashboard_spend_cta.value;
+    ctx[1].dashboard_earn_cta.value;
   }
   settingstranslateableinput13 = new Settings_translateable_input({
     props: settingstranslateableinput13_props
   });
   binding_callbacks.push(() => bind(settingstranslateableinput13, "value", settingstranslateableinput13_value_binding));
+  const settingstranslateableinput14_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].dashboard_spend_cta
+  ];
+  function settingstranslateableinput14_value_binding(value) {
+    ctx[18](value);
+  }
+  let settingstranslateableinput14_props = {};
+  for (let i = 0; i < settingstranslateableinput14_spread_levels.length; i += 1) {
+    settingstranslateableinput14_props = assign(settingstranslateableinput14_props, settingstranslateableinput14_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].dashboard_spend_cta.value !== void 0
+  ) {
+    settingstranslateableinput14_props.value = /*$settingsState*/
+    ctx[1].dashboard_spend_cta.value;
+  }
+  settingstranslateableinput14 = new Settings_translateable_input({
+    props: settingstranslateableinput14_props
+  });
+  binding_callbacks.push(() => bind(settingstranslateableinput14, "value", settingstranslateableinput14_value_binding));
   return {
     c() {
       div1 = element("div");
@@ -4831,10 +4857,10 @@ function create_if_block_2$a(ctx) {
       t0 = space();
       create_component(settingstranslateableinput1.$$.fragment);
       t1 = space();
+      create_component(settingstranslateableinput2.$$.fragment);
+      t2 = space();
       div0 = element("div");
       create_component(settingsswitch.$$.fragment);
-      t2 = space();
-      create_component(settingstranslateableinput2.$$.fragment);
       t3 = space();
       create_component(settingstranslateableinput3.$$.fragment);
       t4 = space();
@@ -4857,6 +4883,8 @@ function create_if_block_2$a(ctx) {
       create_component(settingstranslateableinput12.$$.fragment);
       t13 = space();
       create_component(settingstranslateableinput13.$$.fragment);
+      t14 = space();
+      create_component(settingstranslateableinput14.$$.fragment);
       attr(div0, "class", "py-4");
       attr(div1, "class", "divide-border w-full max-w-md divide-y");
     },
@@ -4866,10 +4894,10 @@ function create_if_block_2$a(ctx) {
       append(div1, t0);
       mount_component(settingstranslateableinput1, div1, null);
       append(div1, t1);
+      mount_component(settingstranslateableinput2, div1, null);
+      append(div1, t2);
       append(div1, div0);
       mount_component(settingsswitch, div0, null);
-      append(div1, t2);
-      mount_component(settingstranslateableinput2, div1, null);
       append(div1, t3);
       mount_component(settingstranslateableinput3, div1, null);
       append(div1, t4);
@@ -4892,6 +4920,8 @@ function create_if_block_2$a(ctx) {
       mount_component(settingstranslateableinput12, div1, null);
       append(div1, t13);
       mount_component(settingstranslateableinput13, div1, null);
+      append(div1, t14);
+      mount_component(settingstranslateableinput14, div1, null);
       current = true;
     },
     p(ctx2, dirty) {
@@ -4900,14 +4930,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput0_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_title_logged_in
+          ctx2[1].dashboard_myaccount_title
         )
       ]) : {};
       if (!updating_value && dirty & /*$settingsState*/
       2) {
         updating_value = true;
         settingstranslateableinput0_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_title_logged_in.value;
+        ctx2[1].dashboard_myaccount_title.value;
         add_flush_callback(() => updating_value = false);
       }
       settingstranslateableinput0.$set(settingstranslateableinput0_changes);
@@ -4916,17 +4946,33 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput1_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_title_logged_out
+          ctx2[1].dashboard_title_logged_in
         )
       ]) : {};
       if (!updating_value_1 && dirty & /*$settingsState*/
       2) {
         updating_value_1 = true;
         settingstranslateableinput1_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_title_logged_out.value;
+        ctx2[1].dashboard_title_logged_in.value;
         add_flush_callback(() => updating_value_1 = false);
       }
       settingstranslateableinput1.$set(settingstranslateableinput1_changes);
+      const settingstranslateableinput2_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput2_spread_levels, [
+        settingstranslateableinput2_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].dashboard_title_logged_out
+        )
+      ]) : {};
+      if (!updating_value_2 && dirty & /*$settingsState*/
+      2) {
+        updating_value_2 = true;
+        settingstranslateableinput2_changes.value = /*$settingsState*/
+        ctx2[1].dashboard_title_logged_out.value;
+        add_flush_callback(() => updating_value_2 = false);
+      }
+      settingstranslateableinput2.$set(settingstranslateableinput2_changes);
       const settingsswitch_changes = dirty & /*$settingsState*/
       2 ? get_spread_update(settingsswitch_spread_levels, [
         get_spread_object(
@@ -4934,43 +4980,27 @@ function create_if_block_2$a(ctx) {
           ctx2[1].dashboard_show_join_program_cta
         )
       ]) : {};
-      if (!updating_value_2 && dirty & /*$settingsState*/
-      2) {
-        updating_value_2 = true;
-        settingsswitch_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_show_join_program_cta.value;
-        add_flush_callback(() => updating_value_2 = false);
-      }
-      settingsswitch.$set(settingsswitch_changes);
-      const settingstranslateableinput2_changes = dirty & /*$settingsState*/
-      2 ? get_spread_update(settingstranslateableinput2_spread_levels, [
-        settingstranslateableinput2_spread_levels[0],
-        get_spread_object(
-          /*$settingsState*/
-          ctx2[1].dashboard_join_cta
-        )
-      ]) : {};
       if (!updating_value_3 && dirty & /*$settingsState*/
       2) {
         updating_value_3 = true;
-        settingstranslateableinput2_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_join_cta.value;
+        settingsswitch_changes.value = /*$settingsState*/
+        ctx2[1].dashboard_show_join_program_cta.value;
         add_flush_callback(() => updating_value_3 = false);
       }
-      settingstranslateableinput2.$set(settingstranslateableinput2_changes);
+      settingsswitch.$set(settingsswitch_changes);
       const settingstranslateableinput3_changes = dirty & /*$settingsState*/
       2 ? get_spread_update(settingstranslateableinput3_spread_levels, [
         settingstranslateableinput3_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_title_join_program
+          ctx2[1].dashboard_join_cta
         )
       ]) : {};
       if (!updating_value_4 && dirty & /*$settingsState*/
       2) {
         updating_value_4 = true;
         settingstranslateableinput3_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_title_join_program.value;
+        ctx2[1].dashboard_join_cta.value;
         add_flush_callback(() => updating_value_4 = false);
       }
       settingstranslateableinput3.$set(settingstranslateableinput3_changes);
@@ -4979,14 +5009,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput4_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_join_program_cta
+          ctx2[1].dashboard_title_join_program
         )
       ]) : {};
       if (!updating_value_5 && dirty & /*$settingsState*/
       2) {
         updating_value_5 = true;
         settingstranslateableinput4_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_join_program_cta.value;
+        ctx2[1].dashboard_title_join_program.value;
         add_flush_callback(() => updating_value_5 = false);
       }
       settingstranslateableinput4.$set(settingstranslateableinput4_changes);
@@ -4995,14 +5025,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput5_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_login_cta
+          ctx2[1].dashboard_join_program_cta
         )
       ]) : {};
       if (!updating_value_6 && dirty & /*$settingsState*/
       2) {
         updating_value_6 = true;
         settingstranslateableinput5_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_login_cta.value;
+        ctx2[1].dashboard_join_program_cta.value;
         add_flush_callback(() => updating_value_6 = false);
       }
       settingstranslateableinput5.$set(settingstranslateableinput5_changes);
@@ -5011,14 +5041,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput6_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_nav_coupons
+          ctx2[1].dashboard_login_cta
         )
       ]) : {};
       if (!updating_value_7 && dirty & /*$settingsState*/
       2) {
         updating_value_7 = true;
         settingstranslateableinput6_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_nav_coupons.value;
+        ctx2[1].dashboard_login_cta.value;
         add_flush_callback(() => updating_value_7 = false);
       }
       settingstranslateableinput6.$set(settingstranslateableinput6_changes);
@@ -5027,14 +5057,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput7_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_nav_coupons_empty_state
+          ctx2[1].dashboard_nav_coupons
         )
       ]) : {};
       if (!updating_value_8 && dirty & /*$settingsState*/
       2) {
         updating_value_8 = true;
         settingstranslateableinput7_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_nav_coupons_empty_state.value;
+        ctx2[1].dashboard_nav_coupons.value;
         add_flush_callback(() => updating_value_8 = false);
       }
       settingstranslateableinput7.$set(settingstranslateableinput7_changes);
@@ -5043,14 +5073,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput8_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_coupons_loading_state
+          ctx2[1].dashboard_nav_coupons_empty_state
         )
       ]) : {};
       if (!updating_value_9 && dirty & /*$settingsState*/
       2) {
         updating_value_9 = true;
         settingstranslateableinput8_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_coupons_loading_state.value;
+        ctx2[1].dashboard_nav_coupons_empty_state.value;
         add_flush_callback(() => updating_value_9 = false);
       }
       settingstranslateableinput8.$set(settingstranslateableinput8_changes);
@@ -5059,14 +5089,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput9_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_nav_earn
+          ctx2[1].dashboard_coupons_loading_state
         )
       ]) : {};
       if (!updating_value_10 && dirty & /*$settingsState*/
       2) {
         updating_value_10 = true;
         settingstranslateableinput9_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_nav_earn.value;
+        ctx2[1].dashboard_coupons_loading_state.value;
         add_flush_callback(() => updating_value_10 = false);
       }
       settingstranslateableinput9.$set(settingstranslateableinput9_changes);
@@ -5075,14 +5105,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput10_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_nav_rewards
+          ctx2[1].dashboard_nav_earn
         )
       ]) : {};
       if (!updating_value_11 && dirty & /*$settingsState*/
       2) {
         updating_value_11 = true;
         settingstranslateableinput10_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_nav_rewards.value;
+        ctx2[1].dashboard_nav_earn.value;
         add_flush_callback(() => updating_value_11 = false);
       }
       settingstranslateableinput10.$set(settingstranslateableinput10_changes);
@@ -5091,14 +5121,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput11_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_nav_activity
+          ctx2[1].dashboard_nav_rewards
         )
       ]) : {};
       if (!updating_value_12 && dirty & /*$settingsState*/
       2) {
         updating_value_12 = true;
         settingstranslateableinput11_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_nav_activity.value;
+        ctx2[1].dashboard_nav_rewards.value;
         add_flush_callback(() => updating_value_12 = false);
       }
       settingstranslateableinput11.$set(settingstranslateableinput11_changes);
@@ -5107,14 +5137,14 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput12_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_earn_cta
+          ctx2[1].dashboard_nav_activity
         )
       ]) : {};
       if (!updating_value_13 && dirty & /*$settingsState*/
       2) {
         updating_value_13 = true;
         settingstranslateableinput12_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_earn_cta.value;
+        ctx2[1].dashboard_nav_activity.value;
         add_flush_callback(() => updating_value_13 = false);
       }
       settingstranslateableinput12.$set(settingstranslateableinput12_changes);
@@ -5123,25 +5153,41 @@ function create_if_block_2$a(ctx) {
         settingstranslateableinput13_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_spend_cta
+          ctx2[1].dashboard_earn_cta
         )
       ]) : {};
       if (!updating_value_14 && dirty & /*$settingsState*/
       2) {
         updating_value_14 = true;
         settingstranslateableinput13_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_spend_cta.value;
+        ctx2[1].dashboard_earn_cta.value;
         add_flush_callback(() => updating_value_14 = false);
       }
       settingstranslateableinput13.$set(settingstranslateableinput13_changes);
+      const settingstranslateableinput14_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput14_spread_levels, [
+        settingstranslateableinput14_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].dashboard_spend_cta
+        )
+      ]) : {};
+      if (!updating_value_15 && dirty & /*$settingsState*/
+      2) {
+        updating_value_15 = true;
+        settingstranslateableinput14_changes.value = /*$settingsState*/
+        ctx2[1].dashboard_spend_cta.value;
+        add_flush_callback(() => updating_value_15 = false);
+      }
+      settingstranslateableinput14.$set(settingstranslateableinput14_changes);
     },
     i(local) {
       if (current)
         return;
       transition_in(settingstranslateableinput0.$$.fragment, local);
       transition_in(settingstranslateableinput1.$$.fragment, local);
-      transition_in(settingsswitch.$$.fragment, local);
       transition_in(settingstranslateableinput2.$$.fragment, local);
+      transition_in(settingsswitch.$$.fragment, local);
       transition_in(settingstranslateableinput3.$$.fragment, local);
       transition_in(settingstranslateableinput4.$$.fragment, local);
       transition_in(settingstranslateableinput5.$$.fragment, local);
@@ -5153,13 +5199,14 @@ function create_if_block_2$a(ctx) {
       transition_in(settingstranslateableinput11.$$.fragment, local);
       transition_in(settingstranslateableinput12.$$.fragment, local);
       transition_in(settingstranslateableinput13.$$.fragment, local);
+      transition_in(settingstranslateableinput14.$$.fragment, local);
       current = true;
     },
     o(local) {
       transition_out(settingstranslateableinput0.$$.fragment, local);
       transition_out(settingstranslateableinput1.$$.fragment, local);
-      transition_out(settingsswitch.$$.fragment, local);
       transition_out(settingstranslateableinput2.$$.fragment, local);
+      transition_out(settingsswitch.$$.fragment, local);
       transition_out(settingstranslateableinput3.$$.fragment, local);
       transition_out(settingstranslateableinput4.$$.fragment, local);
       transition_out(settingstranslateableinput5.$$.fragment, local);
@@ -5171,6 +5218,7 @@ function create_if_block_2$a(ctx) {
       transition_out(settingstranslateableinput11.$$.fragment, local);
       transition_out(settingstranslateableinput12.$$.fragment, local);
       transition_out(settingstranslateableinput13.$$.fragment, local);
+      transition_out(settingstranslateableinput14.$$.fragment, local);
       current = false;
     },
     d(detaching) {
@@ -5179,8 +5227,8 @@ function create_if_block_2$a(ctx) {
       }
       destroy_component(settingstranslateableinput0);
       destroy_component(settingstranslateableinput1);
-      destroy_component(settingsswitch);
       destroy_component(settingstranslateableinput2);
+      destroy_component(settingsswitch);
       destroy_component(settingstranslateableinput3);
       destroy_component(settingstranslateableinput4);
       destroy_component(settingstranslateableinput5);
@@ -5192,6 +5240,7 @@ function create_if_block_2$a(ctx) {
       destroy_component(settingstranslateableinput11);
       destroy_component(settingstranslateableinput12);
       destroy_component(settingstranslateableinput13);
+      destroy_component(settingstranslateableinput14);
     }
   };
 }
@@ -5362,7 +5411,7 @@ function create_fragment$16(ctx) {
     p(ctx2, [dirty]) {
       const settingssection_changes = {};
       if (dirty & /*$$scope, $query, $settingsState*/
-      524291) {
+      1048579) {
         settingssection_changes.$$scope = { dirty, ctx: ctx2 };
       }
       settingssection.$set(settingssection_changes);
@@ -5395,12 +5444,18 @@ function instance$14($$self, $$props, $$invalidate) {
   });
   component_subscribe($$self, query, (value) => $$invalidate(0, $query = value));
   function settingstranslateableinput0_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.dashboard_myaccount_title.value, value)) {
+      $settingsState.dashboard_myaccount_title.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput1_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_title_logged_in.value, value)) {
       $settingsState.dashboard_title_logged_in.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput1_value_binding(value) {
+  function settingstranslateableinput2_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_title_logged_out.value, value)) {
       $settingsState.dashboard_title_logged_out.value = value;
       settingsState.set($settingsState);
@@ -5412,73 +5467,73 @@ function instance$14($$self, $$props, $$invalidate) {
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput2_value_binding(value) {
+  function settingstranslateableinput3_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_join_cta.value, value)) {
       $settingsState.dashboard_join_cta.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput3_value_binding(value) {
+  function settingstranslateableinput4_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_title_join_program.value, value)) {
       $settingsState.dashboard_title_join_program.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput4_value_binding(value) {
+  function settingstranslateableinput5_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_join_program_cta.value, value)) {
       $settingsState.dashboard_join_program_cta.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput5_value_binding(value) {
+  function settingstranslateableinput6_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_login_cta.value, value)) {
       $settingsState.dashboard_login_cta.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput6_value_binding(value) {
+  function settingstranslateableinput7_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_nav_coupons.value, value)) {
       $settingsState.dashboard_nav_coupons.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput7_value_binding(value) {
+  function settingstranslateableinput8_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_nav_coupons_empty_state.value, value)) {
       $settingsState.dashboard_nav_coupons_empty_state.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput8_value_binding(value) {
+  function settingstranslateableinput9_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_coupons_loading_state.value, value)) {
       $settingsState.dashboard_coupons_loading_state.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput9_value_binding(value) {
+  function settingstranslateableinput10_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_nav_earn.value, value)) {
       $settingsState.dashboard_nav_earn.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput10_value_binding(value) {
+  function settingstranslateableinput11_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_nav_rewards.value, value)) {
       $settingsState.dashboard_nav_rewards.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput11_value_binding(value) {
+  function settingstranslateableinput12_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_nav_activity.value, value)) {
       $settingsState.dashboard_nav_activity.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput12_value_binding(value) {
+  function settingstranslateableinput13_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_earn_cta.value, value)) {
       $settingsState.dashboard_earn_cta.value = value;
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput13_value_binding(value) {
+  function settingstranslateableinput14_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_spend_cta.value, value)) {
       $settingsState.dashboard_spend_cta.value = value;
       settingsState.set($settingsState);
@@ -5498,8 +5553,8 @@ function instance$14($$self, $$props, $$invalidate) {
     query,
     settingstranslateableinput0_value_binding,
     settingstranslateableinput1_value_binding,
-    settingsswitch_value_binding,
     settingstranslateableinput2_value_binding,
+    settingsswitch_value_binding,
     settingstranslateableinput3_value_binding,
     settingstranslateableinput4_value_binding,
     settingstranslateableinput5_value_binding,
@@ -5510,7 +5565,8 @@ function instance$14($$self, $$props, $$invalidate) {
     settingstranslateableinput10_value_binding,
     settingstranslateableinput11_value_binding,
     settingstranslateableinput12_value_binding,
-    settingstranslateableinput13_value_binding
+    settingstranslateableinput13_value_binding,
+    settingstranslateableinput14_value_binding
   ];
 }
 class Settings_section_dashboard extends SvelteComponent {
@@ -22520,6 +22576,7 @@ var zBasePluginOptions = z.object({
   reward_order_parts: zCheckboxes,
   marketing_consent_subscription: zSwitch,
   earn_rules: zEarnRules,
+  dashboard_myaccount_title: zTranslatableText,
   dashboard_title_logged_in: zTranslatableText,
   dashboard_title_logged_out: zTranslatableText,
   dashboard_join_cta: zTranslatableText,
