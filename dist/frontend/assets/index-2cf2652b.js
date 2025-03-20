@@ -301,8 +301,8 @@ function create_if_block_5$2(ctx) {
 }
 function create_if_block_4$2(ctx) {
   let t_value = getTranslatedText(
-    /*rule*/
-    ctx[4].label.value
+    /*coupon*/
+    ctx[0].rule.label.value
   ) + "";
   let t;
   return {
@@ -313,10 +313,10 @@ function create_if_block_4$2(ctx) {
       insert(target, t, anchor);
     },
     p(ctx2, dirty) {
-      if (dirty & /*rule*/
-      16 && t_value !== (t_value = getTranslatedText(
-        /*rule*/
-        ctx2[4].label.value
+      if (dirty & /*coupon*/
+      1 && t_value !== (t_value = getTranslatedText(
+        /*coupon*/
+        ctx2[0].rule.label.value
       ) + ""))
         set_data(t, t_value);
     },
@@ -331,18 +331,17 @@ function create_if_block_3$4(ctx) {
   var _a2;
   let t_value = getSpendRuleLabel(
     getTranslatedText(
-      /*rule*/
-      ctx[4].label.value
+      /*coupon*/
+      ctx[0].rule.label.value
     ),
-    // @ts-expect-error -- This does exist, but we need to separate the types
-    /*rule*/
-    ctx[4].creditCost.value,
+    /*coupon*/
+    ctx[0].rule.creditCost.value,
     /*$creditsName*/
-    ctx[5],
-    /*rule*/
-    (_a2 = ctx[4].discountValue) == null ? void 0 : _a2.value,
-    /*rule*/
-    ctx[4].discountType.value
+    ctx[3],
+    /*coupon*/
+    (_a2 = ctx[0].rule.discountValue) == null ? void 0 : _a2.value,
+    /*coupon*/
+    ctx[0].rule.discountType.value
   ) + "";
   let t;
   return {
@@ -354,21 +353,20 @@ function create_if_block_3$4(ctx) {
     },
     p(ctx2, dirty) {
       var _a3;
-      if (dirty & /*rule, $creditsName*/
-      48 && t_value !== (t_value = getSpendRuleLabel(
+      if (dirty & /*coupon, $creditsName*/
+      9 && t_value !== (t_value = getSpendRuleLabel(
         getTranslatedText(
-          /*rule*/
-          ctx2[4].label.value
+          /*coupon*/
+          ctx2[0].rule.label.value
         ),
-        // @ts-expect-error -- This does exist, but we need to separate the types
-        /*rule*/
-        ctx2[4].creditCost.value,
+        /*coupon*/
+        ctx2[0].rule.creditCost.value,
         /*$creditsName*/
-        ctx2[5],
-        /*rule*/
-        (_a3 = ctx2[4].discountValue) == null ? void 0 : _a3.value,
-        /*rule*/
-        ctx2[4].discountType.value
+        ctx2[3],
+        /*coupon*/
+        (_a3 = ctx2[0].rule.discountValue) == null ? void 0 : _a3.value,
+        /*coupon*/
+        ctx2[0].rule.discountType.value
       ) + ""))
         set_data(t, t_value);
     },
@@ -382,8 +380,8 @@ function create_if_block_3$4(ctx) {
 function create_if_block_2$6(ctx) {
   let p;
   let t_value = getTranslatedText(
-    /*rule*/
-    ctx[4].instructions.value
+    /*coupon*/
+    ctx[0].rule.instructions.value
   ) + "";
   let t;
   return {
@@ -397,10 +395,10 @@ function create_if_block_2$6(ctx) {
       append(p, t);
     },
     p(ctx2, dirty) {
-      if (dirty & /*rule*/
-      16 && t_value !== (t_value = getTranslatedText(
-        /*rule*/
-        ctx2[4].instructions.value
+      if (dirty & /*coupon*/
+      1 && t_value !== (t_value = getTranslatedText(
+        /*coupon*/
+        ctx2[0].rule.instructions.value
       ) + ""))
         set_data(t, t_value);
     },
@@ -445,7 +443,7 @@ function create_if_block$7(ctx) {
           button,
           "click",
           /*click_handler*/
-          ctx[7]
+          ctx[5]
         );
         mounted = true;
       }
@@ -543,6 +541,7 @@ function create_if_block_1$6(ctx) {
   };
 }
 function create_fragment$9(ctx) {
+  var _a2;
   let div2;
   let div0;
   let current_block_type_index;
@@ -559,10 +558,10 @@ function create_fragment$9(ctx) {
   const if_block_creators = [create_if_block_5$2, create_else_block_1$1];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
-    var _a2, _b;
+    var _a3, _b;
     if (
       /*coupon*/
-      (_b = (_a2 = ctx2[0].rule) == null ? void 0 : _a2.image) == null ? void 0 : _b.value
+      (_b = (_a3 = ctx2[0].rule) == null ? void 0 : _a3.image) == null ? void 0 : _b.value
     )
       return 0;
     return 1;
@@ -571,21 +570,22 @@ function create_fragment$9(ctx) {
   if_block0 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   function select_block_type_1(ctx2, dirty) {
     if (
-      /*type*/
-      ctx2[3] === "spend_rule"
+      /*coupon*/
+      ctx2[0].type === "spend_rule"
     )
       return create_if_block_3$4;
     if (
-      /*type*/
-      ctx2[3] === "promotion_rule"
+      /*coupon*/
+      ctx2[0].type === "promotion_rule"
     )
       return create_if_block_4$2;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block1 = current_block_type && current_block_type(ctx);
   let if_block2 = (
-    /*rule*/
-    ctx[4].instructions.value && create_if_block_2$6(ctx)
+    /*coupon*/
+    ctx[0].type === "spend_rule" && /*coupon*/
+    ((_a2 = ctx[0].rule.instructions) == null ? void 0 : _a2.value) && create_if_block_2$6(ctx)
   );
   let if_block3 = (
     /*isClipboardSupported*/
@@ -644,6 +644,7 @@ function create_fragment$9(ctx) {
       current = true;
     },
     p(ctx2, [dirty]) {
+      var _a3;
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type(ctx2);
       if (current_block_type_index === previous_block_index) {
@@ -676,8 +677,9 @@ function create_fragment$9(ctx) {
         }
       }
       if (
-        /*rule*/
-        ctx2[4].instructions.value
+        /*coupon*/
+        ctx2[0].type === "spend_rule" && /*coupon*/
+        ((_a3 = ctx2[0].rule.instructions) == null ? void 0 : _a3.value)
       ) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
@@ -756,10 +758,8 @@ function create_fragment$9(ctx) {
   };
 }
 function instance$9($$self, $$props, $$invalidate) {
-  let rule;
-  let type;
   let $creditsName;
-  component_subscribe($$self, creditsName, ($$value) => $$invalidate(5, $creditsName = $$value));
+  component_subscribe($$self, creditsName, ($$value) => $$invalidate(3, $creditsName = $$value));
   let { coupon } = $$props;
   let isCopied = false;
   let timeoutId;
@@ -790,19 +790,11 @@ function instance$9($$self, $$props, $$invalidate) {
     if ("coupon" in $$props2)
       $$invalidate(0, coupon = $$props2.coupon);
   };
-  $$self.$$.update = () => {
-    if ($$self.$$.dirty & /*coupon*/
-    1) {
-      $$invalidate(4, { rule, type } = coupon, rule, ($$invalidate(3, type), $$invalidate(0, coupon)));
-    }
-  };
   $$invalidate(2, isClipboardSupported = !!navigator.clipboard && !!navigator.clipboard.writeText);
   return [
     coupon,
     isCopied,
     isClipboardSupported,
-    type,
-    rule,
     $creditsName,
     copyToClipboard,
     click_handler
