@@ -22705,7 +22705,8 @@ var zBasePluginOptions = z.object({
   dashboard_spend_cta: zTranslatableText,
   giftcard_order_status: zSelect,
   giftcard_withdraw_order_statuses: zCheckboxes,
-  giftcard_disable_recipient_email: zSwitch
+  giftcard_disable_recipient_email: zSwitch,
+  only_reward_known_contacts: zSwitch
 });
 var zPluginOptionsAdmin = zBasePluginOptions.extend({
   api_key: zApiKey,
@@ -23719,23 +23720,26 @@ function create_if_block_2$5(ctx) {
   let updating_value_1;
   let t2;
   let div1;
-  let settingsswitch;
+  let settingsswitch0;
   let updating_value_2;
   let t3;
   let t4;
-  let div2;
-  let settingsselect0;
+  let settingsswitch1;
   let updating_value_3;
   let t5;
-  let settingscheckboxes0;
+  let div2;
+  let settingsselect0;
   let updating_value_4;
   let t6;
-  let div3;
-  let settingsselect1;
+  let settingscheckboxes0;
   let updating_value_5;
   let t7;
-  let settingscheckboxes1;
+  let div3;
+  let settingsselect1;
   let updating_value_6;
+  let t8;
+  let settingscheckboxes1;
+  let updating_value_7;
   let current;
   settingsapikey = new Settings_api_key({});
   const settingstranslateableinput0_spread_levels = [
@@ -23780,30 +23784,51 @@ function create_if_block_2$5(ctx) {
   }
   settingstranslateableinput1 = new Settings_translateable_input({ props: settingstranslateableinput1_props });
   binding_callbacks.push(() => bind(settingstranslateableinput1, "value", settingstranslateableinput1_value_binding));
-  const settingsswitch_spread_levels = [
+  const settingsswitch0_spread_levels = [
     /*$settingsState*/
     ctx[1].include_guests
   ];
-  function settingsswitch_value_binding(value) {
+  function settingsswitch0_value_binding(value) {
     ctx[5](value);
   }
-  let settingsswitch_props = {};
-  for (let i = 0; i < settingsswitch_spread_levels.length; i += 1) {
-    settingsswitch_props = assign(settingsswitch_props, settingsswitch_spread_levels[i]);
+  let settingsswitch0_props = {};
+  for (let i = 0; i < settingsswitch0_spread_levels.length; i += 1) {
+    settingsswitch0_props = assign(settingsswitch0_props, settingsswitch0_spread_levels[i]);
   }
   if (
     /*$settingsState*/
     ctx[1].include_guests.value !== void 0
   ) {
-    settingsswitch_props.value = /*$settingsState*/
+    settingsswitch0_props.value = /*$settingsState*/
     ctx[1].include_guests.value;
   }
-  settingsswitch = new Settings_switch({ props: settingsswitch_props });
-  binding_callbacks.push(() => bind(settingsswitch, "value", settingsswitch_value_binding));
+  settingsswitch0 = new Settings_switch({ props: settingsswitch0_props });
+  binding_callbacks.push(() => bind(settingsswitch0, "value", settingsswitch0_value_binding));
   let if_block = (
     /*$settingsState*/
     ctx[1].include_guests.value === "off" && create_if_block_3$2()
   );
+  const settingsswitch1_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].only_reward_known_contacts
+  ];
+  function settingsswitch1_value_binding(value) {
+    ctx[6](value);
+  }
+  let settingsswitch1_props = {};
+  for (let i = 0; i < settingsswitch1_spread_levels.length; i += 1) {
+    settingsswitch1_props = assign(settingsswitch1_props, settingsswitch1_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].only_reward_known_contacts.value !== void 0
+  ) {
+    settingsswitch1_props.value = /*$settingsState*/
+    ctx[1].only_reward_known_contacts.value;
+  }
+  settingsswitch1 = new Settings_switch({ props: settingsswitch1_props });
+  binding_callbacks.push(() => bind(settingsswitch1, "value", settingsswitch1_value_binding));
   const settingsselect0_spread_levels = [
     { class: "pb-4" },
     /*$settingsState*/
@@ -23816,7 +23841,7 @@ function create_if_block_2$5(ctx) {
     }
   ];
   function settingsselect0_value_binding(value) {
-    ctx[6](value);
+    ctx[7](value);
   }
   let settingsselect0_props = {};
   for (let i = 0; i < settingsselect0_spread_levels.length; i += 1) {
@@ -23836,7 +23861,7 @@ function create_if_block_2$5(ctx) {
     ctx[1].withdraw_order_statuses
   ];
   function settingscheckboxes0_value_binding(value) {
-    ctx[7](value);
+    ctx[8](value);
   }
   let settingscheckboxes0_props = {};
   for (let i = 0; i < settingscheckboxes0_spread_levels.length; i += 1) {
@@ -23863,7 +23888,7 @@ function create_if_block_2$5(ctx) {
     }
   ];
   function settingsselect1_value_binding(value) {
-    ctx[8](value);
+    ctx[9](value);
   }
   let settingsselect1_props = {};
   for (let i = 0; i < settingsselect1_spread_levels.length; i += 1) {
@@ -23883,7 +23908,7 @@ function create_if_block_2$5(ctx) {
     ctx[1].giftcard_withdraw_order_statuses
   ];
   function settingscheckboxes1_value_binding(value) {
-    ctx[9](value);
+    ctx[10](value);
   }
   let settingscheckboxes1_props = {};
   for (let i = 0; i < settingscheckboxes1_spread_levels.length; i += 1) {
@@ -23908,19 +23933,21 @@ function create_if_block_2$5(ctx) {
       create_component(settingstranslateableinput1.$$.fragment);
       t2 = space();
       div1 = element("div");
-      create_component(settingsswitch.$$.fragment);
+      create_component(settingsswitch0.$$.fragment);
       t3 = space();
       if (if_block)
         if_block.c();
       t4 = space();
+      create_component(settingsswitch1.$$.fragment);
+      t5 = space();
       div2 = element("div");
       create_component(settingsselect0.$$.fragment);
-      t5 = space();
-      create_component(settingscheckboxes0.$$.fragment);
       t6 = space();
+      create_component(settingscheckboxes0.$$.fragment);
+      t7 = space();
       div3 = element("div");
       create_component(settingsselect1.$$.fragment);
-      t7 = space();
+      t8 = space();
       create_component(settingscheckboxes1.$$.fragment);
       attr(div0, "class", "grid grid-cols-1 gap-y-2 pb-4");
       attr(div1, "class", "py-4");
@@ -23936,19 +23963,21 @@ function create_if_block_2$5(ctx) {
       mount_component(settingstranslateableinput1, target, anchor);
       insert(target, t2, anchor);
       insert(target, div1, anchor);
-      mount_component(settingsswitch, div1, null);
+      mount_component(settingsswitch0, div1, null);
       append(div1, t3);
       if (if_block)
         if_block.m(div1, null);
       insert(target, t4, anchor);
+      mount_component(settingsswitch1, target, anchor);
+      insert(target, t5, anchor);
       insert(target, div2, anchor);
       mount_component(settingsselect0, div2, null);
-      append(div2, t5);
+      append(div2, t6);
       mount_component(settingscheckboxes0, div2, null);
-      insert(target, t6, anchor);
+      insert(target, t7, anchor);
       insert(target, div3, anchor);
       mount_component(settingsselect1, div3, null);
-      append(div3, t7);
+      append(div3, t8);
       mount_component(settingscheckboxes1, div3, null);
       current = true;
     },
@@ -23985,19 +24014,19 @@ function create_if_block_2$5(ctx) {
         add_flush_callback(() => updating_value_1 = false);
       }
       settingstranslateableinput1.$set(settingstranslateableinput1_changes);
-      const settingsswitch_changes = dirty & /*$settingsState*/
-      2 ? get_spread_update(settingsswitch_spread_levels, [get_spread_object(
+      const settingsswitch0_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingsswitch0_spread_levels, [get_spread_object(
         /*$settingsState*/
         ctx2[1].include_guests
       )]) : {};
       if (!updating_value_2 && dirty & /*$settingsState*/
       2) {
         updating_value_2 = true;
-        settingsswitch_changes.value = /*$settingsState*/
+        settingsswitch0_changes.value = /*$settingsState*/
         ctx2[1].include_guests.value;
         add_flush_callback(() => updating_value_2 = false);
       }
-      settingsswitch.$set(settingsswitch_changes);
+      settingsswitch0.$set(settingsswitch0_changes);
       if (
         /*$settingsState*/
         ctx2[1].include_guests.value === "off"
@@ -24020,6 +24049,22 @@ function create_if_block_2$5(ctx) {
         });
         check_outros();
       }
+      const settingsswitch1_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingsswitch1_spread_levels, [
+        settingsswitch1_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].only_reward_known_contacts
+        )
+      ]) : {};
+      if (!updating_value_3 && dirty & /*$settingsState*/
+      2) {
+        updating_value_3 = true;
+        settingsswitch1_changes.value = /*$settingsState*/
+        ctx2[1].only_reward_known_contacts.value;
+        add_flush_callback(() => updating_value_3 = false);
+      }
+      settingsswitch1.$set(settingsswitch1_changes);
       const settingsselect0_changes = dirty & /*$settingsState, Object*/
       2 ? get_spread_update(settingsselect0_spread_levels, [
         settingsselect0_spread_levels[0],
@@ -24035,12 +24080,12 @@ function create_if_block_2$5(ctx) {
           ).map(func$5)
         }
       ]) : {};
-      if (!updating_value_3 && dirty & /*$settingsState*/
+      if (!updating_value_4 && dirty & /*$settingsState*/
       2) {
-        updating_value_3 = true;
+        updating_value_4 = true;
         settingsselect0_changes.value = /*$settingsState*/
         ctx2[1].reward_order_statuses.value;
-        add_flush_callback(() => updating_value_3 = false);
+        add_flush_callback(() => updating_value_4 = false);
       }
       settingsselect0.$set(settingsselect0_changes);
       const settingscheckboxes0_changes = dirty & /*$settingsState*/
@@ -24048,12 +24093,12 @@ function create_if_block_2$5(ctx) {
         /*$settingsState*/
         ctx2[1].withdraw_order_statuses
       )]) : {};
-      if (!updating_value_4 && dirty & /*$settingsState*/
+      if (!updating_value_5 && dirty & /*$settingsState*/
       2) {
-        updating_value_4 = true;
+        updating_value_5 = true;
         settingscheckboxes0_changes.value = /*$settingsState*/
         ctx2[1].withdraw_order_statuses.value;
-        add_flush_callback(() => updating_value_4 = false);
+        add_flush_callback(() => updating_value_5 = false);
       }
       settingscheckboxes0.$set(settingscheckboxes0_changes);
       const settingsselect1_changes = dirty & /*$settingsState, Object*/
@@ -24071,12 +24116,12 @@ function create_if_block_2$5(ctx) {
           ).map(func_1$1)
         }
       ]) : {};
-      if (!updating_value_5 && dirty & /*$settingsState*/
+      if (!updating_value_6 && dirty & /*$settingsState*/
       2) {
-        updating_value_5 = true;
+        updating_value_6 = true;
         settingsselect1_changes.value = /*$settingsState*/
         ctx2[1].giftcard_order_status.value;
-        add_flush_callback(() => updating_value_5 = false);
+        add_flush_callback(() => updating_value_6 = false);
       }
       settingsselect1.$set(settingsselect1_changes);
       const settingscheckboxes1_changes = dirty & /*$settingsState*/
@@ -24086,12 +24131,12 @@ function create_if_block_2$5(ctx) {
           ctx2[1].giftcard_withdraw_order_statuses
         )
       ]) : {};
-      if (!updating_value_6 && dirty & /*$settingsState*/
+      if (!updating_value_7 && dirty & /*$settingsState*/
       2) {
-        updating_value_6 = true;
+        updating_value_7 = true;
         settingscheckboxes1_changes.value = /*$settingsState*/
         ctx2[1].giftcard_withdraw_order_statuses.value;
-        add_flush_callback(() => updating_value_6 = false);
+        add_flush_callback(() => updating_value_7 = false);
       }
       settingscheckboxes1.$set(settingscheckboxes1_changes);
     },
@@ -24101,8 +24146,9 @@ function create_if_block_2$5(ctx) {
       transition_in(settingsapikey.$$.fragment, local);
       transition_in(settingstranslateableinput0.$$.fragment, local);
       transition_in(settingstranslateableinput1.$$.fragment, local);
-      transition_in(settingsswitch.$$.fragment, local);
+      transition_in(settingsswitch0.$$.fragment, local);
       transition_in(if_block);
+      transition_in(settingsswitch1.$$.fragment, local);
       transition_in(settingsselect0.$$.fragment, local);
       transition_in(settingscheckboxes0.$$.fragment, local);
       transition_in(settingsselect1.$$.fragment, local);
@@ -24113,8 +24159,9 @@ function create_if_block_2$5(ctx) {
       transition_out(settingsapikey.$$.fragment, local);
       transition_out(settingstranslateableinput0.$$.fragment, local);
       transition_out(settingstranslateableinput1.$$.fragment, local);
-      transition_out(settingsswitch.$$.fragment, local);
+      transition_out(settingsswitch0.$$.fragment, local);
       transition_out(if_block);
+      transition_out(settingsswitch1.$$.fragment, local);
       transition_out(settingsselect0.$$.fragment, local);
       transition_out(settingscheckboxes0.$$.fragment, local);
       transition_out(settingsselect1.$$.fragment, local);
@@ -24129,16 +24176,18 @@ function create_if_block_2$5(ctx) {
         detach(t2);
         detach(div1);
         detach(t4);
+        detach(t5);
         detach(div2);
-        detach(t6);
+        detach(t7);
         detach(div3);
       }
       destroy_component(settingsapikey);
       destroy_component(settingstranslateableinput0, detaching);
       destroy_component(settingstranslateableinput1, detaching);
-      destroy_component(settingsswitch);
+      destroy_component(settingsswitch0);
       if (if_block)
         if_block.d();
+      destroy_component(settingsswitch1, detaching);
       destroy_component(settingsselect0);
       destroy_component(settingscheckboxes0);
       destroy_component(settingsselect1);
@@ -24354,7 +24403,7 @@ function create_fragment$m(ctx) {
     p(ctx2, [dirty]) {
       const settingssection_changes = {};
       if (dirty & /*$$scope, $query, $settingsState*/
-      2051) {
+      4099) {
         settingssection_changes.$$scope = { dirty, ctx: ctx2 };
       }
       settingssection.$set(settingssection_changes);
@@ -24404,9 +24453,15 @@ function instance$l($$self, $$props, $$invalidate) {
       settingsState.set($settingsState);
     }
   }
-  function settingsswitch_value_binding(value) {
+  function settingsswitch0_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.include_guests.value, value)) {
       $settingsState.include_guests.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingsswitch1_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.only_reward_known_contacts.value, value)) {
+      $settingsState.only_reward_known_contacts.value = value;
       settingsState.set($settingsState);
     }
   }
@@ -24448,7 +24503,8 @@ function instance$l($$self, $$props, $$invalidate) {
     query,
     settingstranslateableinput0_value_binding,
     settingstranslateableinput1_value_binding,
-    settingsswitch_value_binding,
+    settingsswitch0_value_binding,
+    settingsswitch1_value_binding,
     settingsselect0_value_binding,
     settingscheckboxes0_value_binding,
     settingsselect1_value_binding,

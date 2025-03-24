@@ -139,7 +139,8 @@ const initialWcSettingsState = {
     myaccount: defaultStorePage,
     privacy: defaultStorePage,
     shop: defaultStorePage,
-    terms: defaultStorePage
+    terms: defaultStorePage,
+    leat_dashboard: defaultStorePage
   },
   wcAssetUrl: "",
   wcVersion: "",
@@ -1581,109 +1582,6 @@ class Button extends SvelteComponent {
     });
   }
 }
-class LeatApiError extends Error {
-  constructor(status, statusText, data) {
-    super(`LeatApiError: ${statusText}`);
-    __publicField(this, "status");
-    __publicField(this, "statusText");
-    __publicField(this, "data");
-    __publicField(this, "message");
-    this.status = status;
-    this.statusText = statusText;
-    this.data = data;
-    this.message = data;
-  }
-}
-class LeatFrontendService {
-  async getShops() {
-    const { data, error } = await api.get("/leat/private/shops");
-    if (error ?? !data) {
-      if (error) {
-        throw new LeatApiError(error.status, error.statusText, error.data);
-      }
-      throw new Error("No data returned");
-    }
-    return data;
-  }
-  async getCoupons(userId) {
-    const endpoint = "/leat/v1/coupons";
-    const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
-    const { data, error } = await api.get(url);
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    return data;
-  }
-  async getContact(userId) {
-    const endpoint = "/leat/v1/contact";
-    const url = `${endpoint}?userId=${userId}`;
-    const { data, error } = await api.get(url);
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    return data;
-  }
-  async getTiers() {
-    const { data, error } = await api.get("/leat/v1/tiers");
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    return data;
-  }
-  async claimReward(earnRuleId, userId) {
-    const { data, error } = await api.post("/leat/v1/earn-reward", {
-      userId,
-      earnRuleId
-    });
-    if (error) {
-      if (error) {
-        throw new LeatApiError(error.status, error.statusText, error.data);
-      }
-      throw new Error("No data returned");
-    }
-    return data;
-  }
-  async getEarnRules() {
-    const { data, error } = await api.get("/leat/v1/earn-rules");
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    return data;
-  }
-  async getSpendRules(userId) {
-    const endpoint = "/leat/v1/spend-rules";
-    const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
-    const { data, error } = await api.get(url);
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    return data;
-  }
-  async joinProgram(userId) {
-    const { data, error } = await api.post("/leat/v1/join-program?g", {
-      userId
-    });
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    return data;
-  }
-  async claimSpendRule(spendRuleId, userId) {
-    const { data, error } = await api.post(`/leat/v1/spend-rules-claim`, {
-      userId,
-      id: spendRuleId
-    });
-    if (error) {
-      if (error) {
-        throw new LeatApiError(error.status, error.statusText, error.data);
-      }
-      throw new Error("No data returned");
-    }
-    return data;
-  }
-}
-const apiService = new LeatFrontendService();
-const leatService = new LeatFrontendService();
 const contactStore = writable(null);
 const hasLeatAccount = derived(contactStore, ($contact) => ($contact == null ? void 0 : $contact.contact) !== null);
 const QueryKeys = {
@@ -1698,6 +1596,95 @@ const MutationKeys = {
   claimSpendRule: "claimSpendRule",
   joinProgram: "joinProgram"
 };
+class LeatApiError extends Error {
+  constructor(status, statusText, data) {
+    super(`LeatApiError: ${statusText}`);
+    __publicField(this, "status");
+    __publicField(this, "statusText");
+    __publicField(this, "data");
+    __publicField(this, "message");
+    this.status = status;
+    this.statusText = statusText;
+    this.data = data;
+    this.message = data;
+  }
+}
+async function getCoupons(userId) {
+  const endpoint = "/leat/v1/coupons";
+  const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
+  const { data, error } = await api.get(url);
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function getContact(userId) {
+  const endpoint = "/leat/v1/contact";
+  const url = `${endpoint}?userId=${userId}`;
+  const { data, error } = await api.get(url);
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function getTiers() {
+  const { data, error } = await api.get("/leat/v1/tiers");
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function claimReward(earnRuleId, userId) {
+  const { data, error } = await api.post("/leat/v1/earn-reward", {
+    userId,
+    earnRuleId
+  });
+  if (error) {
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    throw new Error("No data returned");
+  }
+  return data;
+}
+async function getEarnRules() {
+  const { data, error } = await api.get("/leat/v1/earn-rules");
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function getSpendRules(userId) {
+  const endpoint = "/leat/v1/spend-rules";
+  const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
+  const { data, error } = await api.get(url);
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function joinProgram(userId) {
+  const { data, error } = await api.post("/leat/v1/join-program?g", {
+    userId
+  });
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function claimSpendRule(spendRuleId, userId) {
+  const { data, error } = await api.post(`/leat/v1/spend-rules-claim`, {
+    userId,
+    id: spendRuleId
+  });
+  if (error) {
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    throw new Error("No data returned");
+  }
+  return data;
+}
 const dashboardEarnCard_svelte_svelte_type_style_lang = "";
 function create_if_block_3$2(ctx) {
   let html_tag;
@@ -2140,7 +2127,7 @@ function instance$8($$self, $$props, $$invalidate) {
   const queryClient = useQueryClient();
   const claimRewardMutation = createMutation({
     mutationKey: [MutationKeys.claimReward],
-    mutationFn: () => leatService.claimReward(earnRule.id, window.leatMiddlewareConfig.userId),
+    mutationFn: () => claimReward(earnRule.id, window.leatMiddlewareConfig.userId),
     onSuccess: () => {
       const handle = earnRule.socialHandle.value;
       if (handle) {
@@ -3793,7 +3780,7 @@ function instance$6($$self, $$props, $$invalidate) {
   let { navItems } = $$props;
   const joinProgramMutation = createMutation({
     mutationKey: [MutationKeys.joinProgram],
-    mutationFn: () => leatService.joinProgram(window.leatMiddlewareConfig.userId),
+    mutationFn: () => joinProgram(window.leatMiddlewareConfig.userId),
     onSuccess: () => {
       location.reload();
     }
@@ -4571,7 +4558,7 @@ function instance$5($$self, $$props, $$invalidate) {
   });
   component_subscribe($$self, claimSpendRuleMutation, (value) => $$invalidate(8, $claimSpendRuleMutation = value));
   function handleClaim(id) {
-    return leatService.claimSpendRule(id, window.leatMiddlewareConfig.userId);
+    return claimSpendRule(id, window.leatMiddlewareConfig.userId);
   }
   function getDescription(text2, credits) {
     var _a2, _b;
@@ -5590,30 +5577,30 @@ function instance$1($$self, $$props, $$invalidate) {
   component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(1, $pluginSettings = $$value));
   const contactQuery = createQuery({
     queryKey: [QueryKeys.contact],
-    queryFn: async () => await apiService.getContact(window.leatMiddlewareConfig.userId),
+    queryFn: async () => await getContact(window.leatMiddlewareConfig.userId),
     enabled: window.leatMiddlewareConfig.userId !== null
   });
   component_subscribe($$self, contactQuery, (value) => $$invalidate(3, $contactQuery = value));
   const couponsQuery = createQuery({
     queryKey: [QueryKeys.coupons],
-    queryFn: async () => await apiService.getCoupons(window.leatMiddlewareConfig.userId),
+    queryFn: async () => await getCoupons(window.leatMiddlewareConfig.userId),
     enabled: isLoggedIn
   });
   component_subscribe($$self, couponsQuery, (value) => $$invalidate(5, $couponsQuery = value));
   const earnRulesQuery = createQuery({
     queryKey: [QueryKeys.earnRules],
-    queryFn: async () => await apiService.getEarnRules()
+    queryFn: async () => await getEarnRules()
   });
   component_subscribe($$self, earnRulesQuery, (value) => $$invalidate(6, $earnRulesQuery = value));
   const spendRulesQuery = createQuery({
     queryKey: [QueryKeys.spendRules],
-    queryFn: async () => await apiService.getSpendRules(window.leatMiddlewareConfig.userId),
+    queryFn: async () => await getSpendRules(window.leatMiddlewareConfig.userId),
     enabled: isLoggedIn
   });
   component_subscribe($$self, spendRulesQuery, (value) => $$invalidate(12, $spendRulesQuery = value));
   const tiersQuery = createQuery({
     queryKey: [QueryKeys.tiers],
-    queryFn: async () => await apiService.getTiers()
+    queryFn: async () => await getTiers()
   });
   component_subscribe($$self, tiersQuery, (value) => $$invalidate(2, $tiersQuery = value));
   $$self.$$.update = () => {
