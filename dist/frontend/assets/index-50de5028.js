@@ -5,7 +5,7 @@ var __publicField = (obj, key, value) => {
   return value;
 };
 var _a;
-import { d as derived, w as writable, S as SvelteComponent, i as init, s as safe_not_equal, e as element, a as space, b as attr, t as toggle_class, c as insert, f as append, g as group_outros, h as transition_out, j as check_outros, k as transition_in, l as detach, m as component_subscribe, o as onMount, n as text, p as set_data, q as listen, G as Gift, r as create_component, u as mount_component, v as noop, x as destroy_component, y as src_url_equal, C as Copy, z as Check, A as empty, B as ensure_array_like, D as destroy_each, E as clsx, F as assign, H as Button$1, I as get_spread_update, J as get_spread_object, K as compute_rest_props, L as exclude_internal_props, M as bubble, N as create_slot, O as update_slot_base, P as get_all_dirty_from_scope, Q as get_slot_changes, R as svg_element, T as useQueryClient, U as createMutation, V as HtmlTag, W as CheckCircle, X as set_style, Y as construct_svelte_component, Z as is_function, _ as tweened, $ as cubicOut, a0 as createQuery, a1 as Tag, a2 as BadgeEuro, a3 as ShoppingBag, a4 as QueryClientProvider, a5 as MutationCache, a6 as QueryClient } from "./vendor-26412999.js";
+import { d as derived, w as writable, S as SvelteComponent, i as init, s as safe_not_equal, e as element, a as space, b as attr, t as toggle_class, c as insert, f as append, g as group_outros, h as transition_out, j as check_outros, k as transition_in, l as detach, m as component_subscribe, o as onMount, n as text, p as set_data, q as listen, G as Gift, r as create_component, u as mount_component, v as noop, x as destroy_component, y as src_url_equal, C as Copy, z as Check, A as empty, B as ensure_array_like, D as destroy_each, E as clsx, F as assign, H as Button$1, I as get_spread_update, J as get_spread_object, K as compute_rest_props, L as exclude_internal_props, M as bubble, N as create_slot, O as update_slot_base, P as get_all_dirty_from_scope, Q as get_slot_changes, R as svg_element, T as useQueryClient, U as createMutation, V as HtmlTag, W as CheckCircle, X as set_style, Y as construct_svelte_component, Z as is_function, _ as tweened, $ as cubicOut, a0 as null_to_empty, a1 as createQuery, a2 as Tag, a3 as BadgeEuro, a4 as ShoppingBag, a5 as Layers, a6 as QueryClientProvider, a7 as MutationCache, a8 as QueryClient } from "./vendor-a9b77691.js";
 function replaceStrings(text2, obj) {
   return obj.reduce((acc, replacementObj) => {
     Object.entries(replacementObj).forEach(([key, value]) => {
@@ -409,14 +409,14 @@ function create_if_block_2$6(ctx) {
     }
   };
 }
-function create_if_block$7(ctx) {
+function create_if_block$a(ctx) {
   let button;
   let current_block_type_index;
   let if_block;
   let current;
   let mounted;
   let dispose;
-  const if_block_creators = [create_if_block_1$6, create_else_block$4];
+  const if_block_creators = [create_if_block_1$7, create_else_block$4];
   const if_blocks = [];
   function select_block_type_2(ctx2, dirty) {
     if (
@@ -513,7 +513,7 @@ function create_else_block$4(ctx) {
     }
   };
 }
-function create_if_block_1$6(ctx) {
+function create_if_block_1$7(ctx) {
   let check;
   let current;
   check = new Check({ props: { size: 16 } });
@@ -540,7 +540,7 @@ function create_if_block_1$6(ctx) {
     }
   };
 }
-function create_fragment$9(ctx) {
+function create_fragment$b(ctx) {
   var _a2;
   let div2;
   let div0;
@@ -589,7 +589,7 @@ function create_fragment$9(ctx) {
   );
   let if_block3 = (
     /*isClipboardSupported*/
-    ctx[2] && create_if_block$7(ctx)
+    ctx[2] && create_if_block$a(ctx)
   );
   return {
     c() {
@@ -717,7 +717,7 @@ function create_fragment$9(ctx) {
             transition_in(if_block3, 1);
           }
         } else {
-          if_block3 = create_if_block$7(ctx2);
+          if_block3 = create_if_block$a(ctx2);
           if_block3.c();
           transition_in(if_block3, 1);
           if_block3.m(div1, null);
@@ -757,7 +757,7 @@ function create_fragment$9(ctx) {
     }
   };
 }
-function instance$9($$self, $$props, $$invalidate) {
+function instance$b($$self, $$props, $$invalidate) {
   let $creditsName;
   component_subscribe($$self, creditsName, ($$value) => $$invalidate(3, $creditsName = $$value));
   let { coupon } = $$props;
@@ -803,11 +803,11 @@ function instance$9($$self, $$props, $$invalidate) {
 class Dashboard_coupon_card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$9, create_fragment$9, safe_not_equal, { coupon: 0 });
+    init(this, options, instance$b, create_fragment$b, safe_not_equal, { coupon: 0 });
   }
 }
 const dashboardCoupons_svelte_svelte_type_style_lang = "";
-function get_each_context$3(ctx, list, i) {
+function get_each_context$4(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[8] = list[i];
   return child_ctx;
@@ -833,7 +833,7 @@ function get_if_ctx(ctx) {
   child_ctx[7] = constants_2;
   return child_ctx;
 }
-function create_if_block$6(ctx) {
+function create_if_block$9(ctx) {
   var _a2;
   let div1;
   let div0;
@@ -856,7 +856,7 @@ function create_if_block$6(ctx) {
   let if_block1 = (
     /*isSuccess*/
     ctx[2] && /*coupons*/
-    ctx[0] && create_if_block_1$5(get_if_ctx(ctx))
+    ctx[0] && create_if_block_1$6(get_if_ctx(ctx))
   );
   return {
     c() {
@@ -922,7 +922,7 @@ function create_if_block$6(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block_1$5(get_if_ctx(ctx2));
+          if_block1 = create_if_block_1$6(get_if_ctx(ctx2));
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div1, null);
@@ -993,7 +993,7 @@ function create_if_block_3$3(ctx) {
     }
   };
 }
-function create_if_block_1$5(ctx) {
+function create_if_block_1$6(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -1108,7 +1108,7 @@ function create_if_block_2$5(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value.length; i += 1) {
-    each_blocks[i] = create_each_block$3(get_each_context$3(ctx, each_value, i));
+    each_blocks[i] = create_each_block$4(get_each_context$4(ctx, each_value, i));
   }
   const out = (i) => transition_out(each_blocks[i], 1, 1, () => {
     each_blocks[i] = null;
@@ -1139,12 +1139,12 @@ function create_if_block_2$5(ctx) {
         );
         let i;
         for (i = 0; i < each_value.length; i += 1) {
-          const child_ctx = get_each_context$3(ctx2, each_value, i);
+          const child_ctx = get_each_context$4(ctx2, each_value, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
             transition_in(each_blocks[i], 1);
           } else {
-            each_blocks[i] = create_each_block$3(child_ctx);
+            each_blocks[i] = create_each_block$4(child_ctx);
             each_blocks[i].c();
             transition_in(each_blocks[i], 1);
             each_blocks[i].m(div, null);
@@ -1180,7 +1180,7 @@ function create_if_block_2$5(ctx) {
     }
   };
 }
-function create_each_block$3(ctx) {
+function create_each_block$4(ctx) {
   let dashboardcouponcard;
   let current;
   dashboardcouponcard = new Dashboard_coupon_card({ props: { coupon: (
@@ -1218,10 +1218,10 @@ function create_each_block$3(ctx) {
     }
   };
 }
-function create_fragment$8(ctx) {
+function create_fragment$a(ctx) {
   let if_block_anchor;
   let current;
-  let if_block = isLoggedIn && create_if_block$6(ctx);
+  let if_block = isLoggedIn && create_if_block$9(ctx);
   return {
     c() {
       if (if_block)
@@ -1257,7 +1257,7 @@ function create_fragment$8(ctx) {
     }
   };
 }
-function instance$8($$self, $$props, $$invalidate) {
+function instance$a($$self, $$props, $$invalidate) {
   let $pluginSettings;
   component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(3, $pluginSettings = $$value));
   let { coupons = void 0 } = $$props;
@@ -1287,14 +1287,14 @@ function instance$8($$self, $$props, $$invalidate) {
 class Dashboard_coupons extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$8, create_fragment$8, safe_not_equal, { coupons: 0, isLoading: 1, isSuccess: 2 });
+    init(this, options, instance$a, create_fragment$a, safe_not_equal, { coupons: 0, isLoading: 1, isSuccess: 2 });
   }
 }
 function cn(...inputs) {
   return clsx(...inputs);
 }
 const button_svelte_svelte_type_style_lang = "";
-function create_if_block$5(ctx) {
+function create_if_block$8(ctx) {
   let svg;
   let circle;
   let path;
@@ -1335,7 +1335,7 @@ function create_default_slot$4(ctx) {
   let current;
   let if_block = (
     /*loading*/
-    ctx[1] && create_if_block$5()
+    ctx[1] && create_if_block$8()
   );
   const default_slot_template = (
     /*#slots*/
@@ -1375,7 +1375,7 @@ function create_default_slot$4(ctx) {
         if (if_block)
           ;
         else {
-          if_block = create_if_block$5();
+          if_block = create_if_block$8();
           if_block.c();
           if_block.m(t.parentNode, t);
         }
@@ -1429,7 +1429,7 @@ function create_default_slot$4(ctx) {
     }
   };
 }
-function create_fragment$7(ctx) {
+function create_fragment$9(ctx) {
   let buttonprimitive_root;
   let current;
   const buttonprimitive_root_spread_levels = [
@@ -1530,7 +1530,7 @@ function create_fragment$7(ctx) {
     }
   };
 }
-function instance$7($$self, $$props, $$invalidate) {
+function instance$9($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "loading", "variant", "builders"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -1573,7 +1573,7 @@ function instance$7($$self, $$props, $$invalidate) {
 class Button extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$7, create_fragment$7, safe_not_equal, {
+    init(this, options, instance$9, create_fragment$9, safe_not_equal, {
       class: 0,
       loading: 1,
       variant: 2,
@@ -1616,8 +1616,15 @@ class LeatFrontendService {
   }
   async getContact(userId) {
     const endpoint = "/leat/v1/contact";
-    const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
+    const url = `${endpoint}?userId=${userId}`;
     const { data, error } = await api.get(url);
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    return data;
+  }
+  async getTiers() {
+    const { data, error } = await api.get("/leat/v1/tiers");
     if (error) {
       throw new LeatApiError(error.status, error.statusText, error.data);
     }
@@ -1683,7 +1690,8 @@ const QueryKeys = {
   earnRules: "earnRules",
   spendRules: "spendRules",
   coupons: "coupons",
-  contact: "contact"
+  contact: "contact",
+  tiers: "tiers"
 };
 const MutationKeys = {
   claimReward: "claimReward",
@@ -1736,12 +1744,12 @@ function create_if_block_3$2(ctx) {
     }
   };
 }
-function create_if_block$4(ctx) {
+function create_if_block$7(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
   let current;
-  const if_block_creators = [create_if_block_1$4, create_else_block$2];
+  const if_block_creators = [create_if_block_1$5, create_else_block$2];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (!/*hasClaimed*/
@@ -1755,7 +1763,7 @@ function create_if_block$4(ctx) {
     c() {
       div = element("div");
       if_block.c();
-      attr(div, "class", "leat-dashboard-earn-card__action svelte-1n86gg2");
+      attr(div, "class", "leat-dashboard-earn-card__action svelte-1sfbbch");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -1830,7 +1838,7 @@ function create_else_block$2(ctx) {
     }
   };
 }
-function create_if_block_1$4(ctx) {
+function create_if_block_1$5(ctx) {
   let button;
   let t;
   let if_block_anchor;
@@ -1987,7 +1995,7 @@ function create_if_block_2$4(ctx) {
     }
   };
 }
-function create_fragment$6(ctx) {
+function create_fragment$8(ctx) {
   let div2;
   let div1;
   let div0;
@@ -2005,7 +2013,7 @@ function create_fragment$6(ctx) {
   );
   let if_block1 = isLoggedIn && /*isSocial*/
   ctx[2] && /*$hasLeatAccount*/
-  ctx[4] && create_if_block$4(ctx);
+  ctx[4] && create_if_block$7(ctx);
   return {
     c() {
       div2 = element("div");
@@ -2018,9 +2026,9 @@ function create_fragment$6(ctx) {
       t1 = space();
       if (if_block1)
         if_block1.c();
-      attr(div0, "class", "leat-dashboard-earn-card__icon svelte-1n86gg2");
-      attr(h4, "class", "leat-dashboard-earn-card__header svelte-1n86gg2");
-      attr(div2, "class", "leat-dashboard-earn-card svelte-1n86gg2");
+      attr(div0, "class", "leat-dashboard-earn-card__icon svelte-1sfbbch");
+      attr(h4, "class", "leat-dashboard-earn-card__header svelte-1sfbbch");
+      attr(div2, "class", "leat-dashboard-earn-card svelte-1sfbbch");
     },
     m(target, anchor) {
       insert(target, div2, anchor);
@@ -2066,7 +2074,7 @@ function create_fragment$6(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$4(ctx2);
+          if_block1 = create_if_block$7(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div1, null);
@@ -2112,7 +2120,7 @@ function getSocialLink(type, handle) {
       return "";
   }
 }
-function instance$6($$self, $$props, $$invalidate) {
+function instance$8($$self, $$props, $$invalidate) {
   let isSocial;
   let isClaimableOnce;
   let hasClaimed;
@@ -2198,16 +2206,16 @@ function instance$6($$self, $$props, $$invalidate) {
 class Dashboard_earn_card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$6, create_fragment$6, safe_not_equal, { earnRule: 0 });
+    init(this, options, instance$8, create_fragment$8, safe_not_equal, { earnRule: 0 });
   }
 }
 const dashboardEarn_svelte_svelte_type_style_lang = "";
-function get_each_context$2(ctx, list, i) {
+function get_each_context$3(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[4] = list[i];
   return child_ctx;
 }
-function create_if_block$3(ctx) {
+function create_if_block$6(ctx) {
   let div1;
   let div0;
   let h3;
@@ -2224,7 +2232,7 @@ function create_if_block$3(ctx) {
   let if_block = (
     /*earnRules*/
     ctx[0] && /*earnRules*/
-    ctx[0].length > 0 && create_if_block_1$3(ctx)
+    ctx[0].length > 0 && create_if_block_1$4(ctx)
   );
   return {
     c() {
@@ -2268,7 +2276,7 @@ function create_if_block$3(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_1$3(ctx2);
+          if_block = create_if_block_1$4(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div0, null);
@@ -2300,7 +2308,7 @@ function create_if_block$3(ctx) {
     }
   };
 }
-function create_if_block_1$3(ctx) {
+function create_if_block_1$4(ctx) {
   let div;
   let current;
   let each_value = ensure_array_like(
@@ -2309,7 +2317,7 @@ function create_if_block_1$3(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value.length; i += 1) {
-    each_blocks[i] = create_each_block$2(get_each_context$2(ctx, each_value, i));
+    each_blocks[i] = create_each_block$3(get_each_context$3(ctx, each_value, i));
   }
   const out = (i) => transition_out(each_blocks[i], 1, 1, () => {
     each_blocks[i] = null;
@@ -2340,12 +2348,12 @@ function create_if_block_1$3(ctx) {
         );
         let i;
         for (i = 0; i < each_value.length; i += 1) {
-          const child_ctx = get_each_context$2(ctx2, each_value, i);
+          const child_ctx = get_each_context$3(ctx2, each_value, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
             transition_in(each_blocks[i], 1);
           } else {
-            each_blocks[i] = create_each_block$2(child_ctx);
+            each_blocks[i] = create_each_block$3(child_ctx);
             each_blocks[i].c();
             transition_in(each_blocks[i], 1);
             each_blocks[i].m(div, null);
@@ -2419,7 +2427,7 @@ function create_if_block_2$3(ctx) {
     }
   };
 }
-function create_each_block$2(ctx) {
+function create_each_block$3(ctx) {
   let if_block_anchor;
   let current;
   let if_block = (
@@ -2482,12 +2490,12 @@ function create_each_block$2(ctx) {
     }
   };
 }
-function create_fragment$5(ctx) {
+function create_fragment$7(ctx) {
   let if_block_anchor;
   let current;
   let if_block = (
     /*earnRules*/
-    ctx[0] && create_if_block$3(ctx)
+    ctx[0] && create_if_block$6(ctx)
   );
   return {
     c() {
@@ -2513,7 +2521,7 @@ function create_fragment$5(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$3(ctx2);
+          if_block = create_if_block$6(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -2545,7 +2553,7 @@ function create_fragment$5(ctx) {
     }
   };
 }
-function instance$5($$self, $$props, $$invalidate) {
+function instance$7($$self, $$props, $$invalidate) {
   let $creditsName;
   let $pluginSettings;
   component_subscribe($$self, creditsName, ($$value) => $$invalidate(3, $creditsName = $$value));
@@ -2569,11 +2577,11 @@ function instance$5($$self, $$props, $$invalidate) {
 class Dashboard_earn extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$5, create_fragment$5, safe_not_equal, { earnRules: 0 });
+    init(this, options, instance$7, create_fragment$7, safe_not_equal, { earnRules: 0 });
   }
 }
 const dashboardHeaderPts_svelte_svelte_type_style_lang = "";
-function get_each_context$1(ctx, list, i) {
+function get_each_context$2(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[11] = list[i].icon;
   child_ctx[12] = list[i].text;
@@ -3360,7 +3368,7 @@ function create_default_slot$2(ctx) {
     }
   };
 }
-function create_if_block$2(ctx) {
+function create_if_block$5(ctx) {
   let nav;
   let ul;
   let current;
@@ -3370,7 +3378,7 @@ function create_if_block$2(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value.length; i += 1) {
-    each_blocks[i] = create_each_block$1(get_each_context$1(ctx, each_value, i));
+    each_blocks[i] = create_each_block$2(get_each_context$2(ctx, each_value, i));
   }
   const out = (i) => transition_out(each_blocks[i], 1, 1, () => {
     each_blocks[i] = null;
@@ -3404,12 +3412,12 @@ function create_if_block$2(ctx) {
         );
         let i;
         for (i = 0; i < each_value.length; i += 1) {
-          const child_ctx = get_each_context$1(ctx2, each_value, i);
+          const child_ctx = get_each_context$2(ctx2, each_value, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
             transition_in(each_blocks[i], 1);
           } else {
-            each_blocks[i] = create_each_block$1(child_ctx);
+            each_blocks[i] = create_each_block$2(child_ctx);
             each_blocks[i].c();
             transition_in(each_blocks[i], 1);
             each_blocks[i].m(ul, null);
@@ -3445,7 +3453,7 @@ function create_if_block$2(ctx) {
     }
   };
 }
-function create_if_block_1$2(ctx) {
+function create_if_block_1$3(ctx) {
   let li;
   let button;
   let switch_instance;
@@ -3559,12 +3567,12 @@ function create_if_block_1$2(ctx) {
     }
   };
 }
-function create_each_block$1(ctx) {
+function create_each_block$2(ctx) {
   let if_block_anchor;
   let current;
   let if_block = (
     /*show*/
-    ctx[14] && create_if_block_1$2(ctx)
+    ctx[14] && create_if_block_1$3(ctx)
   );
   return {
     c() {
@@ -3590,7 +3598,7 @@ function create_each_block$1(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_1$2(ctx2);
+          if_block = create_if_block_1$3(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -3622,7 +3630,7 @@ function create_each_block$1(ctx) {
     }
   };
 }
-function create_fragment$4(ctx) {
+function create_fragment$6(ctx) {
   let section;
   let h2;
   let t0;
@@ -3658,7 +3666,7 @@ function create_fragment$4(ctx) {
     if_block1 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   }
   let if_block2 = isLoggedIn && !/*isContactNull*/
-  ctx[1] && create_if_block$2(ctx);
+  ctx[1] && create_if_block$5(ctx);
   return {
     c() {
       section = element("section");
@@ -3725,7 +3733,7 @@ function create_fragment$4(ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block$2(ctx2);
+          if_block2 = create_if_block$5(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(section, null);
@@ -3771,7 +3779,7 @@ function handleScrollNavigation(id) {
     }
   };
 }
-function instance$4($$self, $$props, $$invalidate) {
+function instance$6($$self, $$props, $$invalidate) {
   let isContactNull;
   let $hasLeatAccount;
   let $joinProgramMutation;
@@ -3858,7 +3866,7 @@ function instance$4($$self, $$props, $$invalidate) {
 class Dashboard_header_pts extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$4, create_fragment$4, safe_not_equal, { navItems: 0 });
+    init(this, options, instance$6, create_fragment$6, safe_not_equal, { navItems: 0 });
   }
 }
 const dashboardSpendRuleCard_svelte_svelte_type_style_lang = "";
@@ -3872,7 +3880,7 @@ function create_if_block_7(ctx) {
         /*creditsRequired*/
         ctx[2]
       );
-      attr(div, "class", "leat-dashboard-reward-card__badge svelte-1p3mrfx");
+      attr(div, "class", "leat-dashboard-reward-card__badge svelte-6ll6qm");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -3932,7 +3940,7 @@ function create_if_block_6(ctx) {
       ctx[0].image.value))
         attr(img, "src", img_src_value);
       attr(img, "alt", wp.i18n.__("Reward image", "leat-crm"));
-      attr(img, "class", "svelte-1p3mrfx");
+      attr(img, "class", "svelte-6ll6qm");
     },
     m(target, anchor) {
       insert(target, img, anchor);
@@ -4019,7 +4027,7 @@ function create_if_block_4(ctx) {
     c() {
       p = element("p");
       t = text(t_value);
-      attr(p, "class", "leat-dashboard-reward-card__description svelte-1p3mrfx");
+      attr(p, "class", "leat-dashboard-reward-card__description svelte-6ll6qm");
     },
     m(target, anchor) {
       insert(target, p, anchor);
@@ -4063,8 +4071,8 @@ function create_if_block_2$1(ctx) {
         if_block.c();
       progress_1.value = /*$progress*/
       ctx[5];
-      attr(progress_1, "class", "svelte-1p3mrfx");
-      attr(div, "class", "leat-dashboard-reward-card__progress svelte-1p3mrfx");
+      attr(progress_1, "class", "svelte-6ll6qm");
+      attr(div, "class", "leat-dashboard-reward-card__progress svelte-6ll6qm");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -4123,7 +4131,7 @@ function create_if_block_3(ctx) {
     c() {
       p = element("p");
       t = text(t_value);
-      attr(p, "class", "svelte-1p3mrfx");
+      attr(p, "class", "svelte-6ll6qm");
     },
     m(target, anchor) {
       insert(target, p, anchor);
@@ -4149,7 +4157,7 @@ function create_if_block_3(ctx) {
     }
   };
 }
-function create_if_block$1(ctx) {
+function create_if_block$4(ctx) {
   let div;
   let button;
   let t;
@@ -4177,7 +4185,7 @@ function create_if_block$1(ctx) {
   );
   let if_block = (
     /*$claimSpendRuleMutation*/
-    ctx[8].isError && create_if_block_1$1(ctx)
+    ctx[8].isError && create_if_block_1$2(ctx)
   );
   return {
     c() {
@@ -4186,7 +4194,7 @@ function create_if_block$1(ctx) {
       t = space();
       if (if_block)
         if_block.c();
-      attr(div, "class", "leat-dashboard-earn-card__action svelte-1p3mrfx");
+      attr(div, "class", "leat-dashboard-earn-card__action svelte-6ll6qm");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -4219,7 +4227,7 @@ function create_if_block$1(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_1$1(ctx2);
+          if_block = create_if_block_1$2(ctx2);
           if_block.c();
           if_block.m(div, null);
         }
@@ -4276,7 +4284,7 @@ function create_default_slot$1(ctx) {
     }
   };
 }
-function create_if_block_1$1(ctx) {
+function create_if_block_1$2(ctx) {
   let div;
   let t_value = (
     /*$claimSpendRuleMutation*/
@@ -4308,7 +4316,7 @@ function create_if_block_1$1(ctx) {
     }
   };
 }
-function create_fragment$3(ctx) {
+function create_fragment$5(ctx) {
   let div1;
   let t0;
   let div0;
@@ -4350,7 +4358,7 @@ function create_fragment$3(ctx) {
     ctx[2] && isLoggedIn && create_if_block_2$1(ctx)
   );
   let if_block5 = isLoggedIn && /*$hasLeatAccount*/
-  ctx[7] && create_if_block$1(ctx);
+  ctx[7] && create_if_block$4(ctx);
   return {
     c() {
       div1 = element("div");
@@ -4372,9 +4380,9 @@ function create_fragment$3(ctx) {
       t4 = space();
       if (if_block5)
         if_block5.c();
-      attr(div0, "class", "leat-dashboard-reward-card__icon svelte-1p3mrfx");
-      attr(h4, "class", "leat-dashboard-reward-card__header svelte-1p3mrfx");
-      attr(div1, "class", "leat-dashboard-reward-card svelte-1p3mrfx");
+      attr(div0, "class", "leat-dashboard-reward-card__icon svelte-6ll6qm");
+      attr(h4, "class", "leat-dashboard-reward-card__header svelte-6ll6qm");
+      attr(div1, "class", "leat-dashboard-reward-card svelte-6ll6qm");
     },
     m(target, anchor) {
       insert(target, div1, anchor);
@@ -4488,7 +4496,7 @@ function create_fragment$3(ctx) {
             transition_in(if_block5, 1);
           }
         } else {
-          if_block5 = create_if_block$1(ctx2);
+          if_block5 = create_if_block$4(ctx2);
           if_block5.c();
           transition_in(if_block5, 1);
           if_block5.m(div1, null);
@@ -4531,7 +4539,7 @@ function create_fragment$3(ctx) {
     }
   };
 }
-function instance$3($$self, $$props, $$invalidate) {
+function instance$5($$self, $$props, $$invalidate) {
   let creditsAccumulated;
   let creditsRequired;
   let hasEnoughCredits;
@@ -4635,16 +4643,16 @@ function instance$3($$self, $$props, $$invalidate) {
 class Dashboard_spend_rule_card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$3, create_fragment$3, safe_not_equal, { rule: 0 });
+    init(this, options, instance$5, create_fragment$5, safe_not_equal, { rule: 0 });
   }
 }
 const dashboardRewards_svelte_svelte_type_style_lang = "";
-function get_each_context(ctx, list, i) {
+function get_each_context$1(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[5] = list[i];
   return child_ctx;
 }
-function create_if_block(ctx) {
+function create_if_block$3(ctx) {
   let div2;
   let div1;
   let h3;
@@ -4665,7 +4673,7 @@ function create_if_block(ctx) {
   );
   let each_blocks = [];
   for (let i = 0; i < each_value.length; i += 1) {
-    each_blocks[i] = create_each_block(get_each_context(ctx, each_value, i));
+    each_blocks[i] = create_each_block$1(get_each_context$1(ctx, each_value, i));
   }
   const out = (i) => transition_out(each_blocks[i], 1, 1, () => {
     each_blocks[i] = null;
@@ -4715,12 +4723,12 @@ function create_if_block(ctx) {
         );
         let i;
         for (i = 0; i < each_value.length; i += 1) {
-          const child_ctx = get_each_context(ctx2, each_value, i);
+          const child_ctx = get_each_context$1(ctx2, each_value, i);
           if (each_blocks[i]) {
             each_blocks[i].p(child_ctx, dirty);
             transition_in(each_blocks[i], 1);
           } else {
-            each_blocks[i] = create_each_block(child_ctx);
+            each_blocks[i] = create_each_block$1(child_ctx);
             each_blocks[i].c();
             transition_in(each_blocks[i], 1);
             each_blocks[i].m(div0, null);
@@ -4756,7 +4764,7 @@ function create_if_block(ctx) {
     }
   };
 }
-function create_each_block(ctx) {
+function create_each_block$1(ctx) {
   let dashboardspendrulecard;
   let current;
   dashboardspendrulecard = new Dashboard_spend_rule_card({ props: { rule: (
@@ -4794,13 +4802,13 @@ function create_each_block(ctx) {
     }
   };
 }
-function create_fragment$2(ctx) {
+function create_fragment$4(ctx) {
   let if_block_anchor;
   let current;
   let if_block = (
     /*orderedSpendRules*/
     ctx[0] && /*orderedSpendRules*/
-    ctx[0].length > 0 && create_if_block(ctx)
+    ctx[0].length > 0 && create_if_block$3(ctx)
   );
   return {
     c() {
@@ -4827,7 +4835,7 @@ function create_fragment$2(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block(ctx2);
+          if_block = create_if_block$3(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -4859,7 +4867,7 @@ function create_fragment$2(ctx) {
     }
   };
 }
-function instance$2($$self, $$props, $$invalidate) {
+function instance$4($$self, $$props, $$invalidate) {
   let orderedSpendRules;
   let $creditsName;
   let $pluginSettings;
@@ -4890,10 +4898,511 @@ function instance$2($$self, $$props, $$invalidate) {
 class Dashboard_rewards extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$2, create_fragment$2, safe_not_equal, { spendRules: 3 });
+    init(this, options, instance$4, create_fragment$4, safe_not_equal, { spendRules: 3 });
   }
 }
+const dashboardTierCard_svelte_svelte_type_style_lang = "";
+function create_if_block_1$1(ctx) {
+  let div;
+  let img;
+  let img_src_value;
+  return {
+    c() {
+      var _a2;
+      div = element("div");
+      img = element("img");
+      if (!src_url_equal(img.src, img_src_value = /*tier*/
+      (_a2 = ctx[0].media) == null ? void 0 : _a2.value))
+        attr(img, "src", img_src_value);
+      attr(img, "alt", wp.i18n.__("Tier image", "leat-crm"));
+      attr(img, "class", "svelte-v4pttw");
+      attr(div, "class", "leat-dashboard-tier-card__icon svelte-v4pttw");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      append(div, img);
+    },
+    p(ctx2, dirty) {
+      var _a2;
+      if (dirty & /*tier*/
+      1 && !src_url_equal(img.src, img_src_value = /*tier*/
+      (_a2 = ctx2[0].media) == null ? void 0 : _a2.value)) {
+        attr(img, "src", img_src_value);
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_if_block$2(ctx) {
+  let p;
+  let t_value = (
+    /*tier*/
+    ctx[0].description + ""
+  );
+  let t;
+  return {
+    c() {
+      p = element("p");
+      t = text(t_value);
+      attr(p, "class", "leat-dashboard-tier-card__description svelte-v4pttw");
+    },
+    m(target, anchor) {
+      insert(target, p, anchor);
+      append(p, t);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*tier*/
+      1 && t_value !== (t_value = /*tier*/
+      ctx2[0].description + ""))
+        set_data(t, t_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(p);
+      }
+    }
+  };
+}
+function create_fragment$3(ctx) {
+  var _a2;
+  let div;
+  let t0;
+  let h4;
+  let t1_value = (
+    /*tier*/
+    ctx[0].name + ""
+  );
+  let t1;
+  let t2;
+  let div_class_value;
+  let if_block0 = (
+    /*tier*/
+    ((_a2 = ctx[0].media) == null ? void 0 : _a2.value) && create_if_block_1$1(ctx)
+  );
+  let if_block1 = (
+    /*tier*/
+    ctx[0].description && create_if_block$2(ctx)
+  );
+  return {
+    c() {
+      div = element("div");
+      if (if_block0)
+        if_block0.c();
+      t0 = space();
+      h4 = element("h4");
+      t1 = text(t1_value);
+      t2 = space();
+      if (if_block1)
+        if_block1.c();
+      attr(h4, "class", "leat-dashboard-tier-card__header svelte-v4pttw");
+      attr(div, "class", div_class_value = null_to_empty(cn(
+        "leat-dashboard-tier-card",
+        /*isCurrentTier*/
+        ctx[1] && "leat-dashboard-tier-card--current"
+      )) + " svelte-v4pttw");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      if (if_block0)
+        if_block0.m(div, null);
+      append(div, t0);
+      append(div, h4);
+      append(h4, t1);
+      append(div, t2);
+      if (if_block1)
+        if_block1.m(div, null);
+    },
+    p(ctx2, [dirty]) {
+      var _a3;
+      if (
+        /*tier*/
+        (_a3 = ctx2[0].media) == null ? void 0 : _a3.value
+      ) {
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
+        } else {
+          if_block0 = create_if_block_1$1(ctx2);
+          if_block0.c();
+          if_block0.m(div, t0);
+        }
+      } else if (if_block0) {
+        if_block0.d(1);
+        if_block0 = null;
+      }
+      if (dirty & /*tier*/
+      1 && t1_value !== (t1_value = /*tier*/
+      ctx2[0].name + ""))
+        set_data(t1, t1_value);
+      if (
+        /*tier*/
+        ctx2[0].description
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+        } else {
+          if_block1 = create_if_block$2(ctx2);
+          if_block1.c();
+          if_block1.m(div, null);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
+      }
+      if (dirty & /*isCurrentTier*/
+      2 && div_class_value !== (div_class_value = null_to_empty(cn(
+        "leat-dashboard-tier-card",
+        /*isCurrentTier*/
+        ctx2[1] && "leat-dashboard-tier-card--current"
+      )) + " svelte-v4pttw")) {
+        attr(div, "class", div_class_value);
+      }
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      if (if_block0)
+        if_block0.d();
+      if (if_block1)
+        if_block1.d();
+    }
+  };
+}
+function instance$3($$self, $$props, $$invalidate) {
+  let { tier } = $$props;
+  let { isCurrentTier } = $$props;
+  $$self.$$set = ($$props2) => {
+    if ("tier" in $$props2)
+      $$invalidate(0, tier = $$props2.tier);
+    if ("isCurrentTier" in $$props2)
+      $$invalidate(1, isCurrentTier = $$props2.isCurrentTier);
+  };
+  return [tier, isCurrentTier];
+}
+class Dashboard_tier_card extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$3, create_fragment$3, safe_not_equal, { tier: 0, isCurrentTier: 1 });
+  }
+}
+const dashboardTiers_svelte_svelte_type_style_lang = "";
+function get_each_context(ctx, list, i) {
+  const child_ctx = ctx.slice();
+  child_ctx[4] = list[i];
+  return child_ctx;
+}
+function create_if_block$1(ctx) {
+  let div;
+  let current;
+  let each_value = ensure_array_like(
+    /*tiersPositioned*/
+    ctx[1]
+  );
+  let each_blocks = [];
+  for (let i = 0; i < each_value.length; i += 1) {
+    each_blocks[i] = create_each_block(get_each_context(ctx, each_value, i));
+  }
+  const out = (i) => transition_out(each_blocks[i], 1, 1, () => {
+    each_blocks[i] = null;
+  });
+  return {
+    c() {
+      div = element("div");
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        each_blocks[i].c();
+      }
+      attr(div, "class", "leat-dashboard-tiers__cards svelte-4nix8u");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        if (each_blocks[i]) {
+          each_blocks[i].m(div, null);
+        }
+      }
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*tiersPositioned, currentTier*/
+      3) {
+        each_value = ensure_array_like(
+          /*tiersPositioned*/
+          ctx2[1]
+        );
+        let i;
+        for (i = 0; i < each_value.length; i += 1) {
+          const child_ctx = get_each_context(ctx2, each_value, i);
+          if (each_blocks[i]) {
+            each_blocks[i].p(child_ctx, dirty);
+            transition_in(each_blocks[i], 1);
+          } else {
+            each_blocks[i] = create_each_block(child_ctx);
+            each_blocks[i].c();
+            transition_in(each_blocks[i], 1);
+            each_blocks[i].m(div, null);
+          }
+        }
+        group_outros();
+        for (i = each_value.length; i < each_blocks.length; i += 1) {
+          out(i);
+        }
+        check_outros();
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      for (let i = 0; i < each_value.length; i += 1) {
+        transition_in(each_blocks[i]);
+      }
+      current = true;
+    },
+    o(local) {
+      each_blocks = each_blocks.filter(Boolean);
+      for (let i = 0; i < each_blocks.length; i += 1) {
+        transition_out(each_blocks[i]);
+      }
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_each(each_blocks, detaching);
+    }
+  };
+}
+function create_each_block(ctx) {
+  var _a2;
+  let dashboardtiercard;
+  let current;
+  dashboardtiercard = new Dashboard_tier_card({
+    props: {
+      tier: (
+        /*tier*/
+        ctx[4]
+      ),
+      isCurrentTier: (
+        /*tier*/
+        ctx[4].id === /*currentTier*/
+        ((_a2 = ctx[0]) == null ? void 0 : _a2.id)
+      )
+    }
+  });
+  return {
+    c() {
+      create_component(dashboardtiercard.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(dashboardtiercard, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      var _a3;
+      const dashboardtiercard_changes = {};
+      if (dirty & /*tiersPositioned*/
+      2)
+        dashboardtiercard_changes.tier = /*tier*/
+        ctx2[4];
+      if (dirty & /*tiersPositioned, currentTier*/
+      3)
+        dashboardtiercard_changes.isCurrentTier = /*tier*/
+        ctx2[4].id === /*currentTier*/
+        ((_a3 = ctx2[0]) == null ? void 0 : _a3.id);
+      dashboardtiercard.$set(dashboardtiercard_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(dashboardtiercard.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(dashboardtiercard.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(dashboardtiercard, detaching);
+    }
+  };
+}
+function create_fragment$2(ctx) {
+  var _a2;
+  let div1;
+  let div0;
+  let h3;
+  let t0_value = getTranslatedText(
+    /*$pluginSettings*/
+    (_a2 = ctx[2]) == null ? void 0 : _a2.dashboard_nav_tiers
+  ) + "";
+  let t0;
+  let t1;
+  let current;
+  let if_block = (
+    /*tiersPositioned*/
+    ctx[1] && /*tiersPositioned*/
+    ctx[1].length > 0 && create_if_block$1(ctx)
+  );
+  return {
+    c() {
+      div1 = element("div");
+      div0 = element("div");
+      h3 = element("h3");
+      t0 = text(t0_value);
+      t1 = space();
+      if (if_block)
+        if_block.c();
+      attr(h3, "class", "leat-dashboard__header");
+      attr(div1, "class", "leat-dashboard-tiers svelte-4nix8u");
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      append(div1, div0);
+      append(div0, h3);
+      append(h3, t0);
+      append(div1, t1);
+      if (if_block)
+        if_block.m(div1, null);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      var _a3;
+      if ((!current || dirty & /*$pluginSettings*/
+      4) && t0_value !== (t0_value = getTranslatedText(
+        /*$pluginSettings*/
+        (_a3 = ctx2[2]) == null ? void 0 : _a3.dashboard_nav_tiers
+      ) + ""))
+        set_data(t0, t0_value);
+      if (
+        /*tiersPositioned*/
+        ctx2[1] && /*tiersPositioned*/
+        ctx2[1].length > 0
+      ) {
+        if (if_block) {
+          if_block.p(ctx2, dirty);
+          if (dirty & /*tiersPositioned*/
+          2) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block$1(ctx2);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(div1, null);
+        }
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
+        check_outros();
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(if_block);
+      current = true;
+    },
+    o(local) {
+      transition_out(if_block);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      if (if_block)
+        if_block.d();
+    }
+  };
+}
+function instance$2($$self, $$props, $$invalidate) {
+  let tiersPositioned;
+  let $pluginSettings;
+  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(2, $pluginSettings = $$value));
+  let { tiers = [] } = $$props;
+  let { currentTier = void 0 } = $$props;
+  $$self.$$set = ($$props2) => {
+    if ("tiers" in $$props2)
+      $$invalidate(3, tiers = $$props2.tiers);
+    if ("currentTier" in $$props2)
+      $$invalidate(0, currentTier = $$props2.currentTier);
+  };
+  $$self.$$.update = () => {
+    if ($$self.$$.dirty & /*tiers*/
+    8) {
+      $$invalidate(1, tiersPositioned = tiers == null ? void 0 : tiers.sort((a, b) => a.position - b.position));
+    }
+  };
+  return [currentTier, tiersPositioned, $pluginSettings, tiers];
+}
+class Dashboard_tiers extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$2, create_fragment$2, safe_not_equal, { tiers: 3, currentTier: 0 });
+  }
+}
+function create_if_block(ctx) {
+  var _a2, _b;
+  let dashboardtiers;
+  let current;
+  dashboardtiers = new Dashboard_tiers({
+    props: {
+      tiers: (
+        /*$tiersQuery*/
+        (_a2 = ctx[2].data) == null ? void 0 : _a2.tiers
+      ),
+      currentTier: (
+        /*$contactQuery*/
+        (_b = ctx[3].data) == null ? void 0 : _b.tier
+      )
+    }
+  });
+  return {
+    c() {
+      create_component(dashboardtiers.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(dashboardtiers, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      var _a3, _b2;
+      const dashboardtiers_changes = {};
+      if (dirty & /*$tiersQuery*/
+      4)
+        dashboardtiers_changes.tiers = /*$tiersQuery*/
+        (_a3 = ctx2[2].data) == null ? void 0 : _a3.tiers;
+      if (dirty & /*$contactQuery*/
+      8)
+        dashboardtiers_changes.currentTier = /*$contactQuery*/
+        (_b2 = ctx2[3].data) == null ? void 0 : _b2.tier;
+      dashboardtiers.$set(dashboardtiers_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(dashboardtiers.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(dashboardtiers.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(dashboardtiers, detaching);
+    }
+  };
+}
 function create_fragment$1(ctx) {
+  var _a2, _b, _c;
   let dashboardheaderpts;
   let t0;
   let dashboardcoupons;
@@ -4901,24 +5410,26 @@ function create_fragment$1(ctx) {
   let dashboardearn;
   let t2;
   let dashboardrewards;
+  let t3;
+  let if_block_anchor;
   let current;
   dashboardheaderpts = new Dashboard_header_pts({ props: { navItems: (
     /*navItems*/
-    ctx[1]
+    ctx[4]
   ) } });
   dashboardcoupons = new Dashboard_coupons({
     props: {
       coupons: (
         /*$couponsQuery*/
-        ctx[2].data
+        ctx[5].data
       ),
       isLoading: (
         /*$couponsQuery*/
-        ctx[2].isLoading
+        ctx[5].isLoading
       ),
       isSuccess: (
         /*$couponsQuery*/
-        ctx[2].isSuccess
+        ctx[5].isSuccess
       )
     }
   });
@@ -4926,7 +5437,7 @@ function create_fragment$1(ctx) {
     props: {
       earnRules: (
         /*$earnRulesQuery*/
-        ctx[3].data ?? []
+        ctx[6].data ?? []
       )
     }
   });
@@ -4938,6 +5449,12 @@ function create_fragment$1(ctx) {
       )
     }
   });
+  let if_block = (
+    /*$tiersQuery*/
+    ((_a2 = ctx[2].data) == null ? void 0 : _a2.tiers) && /*$tiersQuery*/
+    ((_b = ctx[2].data) == null ? void 0 : _b.tiers.length) > 0 && /*$pluginSettings*/
+    ((_c = ctx[1]) == null ? void 0 : _c.dashboard_show_tiers) === "on" && create_if_block(ctx)
+  );
   return {
     c() {
       create_component(dashboardheaderpts.$$.fragment);
@@ -4947,6 +5464,10 @@ function create_fragment$1(ctx) {
       create_component(dashboardearn.$$.fragment);
       t2 = space();
       create_component(dashboardrewards.$$.fragment);
+      t3 = space();
+      if (if_block)
+        if_block.c();
+      if_block_anchor = empty();
     },
     m(target, anchor) {
       mount_component(dashboardheaderpts, target, anchor);
@@ -4956,34 +5477,39 @@ function create_fragment$1(ctx) {
       mount_component(dashboardearn, target, anchor);
       insert(target, t2, anchor);
       mount_component(dashboardrewards, target, anchor);
+      insert(target, t3, anchor);
+      if (if_block)
+        if_block.m(target, anchor);
+      insert(target, if_block_anchor, anchor);
       current = true;
     },
     p(ctx2, [dirty]) {
+      var _a3, _b2, _c2;
       const dashboardheaderpts_changes = {};
       if (dirty & /*navItems*/
-      2)
+      16)
         dashboardheaderpts_changes.navItems = /*navItems*/
-        ctx2[1];
+        ctx2[4];
       dashboardheaderpts.$set(dashboardheaderpts_changes);
       const dashboardcoupons_changes = {};
       if (dirty & /*$couponsQuery*/
-      4)
+      32)
         dashboardcoupons_changes.coupons = /*$couponsQuery*/
-        ctx2[2].data;
+        ctx2[5].data;
       if (dirty & /*$couponsQuery*/
-      4)
+      32)
         dashboardcoupons_changes.isLoading = /*$couponsQuery*/
-        ctx2[2].isLoading;
+        ctx2[5].isLoading;
       if (dirty & /*$couponsQuery*/
-      4)
+      32)
         dashboardcoupons_changes.isSuccess = /*$couponsQuery*/
-        ctx2[2].isSuccess;
+        ctx2[5].isSuccess;
       dashboardcoupons.$set(dashboardcoupons_changes);
       const dashboardearn_changes = {};
       if (dirty & /*$earnRulesQuery*/
-      8)
+      64)
         dashboardearn_changes.earnRules = /*$earnRulesQuery*/
-        ctx2[3].data ?? [];
+        ctx2[6].data ?? [];
       dashboardearn.$set(dashboardearn_changes);
       const dashboardrewards_changes = {};
       if (dirty & /*filteredSpendRules*/
@@ -4991,6 +5517,31 @@ function create_fragment$1(ctx) {
         dashboardrewards_changes.spendRules = /*filteredSpendRules*/
         ctx2[0];
       dashboardrewards.$set(dashboardrewards_changes);
+      if (
+        /*$tiersQuery*/
+        ((_a3 = ctx2[2].data) == null ? void 0 : _a3.tiers) && /*$tiersQuery*/
+        ((_b2 = ctx2[2].data) == null ? void 0 : _b2.tiers.length) > 0 && /*$pluginSettings*/
+        ((_c2 = ctx2[1]) == null ? void 0 : _c2.dashboard_show_tiers) === "on"
+      ) {
+        if (if_block) {
+          if_block.p(ctx2, dirty);
+          if (dirty & /*$tiersQuery, $pluginSettings*/
+          6) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block(ctx2);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+        }
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
+        check_outros();
+      }
     },
     i(local) {
       if (current)
@@ -4999,6 +5550,7 @@ function create_fragment$1(ctx) {
       transition_in(dashboardcoupons.$$.fragment, local);
       transition_in(dashboardearn.$$.fragment, local);
       transition_in(dashboardrewards.$$.fragment, local);
+      transition_in(if_block);
       current = true;
     },
     o(local) {
@@ -5006,6 +5558,7 @@ function create_fragment$1(ctx) {
       transition_out(dashboardcoupons.$$.fragment, local);
       transition_out(dashboardearn.$$.fragment, local);
       transition_out(dashboardrewards.$$.fragment, local);
+      transition_out(if_block);
       current = false;
     },
     d(detaching) {
@@ -5013,11 +5566,15 @@ function create_fragment$1(ctx) {
         detach(t0);
         detach(t1);
         detach(t2);
+        detach(t3);
+        detach(if_block_anchor);
       }
       destroy_component(dashboardheaderpts, detaching);
       destroy_component(dashboardcoupons, detaching);
       destroy_component(dashboardearn, detaching);
       destroy_component(dashboardrewards, detaching);
+      if (if_block)
+        if_block.d(detaching);
     }
   };
 }
@@ -5025,47 +5582,53 @@ function instance$1($$self, $$props, $$invalidate) {
   let filteredSpendRules;
   let navItems;
   let $pluginSettings;
+  let $tiersQuery;
   let $spendRulesQuery;
   let $contactQuery;
   let $couponsQuery;
   let $earnRulesQuery;
-  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(8, $pluginSettings = $$value));
+  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(1, $pluginSettings = $$value));
   const contactQuery = createQuery({
     queryKey: [QueryKeys.contact],
     queryFn: async () => await apiService.getContact(window.leatMiddlewareConfig.userId),
     enabled: window.leatMiddlewareConfig.userId !== null
   });
-  component_subscribe($$self, contactQuery, (value) => $$invalidate(10, $contactQuery = value));
+  component_subscribe($$self, contactQuery, (value) => $$invalidate(3, $contactQuery = value));
   const couponsQuery = createQuery({
     queryKey: [QueryKeys.coupons],
     queryFn: async () => await apiService.getCoupons(window.leatMiddlewareConfig.userId),
     enabled: isLoggedIn
   });
-  component_subscribe($$self, couponsQuery, (value) => $$invalidate(2, $couponsQuery = value));
+  component_subscribe($$self, couponsQuery, (value) => $$invalidate(5, $couponsQuery = value));
   const earnRulesQuery = createQuery({
     queryKey: [QueryKeys.earnRules],
     queryFn: async () => await apiService.getEarnRules()
   });
-  component_subscribe($$self, earnRulesQuery, (value) => $$invalidate(3, $earnRulesQuery = value));
+  component_subscribe($$self, earnRulesQuery, (value) => $$invalidate(6, $earnRulesQuery = value));
   const spendRulesQuery = createQuery({
     queryKey: [QueryKeys.spendRules],
     queryFn: async () => await apiService.getSpendRules(window.leatMiddlewareConfig.userId),
     enabled: isLoggedIn
   });
-  component_subscribe($$self, spendRulesQuery, (value) => $$invalidate(9, $spendRulesQuery = value));
+  component_subscribe($$self, spendRulesQuery, (value) => $$invalidate(12, $spendRulesQuery = value));
+  const tiersQuery = createQuery({
+    queryKey: [QueryKeys.tiers],
+    queryFn: async () => await apiService.getTiers()
+  });
+  component_subscribe($$self, tiersQuery, (value) => $$invalidate(2, $tiersQuery = value));
   $$self.$$.update = () => {
-    var _a2;
+    var _a2, _b, _c;
     if ($$self.$$.dirty & /*$contactQuery*/
-    1024) {
+    8) {
       contactStore.set($contactQuery.data ?? null);
     }
     if ($$self.$$.dirty & /*$spendRulesQuery*/
-    512) {
+    4096) {
       $$invalidate(0, filteredSpendRules = ((_a2 = $spendRulesQuery.data) == null ? void 0 : _a2.filter((rule) => rule.status.value === "publish" && rule.label.value)) ?? []);
     }
-    if ($$self.$$.dirty & /*$pluginSettings, filteredSpendRules*/
-    257) {
-      $$invalidate(1, navItems = [
+    if ($$self.$$.dirty & /*$pluginSettings, filteredSpendRules, $tiersQuery*/
+    7) {
+      $$invalidate(4, navItems = [
         {
           icon: Tag,
           id: "coupons",
@@ -5082,13 +5645,22 @@ function instance$1($$self, $$props, $$invalidate) {
           icon: ShoppingBag,
           id: "rewards",
           text: getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.dashboard_nav_rewards),
-          show: filteredSpendRules.length > 0
+          show: !!filteredSpendRules.length
+        },
+        {
+          icon: Layers,
+          id: "tiers",
+          text: getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.dashboard_nav_tiers),
+          show: !!(((_b = $tiersQuery.data) == null ? void 0 : _b.tiers) && ((_c = $tiersQuery.data) == null ? void 0 : _c.tiers.length) > 0 && ($pluginSettings == null ? void 0 : $pluginSettings.dashboard_show_tiers) === "on")
         }
       ]);
     }
   };
   return [
     filteredSpendRules,
+    $pluginSettings,
+    $tiersQuery,
+    $contactQuery,
     navItems,
     $couponsQuery,
     $earnRulesQuery,
@@ -5096,9 +5668,8 @@ function instance$1($$self, $$props, $$invalidate) {
     couponsQuery,
     earnRulesQuery,
     spendRulesQuery,
-    $pluginSettings,
-    $spendRulesQuery,
-    $contactQuery
+    tiersQuery,
+    $spendRulesQuery
   ];
 }
 class Dashboard extends SvelteComponent {

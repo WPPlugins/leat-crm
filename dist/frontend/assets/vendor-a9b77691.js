@@ -151,6 +151,9 @@ function compute_rest_props(props, keys) {
       rest[k] = props[k];
   return rest;
 }
+function null_to_empty(value) {
+  return value == null ? "" : value;
+}
 function action_destroyer(action_result) {
   return action_result && is_function(action_result.destroy) ? action_result.destroy : noop$2;
 }
@@ -3221,7 +3224,7 @@ function createMutation(options, queryClient) {
   }));
   return { subscribe: subscribe2 };
 }
-function create_fragment$9(ctx) {
+function create_fragment$a(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -3286,7 +3289,7 @@ function create_fragment$9(ctx) {
     }
   };
 }
-function instance$9($$self, $$props, $$invalidate) {
+function instance$a($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   let { client = new QueryClient() } = $$props;
   onMount(() => {
@@ -3307,7 +3310,7 @@ function instance$9($$self, $$props, $$invalidate) {
 class QueryClientProvider extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$9, create_fragment$9, safe_not_equal, { client: 0 });
+    init(this, options, instance$a, create_fragment$a, safe_not_equal, { client: 0 });
   }
 }
 const QueryClientProvider$1 = QueryClientProvider;
@@ -3434,7 +3437,7 @@ function create_each_block(ctx) {
     }
   };
 }
-function create_fragment$8(ctx) {
+function create_fragment$9(ctx) {
   let svg;
   let each_1_anchor;
   let svg_stroke_width_value;
@@ -3640,7 +3643,7 @@ function create_fragment$8(ctx) {
     }
   };
 }
-function instance$8($$self, $$props, $$invalidate) {
+function instance$9($$self, $$props, $$invalidate) {
   const omit_props_names = ["name", "color", "size", "strokeWidth", "absoluteStrokeWidth", "iconNode"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -3689,7 +3692,7 @@ function instance$8($$self, $$props, $$invalidate) {
 class Icon extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$8, create_fragment$8, safe_not_equal, {
+    init(this, options, instance$9, create_fragment$9, safe_not_equal, {
       name: 0,
       color: 1,
       size: 2,
@@ -3700,6 +3703,162 @@ class Icon extends SvelteComponent {
   }
 }
 const Icon$1 = Icon;
+function create_default_slot$7(ctx) {
+  let current;
+  const default_slot_template = (
+    /*#slots*/
+    ctx[2].default
+  );
+  const default_slot = create_slot(
+    default_slot_template,
+    ctx,
+    /*$$scope*/
+    ctx[3],
+    null
+  );
+  return {
+    c() {
+      if (default_slot)
+        default_slot.c();
+    },
+    m(target, anchor) {
+      if (default_slot) {
+        default_slot.m(target, anchor);
+      }
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (default_slot) {
+        if (default_slot.p && (!current || dirty & /*$$scope*/
+        8)) {
+          update_slot_base(
+            default_slot,
+            default_slot_template,
+            ctx2,
+            /*$$scope*/
+            ctx2[3],
+            !current ? get_all_dirty_from_scope(
+              /*$$scope*/
+              ctx2[3]
+            ) : get_slot_changes(
+              default_slot_template,
+              /*$$scope*/
+              ctx2[3],
+              dirty,
+              null
+            ),
+            null
+          );
+        }
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(default_slot, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(default_slot, local);
+      current = false;
+    },
+    d(detaching) {
+      if (default_slot)
+        default_slot.d(detaching);
+    }
+  };
+}
+function create_fragment$8(ctx) {
+  let icon;
+  let current;
+  const icon_spread_levels = [
+    { name: "badge-euro" },
+    /*$$props*/
+    ctx[1],
+    { iconNode: (
+      /*iconNode*/
+      ctx[0]
+    ) }
+  ];
+  let icon_props = {
+    $$slots: { default: [create_default_slot$7] },
+    $$scope: { ctx }
+  };
+  for (let i = 0; i < icon_spread_levels.length; i += 1) {
+    icon_props = assign(icon_props, icon_spread_levels[i]);
+  }
+  icon = new Icon$1({ props: icon_props });
+  return {
+    c() {
+      create_component(icon.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(icon, target, anchor);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      const icon_changes = dirty & /*$$props, iconNode*/
+      3 ? get_spread_update(icon_spread_levels, [
+        icon_spread_levels[0],
+        dirty & /*$$props*/
+        2 && get_spread_object(
+          /*$$props*/
+          ctx2[1]
+        ),
+        dirty & /*iconNode*/
+        1 && { iconNode: (
+          /*iconNode*/
+          ctx2[0]
+        ) }
+      ]) : {};
+      if (dirty & /*$$scope*/
+      8) {
+        icon_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      icon.$set(icon_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(icon.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(icon.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(icon, detaching);
+    }
+  };
+}
+function instance$8($$self, $$props, $$invalidate) {
+  let { $$slots: slots = {}, $$scope } = $$props;
+  const iconNode = [
+    [
+      "path",
+      {
+        "d": "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+      }
+    ],
+    ["path", { "d": "M7 12h5" }],
+    ["path", { "d": "M15 9.4a4 4 0 1 0 0 5.2" }]
+  ];
+  $$self.$$set = ($$new_props) => {
+    $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
+    if ("$$scope" in $$new_props)
+      $$invalidate(3, $$scope = $$new_props.$$scope);
+  };
+  $$props = exclude_internal_props($$props);
+  return [iconNode, $$props, slots, $$scope];
+}
+class Badge_euro extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$8, create_fragment$8, safe_not_equal, {});
+  }
+}
+const BadgeEuro = Badge_euro;
 function create_default_slot$6(ctx) {
   let current;
   const default_slot_template = (
@@ -3769,7 +3928,7 @@ function create_fragment$7(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "badge-euro" },
+    { name: "shopping-bag" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -3835,11 +3994,11 @@ function instance$7($$self, $$props, $$invalidate) {
     [
       "path",
       {
-        "d": "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+        "d": "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"
       }
     ],
-    ["path", { "d": "M7 12h5" }],
-    ["path", { "d": "M15 9.4a4 4 0 1 0 0 5.2" }]
+    ["path", { "d": "M3 6h18" }],
+    ["path", { "d": "M16 10a4 4 0 0 1-8 0" }]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -3849,13 +4008,13 @@ function instance$7($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-class Badge_euro extends SvelteComponent {
+class Shopping_bag extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance$7, create_fragment$7, safe_not_equal, {});
   }
 }
-const BadgeEuro = Badge_euro;
+const ShoppingBag = Shopping_bag;
 function create_default_slot$5(ctx) {
   let current;
   const default_slot_template = (
@@ -3925,7 +4084,7 @@ function create_fragment$6(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "shopping-bag" },
+    { name: "layers" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -3991,11 +4150,21 @@ function instance$6($$self, $$props, $$invalidate) {
     [
       "path",
       {
-        "d": "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"
+        "d": "m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"
       }
     ],
-    ["path", { "d": "M3 6h18" }],
-    ["path", { "d": "M16 10a4 4 0 0 1-8 0" }]
+    [
+      "path",
+      {
+        "d": "m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"
+      }
+    ]
   ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
@@ -4005,13 +4174,13 @@ function instance$6($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-class Shopping_bag extends SvelteComponent {
+class Layers extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance$6, create_fragment$6, safe_not_equal, {});
   }
 }
-const ShoppingBag = Shopping_bag;
+const Layers$1 = Layers;
 function create_default_slot$4(ctx) {
   let current;
   const default_slot_template = (
@@ -5708,13 +5877,15 @@ export {
   is_function as Z,
   tweened as _,
   space as a,
-  createQuery as a0,
-  Tag$1 as a1,
-  BadgeEuro as a2,
-  ShoppingBag as a3,
-  QueryClientProvider$1 as a4,
-  MutationCache as a5,
-  QueryClient as a6,
+  null_to_empty as a0,
+  createQuery as a1,
+  Tag$1 as a2,
+  BadgeEuro as a3,
+  ShoppingBag as a4,
+  Layers$1 as a5,
+  QueryClientProvider$1 as a6,
+  MutationCache as a7,
+  QueryClient as a8,
   attr as b,
   insert as c,
   derived as d,
