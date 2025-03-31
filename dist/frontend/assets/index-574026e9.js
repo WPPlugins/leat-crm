@@ -4,9 +4,9 @@ var __publicField = (obj, key, value) => {
   __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
   return value;
 };
-var _a;
+var _a, _b;
 import { d as derived, w as writable, S as SvelteComponent, i as init, s as safe_not_equal, e as element, a as space, b as attr, t as toggle_class, c as insert, f as append, g as group_outros, h as transition_out, j as check_outros, k as transition_in, l as detach, m as component_subscribe, o as onMount, n as text, p as set_data, q as listen, G as Gift, r as create_component, u as mount_component, v as noop, x as destroy_component, y as src_url_equal, C as Copy, z as Check, A as empty, B as ensure_array_like, D as destroy_each, E as clsx, F as assign, H as Button$1, I as get_spread_update, J as get_spread_object, K as compute_rest_props, L as exclude_internal_props, M as bubble, N as create_slot, O as update_slot_base, P as get_all_dirty_from_scope, Q as get_slot_changes, R as svg_element, T as useQueryClient, U as createMutation, V as HtmlTag, W as CheckCircle, X as set_style, Y as construct_svelte_component, Z as is_function, _ as tweened, $ as cubicOut, a0 as null_to_empty, a1 as createQuery, a2 as Tag, a3 as BadgeEuro, a4 as ShoppingBag, a5 as Layers, a6 as QueryClientProvider, a7 as MutationCache, a8 as QueryClient } from "./vendor-a9b77691.js";
-function replaceStrings(text2, obj) {
+function replaceStrings$1(text2, obj) {
   return obj.reduce((acc, replacementObj) => {
     Object.entries(replacementObj).forEach(([key, value]) => {
       const regex = new RegExp(`{{\\s*${key.slice(2, -2).trim()}\\s*}}`, "g");
@@ -16,7 +16,7 @@ function replaceStrings(text2, obj) {
   }, text2);
 }
 async function request(method = "GET", path, data, options) {
-  var _a2, _b, _c;
+  var _a2, _b2, _c;
   try {
     const nonce = (_a2 = window == null ? void 0 : window.leatMiddlewareConfig) == null ? void 0 : _a2.wpApiNonce;
     if (!nonce) {
@@ -62,7 +62,7 @@ async function request(method = "GET", path, data, options) {
         error: {
           status: 200,
           statusText: responseData.error_code,
-          data: ((_b = responseData == null ? void 0 : responseData.additional_data) == null ? void 0 : _b.message) ?? "Unknown error"
+          data: ((_b2 = responseData == null ? void 0 : responseData.additional_data) == null ? void 0 : _b2.message) ?? "Unknown error"
         }
       };
     }
@@ -96,7 +96,133 @@ const api = {
     return request("DELETE", path, void 0, options);
   }
 };
-const currentLanguage = ((_a = window == null ? void 0 : window.leatMiddlewareConfig) == null ? void 0 : _a.currentLanguage) || "en_US";
+class LeatApiError extends Error {
+  constructor(status, statusText, data) {
+    super(`LeatApiError: ${statusText}`);
+    this.status = status;
+    this.statusText = statusText;
+    this.data = data;
+    this.message = data;
+  }
+}
+async function getCoupons(userId) {
+  const endpoint = "/leat/v1/coupons";
+  const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
+  const { data, error } = await api.get(url);
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function getContact(userId) {
+  const endpoint = "/leat/v1/contact";
+  const url = `${endpoint}?userId=${userId}`;
+  const { data, error } = await api.get(url);
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function getTiers() {
+  const { data, error } = await api.get("/leat/v1/tiers");
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function claimReward(earnRuleId, userId) {
+  const { data, error } = await api.post("/leat/v1/earn-reward", {
+    userId,
+    earnRuleId
+  });
+  if (error) {
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    throw new Error("No data returned");
+  }
+  return data;
+}
+async function getEarnRules() {
+  const { data, error } = await api.get("/leat/v1/earn-rules");
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function getSpendRules(userId) {
+  const endpoint = "/leat/v1/spend-rules";
+  const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
+  const { data, error } = await api.get(url);
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function joinProgram(userId) {
+  const { data, error } = await api.post("/leat/v1/join-program?g", {
+    userId
+  });
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
+async function claimSpendRule(spendRuleId, userId) {
+  const { data, error } = await api.post(`/leat/v1/spend-rules-claim`, {
+    userId,
+    id: spendRuleId
+  });
+  if (error || !data) {
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    throw new Error("No data returned");
+  }
+  return data;
+}
+function replaceStrings(text2, obj) {
+  return obj.reduce((acc, replacementObj) => {
+    Object.entries(replacementObj).forEach(([key, value]) => {
+      const regex = new RegExp(`{{\\s*${key.slice(2, -2).trim()}\\s*}}`, "g");
+      acc = acc.replace(regex, value ?? "");
+    });
+    return acc;
+  }, text2);
+}
+const currentLanguage$1 = ((_a = window == null ? void 0 : window.leatMiddlewareConfig) == null ? void 0 : _a.currentLanguage) || "en_US";
+function getTranslatedText(tx) {
+  if (!tx)
+    return "";
+  if (tx[currentLanguage$1]) {
+    return tx[currentLanguage$1] ?? "";
+  }
+  if (tx.default) {
+    return tx.default;
+  }
+  return tx[Object.keys(tx)[0] ?? ""] ?? "";
+}
+function getSpendRuleLabel(text2, credits, creditsName2, discount, discountType) {
+  if (!text2)
+    return "";
+  const get_discount_type = () => {
+    if (discountType === "percentage") {
+      return `${discount}%`;
+    } else if (discountType === "fixed") {
+      const currency = window.leatWcSettings.currency.symbol;
+      return `${currency}${discount}`;
+    }
+    return `${discount}`;
+  };
+  return replaceStrings(text2, [
+    {
+      "{{ credits_currency }}": creditsName2 ?? "",
+      "{{ credits }}": (credits == null ? void 0 : credits.toString()) ?? "0",
+      "{{ discount }}": get_discount_type()
+    }
+  ]);
+}
+const currentLanguage = ((_b = window == null ? void 0 : window.leatMiddlewareConfig) == null ? void 0 : _b.currentLanguage) || "en_US";
 const pluginSettings = writable();
 const isLoggedIn = window.leatMiddlewareConfig.loggedIn;
 const creditsName = derived(pluginSettings, ($pluginSettings) => {
@@ -202,37 +328,6 @@ derived(wcSettings, ($opt) => {
     taxTotalDisplayItemized
   };
 });
-function getTranslatedText(tx) {
-  if (!tx)
-    return "";
-  if (tx[currentLanguage]) {
-    return tx[currentLanguage];
-  }
-  if (tx.default) {
-    return tx.default;
-  }
-  return tx[Object.keys(tx)[0]] ?? "";
-}
-function getSpendRuleLabel(text2, credits, creditsName2, discount, discountType) {
-  if (!text2)
-    return "";
-  const get_discount_type = () => {
-    if (discountType === "percentage") {
-      return `${discount}%`;
-    } else if (discountType === "fixed") {
-      const currency = window.leatWcSettings.currency.symbol;
-      return `${currency}${discount}`;
-    }
-    return `${discount}`;
-  };
-  return replaceStrings(text2, [
-    {
-      "{{ credits_currency }}": creditsName2 ?? "",
-      "{{ credits }}": (credits == null ? void 0 : credits.toString()) ?? "0",
-      "{{ discount }}": get_discount_type()
-    }
-  ]);
-}
 const dashboardCouponCard_svelte_svelte_type_style_lang = "";
 function create_else_block_1$1(ctx) {
   let gift;
@@ -559,10 +654,10 @@ function create_fragment$b(ctx) {
   const if_block_creators = [create_if_block_5$2, create_else_block_1$1];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
-    var _a3, _b;
+    var _a3, _b2;
     if (
       /*coupon*/
-      (_b = (_a3 = ctx2[0].rule) == null ? void 0 : _a3.image) == null ? void 0 : _b.value
+      (_b2 = (_a3 = ctx2[0].rule) == null ? void 0 : _a3.image) == null ? void 0 : _b2.value
     )
       return 0;
     return 1;
@@ -1269,7 +1364,7 @@ function instance$a($$self, $$props, $$invalidate) {
     if (!text2)
       return "";
     const creditsName2 = (_a2 = $pluginSettings == null ? void 0 : $pluginSettings.credits_name) == null ? void 0 : _a2[currentLanguage];
-    return replaceStrings(text2, [
+    return replaceStrings$1(text2, [
       {
         "{{credits_currency}}": creditsName2 ?? ""
       }
@@ -1596,95 +1691,6 @@ const MutationKeys = {
   claimSpendRule: "claimSpendRule",
   joinProgram: "joinProgram"
 };
-class LeatApiError extends Error {
-  constructor(status, statusText, data) {
-    super(`LeatApiError: ${statusText}`);
-    __publicField(this, "status");
-    __publicField(this, "statusText");
-    __publicField(this, "data");
-    __publicField(this, "message");
-    this.status = status;
-    this.statusText = statusText;
-    this.data = data;
-    this.message = data;
-  }
-}
-async function getCoupons(userId) {
-  const endpoint = "/leat/v1/coupons";
-  const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
-  const { data, error } = await api.get(url);
-  if (error) {
-    throw new LeatApiError(error.status, error.statusText, error.data);
-  }
-  return data;
-}
-async function getContact(userId) {
-  const endpoint = "/leat/v1/contact";
-  const url = `${endpoint}?userId=${userId}`;
-  const { data, error } = await api.get(url);
-  if (error) {
-    throw new LeatApiError(error.status, error.statusText, error.data);
-  }
-  return data;
-}
-async function getTiers() {
-  const { data, error } = await api.get("/leat/v1/tiers");
-  if (error) {
-    throw new LeatApiError(error.status, error.statusText, error.data);
-  }
-  return data;
-}
-async function claimReward(earnRuleId, userId) {
-  const { data, error } = await api.post("/leat/v1/earn-reward", {
-    userId,
-    earnRuleId
-  });
-  if (error) {
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    throw new Error("No data returned");
-  }
-  return data;
-}
-async function getEarnRules() {
-  const { data, error } = await api.get("/leat/v1/earn-rules");
-  if (error) {
-    throw new LeatApiError(error.status, error.statusText, error.data);
-  }
-  return data;
-}
-async function getSpendRules(userId) {
-  const endpoint = "/leat/v1/spend-rules";
-  const url = userId !== null ? `${endpoint}?userId=${userId}` : endpoint;
-  const { data, error } = await api.get(url);
-  if (error) {
-    throw new LeatApiError(error.status, error.statusText, error.data);
-  }
-  return data;
-}
-async function joinProgram(userId) {
-  const { data, error } = await api.post("/leat/v1/join-program?g", {
-    userId
-  });
-  if (error) {
-    throw new LeatApiError(error.status, error.statusText, error.data);
-  }
-  return data;
-}
-async function claimSpendRule(spendRuleId, userId) {
-  const { data, error } = await api.post(`/leat/v1/spend-rules-claim`, {
-    userId,
-    id: spendRuleId
-  });
-  if (error) {
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    throw new Error("No data returned");
-  }
-  return data;
-}
 const dashboardEarnCard_svelte_svelte_type_style_lang = "";
 function create_if_block_3$2(ctx) {
   let html_tag;
@@ -2141,7 +2147,7 @@ function instance$8($$self, $$props, $$invalidate) {
     if (!text2)
       return "";
     const handle = earnRule.socialHandle.value;
-    return replaceStrings(text2, [
+    return replaceStrings$1(text2, [
       {
         "{{ credits_currency }}": $creditsName ?? "",
         "{{ credits }}": (credits == null ? void 0 : credits.toString()) ?? "0",
@@ -2549,7 +2555,7 @@ function instance$7($$self, $$props, $$invalidate) {
   function getNavItemText(text2) {
     if (!text2)
       return "";
-    return replaceStrings(text2, [
+    return replaceStrings$1(text2, [
       {
         "{{credits_currency}}": $creditsName ?? ""
       }
@@ -2577,7 +2583,7 @@ function get_each_context$2(ctx, list, i) {
   return child_ctx;
 }
 function get_else_ctx(ctx) {
-  var _a2, _b, _c;
+  var _a2, _b2, _c;
   const child_ctx = ctx.slice();
   const constants_0 = (
     /*getHeaderTitle*/
@@ -2587,7 +2593,7 @@ function get_else_ctx(ctx) {
         child_ctx[3].dashboard_title_logged_in
       ),
       /*$contactStore*/
-      ((_c = (_b = (_a2 = child_ctx[4]) == null ? void 0 : _a2.contact) == null ? void 0 : _b.balance) == null ? void 0 : _c.credits) ?? 0
+      ((_c = (_b2 = (_a2 = child_ctx[4]) == null ? void 0 : _a2.contact) == null ? void 0 : _b2.balance) == null ? void 0 : _c.credits) ?? 0
     )
   );
   child_ctx[17] = constants_0;
@@ -3800,13 +3806,13 @@ function instance$6($$self, $$props, $$invalidate) {
       };
     }
     return {
-      before: `${replaceStrings(match[1], [
+      before: `${replaceStrings$1(match[1], [
         {
           "{{credits_currency}}": creditsName2 ?? ""
         }
       ]).trim()} `,
       credits: (credits == null ? void 0 : credits.toString()) ?? "0",
-      after: ` ${replaceStrings(match[2] || "", [
+      after: ` ${replaceStrings$1(match[2] || "", [
         {
           "{{credits_currency}}": creditsName2 ?? ""
         }
@@ -3817,7 +3823,7 @@ function instance$6($$self, $$props, $$invalidate) {
     if (!text2)
       return "";
     const creditsName2 = getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.credits_name);
-    return replaceStrings(text2, [
+    return replaceStrings$1(text2, [
       {
         "{{credits_currency}}": creditsName2 ?? ""
       }
@@ -4322,10 +4328,10 @@ function create_fragment$5(ctx) {
   const if_block_creators = [create_if_block_6, create_else_block];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
-    var _a2, _b;
+    var _a2, _b2;
     if (
       /*rule*/
-      (_b = (_a2 = ctx2[0]) == null ? void 0 : _a2.image) == null ? void 0 : _b.value
+      (_b2 = (_a2 = ctx2[0]) == null ? void 0 : _a2.image) == null ? void 0 : _b2.value
     )
       return 0;
     return 1;
@@ -4561,21 +4567,21 @@ function instance$5($$self, $$props, $$invalidate) {
     return claimSpendRule(id, window.leatMiddlewareConfig.userId);
   }
   function getDescription(text2, credits) {
-    var _a2, _b;
+    var _a2, _b2;
     if (!text2)
       return "";
-    return replaceStrings(text2, [
+    return replaceStrings$1(text2, [
       {
         "{{ credits_currency }}": $creditsName ?? "",
         "{{ credits }}": (credits == null ? void 0 : credits.toString()) ?? "0",
-        "{{ discount }}": ((_b = (_a2 = rule.discountValue) == null ? void 0 : _a2.value) == null ? void 0 : _b.toString()) ?? "0"
+        "{{ discount }}": ((_b2 = (_a2 = rule.discountValue) == null ? void 0 : _a2.value) == null ? void 0 : _b2.toString()) ?? "0"
       }
     ]);
   }
   function getProgressText(text2, creditsRecuired) {
     if (!text2)
       return "";
-    return replaceStrings(text2, [
+    return replaceStrings$1(text2, [
       {
         "{{ credits }}": (creditsAccumulated == null ? void 0 : creditsAccumulated.toString()) ?? "0",
         "{{ credits_currency }}": $creditsName ?? "",
@@ -4589,10 +4595,10 @@ function instance$5($$self, $$props, $$invalidate) {
       $$invalidate(0, rule = $$props2.rule);
   };
   $$self.$$.update = () => {
-    var _a2, _b;
+    var _a2, _b2;
     if ($$self.$$.dirty & /*$contactStore*/
     8192) {
-      $$invalidate(1, creditsAccumulated = ((_b = (_a2 = $contactStore == null ? void 0 : $contactStore.contact) == null ? void 0 : _a2.balance) == null ? void 0 : _b.credits) ?? 0);
+      $$invalidate(1, creditsAccumulated = ((_b2 = (_a2 = $contactStore == null ? void 0 : $contactStore.contact) == null ? void 0 : _a2.balance) == null ? void 0 : _b2.credits) ?? 0);
     }
     if ($$self.$$.dirty & /*rule*/
     1) {
@@ -4864,7 +4870,7 @@ function instance$4($$self, $$props, $$invalidate) {
   function getNavItemText(text2) {
     if (!text2)
       return "";
-    return replaceStrings(text2, [
+    return replaceStrings$1(text2, [
       {
         "{{credits_currency}}": $creditsName ?? ""
       }
@@ -5337,7 +5343,7 @@ class Dashboard_tiers extends SvelteComponent {
   }
 }
 function create_if_block(ctx) {
-  var _a2, _b;
+  var _a2, _b2;
   let dashboardtiers;
   let current;
   dashboardtiers = new Dashboard_tiers({
@@ -5348,7 +5354,7 @@ function create_if_block(ctx) {
       ),
       currentTier: (
         /*$contactQuery*/
-        (_b = ctx[3].data) == null ? void 0 : _b.tier
+        (_b2 = ctx[3].data) == null ? void 0 : _b2.tier
       )
     }
   });
@@ -5361,7 +5367,7 @@ function create_if_block(ctx) {
       current = true;
     },
     p(ctx2, dirty) {
-      var _a3, _b2;
+      var _a3, _b3;
       const dashboardtiers_changes = {};
       if (dirty & /*$tiersQuery*/
       4)
@@ -5370,7 +5376,7 @@ function create_if_block(ctx) {
       if (dirty & /*$contactQuery*/
       8)
         dashboardtiers_changes.currentTier = /*$contactQuery*/
-        (_b2 = ctx2[3].data) == null ? void 0 : _b2.tier;
+        (_b3 = ctx2[3].data) == null ? void 0 : _b3.tier;
       dashboardtiers.$set(dashboardtiers_changes);
     },
     i(local) {
@@ -5389,7 +5395,7 @@ function create_if_block(ctx) {
   };
 }
 function create_fragment$1(ctx) {
-  var _a2, _b, _c;
+  var _a2, _b2, _c;
   let dashboardheaderpts;
   let t0;
   let dashboardcoupons;
@@ -5439,7 +5445,7 @@ function create_fragment$1(ctx) {
   let if_block = (
     /*$tiersQuery*/
     ((_a2 = ctx[2].data) == null ? void 0 : _a2.tiers) && /*$tiersQuery*/
-    ((_b = ctx[2].data) == null ? void 0 : _b.tiers.length) > 0 && /*$pluginSettings*/
+    ((_b2 = ctx[2].data) == null ? void 0 : _b2.tiers.length) > 0 && /*$pluginSettings*/
     ((_c = ctx[1]) == null ? void 0 : _c.dashboard_show_tiers) === "on" && create_if_block(ctx)
   );
   return {
@@ -5471,7 +5477,7 @@ function create_fragment$1(ctx) {
       current = true;
     },
     p(ctx2, [dirty]) {
-      var _a3, _b2, _c2;
+      var _a3, _b3, _c2;
       const dashboardheaderpts_changes = {};
       if (dirty & /*navItems*/
       16)
@@ -5507,7 +5513,7 @@ function create_fragment$1(ctx) {
       if (
         /*$tiersQuery*/
         ((_a3 = ctx2[2].data) == null ? void 0 : _a3.tiers) && /*$tiersQuery*/
-        ((_b2 = ctx2[2].data) == null ? void 0 : _b2.tiers.length) > 0 && /*$pluginSettings*/
+        ((_b3 = ctx2[2].data) == null ? void 0 : _b3.tiers.length) > 0 && /*$pluginSettings*/
         ((_c2 = ctx2[1]) == null ? void 0 : _c2.dashboard_show_tiers) === "on"
       ) {
         if (if_block) {
@@ -5604,7 +5610,7 @@ function instance$1($$self, $$props, $$invalidate) {
   });
   component_subscribe($$self, tiersQuery, (value) => $$invalidate(2, $tiersQuery = value));
   $$self.$$.update = () => {
-    var _a2, _b, _c;
+    var _a2, _b2, _c;
     if ($$self.$$.dirty & /*$contactQuery*/
     8) {
       contactStore.set($contactQuery.data ?? null);
@@ -5638,7 +5644,7 @@ function instance$1($$self, $$props, $$invalidate) {
           icon: Layers,
           id: "tiers",
           text: getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.dashboard_nav_tiers),
-          show: !!(((_b = $tiersQuery.data) == null ? void 0 : _b.tiers) && ((_c = $tiersQuery.data) == null ? void 0 : _c.tiers.length) > 0 && ($pluginSettings == null ? void 0 : $pluginSettings.dashboard_show_tiers) === "on")
+          show: !!(((_b2 = $tiersQuery.data) == null ? void 0 : _b2.tiers) && ((_c = $tiersQuery.data) == null ? void 0 : _c.tiers.length) > 0 && ($pluginSettings == null ? void 0 : $pluginSettings.dashboard_show_tiers) === "on")
         }
       ]);
     }

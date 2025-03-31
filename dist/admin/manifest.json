@@ -3,14 +3,14 @@
     "file": "assets/vendor-d7ce8bab.js"
   },
   "ts/admin/index.css": {
-    "file": "assets/index-ef6eac6f.css",
+    "file": "assets/index-f5e23af8.css",
     "src": "ts/admin/index.css"
   },
   "ts/admin/index.ts": {
     "css": [
-      "assets/index-ef6eac6f.css"
+      "assets/index-f5e23af8.css"
     ],
-    "file": "assets/index-45b19bde.js",
+    "file": "assets/index-aa3130d6.js",
     "imports": [
       "_vendor-d7ce8bab.js"
     ],

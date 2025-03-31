@@ -610,7 +610,7 @@ const buttonVariants = ie({
     size: "default"
   }
 });
-function create_default_slot_1$n(ctx) {
+function create_default_slot_1$o(ctx) {
   let t_value = wp.i18n.__("Save settings", "leat-crm") + "";
   let t;
   return {
@@ -666,7 +666,7 @@ function create_fragment$1k(ctx) {
         ctx[0]
       ),
       type: "submit",
-      $$slots: { default: [create_default_slot_1$n] },
+      $$slots: { default: [create_default_slot_1$o] },
       $$scope: { ctx }
     }
   });
@@ -1976,7 +1976,7 @@ class Select_label extends SvelteComponent {
     init(this, options, instance$1c, create_fragment$1e, safe_not_equal, { class: 0 });
   }
 }
-function create_default_slot_1$m(ctx) {
+function create_default_slot_1$n(ctx) {
   let check;
   let current;
   check = new Check({ props: { class: "h-4 w-4" } });
@@ -2039,7 +2039,7 @@ function create_default_slot$H(ctx) {
   let current;
   selectprimitive_itemindicator = new Select_item_indicator({
     props: {
-      $$slots: { default: [create_default_slot_1$m] },
+      $$slots: { default: [create_default_slot_1$n] },
       $$scope: { ctx }
     }
   });
@@ -3016,7 +3016,7 @@ function create_default_slot_2$j(ctx) {
     }
   };
 }
-function create_default_slot_1$l(ctx) {
+function create_default_slot_1$m(ctx) {
   let select_group;
   let current;
   select_group = new Group({
@@ -3072,7 +3072,7 @@ function create_default_slot$E(ctx) {
   });
   select_content = new Select_content({
     props: {
-      $$slots: { default: [create_default_slot_1$l] },
+      $$slots: { default: [create_default_slot_1$m] },
       $$scope: { ctx }
     }
   });
@@ -5924,7 +5924,7 @@ function create_if_block$q(ctx) {
     }
   };
 }
-function create_default_slot_1$k(ctx) {
+function create_default_slot_1$l(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -6012,7 +6012,7 @@ function create_default_slot$B(ctx) {
       class: cn("flex h-4 w-4 items-center justify-center text-current"),
       $$slots: {
         default: [
-          create_default_slot_1$k,
+          create_default_slot_1$l,
           ({ isChecked, isIndeterminate }) => ({ 5: isChecked, 6: isIndeterminate }),
           ({ isChecked, isIndeterminate }) => (isChecked ? 32 : 0) | (isIndeterminate ? 64 : 0)
         ]
@@ -8135,7 +8135,7 @@ function create_default_slot_2$i(ctx) {
     }
   };
 }
-function create_default_slot_1$j(ctx) {
+function create_default_slot_1$k(ctx) {
   let div2;
   let div1;
   let div0;
@@ -8231,7 +8231,7 @@ function create_default_slot$A(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$j] },
+      $$slots: { default: [create_default_slot_1$k] },
       $$scope: { ctx }
     }
   });
@@ -8400,7 +8400,7 @@ function create_default_slot_2$h(ctx) {
     }
   };
 }
-function create_default_slot_1$i(ctx) {
+function create_default_slot_1$j(ctx) {
   let div1;
   let div0;
   let settingsinput;
@@ -8486,7 +8486,7 @@ function create_default_slot$z(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$i] },
+      $$slots: { default: [create_default_slot_1$j] },
       $$scope: { ctx }
     }
   });
@@ -8812,7 +8812,7 @@ function create_each_block$d(key_1, ctx) {
     }
   };
 }
-function create_default_slot_1$h(ctx) {
+function create_default_slot_1$i(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -8896,7 +8896,7 @@ function create_default_slot$y(ctx) {
   });
   select_content = new Select_content({
     props: {
-      $$slots: { default: [create_default_slot_1$h] },
+      $$slots: { default: [create_default_slot_1$i] },
       $$scope: { ctx }
     }
   });
@@ -9505,7 +9505,7 @@ function create_if_block$m(ctx) {
   }
   card_root1 = new Card({
     props: {
-      $$slots: { default: [create_default_slot_1$g] },
+      $$slots: { default: [create_default_slot_1$h] },
       $$scope: { ctx }
     }
   });
@@ -10651,7 +10651,7 @@ function create_default_slot_2$f(ctx) {
     }
   };
 }
-function create_default_slot_1$g(ctx) {
+function create_default_slot_1$h(ctx) {
   let card_header;
   let t;
   let card_content;
@@ -11839,7 +11839,7 @@ function create_default_slot_2$e(ctx) {
     }
   };
 }
-function create_default_slot_1$f(ctx) {
+function create_default_slot_1$g(ctx) {
   let t;
   let dialogprimitive_close;
   let current;
@@ -11957,7 +11957,7 @@ function create_default_slot$u(ctx) {
     ctx[3]
   ];
   let dialogprimitive_content_props = {
-    $$slots: { default: [create_default_slot_1$f] },
+    $$slots: { default: [create_default_slot_1$g] },
     $$scope: { ctx }
   };
   for (let i = 0; i < dialogprimitive_content_spread_levels.length; i += 1) {
@@ -14000,7 +14000,7 @@ function create_if_block$l(ctx) {
   let current;
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$e] },
+      $$slots: { default: [create_default_slot_1$f] },
       $$scope: { ctx }
     }
   });
@@ -14676,7 +14676,7 @@ function create_default_slot_2$d(ctx) {
     }
   };
 }
-function create_default_slot_1$e(ctx) {
+function create_default_slot_1$f(ctx) {
   let table_root;
   let current;
   table_root = new Table({
@@ -16277,7 +16277,7 @@ function create_default_slot_2$c(ctx) {
     }
   };
 }
-function create_default_slot_1$d(ctx) {
+function create_default_slot_1$e(ctx) {
   let t;
   let if_block1_anchor;
   let current;
@@ -16394,7 +16394,7 @@ function create_default_slot$r(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$d] },
+      $$slots: { default: [create_default_slot_1$e] },
       $$scope: { ctx }
     }
   });
@@ -16739,7 +16739,7 @@ function create_if_block$j(ctx) {
   let current;
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$c] },
+      $$slots: { default: [create_default_slot_1$d] },
       $$scope: { ctx }
     }
   });
@@ -17382,7 +17382,7 @@ function create_default_slot_2$b(ctx) {
     }
   };
 }
-function create_default_slot_1$c(ctx) {
+function create_default_slot_1$d(ctx) {
   let table_root;
   let current;
   table_root = new Table({
@@ -17859,7 +17859,7 @@ function create_if_block$i(ctx) {
   let current;
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$b] },
+      $$slots: { default: [create_default_slot_1$c] },
       $$scope: { ctx }
     }
   });
@@ -18502,7 +18502,7 @@ function create_default_slot_2$a(ctx) {
     }
   };
 }
-function create_default_slot_1$b(ctx) {
+function create_default_slot_1$c(ctx) {
   let table_root;
   let current;
   table_root = new Table({
@@ -19192,7 +19192,7 @@ function create_default_slot_2$9(ctx) {
     }
   };
 }
-function create_default_slot_1$a(ctx) {
+function create_default_slot_1$b(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -19255,7 +19255,7 @@ function create_default_slot$o(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$a] },
+      $$slots: { default: [create_default_slot_1$b] },
       $$scope: { ctx }
     }
   });
@@ -21015,7 +21015,7 @@ function create_default_slot_2$8(ctx) {
     }
   };
 }
-function create_default_slot_1$9(ctx) {
+function create_default_slot_1$a(ctx) {
   let command_root;
   let current;
   command_root = new Command({
@@ -21080,7 +21080,7 @@ function create_default_slot$i(ctx) {
         /*widthClass*/
         ctx[4]
       ),
-      $$slots: { default: [create_default_slot_1$9] },
+      $$slots: { default: [create_default_slot_1$a] },
       $$scope: { ctx }
     }
   });
@@ -22705,8 +22705,11 @@ var zBasePluginOptions = z.object({
   dashboard_spend_cta: zTranslatableText,
   giftcard_order_status: zSelect,
   giftcard_withdraw_order_statuses: zCheckboxes,
+  giftcard_coupon_balance_update_order_statuses: zCheckboxes,
   giftcard_disable_recipient_email: zSwitch,
-  only_reward_known_contacts: zSwitch
+  giftcard_coupon_allow_acceptance: zSwitch,
+  only_reward_known_contacts: zSwitch,
+  giftcard_applied_success_message: zTranslatableText
 });
 var zPluginOptionsAdmin = zBasePluginOptions.extend({
   api_key: zApiKey,
@@ -23236,7 +23239,7 @@ function create_default_slot_2$7(ctx) {
     }
   };
 }
-function create_default_slot_1$8(ctx) {
+function create_default_slot_1$9(ctx) {
   let t_value = (
     /*tooltip*/
     ctx[8] + ""
@@ -23277,7 +23280,7 @@ function create_default_slot$e(ctx) {
     props: {
       class: "max-w-xs",
       side: "right",
-      $$slots: { default: [create_default_slot_1$8] },
+      $$slots: { default: [create_default_slot_1$9] },
       $$scope: { ctx }
     }
   });
@@ -24661,7 +24664,7 @@ function useOnboarding() {
     isLastStep
   };
 }
-function create_default_slot_1$7(ctx) {
+function create_default_slot_1$8(ctx) {
   let t_value = wp.i18n.__("Back", "leat-crm") + "";
   let t;
   return {
@@ -24712,7 +24715,7 @@ function create_fragment$k(ctx) {
         ctx[1] || /*disabled*/
         ctx[0]
       ),
-      $$slots: { default: [create_default_slot_1$7] },
+      $$slots: { default: [create_default_slot_1$8] },
       $$scope: { ctx }
     }
   });
@@ -26200,7 +26203,7 @@ function create_default_slot_2$6(ctx) {
     }
   };
 }
-function create_default_slot_1$6(ctx) {
+function create_default_slot_1$7(ctx) {
   let command_root;
   let current;
   command_root = new Command({
@@ -26266,7 +26269,7 @@ function create_default_slot$b(ctx) {
   popover_content = new Popover_content({
     props: {
       class: "w-[300px] p-0",
-      $$slots: { default: [create_default_slot_1$6] },
+      $$slots: { default: [create_default_slot_1$7] },
       $$scope: { ctx }
     }
   });
@@ -27420,7 +27423,7 @@ function create_default_slot_2$5(ctx) {
     }
   };
 }
-function create_default_slot_1$5(ctx) {
+function create_default_slot_1$6(ctx) {
   let command_root;
   let current;
   command_root = new Command({
@@ -27486,7 +27489,7 @@ function create_default_slot$9(ctx) {
   popover_content = new Popover_content({
     props: {
       class: "w-[300px] p-0",
-      $$slots: { default: [create_default_slot_1$5] },
+      $$slots: { default: [create_default_slot_1$6] },
       $$scope: { ctx }
     }
   });
@@ -27991,7 +27994,7 @@ function create_if_block_2$3(ctx) {
   });
   card_root1 = new Card({
     props: {
-      $$slots: { default: [create_default_slot_1$4] },
+      $$slots: { default: [create_default_slot_1$5] },
       $$scope: { ctx }
     }
   });
@@ -29528,7 +29531,7 @@ function create_default_slot_2$4(ctx) {
     }
   };
 }
-function create_default_slot_1$4(ctx) {
+function create_default_slot_1$5(ctx) {
   let card_header;
   let t;
   let card_content;
@@ -29876,6 +29879,131 @@ class Page_spend_rules_id extends SvelteComponent {
 }
 function create_if_block_2$2(ctx) {
   let div;
+  let settingssection0;
+  let t;
+  let settingssection1;
+  let current;
+  settingssection0 = new Settings_section({
+    props: {
+      title: wp.i18n.__("Selling settings"),
+      $$slots: { default: [create_default_slot_1$4] },
+      $$scope: { ctx }
+    }
+  });
+  settingssection1 = new Settings_section({
+    props: {
+      title: wp.i18n.__("Redemption settings"),
+      $$slots: { default: [create_default_slot$7] },
+      $$scope: { ctx }
+    }
+  });
+  return {
+    c() {
+      div = element("div");
+      create_component(settingssection0.$$.fragment);
+      t = space();
+      create_component(settingssection1.$$.fragment);
+      attr(div, "class", "grid grid-cols-2 gap-4");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      mount_component(settingssection0, div, null);
+      append(div, t);
+      mount_component(settingssection1, div, null);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const settingssection0_changes = {};
+      if (dirty & /*$$scope, $settingsState*/
+      1026) {
+        settingssection0_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      settingssection0.$set(settingssection0_changes);
+      const settingssection1_changes = {};
+      if (dirty & /*$$scope, $settingsState*/
+      1026) {
+        settingssection1_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      settingssection1.$set(settingssection1_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(settingssection0.$$.fragment, local);
+      transition_in(settingssection1.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(settingssection0.$$.fragment, local);
+      transition_out(settingssection1.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_component(settingssection0);
+      destroy_component(settingssection1);
+    }
+  };
+}
+function create_if_block_1$2(ctx) {
+  let p;
+  let t0;
+  let t1_value = (
+    /*$query*/
+    ctx[0].error.message + ""
+  );
+  let t1;
+  return {
+    c() {
+      p = element("p");
+      t0 = text("Error: ");
+      t1 = text(t1_value);
+    },
+    m(target, anchor) {
+      insert(target, p, anchor);
+      append(p, t0);
+      append(p, t1);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*$query*/
+      1 && t1_value !== (t1_value = /*$query*/
+      ctx2[0].error.message + ""))
+        set_data(t1, t1_value);
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(p);
+      }
+    }
+  };
+}
+function create_if_block$6(ctx) {
+  let p;
+  return {
+    c() {
+      p = element("p");
+      p.textContent = `${wp.i18n.__("Loading settings")}`;
+    },
+    m(target, anchor) {
+      insert(target, p, anchor);
+    },
+    p: noop,
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(p);
+      }
+    }
+  };
+}
+function create_default_slot_1$4(ctx) {
+  let div1;
+  let div0;
   let settingsselect;
   let updating_value;
   let t0;
@@ -29956,20 +30084,23 @@ function create_if_block_2$2(ctx) {
   binding_callbacks.push(() => bind(settingsswitch, "value", settingsswitch_value_binding));
   return {
     c() {
-      div = element("div");
+      div1 = element("div");
+      div0 = element("div");
       create_component(settingsselect.$$.fragment);
       t0 = space();
       create_component(settingscheckboxes.$$.fragment);
       t1 = space();
       create_component(settingsswitch.$$.fragment);
+      attr(div1, "class", "divide-border w-full divide-y");
     },
     m(target, anchor) {
-      insert(target, div, anchor);
-      mount_component(settingsselect, div, null);
-      append(div, t0);
-      mount_component(settingscheckboxes, div, null);
-      insert(target, t1, anchor);
-      mount_component(settingsswitch, target, anchor);
+      insert(target, div1, anchor);
+      append(div1, div0);
+      mount_component(settingsselect, div0, null);
+      append(div0, t0);
+      mount_component(settingscheckboxes, div0, null);
+      append(div1, t1);
+      mount_component(settingsswitch, div1, null);
       current = true;
     },
     p(ctx2, dirty) {
@@ -30045,73 +30176,185 @@ function create_if_block_2$2(ctx) {
     },
     d(detaching) {
       if (detaching) {
-        detach(div);
-        detach(t1);
+        detach(div1);
       }
       destroy_component(settingsselect);
       destroy_component(settingscheckboxes);
-      destroy_component(settingsswitch, detaching);
-    }
-  };
-}
-function create_if_block_1$2(ctx) {
-  let p;
-  let t0;
-  let t1_value = (
-    /*$query*/
-    ctx[0].error.message + ""
-  );
-  let t1;
-  return {
-    c() {
-      p = element("p");
-      t0 = text("Error: ");
-      t1 = text(t1_value);
-    },
-    m(target, anchor) {
-      insert(target, p, anchor);
-      append(p, t0);
-      append(p, t1);
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*$query*/
-      1 && t1_value !== (t1_value = /*$query*/
-      ctx2[0].error.message + ""))
-        set_data(t1, t1_value);
-    },
-    i: noop,
-    o: noop,
-    d(detaching) {
-      if (detaching) {
-        detach(p);
-      }
-    }
-  };
-}
-function create_if_block$6(ctx) {
-  let p;
-  return {
-    c() {
-      p = element("p");
-      p.textContent = `${wp.i18n.__("Loading settings")}`;
-    },
-    m(target, anchor) {
-      insert(target, p, anchor);
-    },
-    p: noop,
-    i: noop,
-    o: noop,
-    d(detaching) {
-      if (detaching) {
-        detach(p);
-      }
+      destroy_component(settingsswitch);
     }
   };
 }
 function create_default_slot$7(ctx) {
   let div;
+  let settingsswitch;
+  let updating_value;
+  let t0;
+  let settingscheckboxes;
+  let updating_value_1;
+  let t1;
+  let settingstranslateableinput;
+  let updating_value_2;
+  let current;
+  const settingsswitch_spread_levels = [
+    { class: "pb-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_coupon_allow_acceptance
+  ];
+  function settingsswitch_value_binding_1(value) {
+    ctx[6](value);
+  }
+  let settingsswitch_props = {};
+  for (let i = 0; i < settingsswitch_spread_levels.length; i += 1) {
+    settingsswitch_props = assign(settingsswitch_props, settingsswitch_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_coupon_allow_acceptance.value !== void 0
+  ) {
+    settingsswitch_props.value = /*$settingsState*/
+    ctx[1].giftcard_coupon_allow_acceptance.value;
+  }
+  settingsswitch = new Settings_switch({ props: settingsswitch_props });
+  binding_callbacks.push(() => bind(settingsswitch, "value", settingsswitch_value_binding_1));
+  const settingscheckboxes_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_coupon_balance_update_order_statuses
+  ];
+  function settingscheckboxes_value_binding_1(value) {
+    ctx[7](value);
+  }
+  let settingscheckboxes_props = {};
+  for (let i = 0; i < settingscheckboxes_spread_levels.length; i += 1) {
+    settingscheckboxes_props = assign(settingscheckboxes_props, settingscheckboxes_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_coupon_balance_update_order_statuses.value !== void 0
+  ) {
+    settingscheckboxes_props.value = /*$settingsState*/
+    ctx[1].giftcard_coupon_balance_update_order_statuses.value;
+  }
+  settingscheckboxes = new Settings_checkboxes({ props: settingscheckboxes_props });
+  binding_callbacks.push(() => bind(settingscheckboxes, "value", settingscheckboxes_value_binding_1));
+  const settingstranslateableinput_spread_levels = [
+    { class: "pt-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_applied_success_message
+  ];
+  function settingstranslateableinput_value_binding(value) {
+    ctx[8](value);
+  }
+  let settingstranslateableinput_props = {};
+  for (let i = 0; i < settingstranslateableinput_spread_levels.length; i += 1) {
+    settingstranslateableinput_props = assign(settingstranslateableinput_props, settingstranslateableinput_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_applied_success_message.value !== void 0
+  ) {
+    settingstranslateableinput_props.value = /*$settingsState*/
+    ctx[1].giftcard_applied_success_message.value;
+  }
+  settingstranslateableinput = new Settings_translateable_input({ props: settingstranslateableinput_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput, "value", settingstranslateableinput_value_binding));
+  return {
+    c() {
+      div = element("div");
+      create_component(settingsswitch.$$.fragment);
+      t0 = space();
+      create_component(settingscheckboxes.$$.fragment);
+      t1 = space();
+      create_component(settingstranslateableinput.$$.fragment);
+      attr(div, "class", "divide-border w-full divide-y");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      mount_component(settingsswitch, div, null);
+      append(div, t0);
+      mount_component(settingscheckboxes, div, null);
+      append(div, t1);
+      mount_component(settingstranslateableinput, div, null);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const settingsswitch_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingsswitch_spread_levels, [
+        settingsswitch_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_coupon_allow_acceptance
+        )
+      ]) : {};
+      if (!updating_value && dirty & /*$settingsState*/
+      2) {
+        updating_value = true;
+        settingsswitch_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_coupon_allow_acceptance.value;
+        add_flush_callback(() => updating_value = false);
+      }
+      settingsswitch.$set(settingsswitch_changes);
+      const settingscheckboxes_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingscheckboxes_spread_levels, [
+        settingscheckboxes_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_coupon_balance_update_order_statuses
+        )
+      ]) : {};
+      if (!updating_value_1 && dirty & /*$settingsState*/
+      2) {
+        updating_value_1 = true;
+        settingscheckboxes_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_coupon_balance_update_order_statuses.value;
+        add_flush_callback(() => updating_value_1 = false);
+      }
+      settingscheckboxes.$set(settingscheckboxes_changes);
+      const settingstranslateableinput_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput_spread_levels, [
+        settingstranslateableinput_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_applied_success_message
+        )
+      ]) : {};
+      if (!updating_value_2 && dirty & /*$settingsState*/
+      2) {
+        updating_value_2 = true;
+        settingstranslateableinput_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_applied_success_message.value;
+        add_flush_callback(() => updating_value_2 = false);
+      }
+      settingstranslateableinput.$set(settingstranslateableinput_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(settingsswitch.$$.fragment, local);
+      transition_in(settingscheckboxes.$$.fragment, local);
+      transition_in(settingstranslateableinput.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(settingsswitch.$$.fragment, local);
+      transition_out(settingscheckboxes.$$.fragment, local);
+      transition_out(settingstranslateableinput.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_component(settingsswitch);
+      destroy_component(settingscheckboxes);
+      destroy_component(settingstranslateableinput);
+    }
+  };
+}
+function create_fragment$b(ctx) {
   let current_block_type_index;
   let if_block;
+  let if_block_anchor;
   let current;
   const if_block_creators = [create_if_block$6, create_if_block_1$2, create_if_block_2$2];
   const if_blocks = [];
@@ -30139,19 +30382,18 @@ function create_default_slot$7(ctx) {
   }
   return {
     c() {
-      div = element("div");
       if (if_block)
         if_block.c();
-      attr(div, "class", "divide-border w-full divide-y");
+      if_block_anchor = empty();
     },
     m(target, anchor) {
-      insert(target, div, anchor);
       if (~current_block_type_index) {
-        if_blocks[current_block_type_index].m(div, null);
+        if_blocks[current_block_type_index].m(target, anchor);
       }
+      insert(target, if_block_anchor, anchor);
       current = true;
     },
-    p(ctx2, dirty) {
+    p(ctx2, [dirty]) {
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type(ctx2);
       if (current_block_type_index === previous_block_index) {
@@ -30175,7 +30417,7 @@ function create_default_slot$7(ctx) {
             if_block.p(ctx2, dirty);
           }
           transition_in(if_block, 1);
-          if_block.m(div, null);
+          if_block.m(if_block_anchor.parentNode, if_block_anchor);
         } else {
           if_block = null;
         }
@@ -30193,52 +30435,11 @@ function create_default_slot$7(ctx) {
     },
     d(detaching) {
       if (detaching) {
-        detach(div);
+        detach(if_block_anchor);
       }
       if (~current_block_type_index) {
-        if_blocks[current_block_type_index].d();
+        if_blocks[current_block_type_index].d(detaching);
       }
-    }
-  };
-}
-function create_fragment$b(ctx) {
-  let settingssection;
-  let current;
-  settingssection = new Settings_section({
-    props: {
-      title: wp.i18n.__("General settings"),
-      $$slots: { default: [create_default_slot$7] },
-      $$scope: { ctx }
-    }
-  });
-  return {
-    c() {
-      create_component(settingssection.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(settingssection, target, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const settingssection_changes = {};
-      if (dirty & /*$$scope, $query, $settingsState*/
-      131) {
-        settingssection_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      settingssection.$set(settingssection_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(settingssection.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(settingssection.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(settingssection, detaching);
     }
   };
 }
@@ -30275,6 +30476,24 @@ function instance$b($$self, $$props, $$invalidate) {
       settingsState.set($settingsState);
     }
   }
+  function settingsswitch_value_binding_1(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_coupon_allow_acceptance.value, value)) {
+      $settingsState.giftcard_coupon_allow_acceptance.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingscheckboxes_value_binding_1(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_coupon_balance_update_order_statuses.value, value)) {
+      $settingsState.giftcard_coupon_balance_update_order_statuses.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_applied_success_message.value, value)) {
+      $settingsState.giftcard_applied_success_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
   $$self.$$.update = () => {
     if ($$self.$$.dirty & /*$query*/
     1) {
@@ -30289,7 +30508,10 @@ function instance$b($$self, $$props, $$invalidate) {
     query,
     settingsselect_value_binding,
     settingscheckboxes_value_binding,
-    settingsswitch_value_binding
+    settingsswitch_value_binding,
+    settingsswitch_value_binding_1,
+    settingscheckboxes_value_binding_1,
+    settingstranslateableinput_value_binding
   ];
 }
 class Settings_section_giftcard extends SvelteComponent {
