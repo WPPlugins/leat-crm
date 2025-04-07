@@ -2298,6 +2298,10 @@ video {
   padding-left: 2rem;
   padding-right: 2rem;
 }
+.px-\[0\.3rem\] {
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
+}
 .py-0\.5 {
   padding-top: 0.125rem;
   padding-bottom: 0.125rem;
@@ -2341,6 +2345,10 @@ video {
 .py-8 {
   padding-top: 2rem;
   padding-bottom: 2rem;
+}
+.py-\[0\.2rem\] {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
 }
 .pb-2 {
   padding-bottom: 0.5rem;
@@ -2439,6 +2447,9 @@ video {
 }
 .text-\[0\.8rem\] {
   font-size: 0.8rem;
+}
+.text-\[13px\] {
+  font-size: 13px;
 }
 .text-base {
   font-size: 1rem;
@@ -3689,10 +3700,10 @@ li {
     align-items: center;
   }
 
-  .xl\:space-x-4 > :not([hidden]) ~ :not([hidden]) {
+  .xl\:space-x-2 > :not([hidden]) ~ :not([hidden]) {
     --tw-space-x-reverse: 0;
-    margin-right: calc(1rem * var(--tw-space-x-reverse));
-    margin-left: calc(1rem * calc(1 - var(--tw-space-x-reverse)));
+    margin-right: calc(0.5rem * var(--tw-space-x-reverse));
+    margin-left: calc(0.5rem * calc(1 - var(--tw-space-x-reverse)));
   }
 
   .xl\:px-0 {

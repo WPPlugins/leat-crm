@@ -4,7 +4,7 @@ var __publicField = (obj, key, value) => {
   __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
   return value;
 };
-import { t as twMerge, c as clsx, a as cubicOut, S as SvelteComponent, i as init, s as safe_not_equal, e as element, b as attr, n as null_to_empty, d as insert, f as noop, g as detach, h as assign, j as exclude_internal_props, B as Button$1, k as create_component, m as mount_component, l as get_spread_update, o as get_spread_object, p as transition_in, q as transition_out, r as destroy_component, u as compute_rest_props, v as compute_slots, w as bubble, x as create_slot, y as space, z as empty, A as group_outros, C as check_outros, D as update_slot_base, E as get_all_dirty_from_scope, F as get_slot_changes, G as construct_svelte_component, H as ie, I as append, J as text, L as Label$1, K as set_data, M as Switch$1, N as binding_callbacks, O as bind, P as add_flush_callback, Q as Switch_thumb, R as set_attributes, T as set_input_value, U as listen, V as run_all, W as Select_label$1, X as Select_item$1, Y as Select_item_indicator, Z as Check, _ as Select_content$1, $ as scale, a0 as Select_trigger$1, a1 as ChevronDown, a2 as Select, a3 as Select_input, a4 as Select_group, a5 as Select_value, a6 as ensure_array_like, a7 as destroy_each, a8 as get_store_value, a9 as writable, aa as component_subscribe, ab as createQuery, ac as useQueryClient, ad as createMutation, ae as Checkbox$1, af as Checkbox_indicator, ag as Minus, ah as onMount, ai as CheckCircle, aj as CircleHelp, ak as AlertCircle, al as CircleX, am as set_dynamic_element_data, an as update_keyed_each, ao as outro_and_destroy_block, ap as useNavigate, aq as useParams, ar as derived, as as ChevronLeft, at as HtmlTag, au as svg_element, av as Dialog_title$1, aw as Dialog_portal$1, ax as Dialog_overlay$1, ay as fade, az as Dialog_content$1, aA as Dialog_close, aB as X, aC as Dialog, aD as Dialog_trigger, aE as WalletMinimal, aF as Progress$1, aG as BadgePercent, aH as Command$1, aI as CommandEmpty, aJ as CommandGroup, aK as CommandItem, aL as Search, aM as CommandInput, aN as Popover_content$1, aO as Popover, aP as Popover_trigger, aQ as tick, aR as ChevronsUpDown, aS as set_store_value, aT as z, aU as Tooltip_content$1, aV as Tooltip, aW as Tooltip_trigger, aX as Info, aY as debounce, aZ as AlertTriangle, a_ as createHistory, a$ as createHashHistory, b0 as Action, b1 as Link, b2 as useLocation, b3 as QueryClientProvider, b4 as MutationCache, b5 as QueryClient, b6 as Router, b7 as Route } from "./vendor-d7ce8bab.js";
+import { t as twMerge, c as clsx, a as cubicOut, S as SvelteComponent, i as init, s as safe_not_equal, e as element, b as attr, n as null_to_empty, d as insert, f as noop, g as detach, h as assign, j as exclude_internal_props, B as Button$1, k as create_component, m as mount_component, l as get_spread_update, o as get_spread_object, p as transition_in, q as transition_out, r as destroy_component, u as compute_rest_props, v as compute_slots, w as bubble, x as create_slot, y as space, z as empty, A as group_outros, C as check_outros, D as update_slot_base, E as get_all_dirty_from_scope, F as get_slot_changes, G as construct_svelte_component, H as ie, I as append, J as text, L as Label$1, K as set_data, M as Switch$1, N as binding_callbacks, O as bind, P as add_flush_callback, Q as Switch_thumb, R as set_attributes, T as set_input_value, U as listen, V as run_all, W as Select_label$1, X as Select_item$1, Y as Select_item_indicator, Z as Check, _ as Select_content$1, $ as scale, a0 as Select_trigger$1, a1 as ChevronDown, a2 as Select, a3 as Select_input, a4 as Select_group, a5 as Select_value, a6 as ensure_array_like, a7 as destroy_each, a8 as get_store_value, a9 as writable, aa as CheckCircle, ab as CircleHelp, ac as AlertCircle, ad as CircleX, ae as component_subscribe, af as createQuery, ag as useQueryClient, ah as createMutation, ai as Checkbox$1, aj as Checkbox_indicator, ak as Minus, al as onMount, am as set_dynamic_element_data, an as update_keyed_each, ao as outro_and_destroy_block, ap as useNavigate, aq as useParams, ar as derived, as as ChevronLeft, at as HtmlTag, au as svg_element, av as Dialog_title$1, aw as Dialog_portal$1, ax as Dialog_overlay$1, ay as fade, az as Dialog_content$1, aA as Dialog_close, aB as X, aC as Dialog, aD as Dialog_trigger, aE as WalletMinimal, aF as Progress$1, aG as BadgePercent, aH as Command$1, aI as CommandEmpty, aJ as CommandGroup, aK as CommandItem, aL as Search, aM as CommandInput, aN as Popover_content$1, aO as Popover, aP as Popover_trigger, aQ as tick, aR as ChevronsUpDown, aS as set_store_value, aT as z, aU as Tooltip_content$1, aV as Tooltip, aW as Tooltip_trigger, aX as Info, aY as debounce, aZ as AlertTriangle, a_ as createHistory, a$ as createHashHistory, b0 as Action, b1 as Link, b2 as useLocation, b3 as QueryClientProvider, b4 as MutationCache, b5 as QueryClient, b6 as Router, b7 as Route } from "./vendor-2e664a4e.js";
 function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
@@ -41,7 +41,7 @@ function flyAndScale(node, params = { y: -8, x: 0, start: 0.95, duration: 150 })
   };
 }
 const pulse_svelte_svelte_type_style_lang = "";
-function create_fragment$1m(ctx) {
+function create_fragment$1o(ctx) {
   let span;
   let span_class_value;
   return {
@@ -87,7 +87,7 @@ function create_fragment$1m(ctx) {
     }
   };
 }
-function instance$1k($$self, $$props, $$invalidate) {
+function instance$1m($$self, $$props, $$invalidate) {
   let { size = "small" } = $$props;
   let sizeClasses = {
     small: "w-3 h-3",
@@ -105,10 +105,10 @@ function instance$1k($$self, $$props, $$invalidate) {
 class Pulse extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1k, create_fragment$1m, safe_not_equal, { size: 0 });
+    init(this, options, instance$1m, create_fragment$1o, safe_not_equal, { size: 0 });
   }
 }
-function create_if_block_1$i(ctx) {
+function create_if_block_1$j(ctx) {
   let switch_instance;
   let switch_instance_anchor;
   let current;
@@ -211,7 +211,7 @@ function create_if_block_1$i(ctx) {
     }
   };
 }
-function create_if_block$v(ctx) {
+function create_if_block$w(ctx) {
   let pulse;
   let current;
   pulse = new Pulse({ props: { class: "ml-2" } });
@@ -238,7 +238,7 @@ function create_if_block$v(ctx) {
     }
   };
 }
-function create_default_slot$N(ctx) {
+function create_default_slot$O(ctx) {
   let t0;
   let t1;
   let if_block1_anchor;
@@ -246,7 +246,7 @@ function create_default_slot$N(ctx) {
   let if_block0 = (
     /*icon*/
     ctx[5] && /*iconPlacement*/
-    ctx[6] === "left" && create_if_block_1$i(ctx)
+    ctx[6] === "left" && create_if_block_1$j(ctx)
   );
   const default_slot_template = (
     /*#slots*/
@@ -261,7 +261,7 @@ function create_default_slot$N(ctx) {
   );
   let if_block1 = (
     /*loading*/
-    ctx[4] && create_if_block$v()
+    ctx[4] && create_if_block$w()
   );
   return {
     c() {
@@ -301,7 +301,7 @@ function create_default_slot$N(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_1$i(ctx2);
+          if_block0 = create_if_block_1$j(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(t0.parentNode, t0);
@@ -346,7 +346,7 @@ function create_default_slot$N(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$v();
+          if_block1 = create_if_block$w();
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
@@ -388,7 +388,7 @@ function create_default_slot$N(ctx) {
     }
   };
 }
-function create_fragment$1l(ctx) {
+function create_fragment$1n(ctx) {
   let buttonprimitive_root;
   let current;
   const buttonprimitive_root_spread_levels = [
@@ -421,7 +421,7 @@ function create_fragment$1l(ctx) {
     ctx[8]
   ];
   let buttonprimitive_root_props = {
-    $$slots: { default: [create_default_slot$N] },
+    $$slots: { default: [create_default_slot$O] },
     $$scope: { ctx }
   };
   for (let i = 0; i < buttonprimitive_root_spread_levels.length; i += 1) {
@@ -504,7 +504,7 @@ function create_fragment$1l(ctx) {
     }
   };
 }
-function instance$1j($$self, $$props, $$invalidate) {
+function instance$1l($$self, $$props, $$invalidate) {
   const omit_props_names = [
     "class",
     "variant",
@@ -574,7 +574,7 @@ function instance$1j($$self, $$props, $$invalidate) {
 class Button extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1j, create_fragment$1l, safe_not_equal, {
+    init(this, options, instance$1l, create_fragment$1n, safe_not_equal, {
       class: 0,
       variant: 1,
       size: 2,
@@ -610,7 +610,7 @@ const buttonVariants = ie({
     size: "default"
   }
 });
-function create_default_slot_1$o(ctx) {
+function create_default_slot_1$q(ctx) {
   let t_value = wp.i18n.__("Save settings", "leat-crm") + "";
   let t;
   return {
@@ -628,7 +628,7 @@ function create_default_slot_1$o(ctx) {
     }
   };
 }
-function create_default_slot$M(ctx) {
+function create_default_slot$N(ctx) {
   let t_value = wp.i18n.__("Go to Leat dashboard", "leat-crm") + "";
   let t;
   return {
@@ -646,7 +646,7 @@ function create_default_slot$M(ctx) {
     }
   };
 }
-function create_fragment$1k(ctx) {
+function create_fragment$1m(ctx) {
   let div1;
   let div0;
   let button0;
@@ -666,7 +666,7 @@ function create_fragment$1k(ctx) {
         ctx[0]
       ),
       type: "submit",
-      $$slots: { default: [create_default_slot_1$o] },
+      $$slots: { default: [create_default_slot_1$q] },
       $$scope: { ctx }
     }
   });
@@ -676,7 +676,7 @@ function create_fragment$1k(ctx) {
       variant: "link",
       href: "https://business.leat.com",
       target: "_blank",
-      $$slots: { default: [create_default_slot$M] },
+      $$slots: { default: [create_default_slot$N] },
       $$scope: { ctx }
     }
   });
@@ -741,7 +741,7 @@ function create_fragment$1k(ctx) {
     }
   };
 }
-function instance$1i($$self, $$props, $$invalidate) {
+function instance$1k($$self, $$props, $$invalidate) {
   let { disabled = false } = $$props;
   let { saving = false } = $$props;
   $$self.$$set = ($$props2) => {
@@ -755,10 +755,10 @@ function instance$1i($$self, $$props, $$invalidate) {
 class Settings_form_actions extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1i, create_fragment$1k, safe_not_equal, { disabled: 0, saving: 1 });
+    init(this, options, instance$1k, create_fragment$1m, safe_not_equal, { disabled: 0, saving: 1 });
   }
 }
-function create_default_slot$L(ctx) {
+function create_default_slot$M(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -823,7 +823,7 @@ function create_default_slot$L(ctx) {
     }
   };
 }
-function create_fragment$1j(ctx) {
+function create_fragment$1l(ctx) {
   let labelprimitive_root;
   let current;
   const labelprimitive_root_spread_levels = [
@@ -838,7 +838,7 @@ function create_fragment$1j(ctx) {
     ctx[1]
   ];
   let labelprimitive_root_props = {
-    $$slots: { default: [create_default_slot$L] },
+    $$slots: { default: [create_default_slot$M] },
     $$scope: { ctx }
   };
   for (let i = 0; i < labelprimitive_root_spread_levels.length; i += 1) {
@@ -896,7 +896,7 @@ function create_fragment$1j(ctx) {
     }
   };
 }
-function instance$1h($$self, $$props, $$invalidate) {
+function instance$1j($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -917,10 +917,10 @@ function instance$1h($$self, $$props, $$invalidate) {
 class Label extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1h, create_fragment$1j, safe_not_equal, { class: 0 });
+    init(this, options, instance$1j, create_fragment$1l, safe_not_equal, { class: 0 });
   }
 }
-function create_if_block_1$h(ctx) {
+function create_if_block_1$i(ctx) {
   let label_1;
   let current;
   label_1 = new Label({
@@ -933,7 +933,7 @@ function create_if_block_1$h(ctx) {
         /*id*/
         ctx[2]
       ),
-      $$slots: { default: [create_default_slot$K] },
+      $$slots: { default: [create_default_slot$L] },
       $$scope: { ctx }
     }
   });
@@ -978,7 +978,7 @@ function create_if_block_1$h(ctx) {
     }
   };
 }
-function create_if_block_2$d(ctx) {
+function create_if_block_2$e(ctx) {
   let span;
   return {
     c() {
@@ -995,12 +995,12 @@ function create_if_block_2$d(ctx) {
     }
   };
 }
-function create_default_slot$K(ctx) {
+function create_default_slot$L(ctx) {
   let t0;
   let t1;
   let if_block_anchor;
   let if_block = !/*optional*/
-  ctx[5] && create_if_block_2$d();
+  ctx[5] && create_if_block_2$e();
   return {
     c() {
       t0 = text(
@@ -1032,7 +1032,7 @@ function create_default_slot$K(ctx) {
         if (if_block)
           ;
         else {
-          if_block = create_if_block_2$d();
+          if_block = create_if_block_2$e();
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -1052,7 +1052,7 @@ function create_default_slot$K(ctx) {
     }
   };
 }
-function create_if_block$u(ctx) {
+function create_if_block$v(ctx) {
   let p;
   return {
     c() {
@@ -1077,18 +1077,18 @@ function create_if_block$u(ctx) {
     }
   };
 }
-function create_fragment$1i(ctx) {
+function create_fragment$1k(ctx) {
   let div;
   let t;
   let div_class_value;
   let current;
   let if_block0 = (
     /*label*/
-    ctx[4] && create_if_block_1$h(ctx)
+    ctx[4] && create_if_block_1$i(ctx)
   );
   let if_block1 = (
     /*description*/
-    ctx[3] && create_if_block$u(ctx)
+    ctx[3] && create_if_block$v(ctx)
   );
   return {
     c() {
@@ -1125,7 +1125,7 @@ function create_fragment$1i(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_1$h(ctx2);
+          if_block0 = create_if_block_1$i(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div, t);
@@ -1144,7 +1144,7 @@ function create_fragment$1i(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block$u(ctx2);
+          if_block1 = create_if_block$v(ctx2);
           if_block1.c();
           if_block1.m(div, null);
         }
@@ -1182,7 +1182,7 @@ function create_fragment$1i(ctx) {
     }
   };
 }
-function instance$1g($$self, $$props, $$invalidate) {
+function instance$1i($$self, $$props, $$invalidate) {
   let { class: className = void 0 } = $$props;
   let { id } = $$props;
   let { tooltip = void 0 } = $$props;
@@ -1217,7 +1217,7 @@ function instance$1g($$self, $$props, $$invalidate) {
 class Settings_label extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1g, create_fragment$1i, safe_not_equal, {
+    init(this, options, instance$1i, create_fragment$1k, safe_not_equal, {
       class: 1,
       id: 2,
       tooltip: 6,
@@ -1228,7 +1228,7 @@ class Settings_label extends SvelteComponent {
     });
   }
 }
-function create_default_slot$J(ctx) {
+function create_default_slot$K(ctx) {
   let switchprimitive_thumb;
   let current;
   switchprimitive_thumb = new Switch_thumb({
@@ -1260,7 +1260,7 @@ function create_default_slot$J(ctx) {
     }
   };
 }
-function create_fragment$1h(ctx) {
+function create_fragment$1j(ctx) {
   let switchprimitive_root;
   let updating_checked;
   let current;
@@ -1279,7 +1279,7 @@ function create_fragment$1h(ctx) {
     ctx[3](value);
   }
   let switchprimitive_root_props = {
-    $$slots: { default: [create_default_slot$J] },
+    $$slots: { default: [create_default_slot$K] },
     $$scope: { ctx }
   };
   for (let i = 0; i < switchprimitive_root_spread_levels.length; i += 1) {
@@ -1347,7 +1347,7 @@ function create_fragment$1h(ctx) {
     }
   };
 }
-function instance$1f($$self, $$props, $$invalidate) {
+function instance$1h($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "checked"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { class: className = void 0 } = $$props;
@@ -1369,13 +1369,13 @@ function instance$1f($$self, $$props, $$invalidate) {
 class Switch extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1f, create_fragment$1h, safe_not_equal, { class: 1, checked: 0 });
+    init(this, options, instance$1h, create_fragment$1j, safe_not_equal, { class: 1, checked: 0 });
   }
 }
-function create_if_block$t(ctx) {
+function create_if_block$u(ctx) {
   return { c: noop, m: noop, d: noop };
 }
-function create_fragment$1g(ctx) {
+function create_fragment$1i(ctx) {
   let div2;
   let settingslabel;
   let t0;
@@ -1426,7 +1426,7 @@ function create_fragment$1g(ctx) {
   });
   let if_block = (
     /*showErrors*/
-    ctx[3] && create_if_block$t()
+    ctx[3] && create_if_block$u()
   );
   return {
     c() {
@@ -1504,7 +1504,7 @@ function create_fragment$1g(ctx) {
         if (if_block)
           ;
         else {
-          if_block = create_if_block$t();
+          if_block = create_if_block$u();
           if_block.c();
           if_block.m(div2, null);
         }
@@ -1545,7 +1545,7 @@ function create_fragment$1g(ctx) {
     }
   };
 }
-function instance$1e($$self, $$props, $$invalidate) {
+function instance$1g($$self, $$props, $$invalidate) {
   let checked;
   let { class: className = void 0 } = $$props;
   let { id } = $$props;
@@ -1577,10 +1577,10 @@ function instance$1e($$self, $$props, $$invalidate) {
 class Settings_switch extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1e, create_fragment$1g, safe_not_equal, { class: 1, id: 2, value: 0, showErrors: 3 });
+    init(this, options, instance$1g, create_fragment$1i, safe_not_equal, { class: 1, id: 2, value: 0, showErrors: 3 });
   }
 }
-function create_fragment$1f(ctx) {
+function create_fragment$1h(ctx) {
   let input;
   let input_class_value;
   let mounted;
@@ -1733,7 +1733,7 @@ function create_fragment$1f(ctx) {
     }
   };
 }
-function instance$1d($$self, $$props, $$invalidate) {
+function instance$1f($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "el", "value"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { class: className = void 0 } = $$props;
@@ -1819,10 +1819,10 @@ function instance$1d($$self, $$props, $$invalidate) {
 let Input$1 = class Input extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1d, create_fragment$1f, safe_not_equal, { class: 2, el: 0, value: 1 });
+    init(this, options, instance$1f, create_fragment$1h, safe_not_equal, { class: 2, el: 0, value: 1 });
   }
 };
-function create_default_slot$I(ctx) {
+function create_default_slot$J(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -1887,7 +1887,7 @@ function create_default_slot$I(ctx) {
     }
   };
 }
-function create_fragment$1e(ctx) {
+function create_fragment$1g(ctx) {
   let selectprimitive_label;
   let current;
   const selectprimitive_label_spread_levels = [
@@ -1902,7 +1902,7 @@ function create_fragment$1e(ctx) {
     ctx[1]
   ];
   let selectprimitive_label_props = {
-    $$slots: { default: [create_default_slot$I] },
+    $$slots: { default: [create_default_slot$J] },
     $$scope: { ctx }
   };
   for (let i = 0; i < selectprimitive_label_spread_levels.length; i += 1) {
@@ -1955,7 +1955,7 @@ function create_fragment$1e(ctx) {
     }
   };
 }
-function instance$1c($$self, $$props, $$invalidate) {
+function instance$1e($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -1973,10 +1973,10 @@ function instance$1c($$self, $$props, $$invalidate) {
 class Select_label extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1c, create_fragment$1e, safe_not_equal, { class: 0 });
+    init(this, options, instance$1e, create_fragment$1g, safe_not_equal, { class: 0 });
   }
 }
-function create_default_slot_1$n(ctx) {
+function create_default_slot_1$p(ctx) {
   let check;
   let current;
   check = new Check({ props: { class: "h-4 w-4" } });
@@ -2032,14 +2032,14 @@ function fallback_block$1(ctx) {
     }
   };
 }
-function create_default_slot$H(ctx) {
+function create_default_slot$I(ctx) {
   let span;
   let selectprimitive_itemindicator;
   let t;
   let current;
   selectprimitive_itemindicator = new Select_item_indicator({
     props: {
-      $$slots: { default: [create_default_slot_1$n] },
+      $$slots: { default: [create_default_slot_1$p] },
       $$scope: { ctx }
     }
   });
@@ -2132,7 +2132,7 @@ function create_default_slot$H(ctx) {
     }
   };
 }
-function create_fragment$1d(ctx) {
+function create_fragment$1f(ctx) {
   let selectprimitive_item;
   let current;
   const selectprimitive_item_spread_levels = [
@@ -2159,7 +2159,7 @@ function create_fragment$1d(ctx) {
     ctx[4]
   ];
   let selectprimitive_item_props = {
-    $$slots: { default: [create_default_slot$H] },
+    $$slots: { default: [create_default_slot$I] },
     $$scope: { ctx }
   };
   for (let i = 0; i < selectprimitive_item_spread_levels.length; i += 1) {
@@ -2257,7 +2257,7 @@ function create_fragment$1d(ctx) {
     }
   };
 }
-function instance$1b($$self, $$props, $$invalidate) {
+function instance$1d($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "value", "label", "disabled"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -2316,7 +2316,7 @@ function instance$1b($$self, $$props, $$invalidate) {
 class Select_item extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1b, create_fragment$1d, safe_not_equal, {
+    init(this, options, instance$1d, create_fragment$1f, safe_not_equal, {
       class: 0,
       value: 1,
       label: 2,
@@ -2324,7 +2324,7 @@ class Select_item extends SvelteComponent {
     });
   }
 }
-function create_default_slot$G(ctx) {
+function create_default_slot$H(ctx) {
   let div;
   let current;
   const default_slot_template = (
@@ -2396,7 +2396,7 @@ function create_default_slot$G(ctx) {
     }
   };
 }
-function create_fragment$1c(ctx) {
+function create_fragment$1e(ctx) {
   let selectprimitive_content;
   let current;
   const selectprimitive_content_spread_levels = [
@@ -2435,7 +2435,7 @@ function create_fragment$1c(ctx) {
     ctx[6]
   ];
   let selectprimitive_content_props = {
-    $$slots: { default: [create_default_slot$G] },
+    $$slots: { default: [create_default_slot$H] },
     $$scope: { ctx }
   };
   for (let i = 0; i < selectprimitive_content_spread_levels.length; i += 1) {
@@ -2522,7 +2522,7 @@ function create_fragment$1c(ctx) {
     }
   };
 }
-function instance$1a($$self, $$props, $$invalidate) {
+function instance$1c($$self, $$props, $$invalidate) {
   const omit_props_names = [
     "sideOffset",
     "inTransition",
@@ -2576,7 +2576,7 @@ function instance$1a($$self, $$props, $$invalidate) {
 class Select_content extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1a, create_fragment$1c, safe_not_equal, {
+    init(this, options, instance$1c, create_fragment$1e, safe_not_equal, {
       sideOffset: 0,
       inTransition: 1,
       inTransitionConfig: 2,
@@ -2592,7 +2592,7 @@ const get_default_slot_context$1 = (ctx) => ({ builder: (
   /*builder*/
   ctx[6]
 ) });
-function create_default_slot$F(ctx) {
+function create_default_slot$G(ctx) {
   let t;
   let div;
   let chevrondown;
@@ -2674,7 +2674,7 @@ function create_default_slot$F(ctx) {
     }
   };
 }
-function create_fragment$1b(ctx) {
+function create_fragment$1d(ctx) {
   let selectprimitive_trigger;
   let current;
   const selectprimitive_trigger_spread_levels = [
@@ -2691,7 +2691,7 @@ function create_fragment$1b(ctx) {
   let selectprimitive_trigger_props = {
     $$slots: {
       default: [
-        create_default_slot$F,
+        create_default_slot$G,
         ({ builder }) => ({ 6: builder }),
         ({ builder }) => builder ? 64 : 0
       ]
@@ -2758,7 +2758,7 @@ function create_fragment$1b(ctx) {
     }
   };
 }
-function instance$19($$self, $$props, $$invalidate) {
+function instance$1b($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -2782,7 +2782,7 @@ function instance$19($$self, $$props, $$invalidate) {
 class Select_trigger extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$19, create_fragment$1b, safe_not_equal, { class: 0 });
+    init(this, options, instance$1b, create_fragment$1d, safe_not_equal, { class: 0 });
   }
 }
 const Root$3 = Select;
@@ -2913,7 +2913,7 @@ function create_each_block$e(ctx) {
     }
   };
 }
-function create_default_slot_2$j(ctx) {
+function create_default_slot_2$k(ctx) {
   let select_label;
   let t;
   let each_1_anchor;
@@ -3016,12 +3016,12 @@ function create_default_slot_2$j(ctx) {
     }
   };
 }
-function create_default_slot_1$m(ctx) {
+function create_default_slot_1$o(ctx) {
   let select_group;
   let current;
   select_group = new Group({
     props: {
-      $$slots: { default: [create_default_slot_2$j] },
+      $$slots: { default: [create_default_slot_2$k] },
       $$scope: { ctx }
     }
   });
@@ -3056,7 +3056,7 @@ function create_default_slot_1$m(ctx) {
     }
   };
 }
-function create_default_slot$E(ctx) {
+function create_default_slot$F(ctx) {
   let select_trigger;
   let t0;
   let select_content;
@@ -3072,7 +3072,7 @@ function create_default_slot$E(ctx) {
   });
   select_content = new Select_content({
     props: {
-      $$slots: { default: [create_default_slot_1$m] },
+      $$slots: { default: [create_default_slot_1$o] },
       $$scope: { ctx }
     }
   });
@@ -3132,7 +3132,7 @@ function create_default_slot$E(ctx) {
     }
   };
 }
-function create_fragment$1a(ctx) {
+function create_fragment$1c(ctx) {
   let div1;
   let settingslabel;
   let t0;
@@ -3238,7 +3238,7 @@ function create_fragment$1a(ctx) {
         /*func*/
         ctx[15]
       ),
-      $$slots: { default: [create_default_slot$E] },
+      $$slots: { default: [create_default_slot$F] },
       $$scope: { ctx }
     }
   });
@@ -3371,7 +3371,7 @@ function create_fragment$1a(ctx) {
     }
   };
 }
-function instance$18($$self, $$props, $$invalidate) {
+function instance$1a($$self, $$props, $$invalidate) {
   let { class: className = void 0 } = $$props;
   let { placeholder = void 0 } = $$props;
   let { value = {} } = $$props;
@@ -3455,7 +3455,7 @@ function instance$18($$self, $$props, $$invalidate) {
 class Settings_translateable_input extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$18, create_fragment$1a, safe_not_equal, {
+    init(this, options, instance$1a, create_fragment$1c, safe_not_equal, {
       class: 0,
       placeholder: 1,
       value: 11,
@@ -3467,7 +3467,7 @@ const get_actions_slot_changes = (dirty) => ({});
 const get_actions_slot_context = (ctx) => ({});
 const get_description_slot_changes = (dirty) => ({});
 const get_description_slot_context = (ctx) => ({});
-function create_if_block_2$c(ctx) {
+function create_if_block_2$d(ctx) {
   let div;
   let h2;
   let t0;
@@ -3638,7 +3638,7 @@ function create_if_block_3$7(ctx) {
     }
   };
 }
-function create_if_block$s(ctx) {
+function create_if_block$t(ctx) {
   let div;
   let current;
   const actions_slot_template = (
@@ -3716,7 +3716,7 @@ function create_if_block$s(ctx) {
     }
   };
 }
-function create_default_slot$D(ctx) {
+function create_default_slot$E(ctx) {
   let t_value = wp.i18n.__("Save changes") + "";
   let t;
   return {
@@ -3734,7 +3734,7 @@ function create_default_slot$D(ctx) {
     }
   };
 }
-function create_if_block_1$g(ctx) {
+function create_if_block_1$h(ctx) {
   let div;
   let check;
   let t0;
@@ -3788,7 +3788,7 @@ function fallback_block(ctx) {
         /*loading*/
         ctx[0]
       ),
-      $$slots: { default: [create_default_slot$D] },
+      $$slots: { default: [create_default_slot$E] },
       $$scope: { ctx }
     }
   });
@@ -3799,7 +3799,7 @@ function fallback_block(ctx) {
   );
   let if_block = (
     /*saved*/
-    ctx[3] && create_if_block_1$g()
+    ctx[3] && create_if_block_1$h()
   );
   return {
     c() {
@@ -3839,7 +3839,7 @@ function fallback_block(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_1$g();
+          if_block = create_if_block_1$h();
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div, null);
@@ -3874,7 +3874,7 @@ function fallback_block(ctx) {
     }
   };
 }
-function create_fragment$19(ctx) {
+function create_fragment$1b(ctx) {
   let div2;
   let div1;
   let t0;
@@ -3884,7 +3884,7 @@ function create_fragment$19(ctx) {
   let current;
   let if_block0 = (
     /*title*/
-    ctx[1] && create_if_block_2$c(ctx)
+    ctx[1] && create_if_block_2$d(ctx)
   );
   const default_slot_template = (
     /*#slots*/
@@ -3900,7 +3900,7 @@ function create_fragment$19(ctx) {
   let if_block1 = (
     /*onSaved*/
     (ctx[2] ?? /*$$slots*/
-    ctx[7].actions) && create_if_block$s(ctx)
+    ctx[7].actions) && create_if_block$t(ctx)
   );
   return {
     c() {
@@ -3950,7 +3950,7 @@ function create_fragment$19(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_2$c(ctx2);
+          if_block0 = create_if_block_2$d(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div1, t0);
@@ -3997,7 +3997,7 @@ function create_fragment$19(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$s(ctx2);
+          if_block1 = create_if_block$t(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div2, null);
@@ -4046,7 +4046,7 @@ function create_fragment$19(ctx) {
   };
 }
 const paddingX = "px-8 sm:px-6";
-function instance$17($$self, $$props, $$invalidate) {
+function instance$19($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const $$slots = compute_slots(slots);
   let { title = "" } = $$props;
@@ -4096,7 +4096,7 @@ function instance$17($$self, $$props, $$invalidate) {
 class Settings_section extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$17, create_fragment$19, safe_not_equal, { title: 1, onSaved: 2, loading: 0 });
+    init(this, options, instance$19, create_fragment$1b, safe_not_equal, { title: 1, onSaved: 2, loading: 0 });
   }
 }
 function outboundUrl({
@@ -4454,64 +4454,614 @@ const MutationKeys = {
   upsertPromotionRule: "upsertPromotionRule",
   syncWebhooks: "syncWebhooks"
 };
+function create_if_block_5$4(ctx) {
+  let checkcircle;
+  let current;
+  checkcircle = new CheckCircle({
+    props: { class: "h-5 w-5 text-green-400" }
+  });
+  return {
+    c() {
+      create_component(checkcircle.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(checkcircle, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(checkcircle.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(checkcircle.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(checkcircle, detaching);
+    }
+  };
+}
+function create_if_block_4$5(ctx) {
+  let circlehelp;
+  let current;
+  circlehelp = new CircleHelp({
+    props: { class: "h-5 w-5 text-blue-400" }
+  });
+  return {
+    c() {
+      create_component(circlehelp.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(circlehelp, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(circlehelp.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(circlehelp.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(circlehelp, detaching);
+    }
+  };
+}
+function create_if_block_3$6(ctx) {
+  let alertcircle;
+  let current;
+  alertcircle = new AlertCircle({
+    props: { class: "h-5 w-5 text-yellow-400" }
+  });
+  return {
+    c() {
+      create_component(alertcircle.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(alertcircle, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(alertcircle.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(alertcircle.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(alertcircle, detaching);
+    }
+  };
+}
+function create_if_block_2$c(ctx) {
+  let circlex;
+  let current;
+  circlex = new CircleX({ props: { class: "h-5 w-5 text-red-400" } });
+  return {
+    c() {
+      create_component(circlex.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(circlex, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(circlex.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(circlex.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(circlex, detaching);
+    }
+  };
+}
+function create_if_block_1$g(ctx) {
+  let p;
+  let t;
+  let p_class_value;
+  return {
+    c() {
+      p = element("p");
+      t = text(
+        /*title*/
+        ctx[2]
+      );
+      attr(p, "class", p_class_value = cn(
+        "text-sm font-medium text-gray-800",
+        /*type*/
+        ctx[3] === "error" && "text-red-800",
+        /*type*/
+        ctx[3] === "success" && "text-green-800",
+        /*type*/
+        ctx[3] === "warning" && "text-yellow-800",
+        /*type*/
+        ctx[3] === "info" && "text-blue-800"
+      ));
+    },
+    m(target, anchor) {
+      insert(target, p, anchor);
+      append(p, t);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*title*/
+      4)
+        set_data(
+          t,
+          /*title*/
+          ctx2[2]
+        );
+      if (dirty & /*type*/
+      8 && p_class_value !== (p_class_value = cn(
+        "text-sm font-medium text-gray-800",
+        /*type*/
+        ctx2[3] === "error" && "text-red-800",
+        /*type*/
+        ctx2[3] === "success" && "text-green-800",
+        /*type*/
+        ctx2[3] === "warning" && "text-yellow-800",
+        /*type*/
+        ctx2[3] === "info" && "text-blue-800"
+      ))) {
+        attr(p, "class", p_class_value);
+      }
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(p);
+      }
+    }
+  };
+}
+function create_else_block$d(ctx) {
+  let current;
+  const default_slot_template = (
+    /*#slots*/
+    ctx[5].default
+  );
+  const default_slot = create_slot(
+    default_slot_template,
+    ctx,
+    /*$$scope*/
+    ctx[4],
+    null
+  );
+  return {
+    c() {
+      if (default_slot)
+        default_slot.c();
+    },
+    m(target, anchor) {
+      if (default_slot) {
+        default_slot.m(target, anchor);
+      }
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (default_slot) {
+        if (default_slot.p && (!current || dirty & /*$$scope*/
+        16)) {
+          update_slot_base(
+            default_slot,
+            default_slot_template,
+            ctx2,
+            /*$$scope*/
+            ctx2[4],
+            !current ? get_all_dirty_from_scope(
+              /*$$scope*/
+              ctx2[4]
+            ) : get_slot_changes(
+              default_slot_template,
+              /*$$scope*/
+              ctx2[4],
+              dirty,
+              null
+            ),
+            null
+          );
+        }
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(default_slot, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(default_slot, local);
+      current = false;
+    },
+    d(detaching) {
+      if (default_slot)
+        default_slot.d(detaching);
+    }
+  };
+}
+function create_if_block$s(ctx) {
+  let t;
+  return {
+    c() {
+      t = text(
+        /*description*/
+        ctx[1]
+      );
+    },
+    m(target, anchor) {
+      insert(target, t, anchor);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*description*/
+      2)
+        set_data(
+          t,
+          /*description*/
+          ctx2[1]
+        );
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(t);
+      }
+    }
+  };
+}
+function create_fragment$1a(ctx) {
+  let div5;
+  let div4;
+  let div1;
+  let div0;
+  let current_block_type_index;
+  let if_block0;
+  let t0;
+  let div3;
+  let t1;
+  let div2;
+  let p;
+  let current_block_type_index_1;
+  let if_block2;
+  let div2_class_value;
+  let div5_class_value;
+  let current;
+  const if_block_creators = [create_if_block_2$c, create_if_block_3$6, create_if_block_4$5, create_if_block_5$4];
+  const if_blocks = [];
+  function select_block_type(ctx2, dirty) {
+    if (
+      /*type*/
+      ctx2[3] === "error"
+    )
+      return 0;
+    if (
+      /*type*/
+      ctx2[3] === "warning"
+    )
+      return 1;
+    if (
+      /*type*/
+      ctx2[3] === "info"
+    )
+      return 2;
+    if (
+      /*type*/
+      ctx2[3] === "success"
+    )
+      return 3;
+    return -1;
+  }
+  if (~(current_block_type_index = select_block_type(ctx))) {
+    if_block0 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
+  }
+  let if_block1 = (
+    /*title*/
+    ctx[2] && create_if_block_1$g(ctx)
+  );
+  const if_block_creators_1 = [create_if_block$s, create_else_block$d];
+  const if_blocks_1 = [];
+  function select_block_type_1(ctx2, dirty) {
+    if (
+      /*description*/
+      ctx2[1]
+    )
+      return 0;
+    return 1;
+  }
+  current_block_type_index_1 = select_block_type_1(ctx);
+  if_block2 = if_blocks_1[current_block_type_index_1] = if_block_creators_1[current_block_type_index_1](ctx);
+  return {
+    c() {
+      div5 = element("div");
+      div4 = element("div");
+      div1 = element("div");
+      div0 = element("div");
+      if (if_block0)
+        if_block0.c();
+      t0 = space();
+      div3 = element("div");
+      if (if_block1)
+        if_block1.c();
+      t1 = space();
+      div2 = element("div");
+      p = element("p");
+      if_block2.c();
+      attr(div0, "class", "flex-shrink-0");
+      attr(div1, "class", "flex");
+      attr(div2, "class", div2_class_value = cn(
+        "text-sm text-gray-700",
+        /*title*/
+        ctx[2] && "mt-2",
+        /*type*/
+        ctx[3] === "error" && "text-red-700",
+        /*type*/
+        ctx[3] === "success" && "text-green-700",
+        /*type*/
+        ctx[3] === "warning" && "text-yellow-700",
+        /*type*/
+        ctx[3] === "info" && "text-blue-700"
+      ));
+      attr(div3, "class", "ml-3");
+      attr(div4, "class", "flex");
+      attr(div5, "class", div5_class_value = cn(
+        "rounded-md bg-gray-50 p-4",
+        /*type*/
+        ctx[3] === "error" && "bg-red-50",
+        /*type*/
+        ctx[3] === "success" && "bg-green-50",
+        /*type*/
+        ctx[3] === "warning" && "bg-yellow-50",
+        /*type*/
+        ctx[3] === "info" && "bg-blue-50",
+        /*className*/
+        ctx[0]
+      ));
+    },
+    m(target, anchor) {
+      insert(target, div5, anchor);
+      append(div5, div4);
+      append(div4, div1);
+      append(div1, div0);
+      if (~current_block_type_index) {
+        if_blocks[current_block_type_index].m(div0, null);
+      }
+      append(div4, t0);
+      append(div4, div3);
+      if (if_block1)
+        if_block1.m(div3, null);
+      append(div3, t1);
+      append(div3, div2);
+      append(div2, p);
+      if_blocks_1[current_block_type_index_1].m(p, null);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      let previous_block_index = current_block_type_index;
+      current_block_type_index = select_block_type(ctx2);
+      if (current_block_type_index !== previous_block_index) {
+        if (if_block0) {
+          group_outros();
+          transition_out(if_blocks[previous_block_index], 1, 1, () => {
+            if_blocks[previous_block_index] = null;
+          });
+          check_outros();
+        }
+        if (~current_block_type_index) {
+          if_block0 = if_blocks[current_block_type_index];
+          if (!if_block0) {
+            if_block0 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
+            if_block0.c();
+          }
+          transition_in(if_block0, 1);
+          if_block0.m(div0, null);
+        } else {
+          if_block0 = null;
+        }
+      }
+      if (
+        /*title*/
+        ctx2[2]
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+        } else {
+          if_block1 = create_if_block_1$g(ctx2);
+          if_block1.c();
+          if_block1.m(div3, t1);
+        }
+      } else if (if_block1) {
+        if_block1.d(1);
+        if_block1 = null;
+      }
+      let previous_block_index_1 = current_block_type_index_1;
+      current_block_type_index_1 = select_block_type_1(ctx2);
+      if (current_block_type_index_1 === previous_block_index_1) {
+        if_blocks_1[current_block_type_index_1].p(ctx2, dirty);
+      } else {
+        group_outros();
+        transition_out(if_blocks_1[previous_block_index_1], 1, 1, () => {
+          if_blocks_1[previous_block_index_1] = null;
+        });
+        check_outros();
+        if_block2 = if_blocks_1[current_block_type_index_1];
+        if (!if_block2) {
+          if_block2 = if_blocks_1[current_block_type_index_1] = if_block_creators_1[current_block_type_index_1](ctx2);
+          if_block2.c();
+        } else {
+          if_block2.p(ctx2, dirty);
+        }
+        transition_in(if_block2, 1);
+        if_block2.m(p, null);
+      }
+      if (!current || dirty & /*title, type*/
+      12 && div2_class_value !== (div2_class_value = cn(
+        "text-sm text-gray-700",
+        /*title*/
+        ctx2[2] && "mt-2",
+        /*type*/
+        ctx2[3] === "error" && "text-red-700",
+        /*type*/
+        ctx2[3] === "success" && "text-green-700",
+        /*type*/
+        ctx2[3] === "warning" && "text-yellow-700",
+        /*type*/
+        ctx2[3] === "info" && "text-blue-700"
+      ))) {
+        attr(div2, "class", div2_class_value);
+      }
+      if (!current || dirty & /*type, className*/
+      9 && div5_class_value !== (div5_class_value = cn(
+        "rounded-md bg-gray-50 p-4",
+        /*type*/
+        ctx2[3] === "error" && "bg-red-50",
+        /*type*/
+        ctx2[3] === "success" && "bg-green-50",
+        /*type*/
+        ctx2[3] === "warning" && "bg-yellow-50",
+        /*type*/
+        ctx2[3] === "info" && "bg-blue-50",
+        /*className*/
+        ctx2[0]
+      ))) {
+        attr(div5, "class", div5_class_value);
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(if_block0);
+      transition_in(if_block2);
+      current = true;
+    },
+    o(local) {
+      transition_out(if_block0);
+      transition_out(if_block2);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div5);
+      }
+      if (~current_block_type_index) {
+        if_blocks[current_block_type_index].d();
+      }
+      if (if_block1)
+        if_block1.d();
+      if_blocks_1[current_block_type_index_1].d();
+    }
+  };
+}
+function instance$18($$self, $$props, $$invalidate) {
+  let { $$slots: slots = {}, $$scope } = $$props;
+  let { class: className = void 0 } = $$props;
+  let { description = void 0 } = $$props;
+  let { title = void 0 } = $$props;
+  let { type = "info" } = $$props;
+  $$self.$$set = ($$props2) => {
+    if ("class" in $$props2)
+      $$invalidate(0, className = $$props2.class);
+    if ("description" in $$props2)
+      $$invalidate(1, description = $$props2.description);
+    if ("title" in $$props2)
+      $$invalidate(2, title = $$props2.title);
+    if ("type" in $$props2)
+      $$invalidate(3, type = $$props2.type);
+    if ("$$scope" in $$props2)
+      $$invalidate(4, $$scope = $$props2.$$scope);
+  };
+  return [className, description, title, type, $$scope, slots];
+}
+class Alert extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$18, create_fragment$1a, safe_not_equal, {
+      class: 0,
+      description: 1,
+      title: 2,
+      type: 3
+    });
+  }
+}
 function create_if_block_2$b(ctx) {
+  let alert;
+  let t0;
   let div2;
   let settingstranslateableinput0;
   let updating_value;
-  let t0;
+  let t1;
   let settingstranslateableinput1;
   let updating_value_1;
-  let t1;
+  let t2;
   let settingstranslateableinput2;
   let updating_value_2;
-  let t2;
+  let t3;
   let div0;
   let settingsswitch0;
   let updating_value_3;
-  let t3;
+  let t4;
   let settingstranslateableinput3;
   let updating_value_4;
-  let t4;
+  let t5;
   let settingstranslateableinput4;
   let updating_value_5;
-  let t5;
+  let t6;
   let settingstranslateableinput5;
   let updating_value_6;
-  let t6;
+  let t7;
   let settingstranslateableinput6;
   let updating_value_7;
-  let t7;
+  let t8;
   let div1;
   let settingsswitch1;
   let updating_value_8;
-  let t8;
+  let t9;
   let settingstranslateableinput7;
   let updating_value_9;
-  let t9;
+  let t10;
   let settingstranslateableinput8;
   let updating_value_10;
-  let t10;
+  let t11;
   let settingstranslateableinput9;
   let updating_value_11;
-  let t11;
+  let t12;
   let settingstranslateableinput10;
   let updating_value_12;
-  let t12;
+  let t13;
   let settingstranslateableinput11;
   let updating_value_13;
-  let t13;
+  let t14;
   let settingstranslateableinput12;
   let updating_value_14;
-  let t14;
+  let t15;
   let settingstranslateableinput13;
   let updating_value_15;
-  let t15;
+  let t16;
   let settingstranslateableinput14;
   let updating_value_16;
-  let t16;
+  let t17;
   let settingstranslateableinput15;
   let updating_value_17;
   let current;
+  alert = new Alert({
+    props: {
+      type: "info",
+      class: "mb-4 max-w-md",
+      title: wp.i18n.__("How to display the dashboard"),
+      $$slots: { default: [create_default_slot_1$n] },
+      $$scope: { ctx }
+    }
+  });
   const settingstranslateableinput0_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
@@ -4902,90 +5452,100 @@ function create_if_block_2$b(ctx) {
   binding_callbacks.push(() => bind(settingstranslateableinput15, "value", settingstranslateableinput15_value_binding));
   return {
     c() {
+      create_component(alert.$$.fragment);
+      t0 = space();
       div2 = element("div");
       create_component(settingstranslateableinput0.$$.fragment);
-      t0 = space();
-      create_component(settingstranslateableinput1.$$.fragment);
       t1 = space();
-      create_component(settingstranslateableinput2.$$.fragment);
+      create_component(settingstranslateableinput1.$$.fragment);
       t2 = space();
+      create_component(settingstranslateableinput2.$$.fragment);
+      t3 = space();
       div0 = element("div");
       create_component(settingsswitch0.$$.fragment);
-      t3 = space();
-      create_component(settingstranslateableinput3.$$.fragment);
       t4 = space();
-      create_component(settingstranslateableinput4.$$.fragment);
+      create_component(settingstranslateableinput3.$$.fragment);
       t5 = space();
-      create_component(settingstranslateableinput5.$$.fragment);
+      create_component(settingstranslateableinput4.$$.fragment);
       t6 = space();
-      create_component(settingstranslateableinput6.$$.fragment);
+      create_component(settingstranslateableinput5.$$.fragment);
       t7 = space();
+      create_component(settingstranslateableinput6.$$.fragment);
+      t8 = space();
       div1 = element("div");
       create_component(settingsswitch1.$$.fragment);
-      t8 = space();
-      create_component(settingstranslateableinput7.$$.fragment);
       t9 = space();
-      create_component(settingstranslateableinput8.$$.fragment);
+      create_component(settingstranslateableinput7.$$.fragment);
       t10 = space();
-      create_component(settingstranslateableinput9.$$.fragment);
+      create_component(settingstranslateableinput8.$$.fragment);
       t11 = space();
-      create_component(settingstranslateableinput10.$$.fragment);
+      create_component(settingstranslateableinput9.$$.fragment);
       t12 = space();
-      create_component(settingstranslateableinput11.$$.fragment);
+      create_component(settingstranslateableinput10.$$.fragment);
       t13 = space();
-      create_component(settingstranslateableinput12.$$.fragment);
+      create_component(settingstranslateableinput11.$$.fragment);
       t14 = space();
-      create_component(settingstranslateableinput13.$$.fragment);
+      create_component(settingstranslateableinput12.$$.fragment);
       t15 = space();
-      create_component(settingstranslateableinput14.$$.fragment);
+      create_component(settingstranslateableinput13.$$.fragment);
       t16 = space();
+      create_component(settingstranslateableinput14.$$.fragment);
+      t17 = space();
       create_component(settingstranslateableinput15.$$.fragment);
       attr(div0, "class", "py-4");
       attr(div1, "class", "py-4");
       attr(div2, "class", "divide-border w-full max-w-md divide-y");
     },
     m(target, anchor) {
+      mount_component(alert, target, anchor);
+      insert(target, t0, anchor);
       insert(target, div2, anchor);
       mount_component(settingstranslateableinput0, div2, null);
-      append(div2, t0);
-      mount_component(settingstranslateableinput1, div2, null);
       append(div2, t1);
-      mount_component(settingstranslateableinput2, div2, null);
+      mount_component(settingstranslateableinput1, div2, null);
       append(div2, t2);
+      mount_component(settingstranslateableinput2, div2, null);
+      append(div2, t3);
       append(div2, div0);
       mount_component(settingsswitch0, div0, null);
-      append(div2, t3);
-      mount_component(settingstranslateableinput3, div2, null);
       append(div2, t4);
-      mount_component(settingstranslateableinput4, div2, null);
+      mount_component(settingstranslateableinput3, div2, null);
       append(div2, t5);
-      mount_component(settingstranslateableinput5, div2, null);
+      mount_component(settingstranslateableinput4, div2, null);
       append(div2, t6);
-      mount_component(settingstranslateableinput6, div2, null);
+      mount_component(settingstranslateableinput5, div2, null);
       append(div2, t7);
+      mount_component(settingstranslateableinput6, div2, null);
+      append(div2, t8);
       append(div2, div1);
       mount_component(settingsswitch1, div1, null);
-      append(div2, t8);
-      mount_component(settingstranslateableinput7, div2, null);
       append(div2, t9);
-      mount_component(settingstranslateableinput8, div2, null);
+      mount_component(settingstranslateableinput7, div2, null);
       append(div2, t10);
-      mount_component(settingstranslateableinput9, div2, null);
+      mount_component(settingstranslateableinput8, div2, null);
       append(div2, t11);
-      mount_component(settingstranslateableinput10, div2, null);
+      mount_component(settingstranslateableinput9, div2, null);
       append(div2, t12);
-      mount_component(settingstranslateableinput11, div2, null);
+      mount_component(settingstranslateableinput10, div2, null);
       append(div2, t13);
-      mount_component(settingstranslateableinput12, div2, null);
+      mount_component(settingstranslateableinput11, div2, null);
       append(div2, t14);
-      mount_component(settingstranslateableinput13, div2, null);
+      mount_component(settingstranslateableinput12, div2, null);
       append(div2, t15);
-      mount_component(settingstranslateableinput14, div2, null);
+      mount_component(settingstranslateableinput13, div2, null);
       append(div2, t16);
+      mount_component(settingstranslateableinput14, div2, null);
+      append(div2, t17);
       mount_component(settingstranslateableinput15, div2, null);
       current = true;
     },
     p(ctx2, dirty) {
+      const alert_changes = {};
+      if (dirty & /*$$scope*/
+      4194304) {
+        alert_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      alert.$set(alert_changes);
       const settingstranslateableinput0_changes = dirty & /*$settingsState*/
       2 ? get_spread_update(settingstranslateableinput0_spread_levels, [
         settingstranslateableinput0_spread_levels[0],
@@ -5274,6 +5834,7 @@ function create_if_block_2$b(ctx) {
     i(local) {
       if (current)
         return;
+      transition_in(alert.$$.fragment, local);
       transition_in(settingstranslateableinput0.$$.fragment, local);
       transition_in(settingstranslateableinput1.$$.fragment, local);
       transition_in(settingstranslateableinput2.$$.fragment, local);
@@ -5295,6 +5856,7 @@ function create_if_block_2$b(ctx) {
       current = true;
     },
     o(local) {
+      transition_out(alert.$$.fragment, local);
       transition_out(settingstranslateableinput0.$$.fragment, local);
       transition_out(settingstranslateableinput1.$$.fragment, local);
       transition_out(settingstranslateableinput2.$$.fragment, local);
@@ -5317,8 +5879,10 @@ function create_if_block_2$b(ctx) {
     },
     d(detaching) {
       if (detaching) {
+        detach(t0);
         detach(div2);
       }
+      destroy_component(alert, detaching);
       destroy_component(settingstranslateableinput0);
       destroy_component(settingstranslateableinput1);
       destroy_component(settingstranslateableinput2);
@@ -5394,7 +5958,35 @@ function create_if_block$r(ctx) {
     }
   };
 }
-function create_default_slot$C(ctx) {
+function create_default_slot_1$n(ctx) {
+  let t0_value = wp.i18n.__("To display the customer dashboard on any page, use the following WordPress shortcode:") + "";
+  let t0;
+  let t1;
+  let code;
+  return {
+    c() {
+      t0 = text(t0_value);
+      t1 = space();
+      code = element("code");
+      code.textContent = "[leat_dashboard]";
+      attr(code, "class", "bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-normal");
+    },
+    m(target, anchor) {
+      insert(target, t0, anchor);
+      insert(target, t1, anchor);
+      insert(target, code, anchor);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(t0);
+        detach(t1);
+        detach(code);
+      }
+    }
+  };
+}
+function create_default_slot$D(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -5486,13 +6078,13 @@ function create_default_slot$C(ctx) {
     }
   };
 }
-function create_fragment$18(ctx) {
+function create_fragment$19(ctx) {
   let settingssection;
   let current;
   settingssection = new Settings_section({
     props: {
-      title: wp.i18n.__("General settings"),
-      $$slots: { default: [create_default_slot$C] },
+      title: wp.i18n.__("Dashboard settings"),
+      $$slots: { default: [create_default_slot$D] },
       $$scope: { ctx }
     }
   });
@@ -5527,7 +6119,7 @@ function create_fragment$18(ctx) {
     }
   };
 }
-function instance$16($$self, $$props, $$invalidate) {
+function instance$17($$self, $$props, $$invalidate) {
   let $query;
   let $settingsState;
   component_subscribe($$self, settingsState, ($$value) => $$invalidate(1, $settingsState = $$value));
@@ -5682,7 +6274,7 @@ function instance$16($$self, $$props, $$invalidate) {
 class Settings_section_dashboard extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$16, create_fragment$18, safe_not_equal, {});
+    init(this, options, instance$17, create_fragment$19, safe_not_equal, {});
   }
 }
 const service$2 = new SettingsAdminService();
@@ -5770,7 +6362,7 @@ function upsertPromotionRuleMutationConfig(queryClient, mutationOpts = {}, opts 
     ...mutationOpts
   };
 }
-function create_fragment$17(ctx) {
+function create_fragment$18(ctx) {
   let form;
   let div;
   let settingssectiondashboard;
@@ -5847,7 +6439,7 @@ function create_fragment$17(ctx) {
     }
   };
 }
-function instance$15($$self, $$props, $$invalidate) {
+function instance$16($$self, $$props, $$invalidate) {
   const omit_props_names = [];
   compute_rest_props($$props, omit_props_names);
   let $saveSettingsMutation;
@@ -5867,7 +6459,7 @@ function instance$15($$self, $$props, $$invalidate) {
 class Page_dashboard_settings extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$15, create_fragment$17, safe_not_equal, {});
+    init(this, options, instance$16, create_fragment$18, safe_not_equal, {});
   }
 }
 function create_if_block_1$e(ctx) {
@@ -5924,7 +6516,7 @@ function create_if_block$q(ctx) {
     }
   };
 }
-function create_default_slot_1$l(ctx) {
+function create_default_slot_1$m(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -6004,7 +6596,7 @@ function create_default_slot_1$l(ctx) {
     }
   };
 }
-function create_default_slot$B(ctx) {
+function create_default_slot$C(ctx) {
   let checkboxprimitive_indicator;
   let current;
   checkboxprimitive_indicator = new Checkbox_indicator({
@@ -6012,7 +6604,7 @@ function create_default_slot$B(ctx) {
       class: cn("flex h-4 w-4 items-center justify-center text-current"),
       $$slots: {
         default: [
-          create_default_slot_1$l,
+          create_default_slot_1$m,
           ({ isChecked, isIndeterminate }) => ({ 5: isChecked, 6: isIndeterminate }),
           ({ isChecked, isIndeterminate }) => (isChecked ? 32 : 0) | (isIndeterminate ? 64 : 0)
         ]
@@ -6051,7 +6643,7 @@ function create_default_slot$B(ctx) {
     }
   };
 }
-function create_fragment$16(ctx) {
+function create_fragment$17(ctx) {
   let checkboxprimitive_root;
   let updating_checked;
   let current;
@@ -6070,7 +6662,7 @@ function create_fragment$16(ctx) {
     ctx[3](value);
   }
   let checkboxprimitive_root_props = {
-    $$slots: { default: [create_default_slot$B] },
+    $$slots: { default: [create_default_slot$C] },
     $$scope: { ctx }
   };
   for (let i = 0; i < checkboxprimitive_root_spread_levels.length; i += 1) {
@@ -6143,7 +6735,7 @@ function create_fragment$16(ctx) {
     }
   };
 }
-function instance$14($$self, $$props, $$invalidate) {
+function instance$15($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "checked"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { class: className = void 0 } = $$props;
@@ -6174,7 +6766,7 @@ function instance$14($$self, $$props, $$invalidate) {
 class Checkbox extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$14, create_fragment$16, safe_not_equal, { class: 1, checked: 0 });
+    init(this, options, instance$15, create_fragment$17, safe_not_equal, { class: 1, checked: 0 });
   }
 }
 function create_if_block_1$d(ctx) {
@@ -6409,7 +7001,7 @@ function create_if_block$p(ctx) {
     }
   };
 }
-function create_fragment$15(ctx) {
+function create_fragment$16(ctx) {
   let div2;
   let div0;
   let t0;
@@ -6644,7 +7236,7 @@ function create_fragment$15(ctx) {
     }
   };
 }
-function instance$13($$self, $$props, $$invalidate) {
+function instance$14($$self, $$props, $$invalidate) {
   const omit_props_names = [
     "class",
     "el",
@@ -6782,7 +7374,7 @@ function instance$13($$self, $$props, $$invalidate) {
 class Settings_input extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$13, create_fragment$15, safe_not_equal, {
+    init(this, options, instance$14, create_fragment$16, safe_not_equal, {
       class: 2,
       el: 0,
       placeholder: 3,
@@ -6794,546 +7386,7 @@ class Settings_input extends SvelteComponent {
     });
   }
 }
-function create_if_block_5$4(ctx) {
-  let checkcircle;
-  let current;
-  checkcircle = new CheckCircle({
-    props: { class: "h-5 w-5 text-green-400" }
-  });
-  return {
-    c() {
-      create_component(checkcircle.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(checkcircle, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(checkcircle.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(checkcircle.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(checkcircle, detaching);
-    }
-  };
-}
-function create_if_block_4$5(ctx) {
-  let circlehelp;
-  let current;
-  circlehelp = new CircleHelp({
-    props: { class: "h-5 w-5 text-blue-400" }
-  });
-  return {
-    c() {
-      create_component(circlehelp.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(circlehelp, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(circlehelp.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(circlehelp.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(circlehelp, detaching);
-    }
-  };
-}
-function create_if_block_3$6(ctx) {
-  let alertcircle;
-  let current;
-  alertcircle = new AlertCircle({
-    props: { class: "h-5 w-5 text-yellow-400" }
-  });
-  return {
-    c() {
-      create_component(alertcircle.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(alertcircle, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(alertcircle.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(alertcircle.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(alertcircle, detaching);
-    }
-  };
-}
-function create_if_block_2$a(ctx) {
-  let circlex;
-  let current;
-  circlex = new CircleX({ props: { class: "h-5 w-5 text-red-400" } });
-  return {
-    c() {
-      create_component(circlex.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(circlex, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(circlex.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(circlex.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(circlex, detaching);
-    }
-  };
-}
-function create_if_block_1$c(ctx) {
-  let p;
-  let t;
-  let p_class_value;
-  return {
-    c() {
-      p = element("p");
-      t = text(
-        /*title*/
-        ctx[2]
-      );
-      attr(p, "class", p_class_value = cn(
-        "text-sm font-medium text-gray-800",
-        /*type*/
-        ctx[3] === "error" && "text-red-800",
-        /*type*/
-        ctx[3] === "success" && "text-green-800",
-        /*type*/
-        ctx[3] === "warning" && "text-yellow-800",
-        /*type*/
-        ctx[3] === "info" && "text-blue-800"
-      ));
-    },
-    m(target, anchor) {
-      insert(target, p, anchor);
-      append(p, t);
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*title*/
-      4)
-        set_data(
-          t,
-          /*title*/
-          ctx2[2]
-        );
-      if (dirty & /*type*/
-      8 && p_class_value !== (p_class_value = cn(
-        "text-sm font-medium text-gray-800",
-        /*type*/
-        ctx2[3] === "error" && "text-red-800",
-        /*type*/
-        ctx2[3] === "success" && "text-green-800",
-        /*type*/
-        ctx2[3] === "warning" && "text-yellow-800",
-        /*type*/
-        ctx2[3] === "info" && "text-blue-800"
-      ))) {
-        attr(p, "class", p_class_value);
-      }
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(p);
-      }
-    }
-  };
-}
-function create_else_block$d(ctx) {
-  let current;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[5].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[4],
-    null
-  );
-  return {
-    c() {
-      if (default_slot)
-        default_slot.c();
-    },
-    m(target, anchor) {
-      if (default_slot) {
-        default_slot.m(target, anchor);
-      }
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        16)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[4],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[4]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[4],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (default_slot)
-        default_slot.d(detaching);
-    }
-  };
-}
-function create_if_block$o(ctx) {
-  let t;
-  return {
-    c() {
-      t = text(
-        /*description*/
-        ctx[1]
-      );
-    },
-    m(target, anchor) {
-      insert(target, t, anchor);
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*description*/
-      2)
-        set_data(
-          t,
-          /*description*/
-          ctx2[1]
-        );
-    },
-    i: noop,
-    o: noop,
-    d(detaching) {
-      if (detaching) {
-        detach(t);
-      }
-    }
-  };
-}
-function create_fragment$14(ctx) {
-  let div5;
-  let div4;
-  let div1;
-  let div0;
-  let current_block_type_index;
-  let if_block0;
-  let t0;
-  let div3;
-  let t1;
-  let div2;
-  let p;
-  let current_block_type_index_1;
-  let if_block2;
-  let div2_class_value;
-  let div5_class_value;
-  let current;
-  const if_block_creators = [create_if_block_2$a, create_if_block_3$6, create_if_block_4$5, create_if_block_5$4];
-  const if_blocks = [];
-  function select_block_type(ctx2, dirty) {
-    if (
-      /*type*/
-      ctx2[3] === "error"
-    )
-      return 0;
-    if (
-      /*type*/
-      ctx2[3] === "warning"
-    )
-      return 1;
-    if (
-      /*type*/
-      ctx2[3] === "info"
-    )
-      return 2;
-    if (
-      /*type*/
-      ctx2[3] === "success"
-    )
-      return 3;
-    return -1;
-  }
-  if (~(current_block_type_index = select_block_type(ctx))) {
-    if_block0 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
-  }
-  let if_block1 = (
-    /*title*/
-    ctx[2] && create_if_block_1$c(ctx)
-  );
-  const if_block_creators_1 = [create_if_block$o, create_else_block$d];
-  const if_blocks_1 = [];
-  function select_block_type_1(ctx2, dirty) {
-    if (
-      /*description*/
-      ctx2[1]
-    )
-      return 0;
-    return 1;
-  }
-  current_block_type_index_1 = select_block_type_1(ctx);
-  if_block2 = if_blocks_1[current_block_type_index_1] = if_block_creators_1[current_block_type_index_1](ctx);
-  return {
-    c() {
-      div5 = element("div");
-      div4 = element("div");
-      div1 = element("div");
-      div0 = element("div");
-      if (if_block0)
-        if_block0.c();
-      t0 = space();
-      div3 = element("div");
-      if (if_block1)
-        if_block1.c();
-      t1 = space();
-      div2 = element("div");
-      p = element("p");
-      if_block2.c();
-      attr(div0, "class", "flex-shrink-0");
-      attr(div1, "class", "flex");
-      attr(div2, "class", div2_class_value = cn(
-        "text-sm text-gray-700",
-        /*title*/
-        ctx[2] && "mt-2",
-        /*type*/
-        ctx[3] === "error" && "text-red-700",
-        /*type*/
-        ctx[3] === "success" && "text-green-700",
-        /*type*/
-        ctx[3] === "warning" && "text-yellow-700",
-        /*type*/
-        ctx[3] === "info" && "text-blue-700"
-      ));
-      attr(div3, "class", "ml-3");
-      attr(div4, "class", "flex");
-      attr(div5, "class", div5_class_value = cn(
-        "rounded-md bg-gray-50 p-4",
-        /*type*/
-        ctx[3] === "error" && "bg-red-50",
-        /*type*/
-        ctx[3] === "success" && "bg-green-50",
-        /*type*/
-        ctx[3] === "warning" && "bg-yellow-50",
-        /*type*/
-        ctx[3] === "info" && "bg-blue-50",
-        /*className*/
-        ctx[0]
-      ));
-    },
-    m(target, anchor) {
-      insert(target, div5, anchor);
-      append(div5, div4);
-      append(div4, div1);
-      append(div1, div0);
-      if (~current_block_type_index) {
-        if_blocks[current_block_type_index].m(div0, null);
-      }
-      append(div4, t0);
-      append(div4, div3);
-      if (if_block1)
-        if_block1.m(div3, null);
-      append(div3, t1);
-      append(div3, div2);
-      append(div2, p);
-      if_blocks_1[current_block_type_index_1].m(p, null);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      let previous_block_index = current_block_type_index;
-      current_block_type_index = select_block_type(ctx2);
-      if (current_block_type_index !== previous_block_index) {
-        if (if_block0) {
-          group_outros();
-          transition_out(if_blocks[previous_block_index], 1, 1, () => {
-            if_blocks[previous_block_index] = null;
-          });
-          check_outros();
-        }
-        if (~current_block_type_index) {
-          if_block0 = if_blocks[current_block_type_index];
-          if (!if_block0) {
-            if_block0 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
-            if_block0.c();
-          }
-          transition_in(if_block0, 1);
-          if_block0.m(div0, null);
-        } else {
-          if_block0 = null;
-        }
-      }
-      if (
-        /*title*/
-        ctx2[2]
-      ) {
-        if (if_block1) {
-          if_block1.p(ctx2, dirty);
-        } else {
-          if_block1 = create_if_block_1$c(ctx2);
-          if_block1.c();
-          if_block1.m(div3, t1);
-        }
-      } else if (if_block1) {
-        if_block1.d(1);
-        if_block1 = null;
-      }
-      let previous_block_index_1 = current_block_type_index_1;
-      current_block_type_index_1 = select_block_type_1(ctx2);
-      if (current_block_type_index_1 === previous_block_index_1) {
-        if_blocks_1[current_block_type_index_1].p(ctx2, dirty);
-      } else {
-        group_outros();
-        transition_out(if_blocks_1[previous_block_index_1], 1, 1, () => {
-          if_blocks_1[previous_block_index_1] = null;
-        });
-        check_outros();
-        if_block2 = if_blocks_1[current_block_type_index_1];
-        if (!if_block2) {
-          if_block2 = if_blocks_1[current_block_type_index_1] = if_block_creators_1[current_block_type_index_1](ctx2);
-          if_block2.c();
-        } else {
-          if_block2.p(ctx2, dirty);
-        }
-        transition_in(if_block2, 1);
-        if_block2.m(p, null);
-      }
-      if (!current || dirty & /*title, type*/
-      12 && div2_class_value !== (div2_class_value = cn(
-        "text-sm text-gray-700",
-        /*title*/
-        ctx2[2] && "mt-2",
-        /*type*/
-        ctx2[3] === "error" && "text-red-700",
-        /*type*/
-        ctx2[3] === "success" && "text-green-700",
-        /*type*/
-        ctx2[3] === "warning" && "text-yellow-700",
-        /*type*/
-        ctx2[3] === "info" && "text-blue-700"
-      ))) {
-        attr(div2, "class", div2_class_value);
-      }
-      if (!current || dirty & /*type, className*/
-      9 && div5_class_value !== (div5_class_value = cn(
-        "rounded-md bg-gray-50 p-4",
-        /*type*/
-        ctx2[3] === "error" && "bg-red-50",
-        /*type*/
-        ctx2[3] === "success" && "bg-green-50",
-        /*type*/
-        ctx2[3] === "warning" && "bg-yellow-50",
-        /*type*/
-        ctx2[3] === "info" && "bg-blue-50",
-        /*className*/
-        ctx2[0]
-      ))) {
-        attr(div5, "class", div5_class_value);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(if_block0);
-      transition_in(if_block2);
-      current = true;
-    },
-    o(local) {
-      transition_out(if_block0);
-      transition_out(if_block2);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div5);
-      }
-      if (~current_block_type_index) {
-        if_blocks[current_block_type_index].d();
-      }
-      if (if_block1)
-        if_block1.d();
-      if_blocks_1[current_block_type_index_1].d();
-    }
-  };
-}
-function instance$12($$self, $$props, $$invalidate) {
-  let { $$slots: slots = {}, $$scope } = $$props;
-  let { class: className = void 0 } = $$props;
-  let { description = void 0 } = $$props;
-  let { title = void 0 } = $$props;
-  let { type = "info" } = $$props;
-  $$self.$$set = ($$props2) => {
-    if ("class" in $$props2)
-      $$invalidate(0, className = $$props2.class);
-    if ("description" in $$props2)
-      $$invalidate(1, description = $$props2.description);
-    if ("title" in $$props2)
-      $$invalidate(2, title = $$props2.title);
-    if ("type" in $$props2)
-      $$invalidate(3, type = $$props2.type);
-    if ("$$scope" in $$props2)
-      $$invalidate(4, $$scope = $$props2.$$scope);
-  };
-  return [className, description, title, type, $$scope, slots];
-}
-class Alert extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance$12, create_fragment$14, safe_not_equal, {
-      class: 0,
-      description: 1,
-      title: 2,
-      type: 3
-    });
-  }
-}
-function create_fragment$13(ctx) {
+function create_fragment$15(ctx) {
   let div;
   let div_class_value;
   let current;
@@ -7432,7 +7485,7 @@ function create_fragment$13(ctx) {
     }
   };
 }
-function instance$11($$self, $$props, $$invalidate) {
+function instance$13($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -7450,10 +7503,10 @@ function instance$11($$self, $$props, $$invalidate) {
 class Card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$11, create_fragment$13, safe_not_equal, { class: 0 });
+    init(this, options, instance$13, create_fragment$15, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$12(ctx) {
+function create_fragment$14(ctx) {
   let div;
   let div_class_value;
   let current;
@@ -7552,7 +7605,7 @@ function create_fragment$12(ctx) {
     }
   };
 }
-function instance$10($$self, $$props, $$invalidate) {
+function instance$12($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -7570,10 +7623,10 @@ function instance$10($$self, $$props, $$invalidate) {
 class Card_content extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$10, create_fragment$12, safe_not_equal, { class: 0 });
+    init(this, options, instance$12, create_fragment$14, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$11(ctx) {
+function create_fragment$13(ctx) {
   let p;
   let p_class_value;
   let current;
@@ -7672,7 +7725,7 @@ function create_fragment$11(ctx) {
     }
   };
 }
-function instance$$($$self, $$props, $$invalidate) {
+function instance$11($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -7690,10 +7743,10 @@ function instance$$($$self, $$props, $$invalidate) {
 class Card_description extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$$, create_fragment$11, safe_not_equal, { class: 0 });
+    init(this, options, instance$11, create_fragment$13, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$10(ctx) {
+function create_fragment$12(ctx) {
   let div;
   let div_class_value;
   let current;
@@ -7792,7 +7845,7 @@ function create_fragment$10(ctx) {
     }
   };
 }
-function instance$_($$self, $$props, $$invalidate) {
+function instance$10($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -7810,7 +7863,7 @@ function instance$_($$self, $$props, $$invalidate) {
 class Card_header extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$_, create_fragment$10, safe_not_equal, { class: 0 });
+    init(this, options, instance$10, create_fragment$12, safe_not_equal, { class: 0 });
   }
 }
 function create_dynamic_element$1(ctx) {
@@ -7921,7 +7974,7 @@ function create_dynamic_element$1(ctx) {
     }
   };
 }
-function create_fragment$$(ctx) {
+function create_fragment$11(ctx) {
   let previous_tag = (
     /*tag*/
     ctx[1]
@@ -7995,7 +8048,7 @@ function create_fragment$$(ctx) {
     }
   };
 }
-function instance$Z($$self, $$props, $$invalidate) {
+function instance$$($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "tag"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -8016,7 +8069,7 @@ function instance$Z($$self, $$props, $$invalidate) {
 class Card_title extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$Z, create_fragment$$, safe_not_equal, { class: 0, tag: 1 });
+    init(this, options, instance$$, create_fragment$11, safe_not_equal, { class: 0, tag: 1 });
   }
 }
 function create_default_slot_4$e(ctx) {
@@ -8070,7 +8123,7 @@ function create_default_slot_3$g(ctx) {
     }
   };
 }
-function create_default_slot_2$i(ctx) {
+function create_default_slot_2$j(ctx) {
   let card_title;
   let t;
   let card_description;
@@ -8135,7 +8188,7 @@ function create_default_slot_2$i(ctx) {
     }
   };
 }
-function create_default_slot_1$k(ctx) {
+function create_default_slot_1$l(ctx) {
   let div2;
   let div1;
   let div0;
@@ -8218,20 +8271,20 @@ function create_default_slot_1$k(ctx) {
     }
   };
 }
-function create_default_slot$A(ctx) {
+function create_default_slot$B(ctx) {
   let card_header;
   let t;
   let card_content;
   let current;
   card_header = new Card_header({
     props: {
-      $$slots: { default: [create_default_slot_2$i] },
+      $$slots: { default: [create_default_slot_2$j] },
       $$scope: { ctx }
     }
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$k] },
+      $$slots: { default: [create_default_slot_1$l] },
       $$scope: { ctx }
     }
   });
@@ -8282,12 +8335,12 @@ function create_default_slot$A(ctx) {
     }
   };
 }
-function create_fragment$_(ctx) {
+function create_fragment$10(ctx) {
   let card_root;
   let current;
   card_root = new Card({
     props: {
-      $$slots: { default: [create_default_slot$A] },
+      $$slots: { default: [create_default_slot$B] },
       $$scope: { ctx }
     }
   });
@@ -8322,7 +8375,7 @@ function create_fragment$_(ctx) {
     }
   };
 }
-function instance$Y($$self, $$props, $$invalidate) {
+function instance$_($$self, $$props, $$invalidate) {
   let { minimumOrderAmount } = $$props;
   function settingsinput_value_binding(value) {
     if ($$self.$$.not_equal(minimumOrderAmount.value, value)) {
@@ -8339,7 +8392,7 @@ function instance$Y($$self, $$props, $$invalidate) {
 class Earn_rule_place_order extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$Y, create_fragment$_, safe_not_equal, { minimumOrderAmount: 0 });
+    init(this, options, instance$_, create_fragment$10, safe_not_equal, { minimumOrderAmount: 0 });
   }
 }
 function create_default_slot_3$f(ctx) {
@@ -8360,7 +8413,7 @@ function create_default_slot_3$f(ctx) {
     }
   };
 }
-function create_default_slot_2$h(ctx) {
+function create_default_slot_2$i(ctx) {
   let card_title;
   let current;
   card_title = new Card_title({
@@ -8400,7 +8453,7 @@ function create_default_slot_2$h(ctx) {
     }
   };
 }
-function create_default_slot_1$j(ctx) {
+function create_default_slot_1$k(ctx) {
   let div1;
   let div0;
   let settingsinput;
@@ -8473,20 +8526,20 @@ function create_default_slot_1$j(ctx) {
     }
   };
 }
-function create_default_slot$z(ctx) {
+function create_default_slot$A(ctx) {
   let card_header;
   let t;
   let card_content;
   let current;
   card_header = new Card_header({
     props: {
-      $$slots: { default: [create_default_slot_2$h] },
+      $$slots: { default: [create_default_slot_2$i] },
       $$scope: { ctx }
     }
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$j] },
+      $$slots: { default: [create_default_slot_1$k] },
       $$scope: { ctx }
     }
   });
@@ -8537,12 +8590,12 @@ function create_default_slot$z(ctx) {
     }
   };
 }
-function create_fragment$Z(ctx) {
+function create_fragment$$(ctx) {
   let card_root;
   let current;
   card_root = new Card({
     props: {
-      $$slots: { default: [create_default_slot$z] },
+      $$slots: { default: [create_default_slot$A] },
       $$scope: { ctx }
     }
   });
@@ -8577,7 +8630,7 @@ function create_fragment$Z(ctx) {
     }
   };
 }
-function instance$X($$self, $$props, $$invalidate) {
+function instance$Z($$self, $$props, $$invalidate) {
   let { socialHandle } = $$props;
   function settingsinput_value_binding(value) {
     if ($$self.$$.not_equal(socialHandle.value, value)) {
@@ -8594,7 +8647,7 @@ function instance$X($$self, $$props, $$invalidate) {
 class Earn_rule_social extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$X, create_fragment$Z, safe_not_equal, { socialHandle: 0 });
+    init(this, options, instance$Z, create_fragment$$, safe_not_equal, { socialHandle: 0 });
   }
 }
 function get_each_context$d(ctx, list, i) {
@@ -8620,7 +8673,7 @@ function create_else_block$c(ctx) {
     }
   };
 }
-function create_if_block$n(ctx) {
+function create_if_block$o(ctx) {
   let t_value = (
     /*selected*/
     ctx[4].name + ""
@@ -8653,7 +8706,7 @@ function create_default_slot_4$d(ctx) {
       /*selected*/
       ctx2[4]
     )
-      return create_if_block$n;
+      return create_if_block$o;
     return create_else_block$c;
   }
   let current_block_type = select_block_type(ctx);
@@ -8728,7 +8781,7 @@ function create_default_slot_3$e(ctx) {
     }
   };
 }
-function create_default_slot_2$g(ctx) {
+function create_default_slot_2$h(ctx) {
   let t_value = (
     /*item*/
     ctx[9].name + ""
@@ -8764,7 +8817,7 @@ function create_each_block$d(key_1, ctx) {
         /*item*/
         ctx[9].value
       ),
-      $$slots: { default: [create_default_slot_2$g] },
+      $$slots: { default: [create_default_slot_2$h] },
       $$scope: { ctx }
     }
   });
@@ -8812,7 +8865,7 @@ function create_each_block$d(key_1, ctx) {
     }
   };
 }
-function create_default_slot_1$i(ctx) {
+function create_default_slot_1$j(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -8882,7 +8935,7 @@ function create_default_slot_1$i(ctx) {
     }
   };
 }
-function create_default_slot$y(ctx) {
+function create_default_slot$z(ctx) {
   let select_trigger;
   let t;
   let select_content;
@@ -8896,7 +8949,7 @@ function create_default_slot$y(ctx) {
   });
   select_content = new Select_content({
     props: {
-      $$slots: { default: [create_default_slot_1$i] },
+      $$slots: { default: [create_default_slot_1$j] },
       $$scope: { ctx }
     }
   });
@@ -8947,7 +9000,7 @@ function create_default_slot$y(ctx) {
     }
   };
 }
-function create_fragment$Y(ctx) {
+function create_fragment$_(ctx) {
   let div;
   let settingslabel;
   let t;
@@ -8992,7 +9045,7 @@ function create_fragment$Y(ctx) {
         /*items*/
         ctx[1]
       ),
-      $$slots: { default: [create_default_slot$y] },
+      $$slots: { default: [create_default_slot$z] },
       $$scope: { ctx }
     }
   });
@@ -9084,7 +9137,7 @@ function create_fragment$Y(ctx) {
     }
   };
 }
-function instance$W($$self, $$props, $$invalidate) {
+function instance$Y($$self, $$props, $$invalidate) {
   let selected;
   let { class: className = void 0 } = $$props;
   let { items = [] } = $$props;
@@ -9137,7 +9190,7 @@ function instance$W($$self, $$props, $$invalidate) {
 class Settings_select extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$W, create_fragment$Y, safe_not_equal, {
+    init(this, options, instance$Y, create_fragment$_, safe_not_equal, {
       class: 0,
       items: 1,
       id: 2,
@@ -9274,7 +9327,7 @@ function create_dynamic_element(ctx) {
     }
   };
 }
-function create_fragment$X(ctx) {
+function create_fragment$Z(ctx) {
   let previous_tag = (
     /*href*/
     ctx[1] ? "a" : "span"
@@ -9348,7 +9401,7 @@ function create_fragment$X(ctx) {
     }
   };
 }
-function instance$V($$self, $$props, $$invalidate) {
+function instance$X($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "href", "variant"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -9372,7 +9425,7 @@ function instance$V($$self, $$props, $$invalidate) {
 class Badge extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$V, create_fragment$X, safe_not_equal, { class: 0, href: 1, variant: 2 });
+    init(this, options, instance$X, create_fragment$Z, safe_not_equal, { class: 0, href: 1, variant: 2 });
   }
 }
 const badgeVariants = ie({
@@ -9397,7 +9450,7 @@ function getStatusText(status) {
   }
   return status;
 }
-function create_if_block$m(ctx) {
+function create_if_block$n(ctx) {
   let div6;
   let div1;
   let button0;
@@ -9482,7 +9535,7 @@ function create_if_block$m(ctx) {
       $$scope: { ctx }
     }
   });
-  const if_block_creators = [create_if_block_1$b, create_if_block_2$9];
+  const if_block_creators = [create_if_block_1$c, create_if_block_2$a];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a, _b, _c, _d, _e;
@@ -9505,7 +9558,7 @@ function create_if_block$m(ctx) {
   }
   card_root1 = new Card({
     props: {
-      $$slots: { default: [create_default_slot_1$h] },
+      $$slots: { default: [create_default_slot_1$i] },
       $$scope: { ctx }
     }
   });
@@ -9520,7 +9573,7 @@ function create_if_block$m(ctx) {
         /*$mutate*/
         ctx[3].isPending
       ),
-      $$slots: { default: [create_default_slot$x] },
+      $$slots: { default: [create_default_slot$y] },
       $$scope: { ctx }
     }
   });
@@ -10347,7 +10400,7 @@ function create_default_slot_5$b(ctx) {
     }
   };
 }
-function create_if_block_2$9(ctx) {
+function create_if_block_2$a(ctx) {
   let earnrulesocial;
   let updating_socialHandle;
   let current;
@@ -10398,7 +10451,7 @@ function create_if_block_2$9(ctx) {
     }
   };
 }
-function create_if_block_1$b(ctx) {
+function create_if_block_1$c(ctx) {
   let earnruleplaceorder;
   let updating_minimumOrderAmount;
   let current;
@@ -10507,7 +10560,7 @@ function create_default_slot_3$d(ctx) {
     }
   };
 }
-function create_default_slot_2$f(ctx) {
+function create_default_slot_2$g(ctx) {
   let div;
   let settingsselect0;
   let updating_value;
@@ -10522,7 +10575,7 @@ function create_default_slot_2$f(ctx) {
       items: Object.entries(
         /*$rule*/
         ctx[0].status.options
-      ).map(func$7)
+      ).map(func$8)
     }
   ];
   function settingsselect0_value_binding(value) {
@@ -10595,7 +10648,7 @@ function create_default_slot_2$f(ctx) {
           items: Object.entries(
             /*$rule*/
             ctx2[0].status.options
-          ).map(func$7)
+          ).map(func$8)
         }
       ]) : {};
       if (!updating_value && dirty & /*$rule*/
@@ -10651,7 +10704,7 @@ function create_default_slot_2$f(ctx) {
     }
   };
 }
-function create_default_slot_1$h(ctx) {
+function create_default_slot_1$i(ctx) {
   let card_header;
   let t;
   let card_content;
@@ -10664,7 +10717,7 @@ function create_default_slot_1$h(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_2$f] },
+      $$slots: { default: [create_default_slot_2$g] },
       $$scope: { ctx }
     }
   });
@@ -10715,7 +10768,7 @@ function create_default_slot_1$h(ctx) {
     }
   };
 }
-function create_default_slot$x(ctx) {
+function create_default_slot$y(ctx) {
   let t_value = wp.i18n.__("Save rule", "leat-crm") + "";
   let t;
   return {
@@ -10733,14 +10786,14 @@ function create_default_slot$x(ctx) {
     }
   };
 }
-function create_fragment$W(ctx) {
+function create_fragment$Y(ctx) {
   let if_block_anchor;
   let current;
   let if_block = (
     /*$rule*/
     ctx[0] && /*$query*/
     ctx[1].isSuccess && /*$query*/
-    ctx[1].data && create_if_block$m(ctx)
+    ctx[1].data && create_if_block$n(ctx)
   );
   return {
     c() {
@@ -10768,7 +10821,7 @@ function create_fragment$W(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$m(ctx2);
+          if_block = create_if_block$n(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -10800,13 +10853,13 @@ function create_fragment$W(ctx) {
     }
   };
 }
-const func$7 = ([value, { label: name }]) => {
+const func$8 = ([value, { label: name }]) => {
   return { value, name };
 };
 const func_1$2 = ([value, { label: name }]) => {
   return { value, name };
 };
-function instance$U($$self, $$props, $$invalidate) {
+function instance$W($$self, $$props, $$invalidate) {
   let ruleTypeLabel;
   let $rule;
   let $query;
@@ -10932,10 +10985,10 @@ function instance$U($$self, $$props, $$invalidate) {
 class Page_earn_rules_id extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$U, create_fragment$W, safe_not_equal, {});
+    init(this, options, instance$W, create_fragment$Y, safe_not_equal, {});
   }
 }
-function create_fragment$V(ctx) {
+function create_fragment$X(ctx) {
   let svg;
   let path;
   let path_fill_value;
@@ -10984,7 +11037,7 @@ function create_fragment$V(ctx) {
     }
   };
 }
-function instance$T($$self, $$props, $$invalidate) {
+function instance$V($$self, $$props, $$invalidate) {
   let { class: className = void 0 } = $$props;
   let { style = "light" } = $$props;
   $$self.$$set = ($$props2) => {
@@ -10998,10 +11051,10 @@ function instance$T($$self, $$props, $$invalidate) {
 class Settings_logo extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$T, create_fragment$V, safe_not_equal, { class: 0, style: 1 });
+    init(this, options, instance$V, create_fragment$X, safe_not_equal, { class: 0, style: 1 });
   }
 }
-function create_fragment$U(ctx) {
+function create_fragment$W(ctx) {
   let div1;
   let settingslogo;
   let t0;
@@ -11140,7 +11193,7 @@ function create_fragment$U(ctx) {
     }
   };
 }
-function instance$S($$self, $$props, $$invalidate) {
+function instance$U($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
   const $$slots = compute_slots(slots);
   let { title = wp.i18n.__("Nothing here yet", "leat") } = $$props;
@@ -11158,10 +11211,10 @@ function instance$S($$self, $$props, $$invalidate) {
 class Table_empty_state extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$S, create_fragment$U, safe_not_equal, { title: 0, description: 1 });
+    init(this, options, instance$U, create_fragment$W, safe_not_equal, { title: 0, description: 1 });
   }
 }
-function create_default_slot$w(ctx) {
+function create_default_slot$x(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -11226,7 +11279,7 @@ function create_default_slot$w(ctx) {
     }
   };
 }
-function create_fragment$T(ctx) {
+function create_fragment$V(ctx) {
   let dialogprimitive_title;
   let current;
   const dialogprimitive_title_spread_levels = [
@@ -11241,7 +11294,7 @@ function create_fragment$T(ctx) {
     ctx[1]
   ];
   let dialogprimitive_title_props = {
-    $$slots: { default: [create_default_slot$w] },
+    $$slots: { default: [create_default_slot$x] },
     $$scope: { ctx }
   };
   for (let i = 0; i < dialogprimitive_title_spread_levels.length; i += 1) {
@@ -11294,7 +11347,7 @@ function create_fragment$T(ctx) {
     }
   };
 }
-function instance$R($$self, $$props, $$invalidate) {
+function instance$T($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -11312,10 +11365,10 @@ function instance$R($$self, $$props, $$invalidate) {
 class Dialog_title extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$R, create_fragment$T, safe_not_equal, { class: 0 });
+    init(this, options, instance$T, create_fragment$V, safe_not_equal, { class: 0 });
   }
 }
-function create_default_slot$v(ctx) {
+function create_default_slot$w(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -11380,7 +11433,7 @@ function create_default_slot$v(ctx) {
     }
   };
 }
-function create_fragment$S(ctx) {
+function create_fragment$U(ctx) {
   let dialogprimitive_portal;
   let current;
   const dialogprimitive_portal_spread_levels = [
@@ -11388,7 +11441,7 @@ function create_fragment$S(ctx) {
     ctx[0]
   ];
   let dialogprimitive_portal_props = {
-    $$slots: { default: [create_default_slot$v] },
+    $$slots: { default: [create_default_slot$w] },
     $$scope: { ctx }
   };
   for (let i = 0; i < dialogprimitive_portal_spread_levels.length; i += 1) {
@@ -11430,7 +11483,7 @@ function create_fragment$S(ctx) {
     }
   };
 }
-function instance$Q($$self, $$props, $$invalidate) {
+function instance$S($$self, $$props, $$invalidate) {
   const omit_props_names = [];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -11445,10 +11498,10 @@ function instance$Q($$self, $$props, $$invalidate) {
 class Dialog_portal extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$Q, create_fragment$S, safe_not_equal, {});
+    init(this, options, instance$S, create_fragment$U, safe_not_equal, {});
   }
 }
-function create_fragment$R(ctx) {
+function create_fragment$T(ctx) {
   let div;
   let div_class_value;
   let current;
@@ -11547,7 +11600,7 @@ function create_fragment$R(ctx) {
     }
   };
 }
-function instance$P($$self, $$props, $$invalidate) {
+function instance$R($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -11565,10 +11618,10 @@ function instance$P($$self, $$props, $$invalidate) {
 class Dialog_footer extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$P, create_fragment$R, safe_not_equal, { class: 0 });
+    init(this, options, instance$R, create_fragment$T, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$Q(ctx) {
+function create_fragment$S(ctx) {
   let div;
   let div_class_value;
   let current;
@@ -11667,7 +11720,7 @@ function create_fragment$Q(ctx) {
     }
   };
 }
-function instance$O($$self, $$props, $$invalidate) {
+function instance$Q($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -11685,10 +11738,10 @@ function instance$O($$self, $$props, $$invalidate) {
 class Dialog_header extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$O, create_fragment$Q, safe_not_equal, { class: 0 });
+    init(this, options, instance$Q, create_fragment$S, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$P(ctx) {
+function create_fragment$R(ctx) {
   let dialogprimitive_overlay;
   let current;
   const dialogprimitive_overlay_spread_levels = [
@@ -11771,7 +11824,7 @@ function create_fragment$P(ctx) {
     }
   };
 }
-function instance$N($$self, $$props, $$invalidate) {
+function instance$P($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "transition", "transitionConfig"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { class: className = void 0 } = $$props;
@@ -11792,14 +11845,14 @@ function instance$N($$self, $$props, $$invalidate) {
 class Dialog_overlay extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$N, create_fragment$P, safe_not_equal, {
+    init(this, options, instance$P, create_fragment$R, safe_not_equal, {
       class: 0,
       transition: 1,
       transitionConfig: 2
     });
   }
 }
-function create_default_slot_2$e(ctx) {
+function create_default_slot_2$f(ctx) {
   let x;
   let t0;
   let span;
@@ -11839,7 +11892,7 @@ function create_default_slot_2$e(ctx) {
     }
   };
 }
-function create_default_slot_1$g(ctx) {
+function create_default_slot_1$h(ctx) {
   let t;
   let dialogprimitive_close;
   let current;
@@ -11857,7 +11910,7 @@ function create_default_slot_1$g(ctx) {
   dialogprimitive_close = new Dialog_close({
     props: {
       class: "ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:pointer-events-none",
-      $$slots: { default: [create_default_slot_2$e] },
+      $$slots: { default: [create_default_slot_2$f] },
       $$scope: { ctx }
     }
   });
@@ -11929,7 +11982,7 @@ function create_default_slot_1$g(ctx) {
     }
   };
 }
-function create_default_slot$u(ctx) {
+function create_default_slot$v(ctx) {
   let dialog_overlay;
   let t;
   let dialogprimitive_content;
@@ -11957,7 +12010,7 @@ function create_default_slot$u(ctx) {
     ctx[3]
   ];
   let dialogprimitive_content_props = {
-    $$slots: { default: [create_default_slot_1$g] },
+    $$slots: { default: [create_default_slot_1$h] },
     $$scope: { ctx }
   };
   for (let i = 0; i < dialogprimitive_content_spread_levels.length; i += 1) {
@@ -12032,12 +12085,12 @@ function create_default_slot$u(ctx) {
     }
   };
 }
-function create_fragment$O(ctx) {
+function create_fragment$Q(ctx) {
   let dialog_portal;
   let current;
   dialog_portal = new Dialog_portal({
     props: {
-      $$slots: { default: [create_default_slot$u] },
+      $$slots: { default: [create_default_slot$v] },
       $$scope: { ctx }
     }
   });
@@ -12072,7 +12125,7 @@ function create_fragment$O(ctx) {
     }
   };
 }
-function instance$M($$self, $$props, $$invalidate) {
+function instance$O($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "transition", "transitionConfig"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -12096,7 +12149,7 @@ function instance$M($$self, $$props, $$invalidate) {
 class Dialog_content extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$M, create_fragment$O, safe_not_equal, {
+    init(this, options, instance$O, create_fragment$Q, safe_not_equal, {
       class: 0,
       transition: 1,
       transitionConfig: 2
@@ -12105,7 +12158,7 @@ class Dialog_content extends SvelteComponent {
 }
 const Root$2 = Dialog;
 const Trigger$2 = Dialog_trigger;
-function create_fragment$N(ctx) {
+function create_fragment$P(ctx) {
   let div;
   let table;
   let table_class_value;
@@ -12208,7 +12261,7 @@ function create_fragment$N(ctx) {
     }
   };
 }
-function instance$L($$self, $$props, $$invalidate) {
+function instance$N($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -12226,10 +12279,10 @@ function instance$L($$self, $$props, $$invalidate) {
 class Table extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$L, create_fragment$N, safe_not_equal, { class: 0 });
+    init(this, options, instance$N, create_fragment$P, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$M(ctx) {
+function create_fragment$O(ctx) {
   let tbody;
   let tbody_class_value;
   let current;
@@ -12328,7 +12381,7 @@ function create_fragment$M(ctx) {
     }
   };
 }
-function instance$K($$self, $$props, $$invalidate) {
+function instance$M($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -12346,10 +12399,10 @@ function instance$K($$self, $$props, $$invalidate) {
 class Table_body extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$K, create_fragment$M, safe_not_equal, { class: 0 });
+    init(this, options, instance$M, create_fragment$O, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$L(ctx) {
+function create_fragment$N(ctx) {
   let td;
   let td_class_value;
   let current;
@@ -12469,7 +12522,7 @@ function create_fragment$L(ctx) {
     }
   };
 }
-function instance$J($$self, $$props, $$invalidate) {
+function instance$L($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -12493,10 +12546,10 @@ function instance$J($$self, $$props, $$invalidate) {
 class Table_cell extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$J, create_fragment$L, safe_not_equal, { class: 0 });
+    init(this, options, instance$L, create_fragment$N, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$K(ctx) {
+function create_fragment$M(ctx) {
   let th;
   let th_class_value;
   let current;
@@ -12595,7 +12648,7 @@ function create_fragment$K(ctx) {
     }
   };
 }
-function instance$I($$self, $$props, $$invalidate) {
+function instance$K($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -12613,10 +12666,10 @@ function instance$I($$self, $$props, $$invalidate) {
 class Table_head extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$I, create_fragment$K, safe_not_equal, { class: 0 });
+    init(this, options, instance$K, create_fragment$M, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$J(ctx) {
+function create_fragment$L(ctx) {
   let thead;
   let thead_class_value;
   let current;
@@ -12736,7 +12789,7 @@ function create_fragment$J(ctx) {
     }
   };
 }
-function instance$H($$self, $$props, $$invalidate) {
+function instance$J($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -12760,10 +12813,10 @@ function instance$H($$self, $$props, $$invalidate) {
 class Table_header extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$H, create_fragment$J, safe_not_equal, { class: 0 });
+    init(this, options, instance$J, create_fragment$L, safe_not_equal, { class: 0 });
   }
 }
-function create_fragment$I(ctx) {
+function create_fragment$K(ctx) {
   let tr;
   let tr_class_value;
   let current;
@@ -12883,7 +12936,7 @@ function create_fragment$I(ctx) {
     }
   };
 }
-function instance$G($$self, $$props, $$invalidate) {
+function instance$I($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -12907,7 +12960,7 @@ function instance$G($$self, $$props, $$invalidate) {
 class Table_row extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$G, create_fragment$I, safe_not_equal, { class: 0 });
+    init(this, options, instance$I, create_fragment$K, safe_not_equal, { class: 0 });
   }
 }
 function get_each_context$c(ctx, list, i) {
@@ -13014,7 +13067,7 @@ function create_default_slot_28(ctx) {
     }
   };
 }
-function create_if_block_2$8(ctx) {
+function create_if_block_2$9(ctx) {
   let div;
   let t;
   return {
@@ -13053,7 +13106,7 @@ function create_default_slot_27(ctx) {
   let if_block_anchor;
   let if_block = (
     /*titleError*/
-    ctx[4] && create_if_block_2$8(ctx)
+    ctx[4] && create_if_block_2$9(ctx)
   );
   return {
     c() {
@@ -13078,7 +13131,7 @@ function create_default_slot_27(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_2$8(ctx2);
+          if_block = create_if_block_2$9(ctx2);
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -13098,7 +13151,7 @@ function create_default_slot_27(ctx) {
     }
   };
 }
-function create_if_block_1$a(ctx) {
+function create_if_block_1$b(ctx) {
   let div;
   let t;
   return {
@@ -13137,7 +13190,7 @@ function create_default_slot_26(ctx) {
   let if_block_anchor;
   let if_block = (
     /*ruleTypeError*/
-    ctx[5] && create_if_block_1$a(ctx)
+    ctx[5] && create_if_block_1$b(ctx)
   );
   return {
     c() {
@@ -13162,7 +13215,7 @@ function create_default_slot_26(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_1$a(ctx2);
+          if_block = create_if_block_1$b(ctx2);
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -13995,12 +14048,12 @@ function create_else_block$b(ctx) {
     }
   };
 }
-function create_if_block$l(ctx) {
+function create_if_block$m(ctx) {
   let card_content;
   let current;
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$f] },
+      $$slots: { default: [create_default_slot_1$g] },
       $$scope: { ctx }
     }
   });
@@ -14612,7 +14665,7 @@ function create_default_slot_3$c(ctx) {
     }
   };
 }
-function create_default_slot_2$d(ctx) {
+function create_default_slot_2$e(ctx) {
   let table_header;
   let t;
   let table_body;
@@ -14676,12 +14729,12 @@ function create_default_slot_2$d(ctx) {
     }
   };
 }
-function create_default_slot_1$f(ctx) {
+function create_default_slot_1$g(ctx) {
   let table_root;
   let current;
   table_root = new Table({
     props: {
-      $$slots: { default: [create_default_slot_2$d] },
+      $$slots: { default: [create_default_slot_2$e] },
       $$scope: { ctx }
     }
   });
@@ -14716,7 +14769,7 @@ function create_default_slot_1$f(ctx) {
     }
   };
 }
-function create_default_slot$t(ctx) {
+function create_default_slot$u(ctx) {
   let card_header;
   let t;
   let current_block_type_index;
@@ -14730,7 +14783,7 @@ function create_default_slot$t(ctx) {
       $$scope: { ctx }
     }
   });
-  const if_block_creators = [create_if_block$l, create_else_block$b];
+  const if_block_creators = [create_if_block$m, create_else_block$b];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a;
@@ -14808,7 +14861,7 @@ function create_default_slot$t(ctx) {
     }
   };
 }
-function create_fragment$H(ctx) {
+function create_fragment$J(ctx) {
   let div1;
   let div0;
   let walletminimal;
@@ -14827,7 +14880,7 @@ function create_fragment$H(ctx) {
   card_root = new Card({
     props: {
       class: "col-span-8 sm:order-2 sm:col-span-6",
-      $$slots: { default: [create_default_slot$t] },
+      $$slots: { default: [create_default_slot$u] },
       $$scope: { ctx }
     }
   });
@@ -14889,7 +14942,7 @@ function create_fragment$H(ctx) {
     }
   };
 }
-function instance$F($$self, $$props, $$invalidate) {
+function instance$H($$self, $$props, $$invalidate) {
   let existingRuleTypes;
   let allowedRules;
   let $mutate;
@@ -15014,10 +15067,10 @@ function instance$F($$self, $$props, $$invalidate) {
 class Earn_rules_table extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$F, create_fragment$H, safe_not_equal, {});
+    init(this, options, instance$H, create_fragment$J, safe_not_equal, {});
   }
 }
-function create_default_slot$s(ctx) {
+function create_default_slot$t(ctx) {
   let div;
   let div_style_value;
   return {
@@ -15046,7 +15099,7 @@ function create_default_slot$s(ctx) {
     }
   };
 }
-function create_fragment$G(ctx) {
+function create_fragment$I(ctx) {
   let progressprimitive_root;
   let current;
   const progressprimitive_root_spread_levels = [
@@ -15061,7 +15114,7 @@ function create_fragment$G(ctx) {
     ctx[3]
   ];
   let progressprimitive_root_props = {
-    $$slots: { default: [create_default_slot$s] },
+    $$slots: { default: [create_default_slot$t] },
     $$scope: { ctx }
   };
   for (let i = 0; i < progressprimitive_root_spread_levels.length; i += 1) {
@@ -15114,7 +15167,7 @@ function create_fragment$G(ctx) {
     }
   };
 }
-function instance$E($$self, $$props, $$invalidate) {
+function instance$G($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "max", "value"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { class: className = void 0 } = $$props;
@@ -15135,7 +15188,7 @@ function instance$E($$self, $$props, $$invalidate) {
 class Progress extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$E, create_fragment$G, safe_not_equal, { class: 0, max: 1, value: 2 });
+    init(this, options, instance$G, create_fragment$I, safe_not_equal, { class: 0, max: 1, value: 2 });
   }
 }
 function create_default_slot_6$9(ctx) {
@@ -15297,12 +15350,12 @@ function create_default_slot_4$a(ctx) {
     }
   };
 }
-function create_if_block$k(ctx) {
+function create_if_block$l(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
   let current;
-  const if_block_creators = [create_if_block_1$9, create_else_block_1];
+  const if_block_creators = [create_if_block_1$a, create_else_block_1];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -15448,7 +15501,7 @@ function create_else_block_1(ctx) {
     }
   };
 }
-function create_if_block_1$9(ctx) {
+function create_if_block_1$a(ctx) {
   let div;
   let badge;
   let t0;
@@ -15473,7 +15526,7 @@ function create_if_block_1$9(ctx) {
   badge = new Badge({
     props: {
       class: "font-xs",
-      $$slots: { default: [create_default_slot_2$c] },
+      $$slots: { default: [create_default_slot_2$d] },
       $$scope: { ctx }
     }
   });
@@ -16210,7 +16263,7 @@ function create_else_block$a(ctx) {
     }
   };
 }
-function create_if_block_2$7(ctx) {
+function create_if_block_2$8(ctx) {
   let t_value = (
     /*$querySyncInformation*/
     ctx[3].data.status + ""
@@ -16236,14 +16289,14 @@ function create_if_block_2$7(ctx) {
     }
   };
 }
-function create_default_slot_2$c(ctx) {
+function create_default_slot_2$d(ctx) {
   let if_block_anchor;
   function select_block_type_1(ctx2, dirty) {
     if (
       /*$querySyncInformation*/
       ctx2[3].data.type === "background_task"
     )
-      return create_if_block_2$7;
+      return create_if_block_2$8;
     return create_else_block$a;
   }
   let current_block_type = select_block_type_1(ctx);
@@ -16277,7 +16330,7 @@ function create_default_slot_2$c(ctx) {
     }
   };
 }
-function create_default_slot_1$e(ctx) {
+function create_default_slot_1$f(ctx) {
   let t;
   let if_block1_anchor;
   let current;
@@ -16288,7 +16341,7 @@ function create_default_slot_1$e(ctx) {
   let if_block1 = (
     /*$querySyncInformation*/
     ctx[3].isSuccess && /*$querySyncInformation*/
-    ctx[3].data && create_if_block$k(ctx)
+    ctx[3].data && create_if_block$l(ctx)
   );
   return {
     c() {
@@ -16344,7 +16397,7 @@ function create_default_slot_1$e(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$k(ctx2);
+          if_block1 = create_if_block$l(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
@@ -16381,7 +16434,7 @@ function create_default_slot_1$e(ctx) {
     }
   };
 }
-function create_default_slot$r(ctx) {
+function create_default_slot$s(ctx) {
   let card_header;
   let t;
   let card_content;
@@ -16394,7 +16447,7 @@ function create_default_slot$r(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$e] },
+      $$slots: { default: [create_default_slot_1$f] },
       $$scope: { ctx }
     }
   });
@@ -16445,12 +16498,12 @@ function create_default_slot$r(ctx) {
     }
   };
 }
-function create_fragment$F(ctx) {
+function create_fragment$H(ctx) {
   let card_root;
   let current;
   card_root = new Card({
     props: {
-      $$slots: { default: [create_default_slot$r] },
+      $$slots: { default: [create_default_slot$s] },
       $$scope: { ctx }
     }
   });
@@ -16485,7 +16538,7 @@ function create_fragment$F(ctx) {
     }
   };
 }
-function instance$D($$self, $$props, $$invalidate) {
+function instance$F($$self, $$props, $$invalidate) {
   let $querySyncInformation;
   let $mutateSync;
   let { key } = $$props;
@@ -16570,7 +16623,7 @@ function instance$D($$self, $$props, $$invalidate) {
 class Settings_sync_status extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$D, create_fragment$F, safe_not_equal, {
+    init(this, options, instance$F, create_fragment$H, safe_not_equal, {
       key: 9,
       title: 0,
       mutationFn: 10,
@@ -16734,12 +16787,12 @@ function create_else_block$9(ctx) {
     }
   };
 }
-function create_if_block$j(ctx) {
+function create_if_block$k(ctx) {
   let card_content;
   let current;
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$d] },
+      $$slots: { default: [create_default_slot_1$e] },
       $$scope: { ctx }
     }
   });
@@ -17318,7 +17371,7 @@ function create_default_slot_3$a(ctx) {
     }
   };
 }
-function create_default_slot_2$b(ctx) {
+function create_default_slot_2$c(ctx) {
   let table_header;
   let t;
   let table_body;
@@ -17382,12 +17435,12 @@ function create_default_slot_2$b(ctx) {
     }
   };
 }
-function create_default_slot_1$d(ctx) {
+function create_default_slot_1$e(ctx) {
   let table_root;
   let current;
   table_root = new Table({
     props: {
-      $$slots: { default: [create_default_slot_2$b] },
+      $$slots: { default: [create_default_slot_2$c] },
       $$scope: { ctx }
     }
   });
@@ -17422,7 +17475,7 @@ function create_default_slot_1$d(ctx) {
     }
   };
 }
-function create_default_slot$q(ctx) {
+function create_default_slot$r(ctx) {
   let card_header;
   let t;
   let current_block_type_index;
@@ -17436,7 +17489,7 @@ function create_default_slot$q(ctx) {
       $$scope: { ctx }
     }
   });
-  const if_block_creators = [create_if_block$j, create_else_block$9];
+  const if_block_creators = [create_if_block$k, create_else_block$9];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a;
@@ -17514,7 +17567,7 @@ function create_default_slot$q(ctx) {
     }
   };
 }
-function create_fragment$E(ctx) {
+function create_fragment$G(ctx) {
   let div1;
   let div0;
   let walletminimal;
@@ -17551,7 +17604,7 @@ function create_fragment$E(ctx) {
   card_root = new Card({
     props: {
       class: "col-span-8 sm:order-2 sm:col-span-6",
-      $$slots: { default: [create_default_slot$q] },
+      $$slots: { default: [create_default_slot$r] },
       $$scope: { ctx }
     }
   });
@@ -17627,7 +17680,7 @@ function create_fragment$E(ctx) {
     }
   };
 }
-function instance$C($$self, $$props, $$invalidate) {
+function instance$E($$self, $$props, $$invalidate) {
   let $query;
   const service2 = new SettingsAdminService();
   const navigate = useNavigate();
@@ -17647,10 +17700,10 @@ function instance$C($$self, $$props, $$invalidate) {
 class Spend_rules_table extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$C, create_fragment$E, safe_not_equal, {});
+    init(this, options, instance$E, create_fragment$G, safe_not_equal, {});
   }
 }
-function create_fragment$D(ctx) {
+function create_fragment$F(ctx) {
   let div;
   let earnrulestable;
   let t;
@@ -17698,7 +17751,7 @@ function create_fragment$D(ctx) {
 class Page_loyalty_program extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, null, create_fragment$D, safe_not_equal, {});
+    init(this, options, null, create_fragment$F, safe_not_equal, {});
   }
 }
 function get_each_context$a(ctx, list, i) {
@@ -17854,12 +17907,12 @@ function create_else_block$8(ctx) {
     }
   };
 }
-function create_if_block$i(ctx) {
+function create_if_block$j(ctx) {
   let card_content;
   let current;
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$c] },
+      $$slots: { default: [create_default_slot_1$d] },
       $$scope: { ctx }
     }
   });
@@ -18438,7 +18491,7 @@ function create_default_slot_3$9(ctx) {
     }
   };
 }
-function create_default_slot_2$a(ctx) {
+function create_default_slot_2$b(ctx) {
   let table_header;
   let t;
   let table_body;
@@ -18502,12 +18555,12 @@ function create_default_slot_2$a(ctx) {
     }
   };
 }
-function create_default_slot_1$c(ctx) {
+function create_default_slot_1$d(ctx) {
   let table_root;
   let current;
   table_root = new Table({
     props: {
-      $$slots: { default: [create_default_slot_2$a] },
+      $$slots: { default: [create_default_slot_2$b] },
       $$scope: { ctx }
     }
   });
@@ -18542,7 +18595,7 @@ function create_default_slot_1$c(ctx) {
     }
   };
 }
-function create_default_slot$p(ctx) {
+function create_default_slot$q(ctx) {
   let card_header;
   let t;
   let current_block_type_index;
@@ -18556,7 +18609,7 @@ function create_default_slot$p(ctx) {
       $$scope: { ctx }
     }
   });
-  const if_block_creators = [create_if_block$i, create_else_block$8];
+  const if_block_creators = [create_if_block$j, create_else_block$8];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -18633,7 +18686,7 @@ function create_default_slot$p(ctx) {
     }
   };
 }
-function create_fragment$C(ctx) {
+function create_fragment$E(ctx) {
   let div1;
   let div0;
   let badgepercent;
@@ -18670,7 +18723,7 @@ function create_fragment$C(ctx) {
   card_root = new Card({
     props: {
       class: "col-span-8 sm:order-2 sm:col-span-6",
-      $$slots: { default: [create_default_slot$p] },
+      $$slots: { default: [create_default_slot$q] },
       $$scope: { ctx }
     }
   });
@@ -18746,7 +18799,7 @@ function create_fragment$C(ctx) {
     }
   };
 }
-function instance$B($$self, $$props, $$invalidate) {
+function instance$D($$self, $$props, $$invalidate) {
   let { promotions = [] } = $$props;
   const client = useQueryClient();
   const service2 = new SettingsAdminService();
@@ -18763,10 +18816,10 @@ function instance$B($$self, $$props, $$invalidate) {
 class Promotion_rules_table extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$B, create_fragment$C, safe_not_equal, { promotions: 0 });
+    init(this, options, instance$D, create_fragment$E, safe_not_equal, { promotions: 0 });
   }
 }
-function create_if_block_1$8(ctx) {
+function create_if_block_1$9(ctx) {
   let promotionrulestable;
   let current;
   promotionrulestable = new Promotion_rules_table({
@@ -18806,7 +18859,7 @@ function create_if_block_1$8(ctx) {
     }
   };
 }
-function create_if_block$h(ctx) {
+function create_if_block$i(ctx) {
   let p;
   let t0;
   let t1_value = (
@@ -18840,12 +18893,12 @@ function create_if_block$h(ctx) {
     }
   };
 }
-function create_fragment$B(ctx) {
+function create_fragment$D(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$h, create_if_block_1$8];
+  const if_block_creators = [create_if_block$i, create_if_block_1$9];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -18926,7 +18979,7 @@ function create_fragment$B(ctx) {
     }
   };
 }
-function instance$A($$self, $$props, $$invalidate) {
+function instance$C($$self, $$props, $$invalidate) {
   let $query;
   const service2 = new SettingsAdminService();
   const query = createQuery({
@@ -18941,7 +18994,7 @@ function instance$A($$self, $$props, $$invalidate) {
 class Page_promotions extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$A, create_fragment$B, safe_not_equal, {});
+    init(this, options, instance$C, create_fragment$D, safe_not_equal, {});
   }
 }
 function get_each_context$9(ctx, list, i) {
@@ -19102,7 +19155,7 @@ function create_else_block$7(ctx) {
     }
   };
 }
-function create_if_block$g(ctx) {
+function create_if_block$h(ctx) {
   let button;
   let current;
   button = new Button({
@@ -19115,7 +19168,7 @@ function create_if_block$g(ctx) {
       class: "w-full",
       target: "_blank",
       rel: "noopener noreferrer",
-      $$slots: { default: [create_default_slot_2$9] },
+      $$slots: { default: [create_default_slot_2$a] },
       $$scope: { ctx }
     }
   });
@@ -19171,7 +19224,7 @@ function create_default_slot_3$8(ctx) {
     }
   };
 }
-function create_default_slot_2$9(ctx) {
+function create_default_slot_2$a(ctx) {
   let t_value = (
     /*option*/
     ctx[3].cta + ""
@@ -19192,12 +19245,12 @@ function create_default_slot_2$9(ctx) {
     }
   };
 }
-function create_default_slot_1$b(ctx) {
+function create_default_slot_1$c(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$g, create_else_block$7];
+  const if_block_creators = [create_if_block$h, create_else_block$7];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a;
@@ -19241,7 +19294,7 @@ function create_default_slot_1$b(ctx) {
     }
   };
 }
-function create_default_slot$o(ctx) {
+function create_default_slot$p(ctx) {
   let card_header;
   let t0;
   let card_content;
@@ -19255,7 +19308,7 @@ function create_default_slot$o(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$b] },
+      $$slots: { default: [create_default_slot_1$c] },
       $$scope: { ctx }
     }
   });
@@ -19315,7 +19368,7 @@ function create_each_block$9(key_1, ctx) {
   let current;
   card_root = new Card({
     props: {
-      $$slots: { default: [create_default_slot$o] },
+      $$slots: { default: [create_default_slot$p] },
       $$scope: { ctx }
     }
   });
@@ -19359,7 +19412,7 @@ function create_each_block$9(key_1, ctx) {
     }
   };
 }
-function create_fragment$A(ctx) {
+function create_fragment$C(ctx) {
   let div;
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
@@ -19430,7 +19483,7 @@ function create_fragment$A(ctx) {
     }
   };
 }
-function instance$z($$self) {
+function instance$B($$self) {
   const navigate = useNavigate();
   const onboarding = useOnboarding();
   const options = [
@@ -19464,7 +19517,7 @@ function instance$z($$self) {
 class Onboarding_account extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$z, create_fragment$A, safe_not_equal, {});
+    init(this, options, instance$B, create_fragment$C, safe_not_equal, {});
   }
 }
 class LeatApiError extends Error {
@@ -19545,7 +19598,7 @@ class LeatAdminService {
   }
 }
 const service$1 = new LeatAdminService();
-function create_default_slot$n(ctx) {
+function create_default_slot$o(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -19610,7 +19663,7 @@ function create_default_slot$n(ctx) {
     }
   };
 }
-function create_fragment$z(ctx) {
+function create_fragment$B(ctx) {
   let commandprimitive_root;
   let updating_value;
   let current;
@@ -19629,7 +19682,7 @@ function create_fragment$z(ctx) {
     ctx[4](value);
   }
   let commandprimitive_root_props = {
-    $$slots: { default: [create_default_slot$n] },
+    $$slots: { default: [create_default_slot$o] },
     $$scope: { ctx }
   };
   for (let i = 0; i < commandprimitive_root_spread_levels.length; i += 1) {
@@ -19697,7 +19750,7 @@ function create_fragment$z(ctx) {
     }
   };
 }
-function instance$y($$self, $$props, $$invalidate) {
+function instance$A($$self, $$props, $$invalidate) {
   const omit_props_names = ["value", "class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -19729,7 +19782,161 @@ function instance$y($$self, $$props, $$invalidate) {
 class Command extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$y, create_fragment$z, safe_not_equal, { value: 0, class: 1 });
+    init(this, options, instance$A, create_fragment$B, safe_not_equal, { value: 0, class: 1 });
+  }
+}
+function create_default_slot$n(ctx) {
+  let current;
+  const default_slot_template = (
+    /*#slots*/
+    ctx[2].default
+  );
+  const default_slot = create_slot(
+    default_slot_template,
+    ctx,
+    /*$$scope*/
+    ctx[3],
+    null
+  );
+  return {
+    c() {
+      if (default_slot)
+        default_slot.c();
+    },
+    m(target, anchor) {
+      if (default_slot) {
+        default_slot.m(target, anchor);
+      }
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (default_slot) {
+        if (default_slot.p && (!current || dirty & /*$$scope*/
+        8)) {
+          update_slot_base(
+            default_slot,
+            default_slot_template,
+            ctx2,
+            /*$$scope*/
+            ctx2[3],
+            !current ? get_all_dirty_from_scope(
+              /*$$scope*/
+              ctx2[3]
+            ) : get_slot_changes(
+              default_slot_template,
+              /*$$scope*/
+              ctx2[3],
+              dirty,
+              null
+            ),
+            null
+          );
+        }
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(default_slot, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(default_slot, local);
+      current = false;
+    },
+    d(detaching) {
+      if (default_slot)
+        default_slot.d(detaching);
+    }
+  };
+}
+function create_fragment$A(ctx) {
+  let commandprimitive_empty;
+  let current;
+  const commandprimitive_empty_spread_levels = [
+    {
+      class: cn(
+        "py-6 text-center text-sm",
+        /*className*/
+        ctx[0]
+      )
+    },
+    /*$$restProps*/
+    ctx[1]
+  ];
+  let commandprimitive_empty_props = {
+    $$slots: { default: [create_default_slot$n] },
+    $$scope: { ctx }
+  };
+  for (let i = 0; i < commandprimitive_empty_spread_levels.length; i += 1) {
+    commandprimitive_empty_props = assign(commandprimitive_empty_props, commandprimitive_empty_spread_levels[i]);
+  }
+  commandprimitive_empty = new CommandEmpty({ props: commandprimitive_empty_props });
+  return {
+    c() {
+      create_component(commandprimitive_empty.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(commandprimitive_empty, target, anchor);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      const commandprimitive_empty_changes = dirty & /*className, $$restProps*/
+      3 ? get_spread_update(commandprimitive_empty_spread_levels, [
+        dirty & /*className*/
+        1 && {
+          class: cn(
+            "py-6 text-center text-sm",
+            /*className*/
+            ctx2[0]
+          )
+        },
+        dirty & /*$$restProps*/
+        2 && get_spread_object(
+          /*$$restProps*/
+          ctx2[1]
+        )
+      ]) : {};
+      if (dirty & /*$$scope*/
+      8) {
+        commandprimitive_empty_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      commandprimitive_empty.$set(commandprimitive_empty_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(commandprimitive_empty.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(commandprimitive_empty.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(commandprimitive_empty, detaching);
+    }
+  };
+}
+function instance$z($$self, $$props, $$invalidate) {
+  const omit_props_names = ["class"];
+  let $$restProps = compute_rest_props($$props, omit_props_names);
+  let { $$slots: slots = {}, $$scope } = $$props;
+  let { class: className = void 0 } = $$props;
+  $$self.$$set = ($$new_props) => {
+    $$props = assign(assign({}, $$props), exclude_internal_props($$new_props));
+    $$invalidate(1, $$restProps = compute_rest_props($$props, omit_props_names));
+    if ("class" in $$new_props)
+      $$invalidate(0, className = $$new_props.class);
+    if ("$$scope" in $$new_props)
+      $$invalidate(3, $$scope = $$new_props.$$scope);
+  };
+  return [className, $$restProps, slots, $$scope];
+}
+class Command_empty extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$z, create_fragment$A, safe_not_equal, { class: 0 });
   }
 }
 function create_default_slot$m(ctx) {
@@ -19797,161 +20004,7 @@ function create_default_slot$m(ctx) {
     }
   };
 }
-function create_fragment$y(ctx) {
-  let commandprimitive_empty;
-  let current;
-  const commandprimitive_empty_spread_levels = [
-    {
-      class: cn(
-        "py-6 text-center text-sm",
-        /*className*/
-        ctx[0]
-      )
-    },
-    /*$$restProps*/
-    ctx[1]
-  ];
-  let commandprimitive_empty_props = {
-    $$slots: { default: [create_default_slot$m] },
-    $$scope: { ctx }
-  };
-  for (let i = 0; i < commandprimitive_empty_spread_levels.length; i += 1) {
-    commandprimitive_empty_props = assign(commandprimitive_empty_props, commandprimitive_empty_spread_levels[i]);
-  }
-  commandprimitive_empty = new CommandEmpty({ props: commandprimitive_empty_props });
-  return {
-    c() {
-      create_component(commandprimitive_empty.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(commandprimitive_empty, target, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const commandprimitive_empty_changes = dirty & /*className, $$restProps*/
-      3 ? get_spread_update(commandprimitive_empty_spread_levels, [
-        dirty & /*className*/
-        1 && {
-          class: cn(
-            "py-6 text-center text-sm",
-            /*className*/
-            ctx2[0]
-          )
-        },
-        dirty & /*$$restProps*/
-        2 && get_spread_object(
-          /*$$restProps*/
-          ctx2[1]
-        )
-      ]) : {};
-      if (dirty & /*$$scope*/
-      8) {
-        commandprimitive_empty_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      commandprimitive_empty.$set(commandprimitive_empty_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(commandprimitive_empty.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(commandprimitive_empty.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(commandprimitive_empty, detaching);
-    }
-  };
-}
-function instance$x($$self, $$props, $$invalidate) {
-  const omit_props_names = ["class"];
-  let $$restProps = compute_rest_props($$props, omit_props_names);
-  let { $$slots: slots = {}, $$scope } = $$props;
-  let { class: className = void 0 } = $$props;
-  $$self.$$set = ($$new_props) => {
-    $$props = assign(assign({}, $$props), exclude_internal_props($$new_props));
-    $$invalidate(1, $$restProps = compute_rest_props($$props, omit_props_names));
-    if ("class" in $$new_props)
-      $$invalidate(0, className = $$new_props.class);
-    if ("$$scope" in $$new_props)
-      $$invalidate(3, $$scope = $$new_props.$$scope);
-  };
-  return [className, $$restProps, slots, $$scope];
-}
-class Command_empty extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance$x, create_fragment$y, safe_not_equal, { class: 0 });
-  }
-}
-function create_default_slot$l(ctx) {
-  let current;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[2].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[3],
-    null
-  );
-  return {
-    c() {
-      if (default_slot)
-        default_slot.c();
-    },
-    m(target, anchor) {
-      if (default_slot) {
-        default_slot.m(target, anchor);
-      }
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        8)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[3],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[3]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[3],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (default_slot)
-        default_slot.d(detaching);
-    }
-  };
-}
-function create_fragment$x(ctx) {
+function create_fragment$z(ctx) {
   let commandprimitive_group;
   let current;
   const commandprimitive_group_spread_levels = [
@@ -19966,7 +20019,7 @@ function create_fragment$x(ctx) {
     ctx[1]
   ];
   let commandprimitive_group_props = {
-    $$slots: { default: [create_default_slot$l] },
+    $$slots: { default: [create_default_slot$m] },
     $$scope: { ctx }
   };
   for (let i = 0; i < commandprimitive_group_spread_levels.length; i += 1) {
@@ -20019,7 +20072,7 @@ function create_fragment$x(ctx) {
     }
   };
 }
-function instance$w($$self, $$props, $$invalidate) {
+function instance$y($$self, $$props, $$invalidate) {
   const omit_props_names = ["class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -20037,7 +20090,7 @@ function instance$w($$self, $$props, $$invalidate) {
 class Command_group extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$w, create_fragment$x, safe_not_equal, { class: 0 });
+    init(this, options, instance$y, create_fragment$z, safe_not_equal, { class: 0 });
   }
 }
 const get_default_slot_changes = (dirty) => ({
@@ -20056,7 +20109,7 @@ const get_default_slot_context = (ctx) => ({
     ctx[6]
   )
 });
-function create_default_slot$k(ctx) {
+function create_default_slot$l(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -20121,7 +20174,7 @@ function create_default_slot$k(ctx) {
     }
   };
 }
-function create_fragment$w(ctx) {
+function create_fragment$y(ctx) {
   let commandprimitive_item;
   let current;
   const commandprimitive_item_spread_levels = [
@@ -20142,7 +20195,7 @@ function create_fragment$w(ctx) {
   let commandprimitive_item_props = {
     $$slots: {
       default: [
-        create_default_slot$k,
+        create_default_slot$l,
         ({ action, attrs }) => ({ 5: action, 6: attrs }),
         ({ action, attrs }) => (action ? 32 : 0) | (attrs ? 64 : 0)
       ]
@@ -20204,7 +20257,7 @@ function create_fragment$w(ctx) {
     }
   };
 }
-function instance$v($$self, $$props, $$invalidate) {
+function instance$x($$self, $$props, $$invalidate) {
   const omit_props_names = ["asChild", "class"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -20225,10 +20278,10 @@ function instance$v($$self, $$props, $$invalidate) {
 class Command_item extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$v, create_fragment$w, safe_not_equal, { asChild: 0, class: 1 });
+    init(this, options, instance$x, create_fragment$y, safe_not_equal, { asChild: 0, class: 1 });
   }
 }
-function create_fragment$v(ctx) {
+function create_fragment$x(ctx) {
   let div;
   let search;
   let t;
@@ -20330,7 +20383,7 @@ function create_fragment$v(ctx) {
     }
   };
 }
-function instance$u($$self, $$props, $$invalidate) {
+function instance$w($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "value"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { class: className = void 0 } = $$props;
@@ -20352,10 +20405,10 @@ function instance$u($$self, $$props, $$invalidate) {
 class Command_input extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$u, create_fragment$v, safe_not_equal, { class: 1, value: 0 });
+    init(this, options, instance$w, create_fragment$x, safe_not_equal, { class: 1, value: 0 });
   }
 }
-function create_default_slot$j(ctx) {
+function create_default_slot$k(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -20420,7 +20473,7 @@ function create_default_slot$j(ctx) {
     }
   };
 }
-function create_fragment$u(ctx) {
+function create_fragment$w(ctx) {
   let popoverprimitive_content;
   let current;
   const popoverprimitive_content_spread_levels = [
@@ -20445,7 +20498,7 @@ function create_fragment$u(ctx) {
     ctx[3]
   ];
   let popoverprimitive_content_props = {
-    $$slots: { default: [create_default_slot$j] },
+    $$slots: { default: [create_default_slot$k] },
     $$scope: { ctx }
   };
   for (let i = 0; i < popoverprimitive_content_spread_levels.length; i += 1) {
@@ -20510,7 +20563,7 @@ function create_fragment$u(ctx) {
     }
   };
 }
-function instance$t($$self, $$props, $$invalidate) {
+function instance$v($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "transition", "transitionConfig"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -20534,7 +20587,7 @@ function instance$t($$self, $$props, $$invalidate) {
 class Popover_content extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$t, create_fragment$u, safe_not_equal, {
+    init(this, options, instance$v, create_fragment$w, safe_not_equal, {
       class: 0,
       transition: 1,
       transitionConfig: 2
@@ -20919,7 +20972,7 @@ function create_default_slot_3$7(ctx) {
     }
   };
 }
-function create_default_slot_2$8(ctx) {
+function create_default_slot_2$9(ctx) {
   let command_input;
   let t0;
   let command_empty;
@@ -21015,12 +21068,12 @@ function create_default_slot_2$8(ctx) {
     }
   };
 }
-function create_default_slot_1$a(ctx) {
+function create_default_slot_1$b(ctx) {
   let command_root;
   let current;
   command_root = new Command({
     props: {
-      $$slots: { default: [create_default_slot_2$8] },
+      $$slots: { default: [create_default_slot_2$9] },
       $$scope: { ctx }
     }
   });
@@ -21055,7 +21108,7 @@ function create_default_slot_1$a(ctx) {
     }
   };
 }
-function create_default_slot$i(ctx) {
+function create_default_slot$j(ctx) {
   let popover_trigger;
   let t;
   let popover_content;
@@ -21080,7 +21133,7 @@ function create_default_slot$i(ctx) {
         /*widthClass*/
         ctx[4]
       ),
-      $$slots: { default: [create_default_slot_1$a] },
+      $$slots: { default: [create_default_slot_1$b] },
       $$scope: { ctx }
     }
   });
@@ -21138,7 +21191,7 @@ function create_default_slot$i(ctx) {
     }
   };
 }
-function create_fragment$t(ctx) {
+function create_fragment$v(ctx) {
   let popover_root;
   let updating_open;
   let current;
@@ -21148,7 +21201,7 @@ function create_fragment$t(ctx) {
   let popover_root_props = {
     $$slots: {
       default: [
-        create_default_slot$i,
+        create_default_slot$j,
         ({ ids }) => ({ 11: ids }),
         ({ ids }) => ids ? 2048 : 0
       ]
@@ -21205,7 +21258,7 @@ function create_fragment$t(ctx) {
 const click_handler = (e) => {
   e.preventDefault();
 };
-function instance$s($$self, $$props, $$invalidate) {
+function instance$u($$self, $$props, $$invalidate) {
   let selectedValue;
   let { class: className = void 0 } = $$props;
   let { itemName } = $$props;
@@ -21272,7 +21325,7 @@ function instance$s($$self, $$props, $$invalidate) {
 class Combobox extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$s, create_fragment$t, safe_not_equal, {
+    init(this, options, instance$u, create_fragment$v, safe_not_equal, {
       class: 1,
       itemName: 2,
       items: 3,
@@ -21282,7 +21335,7 @@ class Combobox extends SvelteComponent {
     });
   }
 }
-function create_fragment$s(ctx) {
+function create_fragment$u(ctx) {
   let div;
   let settingslabel;
   let t0;
@@ -21497,7 +21550,7 @@ function create_fragment$s(ctx) {
     }
   };
 }
-function instance$r($$self, $$props, $$invalidate) {
+function instance$t($$self, $$props, $$invalidate) {
   let { class: className = void 0 } = $$props;
   let { widthClass = void 0 } = $$props;
   let { id } = $$props;
@@ -21543,7 +21596,7 @@ function instance$r($$self, $$props, $$invalidate) {
 class Settings_combobox extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$r, create_fragment$s, safe_not_equal, {
+    init(this, options, instance$t, create_fragment$u, safe_not_equal, {
       class: 1,
       widthClass: 2,
       id: 3,
@@ -21596,7 +21649,7 @@ function create_if_block_6$1(ctx) {
     }
   };
 }
-function create_default_slot$h(ctx) {
+function create_default_slot$i(ctx) {
   let button;
   let mounted;
   let dispose;
@@ -21738,12 +21791,12 @@ function create_if_block_4$2(ctx) {
     }
   };
 }
-function create_if_block$f(ctx) {
+function create_if_block$g(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block_1$7, create_if_block_2$6, create_if_block_3$3];
+  const if_block_creators = [create_if_block_1$8, create_if_block_2$7, create_if_block_3$3];
   const if_blocks = [];
   function select_block_type_1(ctx2, dirty) {
     if (
@@ -21842,7 +21895,7 @@ function create_if_block_3$3(ctx) {
       /*$shopQuery*/
       ((_a = ctx[0]) == null ? void 0 : _a.data) ? (
         /*$shopQuery*/
-        ctx[0].data.map(func$6)
+        ctx[0].data.map(func$7)
       ) : []
     ),
     itemName: "shop",
@@ -21884,7 +21937,7 @@ function create_if_block_3$3(ctx) {
         settingscombobox_changes.items = /*$shopQuery*/
         ((_a2 = ctx2[0]) == null ? void 0 : _a2.data) ? (
           /*$shopQuery*/
-          ctx2[0].data.map(func$6)
+          ctx2[0].data.map(func$7)
         ) : [];
       if (dirty & /*$settingsState*/
       2)
@@ -21922,7 +21975,7 @@ function create_if_block_3$3(ctx) {
     }
   };
 }
-function create_if_block_2$6(ctx) {
+function create_if_block_2$7(ctx) {
   let p;
   let t0_value = wp.i18n.__("There was an error loading your shops. Please try again later.", "leat-crm") + "";
   let t0;
@@ -21961,7 +22014,7 @@ function create_if_block_2$6(ctx) {
     }
   };
 }
-function create_if_block_1$7(ctx) {
+function create_if_block_1$8(ctx) {
   let p;
   return {
     c() {
@@ -21981,7 +22034,7 @@ function create_if_block_1$7(ctx) {
     }
   };
 }
-function create_fragment$r(ctx) {
+function create_fragment$t(ctx) {
   let settingsinput;
   let updating_value;
   let t0;
@@ -22012,7 +22065,7 @@ function create_fragment$r(ctx) {
       ctx[5] ? "text" : "password"
     ),
     inputWrapperClass: "max-w-lg",
-    $$slots: { default: [create_default_slot$h] },
+    $$slots: { default: [create_default_slot$i] },
     $$scope: { ctx }
   };
   if (
@@ -22034,7 +22087,7 @@ function create_fragment$r(ctx) {
   );
   let if_block2 = (
     /*$apiKeyQuery*/
-    ctx[2].isSuccess && create_if_block$f(ctx)
+    ctx[2].isSuccess && create_if_block$g(ctx)
   );
   return {
     c() {
@@ -22135,7 +22188,7 @@ function create_fragment$r(ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block$f(ctx2);
+          if_block2 = create_if_block$g(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(if_block2_anchor.parentNode, if_block2_anchor);
@@ -22177,8 +22230,8 @@ function create_fragment$r(ctx) {
     }
   };
 }
-const func$6 = (shop) => ({ label: shop.name, value: shop.uuid });
-function instance$q($$self, $$props, $$invalidate) {
+const func$7 = (shop) => ({ label: shop.name, value: shop.uuid });
+function instance$s($$self, $$props, $$invalidate) {
   let $shopQuery;
   let $settingsState;
   let $saveSettingsMutation;
@@ -22270,10 +22323,10 @@ function instance$q($$self, $$props, $$invalidate) {
 class Settings_api_key extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$q, create_fragment$r, safe_not_equal, { isLoading: 11 });
+    init(this, options, instance$s, create_fragment$t, safe_not_equal, { isLoading: 11 });
   }
 }
-function create_default_slot$g(ctx) {
+function create_default_slot$h(ctx) {
   let div;
   let settingsapikey;
   let updating_isLoading;
@@ -22331,13 +22384,13 @@ function create_default_slot$g(ctx) {
     }
   };
 }
-function create_fragment$q(ctx) {
+function create_fragment$s(ctx) {
   let settingssection;
   let current;
   settingssection = new Settings_section({
     props: {
       title: wp.i18n.__("Connect to Leat", "leat-crm"),
-      $$slots: { default: [create_default_slot$g] },
+      $$slots: { default: [create_default_slot$h] },
       $$scope: { ctx }
     }
   });
@@ -22372,7 +22425,7 @@ function create_fragment$q(ctx) {
     }
   };
 }
-function instance$p($$self, $$props, $$invalidate) {
+function instance$r($$self, $$props, $$invalidate) {
   const onboarding = useOnboarding();
   let initialising = false;
   function settingsapikey_isLoading_binding(value) {
@@ -22392,7 +22445,7 @@ function instance$p($$self, $$props, $$invalidate) {
 class Onboarding_connect_account extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$p, create_fragment$q, safe_not_equal, {});
+    init(this, options, instance$r, create_fragment$s, safe_not_equal, {});
   }
 }
 var zFieldTypes = z.enum([
@@ -22709,7 +22762,10 @@ var zBasePluginOptions = z.object({
   giftcard_disable_recipient_email: zSwitch,
   giftcard_coupon_allow_acceptance: zSwitch,
   only_reward_known_contacts: zSwitch,
-  giftcard_applied_success_message: zTranslatableText
+  giftcard_applied_success_message: zTranslatableText,
+  // Prepaid
+  prepaid_order_status: zSelect,
+  prepaid_withdraw_order_statuses: zCheckboxes
 });
 var zPluginOptionsAdmin = zBasePluginOptions.extend({
   api_key: zApiKey,
@@ -22766,7 +22822,7 @@ function get_each_context$7(ctx, list, i) {
   child_ctx[4] = list[i];
   return child_ctx;
 }
-function create_if_block$e(ctx) {
+function create_if_block$f(ctx) {
   let div;
   let each_value = ensure_array_like(
     /*errors*/
@@ -22857,12 +22913,12 @@ function create_each_block$7(ctx) {
     }
   };
 }
-function create_fragment$p(ctx) {
+function create_fragment$r(ctx) {
   var _a, _b;
   let if_block_anchor;
   let if_block = (
     /*errors*/
-    ((_b = (_a = ctx[0]) == null ? void 0 : _a._errors) == null ? void 0 : _b.length) && create_if_block$e(ctx)
+    ((_b = (_a = ctx[0]) == null ? void 0 : _a._errors) == null ? void 0 : _b.length) && create_if_block$f(ctx)
   );
   return {
     c() {
@@ -22884,7 +22940,7 @@ function create_fragment$p(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block$e(ctx2);
+          if_block = create_if_block$f(ctx2);
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -22904,7 +22960,7 @@ function create_fragment$p(ctx) {
     }
   };
 }
-function instance$o($$self, $$props, $$invalidate) {
+function instance$q($$self, $$props, $$invalidate) {
   let result;
   let errors;
   let className = void 0;
@@ -22924,10 +22980,10 @@ function instance$o($$self, $$props, $$invalidate) {
 class Settings_field_errors extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$o, create_fragment$p, safe_not_equal, {});
+    init(this, options, instance$q, create_fragment$r, safe_not_equal, {});
   }
 }
-function create_default_slot$f(ctx) {
+function create_default_slot$g(ctx) {
   let current;
   const default_slot_template = (
     /*#slots*/
@@ -22992,7 +23048,7 @@ function create_default_slot$f(ctx) {
     }
   };
 }
-function create_fragment$o(ctx) {
+function create_fragment$q(ctx) {
   let tooltipprimitive_content;
   let current;
   const tooltipprimitive_content_spread_levels = [
@@ -23021,7 +23077,7 @@ function create_fragment$o(ctx) {
     ctx[4]
   ];
   let tooltipprimitive_content_props = {
-    $$slots: { default: [create_default_slot$f] },
+    $$slots: { default: [create_default_slot$g] },
     $$scope: { ctx }
   };
   for (let i = 0; i < tooltipprimitive_content_spread_levels.length; i += 1) {
@@ -23091,7 +23147,7 @@ function create_fragment$o(ctx) {
     }
   };
 }
-function instance$n($$self, $$props, $$invalidate) {
+function instance$p($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "sideOffset", "transition", "transitionConfig"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -23126,7 +23182,7 @@ function instance$n($$self, $$props, $$invalidate) {
 class Tooltip_content extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$n, create_fragment$o, safe_not_equal, {
+    init(this, options, instance$p, create_fragment$q, safe_not_equal, {
       class: 0,
       sideOffset: 1,
       transition: 2,
@@ -23170,13 +23226,13 @@ function create_default_slot_3$6(ctx) {
     }
   };
 }
-function create_if_block$d(ctx) {
+function create_if_block$e(ctx) {
   let tooltip_root;
   let current;
   tooltip_root = new Root({
     props: {
       openDelay: 100,
-      $$slots: { default: [create_default_slot$e] },
+      $$slots: { default: [create_default_slot$f] },
       $$scope: { ctx }
     }
   });
@@ -23211,7 +23267,7 @@ function create_if_block$d(ctx) {
     }
   };
 }
-function create_default_slot_2$7(ctx) {
+function create_default_slot_2$8(ctx) {
   let info;
   let current;
   info = new Info({ props: { class: "ml-2 h-4 w-4" } });
@@ -23239,7 +23295,7 @@ function create_default_slot_2$7(ctx) {
     }
   };
 }
-function create_default_slot_1$9(ctx) {
+function create_default_slot_1$a(ctx) {
   let t_value = (
     /*tooltip*/
     ctx[8] + ""
@@ -23265,14 +23321,14 @@ function create_default_slot_1$9(ctx) {
     }
   };
 }
-function create_default_slot$e(ctx) {
+function create_default_slot$f(ctx) {
   let tooltip_trigger;
   let t;
   let tooltip_content;
   let current;
   tooltip_trigger = new Trigger({
     props: {
-      $$slots: { default: [create_default_slot_2$7] },
+      $$slots: { default: [create_default_slot_2$8] },
       $$scope: { ctx }
     }
   });
@@ -23280,7 +23336,7 @@ function create_default_slot$e(ctx) {
     props: {
       class: "max-w-xs",
       side: "right",
-      $$slots: { default: [create_default_slot_1$9] },
+      $$slots: { default: [create_default_slot_1$a] },
       $$scope: { ctx }
     }
   });
@@ -23382,7 +23438,7 @@ function create_each_block$6(ctx) {
   });
   let if_block = (
     /*tooltip*/
-    ctx[8] && create_if_block$d(ctx)
+    ctx[8] && create_if_block$e(ctx)
   );
   return {
     c() {
@@ -23453,7 +23509,7 @@ function create_each_block$6(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$d(ctx);
+          if_block = create_if_block$e(ctx);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div1, t2);
@@ -23491,7 +23547,7 @@ function create_each_block$6(ctx) {
     }
   };
 }
-function create_fragment$n(ctx) {
+function create_fragment$p(ctx) {
   let div1;
   let settingslabel;
   let t0;
@@ -23683,7 +23739,7 @@ function create_fragment$n(ctx) {
     }
   };
 }
-function instance$m($$self, $$props, $$invalidate) {
+function instance$o($$self, $$props, $$invalidate) {
   let { class: className = void 0 } = $$props;
   let { id } = $$props;
   let { options } = $$props;
@@ -23709,10 +23765,10 @@ function instance$m($$self, $$props, $$invalidate) {
 class Settings_checkboxes extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$m, create_fragment$n, safe_not_equal, { class: 1, id: 2, options: 3, value: 0 });
+    init(this, options, instance$o, create_fragment$p, safe_not_equal, { class: 1, id: 2, options: 3, value: 0 });
   }
 }
-function create_if_block_2$5(ctx) {
+function create_if_block_2$6(ctx) {
   let div0;
   let settingsapikey;
   let t0;
@@ -23840,7 +23896,7 @@ function create_if_block_2$5(ctx) {
       items: Object.entries(
         /*$settingsState*/
         ctx[1].reward_order_statuses.options
-      ).map(func$5)
+      ).map(func$6)
     }
   ];
   function settingsselect0_value_binding(value) {
@@ -24080,7 +24136,7 @@ function create_if_block_2$5(ctx) {
           items: Object.entries(
             /*$settingsState*/
             ctx2[1].reward_order_statuses.options
-          ).map(func$5)
+          ).map(func$6)
         }
       ]) : {};
       if (!updating_value_4 && dirty & /*$settingsState*/
@@ -24198,7 +24254,7 @@ function create_if_block_2$5(ctx) {
     }
   };
 }
-function create_if_block_1$6(ctx) {
+function create_if_block_1$7(ctx) {
   let p;
   let t0;
   let t1_value = (
@@ -24232,7 +24288,7 @@ function create_if_block_1$6(ctx) {
     }
   };
 }
-function create_if_block$c(ctx) {
+function create_if_block$d(ctx) {
   let p;
   return {
     c() {
@@ -24292,12 +24348,12 @@ function create_if_block_3$2(ctx) {
     }
   };
 }
-function create_default_slot$d(ctx) {
+function create_default_slot$e(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
   let current;
-  const if_block_creators = [create_if_block$c, create_if_block_1$6, create_if_block_2$5];
+  const if_block_creators = [create_if_block$d, create_if_block_1$7, create_if_block_2$6];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -24385,13 +24441,13 @@ function create_default_slot$d(ctx) {
     }
   };
 }
-function create_fragment$m(ctx) {
+function create_fragment$o(ctx) {
   let settingssection;
   let current;
   settingssection = new Settings_section({
     props: {
       title: wp.i18n.__("General settings"),
-      $$slots: { default: [create_default_slot$d] },
+      $$slots: { default: [create_default_slot$e] },
       $$scope: { ctx }
     }
   });
@@ -24426,13 +24482,13 @@ function create_fragment$m(ctx) {
     }
   };
 }
-const func$5 = ([value, { label: name }]) => {
+const func$6 = ([value, { label: name }]) => {
   return { value, name };
 };
 const func_1$1 = ([value, { label: name }]) => {
   return { value, name };
 };
-function instance$l($$self, $$props, $$invalidate) {
+function instance$n($$self, $$props, $$invalidate) {
   let $query;
   let $settingsState;
   component_subscribe($$self, settingsState, ($$value) => $$invalidate(1, $settingsState = $$value));
@@ -24517,10 +24573,10 @@ function instance$l($$self, $$props, $$invalidate) {
 class Settings_section_general extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$l, create_fragment$m, safe_not_equal, {});
+    init(this, options, instance$n, create_fragment$o, safe_not_equal, {});
   }
 }
-function create_fragment$l(ctx) {
+function create_fragment$n(ctx) {
   let settingssectiongeneral;
   let current;
   settingssectiongeneral = new Settings_section_general({});
@@ -24551,7 +24607,7 @@ function create_fragment$l(ctx) {
 class Onboarding_general_settings extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, null, create_fragment$l, safe_not_equal, {});
+    init(this, options, null, create_fragment$n, safe_not_equal, {});
   }
 }
 const OnboardingStepId = {
@@ -24664,7 +24720,7 @@ function useOnboarding() {
     isLastStep
   };
 }
-function create_default_slot_1$8(ctx) {
+function create_default_slot_1$9(ctx) {
   let t_value = wp.i18n.__("Back", "leat-crm") + "";
   let t;
   return {
@@ -24682,7 +24738,7 @@ function create_default_slot_1$8(ctx) {
     }
   };
 }
-function create_default_slot$c(ctx) {
+function create_default_slot$d(ctx) {
   let t_value = wp.i18n.__("Save and continue", "leat-crm") + "";
   let t;
   return {
@@ -24700,7 +24756,7 @@ function create_default_slot$c(ctx) {
     }
   };
 }
-function create_fragment$k(ctx) {
+function create_fragment$m(ctx) {
   let div;
   let button0;
   let t;
@@ -24715,7 +24771,7 @@ function create_fragment$k(ctx) {
         ctx[1] || /*disabled*/
         ctx[0]
       ),
-      $$slots: { default: [create_default_slot_1$8] },
+      $$slots: { default: [create_default_slot_1$9] },
       $$scope: { ctx }
     }
   });
@@ -24737,7 +24793,7 @@ function create_fragment$k(ctx) {
         ctx[0]
       ),
       type: "submit",
-      $$slots: { default: [create_default_slot$c] },
+      $$slots: { default: [create_default_slot$d] },
       $$scope: { ctx }
     }
   });
@@ -24804,7 +24860,7 @@ function create_fragment$k(ctx) {
     }
   };
 }
-function instance$k($$self, $$props, $$invalidate) {
+function instance$m($$self, $$props, $$invalidate) {
   const onboarding = useOnboarding();
   let { disabled = false } = $$props;
   let { saving = false } = $$props;
@@ -24823,7 +24879,7 @@ function instance$k($$self, $$props, $$invalidate) {
 class Onboarding_actions extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$k, create_fragment$k, safe_not_equal, { disabled: 0, saving: 1 });
+    init(this, options, instance$m, create_fragment$m, safe_not_equal, { disabled: 0, saving: 1 });
   }
 }
 function get_each_context$5(ctx, list, i) {
@@ -24874,7 +24930,7 @@ function create_else_block$5(ctx) {
     }
   };
 }
-function create_if_block_1$5(ctx) {
+function create_if_block_1$6(ctx) {
   let span1;
   let span0;
   let span1_class_value;
@@ -24914,7 +24970,7 @@ function create_if_block_1$5(ctx) {
     }
   };
 }
-function create_if_block$b(ctx) {
+function create_if_block$c(ctx) {
   let div;
   return {
     c() {
@@ -24949,7 +25005,7 @@ function create_each_block$5(ctx) {
   let t2;
   let t3;
   let current;
-  const if_block_creators = [create_if_block_1$5, create_else_block$5];
+  const if_block_creators = [create_if_block_1$6, create_else_block$5];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -24962,7 +25018,7 @@ function create_each_block$5(ctx) {
   current_block_type_index = select_block_type(ctx);
   if_block0 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   let if_block1 = !/*isLastSteps*/
-  ctx[4] && create_if_block$b();
+  ctx[4] && create_if_block$c();
   return {
     c() {
       li = element("li");
@@ -25025,7 +25081,7 @@ function create_each_block$5(ctx) {
         if (if_block1)
           ;
         else {
-          if_block1 = create_if_block$b();
+          if_block1 = create_if_block$c();
           if_block1.c();
           if_block1.m(li, t3);
         }
@@ -25054,7 +25110,7 @@ function create_each_block$5(ctx) {
     }
   };
 }
-function create_fragment$j(ctx) {
+function create_fragment$l(ctx) {
   let nav;
   let ol;
   let nav_class_value;
@@ -25152,7 +25208,7 @@ function create_fragment$j(ctx) {
     }
   };
 }
-function instance$j($$self, $$props, $$invalidate) {
+function instance$l($$self, $$props, $$invalidate) {
   let $onboardingSteps;
   component_subscribe($$self, onboardingSteps, ($$value) => $$invalidate(1, $onboardingSteps = $$value));
   let { class: className = void 0 } = $$props;
@@ -25165,7 +25221,7 @@ function instance$j($$self, $$props, $$invalidate) {
 class Onboarding_steps extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$j, create_fragment$j, safe_not_equal, { class: 0 });
+    init(this, options, instance$l, create_fragment$l, safe_not_equal, { class: 0 });
   }
 }
 function get_each_context$4(ctx, list, i) {
@@ -25177,13 +25233,13 @@ function get_each_context$4(ctx, list, i) {
   child_ctx[15] = list[i].initialising;
   return child_ctx;
 }
-function create_if_block$a(ctx) {
+function create_if_block$b(ctx) {
   let current_block_type_index;
   let if_block0;
   let t;
   let if_block1_anchor;
   let current;
-  const if_block_creators = [create_if_block_2$4, create_else_block$4];
+  const if_block_creators = [create_if_block_2$5, create_else_block$4];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -25197,7 +25253,7 @@ function create_if_block$a(ctx) {
   if_block0 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   let if_block1 = (
     /*showActions*/
-    ctx[14] && create_if_block_1$4(ctx)
+    ctx[14] && create_if_block_1$5(ctx)
   );
   return {
     c() {
@@ -25247,7 +25303,7 @@ function create_if_block$a(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block_1$4(ctx2);
+          if_block1 = create_if_block_1$5(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
@@ -25320,7 +25376,7 @@ function create_else_block$4(ctx) {
     }
   };
 }
-function create_if_block_2$4(ctx) {
+function create_if_block_2$5(ctx) {
   let switch_instance;
   let switch_instance_anchor;
   let current;
@@ -25389,7 +25445,7 @@ function create_if_block_2$4(ctx) {
     }
   };
 }
-function create_if_block_1$4(ctx) {
+function create_if_block_1$5(ctx) {
   let onboardingactions;
   let current;
   onboardingactions = new Onboarding_actions({
@@ -25445,7 +25501,7 @@ function create_each_block$4(key_1, ctx) {
   let current;
   let if_block = (
     /*status*/
-    ctx[13] === "current" && create_if_block$a(ctx)
+    ctx[13] === "current" && create_if_block$b(ctx)
   );
   return {
     key: key_1,
@@ -25477,7 +25533,7 @@ function create_each_block$4(key_1, ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$a(ctx);
+          if_block = create_if_block$b(ctx);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -25510,7 +25566,7 @@ function create_each_block$4(key_1, ctx) {
     }
   };
 }
-function create_fragment$i(ctx) {
+function create_fragment$k(ctx) {
   let div2;
   let div1;
   let div0;
@@ -25627,7 +25683,7 @@ function create_fragment$i(ctx) {
     }
   };
 }
-function instance$i($$self, $$props, $$invalidate) {
+function instance$k($$self, $$props, $$invalidate) {
   const omit_props_names = [];
   compute_rest_props($$props, omit_props_names);
   let $saveSettingsMutation;
@@ -25686,7 +25742,7 @@ function instance$i($$self, $$props, $$invalidate) {
 class Page_onboarding extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$i, create_fragment$i, safe_not_equal, {});
+    init(this, options, instance$k, create_fragment$k, safe_not_equal, {});
   }
 }
 function get_each_context$3(ctx, list, i) {
@@ -25826,7 +25882,7 @@ function create_default_slot_5$4(ctx) {
     }
   };
 }
-function create_if_block$9(ctx) {
+function create_if_block$a(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -26065,7 +26121,7 @@ function create_default_slot_3$5(ctx) {
   let current;
   let if_block = (
     /*displayedProducts*/
-    ctx[5].length > 0 && create_if_block$9(ctx)
+    ctx[5].length > 0 && create_if_block$a(ctx)
   );
   return {
     c() {
@@ -26091,7 +26147,7 @@ function create_default_slot_3$5(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$9(ctx2);
+          if_block = create_if_block$a(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -26123,7 +26179,7 @@ function create_default_slot_3$5(ctx) {
     }
   };
 }
-function create_default_slot_2$6(ctx) {
+function create_default_slot_2$7(ctx) {
   let command_input;
   let t0;
   let command_empty;
@@ -26203,7 +26259,7 @@ function create_default_slot_2$6(ctx) {
     }
   };
 }
-function create_default_slot_1$7(ctx) {
+function create_default_slot_1$8(ctx) {
   let command_root;
   let current;
   command_root = new Command({
@@ -26213,7 +26269,7 @@ function create_default_slot_1$7(ctx) {
         ctx[10]
       ),
       shouldFilter: false,
-      $$slots: { default: [create_default_slot_2$6] },
+      $$slots: { default: [create_default_slot_2$7] },
       $$scope: { ctx }
     }
   });
@@ -26248,7 +26304,7 @@ function create_default_slot_1$7(ctx) {
     }
   };
 }
-function create_default_slot$b(ctx) {
+function create_default_slot$c(ctx) {
   let popover_trigger;
   let t;
   let popover_content;
@@ -26269,7 +26325,7 @@ function create_default_slot$b(ctx) {
   popover_content = new Popover_content({
     props: {
       class: "w-[300px] p-0",
-      $$slots: { default: [create_default_slot_1$7] },
+      $$slots: { default: [create_default_slot_1$8] },
       $$scope: { ctx }
     }
   });
@@ -26320,7 +26376,7 @@ function create_default_slot$b(ctx) {
     }
   };
 }
-function create_fragment$h(ctx) {
+function create_fragment$j(ctx) {
   let div;
   let settingslabel;
   let t;
@@ -26362,7 +26418,7 @@ function create_fragment$h(ctx) {
   let popover_root_props = {
     $$slots: {
       default: [
-        create_default_slot$b,
+        create_default_slot$c,
         ({ ids }) => ({ 21: ids }),
         ({ ids }) => ids ? 2097152 : 0
       ]
@@ -26467,7 +26523,7 @@ function create_fragment$h(ctx) {
     }
   };
 }
-function instance$h($$self, $$props, $$invalidate) {
+function instance$j($$self, $$props, $$invalidate) {
   let selectedProducts;
   let displayedProducts;
   let selectedValue;
@@ -26581,10 +26637,10 @@ function instance$h($$self, $$props, $$invalidate) {
 class Settings_products_select extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$h, create_fragment$h, safe_not_equal, { class: 1, multiple: 2, id: 3, value: 0 });
+    init(this, options, instance$j, create_fragment$j, safe_not_equal, { class: 1, multiple: 2, id: 3, value: 0 });
   }
 }
-function create_fragment$g(ctx) {
+function create_fragment$i(ctx) {
   let settingsproductselect;
   let updating_value;
   let current;
@@ -26650,7 +26706,7 @@ function create_fragment$g(ctx) {
     }
   };
 }
-function instance$g($$self, $$props, $$invalidate) {
+function instance$i($$self, $$props, $$invalidate) {
   let { selectedProducts } = $$props;
   function settingsproductselect_value_binding(value) {
     if ($$self.$$.not_equal(selectedProducts.value, value)) {
@@ -26667,10 +26723,10 @@ function instance$g($$self, $$props, $$invalidate) {
 class Spend_rule_free_product_fields extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$g, create_fragment$g, safe_not_equal, { selectedProducts: 0 });
+    init(this, options, instance$i, create_fragment$i, safe_not_equal, { selectedProducts: 0 });
   }
 }
-function create_default_slot$a(ctx) {
+function create_default_slot$b(ctx) {
   let div;
   let span;
   let t_value = (
@@ -26704,7 +26760,7 @@ function create_default_slot$a(ctx) {
     }
   };
 }
-function create_fragment$f(ctx) {
+function create_fragment$h(ctx) {
   let div;
   let settingsselect;
   let updating_value;
@@ -26719,7 +26775,7 @@ function create_fragment$f(ctx) {
       items: Object.entries(
         /*discountType*/
         ctx[1].options
-      ).map(func$4)
+      ).map(func$5)
     },
     { onSelectChange: (
       /*func_1*/
@@ -26757,7 +26813,7 @@ function create_fragment$f(ctx) {
     ctx[4](value);
   }
   let settingsinput_props = {
-    $$slots: { default: [create_default_slot$a] },
+    $$slots: { default: [create_default_slot$b] },
     $$scope: { ctx }
   };
   for (let i = 0; i < settingsinput_spread_levels.length; i += 1) {
@@ -26800,7 +26856,7 @@ function create_fragment$f(ctx) {
           items: Object.entries(
             /*discountType*/
             ctx2[1].options
-          ).map(func$4)
+          ).map(func$5)
         },
         dirty & /*discountValue*/
         1 && { onSelectChange: (
@@ -26866,10 +26922,10 @@ function create_fragment$f(ctx) {
     }
   };
 }
-const func$4 = ([value, { label: name }]) => {
+const func$5 = ([value, { label: name }]) => {
   return { value, name };
 };
-function instance$f($$self, $$props, $$invalidate) {
+function instance$h($$self, $$props, $$invalidate) {
   let { discountValue } = $$props;
   let { discountType } = $$props;
   const func_12 = (selected) => {
@@ -26906,7 +26962,7 @@ function instance$f($$self, $$props, $$invalidate) {
 class Spend_rule_product_order_discount_fields extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$f, create_fragment$f, safe_not_equal, { discountValue: 0, discountType: 1 });
+    init(this, options, instance$h, create_fragment$h, safe_not_equal, { discountValue: 0, discountType: 1 });
   }
 }
 function get_each_context$2(ctx, list, i) {
@@ -27046,7 +27102,7 @@ function create_default_slot_5$3(ctx) {
     }
   };
 }
-function create_if_block$8(ctx) {
+function create_if_block$9(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -27285,7 +27341,7 @@ function create_default_slot_3$4(ctx) {
   let current;
   let if_block = (
     /*displayedCategories*/
-    ctx[5].length > 0 && create_if_block$8(ctx)
+    ctx[5].length > 0 && create_if_block$9(ctx)
   );
   return {
     c() {
@@ -27311,7 +27367,7 @@ function create_default_slot_3$4(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$8(ctx2);
+          if_block = create_if_block$9(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -27343,7 +27399,7 @@ function create_default_slot_3$4(ctx) {
     }
   };
 }
-function create_default_slot_2$5(ctx) {
+function create_default_slot_2$6(ctx) {
   let command_input;
   let t0;
   let command_empty;
@@ -27423,7 +27479,7 @@ function create_default_slot_2$5(ctx) {
     }
   };
 }
-function create_default_slot_1$6(ctx) {
+function create_default_slot_1$7(ctx) {
   let command_root;
   let current;
   command_root = new Command({
@@ -27433,7 +27489,7 @@ function create_default_slot_1$6(ctx) {
         ctx[10]
       ),
       shouldFilter: false,
-      $$slots: { default: [create_default_slot_2$5] },
+      $$slots: { default: [create_default_slot_2$6] },
       $$scope: { ctx }
     }
   });
@@ -27468,7 +27524,7 @@ function create_default_slot_1$6(ctx) {
     }
   };
 }
-function create_default_slot$9(ctx) {
+function create_default_slot$a(ctx) {
   let popover_trigger;
   let t;
   let popover_content;
@@ -27489,7 +27545,7 @@ function create_default_slot$9(ctx) {
   popover_content = new Popover_content({
     props: {
       class: "w-[300px] p-0",
-      $$slots: { default: [create_default_slot_1$6] },
+      $$slots: { default: [create_default_slot_1$7] },
       $$scope: { ctx }
     }
   });
@@ -27540,7 +27596,7 @@ function create_default_slot$9(ctx) {
     }
   };
 }
-function create_fragment$e(ctx) {
+function create_fragment$g(ctx) {
   let div;
   let settingslabel;
   let t;
@@ -27582,7 +27638,7 @@ function create_fragment$e(ctx) {
   let popover_root_props = {
     $$slots: {
       default: [
-        create_default_slot$9,
+        create_default_slot$a,
         ({ ids }) => ({ 21: ids }),
         ({ ids }) => ids ? 2097152 : 0
       ]
@@ -27687,7 +27743,7 @@ function create_fragment$e(ctx) {
     }
   };
 }
-function instance$e($$self, $$props, $$invalidate) {
+function instance$g($$self, $$props, $$invalidate) {
   let selectedCategories;
   let displayedCategories;
   let selectedValue;
@@ -27801,10 +27857,10 @@ function instance$e($$self, $$props, $$invalidate) {
 class Settings_categories_select extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$e, create_fragment$e, safe_not_equal, { class: 1, multiple: 2, id: 3, value: 0 });
+    init(this, options, instance$g, create_fragment$g, safe_not_equal, { class: 1, multiple: 2, id: 3, value: 0 });
   }
 }
-function create_fragment$d(ctx) {
+function create_fragment$f(ctx) {
   let settingscategoryselect;
   let updating_value;
   let current;
@@ -27870,7 +27926,7 @@ function create_fragment$d(ctx) {
     }
   };
 }
-function instance$d($$self, $$props, $$invalidate) {
+function instance$f($$self, $$props, $$invalidate) {
   let { selectedCategories } = $$props;
   function settingscategoryselect_value_binding(value) {
     if ($$self.$$.not_equal(selectedCategories.value, value)) {
@@ -27887,7 +27943,7 @@ function instance$d($$self, $$props, $$invalidate) {
 class Spend_rule_category_fields extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$d, create_fragment$d, safe_not_equal, { selectedCategories: 0 });
+    init(this, options, instance$f, create_fragment$f, safe_not_equal, { selectedCategories: 0 });
   }
 }
 function create_else_block$3(ctx) {
@@ -27910,7 +27966,7 @@ function create_else_block$3(ctx) {
     }
   };
 }
-function create_if_block_2$3(ctx) {
+function create_if_block_2$4(ctx) {
   let div6;
   let div1;
   let button0;
@@ -27994,7 +28050,7 @@ function create_if_block_2$3(ctx) {
   });
   card_root1 = new Card({
     props: {
-      $$slots: { default: [create_default_slot_1$5] },
+      $$slots: { default: [create_default_slot_1$6] },
       $$scope: { ctx }
     }
   });
@@ -28009,7 +28065,7 @@ function create_if_block_2$3(ctx) {
         /*$mutate*/
         ctx[3].isPending
       ),
-      $$slots: { default: [create_default_slot$8] },
+      $$slots: { default: [create_default_slot$9] },
       $$scope: { ctx }
     }
   });
@@ -28201,7 +28257,7 @@ function create_if_block_2$3(ctx) {
     }
   };
 }
-function create_if_block_1$3(ctx) {
+function create_if_block_1$4(ctx) {
   let p;
   let t0;
   let t1_value = (
@@ -28235,7 +28291,7 @@ function create_if_block_1$3(ctx) {
     }
   };
 }
-function create_if_block$7(ctx) {
+function create_if_block$8(ctx) {
   let p;
   return {
     c() {
@@ -28780,7 +28836,7 @@ function create_default_slot_6$2(ctx) {
       items: Object.entries(
         /*$rule*/
         ctx[0].type.options
-      ).map(func$3)
+      ).map(func$4)
     }
   ];
   function settingsselect_value_binding(value) {
@@ -29017,7 +29073,7 @@ function create_default_slot_6$2(ctx) {
           items: Object.entries(
             /*$rule*/
             ctx2[0].type.options
-          ).map(func$3)
+          ).map(func$4)
         }
       ]) : {};
       if (!updating_value && dirty & /*$rule*/
@@ -29387,7 +29443,7 @@ function create_default_slot_3$3(ctx) {
     }
   };
 }
-function create_default_slot_2$4(ctx) {
+function create_default_slot_2$5(ctx) {
   let div;
   let settingsselect0;
   let updating_value;
@@ -29531,7 +29587,7 @@ function create_default_slot_2$4(ctx) {
     }
   };
 }
-function create_default_slot_1$5(ctx) {
+function create_default_slot_1$6(ctx) {
   let card_header;
   let t;
   let card_content;
@@ -29544,7 +29600,7 @@ function create_default_slot_1$5(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_2$4] },
+      $$slots: { default: [create_default_slot_2$5] },
       $$scope: { ctx }
     }
   });
@@ -29595,7 +29651,7 @@ function create_default_slot_1$5(ctx) {
     }
   };
 }
-function create_default_slot$8(ctx) {
+function create_default_slot$9(ctx) {
   let t_value = wp.i18n.__("Save rule", "leat-crm") + "";
   let t;
   return {
@@ -29613,12 +29669,12 @@ function create_default_slot$8(ctx) {
     }
   };
 }
-function create_fragment$c(ctx) {
+function create_fragment$e(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$7, create_if_block_1$3, create_if_block_2$3, create_else_block$3];
+  const if_block_creators = [create_if_block$8, create_if_block_1$4, create_if_block_2$4, create_else_block$3];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -29691,7 +29747,7 @@ function create_fragment$c(ctx) {
     }
   };
 }
-const func$3 = ([value, { label: name }]) => {
+const func$4 = ([value, { label: name }]) => {
   return { value, name };
 };
 const func_1 = ([value, { label: name }]) => {
@@ -29700,7 +29756,7 @@ const func_1 = ([value, { label: name }]) => {
 const func_2 = ([value, { label: name }]) => {
   return { value, name };
 };
-function instance$c($$self, $$props, $$invalidate) {
+function instance$e($$self, $$props, $$invalidate) {
   let ruleTypeLabel;
   let $rule;
   let $query;
@@ -29874,10 +29930,10 @@ function instance$c($$self, $$props, $$invalidate) {
 class Page_spend_rules_id extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$c, create_fragment$c, safe_not_equal, {});
+    init(this, options, instance$e, create_fragment$e, safe_not_equal, {});
   }
 }
-function create_if_block_2$2(ctx) {
+function create_if_block_2$3(ctx) {
   let div;
   let settingssection0;
   let t;
@@ -29886,14 +29942,14 @@ function create_if_block_2$2(ctx) {
   settingssection0 = new Settings_section({
     props: {
       title: wp.i18n.__("Selling settings"),
-      $$slots: { default: [create_default_slot_1$4] },
+      $$slots: { default: [create_default_slot_1$5] },
       $$scope: { ctx }
     }
   });
   settingssection1 = new Settings_section({
     props: {
       title: wp.i18n.__("Redemption settings"),
-      $$slots: { default: [create_default_slot$7] },
+      $$slots: { default: [create_default_slot$8] },
       $$scope: { ctx }
     }
   });
@@ -29947,7 +30003,7 @@ function create_if_block_2$2(ctx) {
     }
   };
 }
-function create_if_block_1$2(ctx) {
+function create_if_block_1$3(ctx) {
   let p;
   let t0;
   let t1_value = (
@@ -29981,7 +30037,7 @@ function create_if_block_1$2(ctx) {
     }
   };
 }
-function create_if_block$6(ctx) {
+function create_if_block$7(ctx) {
   let p;
   return {
     c() {
@@ -30001,7 +30057,7 @@ function create_if_block$6(ctx) {
     }
   };
 }
-function create_default_slot_1$4(ctx) {
+function create_default_slot_1$5(ctx) {
   let div1;
   let div0;
   let settingsselect;
@@ -30021,7 +30077,7 @@ function create_default_slot_1$4(ctx) {
       items: Object.entries(
         /*$settingsState*/
         ctx[1].giftcard_order_status.options
-      ).map(func$2)
+      ).map(func$3)
     }
   ];
   function settingsselect_value_binding(value) {
@@ -30116,7 +30172,7 @@ function create_default_slot_1$4(ctx) {
           items: Object.entries(
             /*$settingsState*/
             ctx2[1].giftcard_order_status.options
-          ).map(func$2)
+          ).map(func$3)
         }
       ]) : {};
       if (!updating_value && dirty & /*$settingsState*/
@@ -30184,7 +30240,7 @@ function create_default_slot_1$4(ctx) {
     }
   };
 }
-function create_default_slot$7(ctx) {
+function create_default_slot$8(ctx) {
   let div;
   let settingsswitch;
   let updating_value;
@@ -30351,12 +30407,12 @@ function create_default_slot$7(ctx) {
     }
   };
 }
-function create_fragment$b(ctx) {
+function create_fragment$d(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$6, create_if_block_1$2, create_if_block_2$2];
+  const if_block_creators = [create_if_block$7, create_if_block_1$3, create_if_block_2$3];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -30443,10 +30499,10 @@ function create_fragment$b(ctx) {
     }
   };
 }
-const func$2 = ([value, { label: name }]) => {
+const func$3 = ([value, { label: name }]) => {
   return { value, name };
 };
-function instance$b($$self, $$props, $$invalidate) {
+function instance$d($$self, $$props, $$invalidate) {
   let $query;
   let $settingsState;
   component_subscribe($$self, settingsState, ($$value) => $$invalidate(1, $settingsState = $$value));
@@ -30517,10 +30573,10 @@ function instance$b($$self, $$props, $$invalidate) {
 class Settings_section_giftcard extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$b, create_fragment$b, safe_not_equal, {});
+    init(this, options, instance$d, create_fragment$d, safe_not_equal, {});
   }
 }
-function create_fragment$a(ctx) {
+function create_fragment$c(ctx) {
   let form;
   let div;
   let settingssectiongiftcard;
@@ -30597,7 +30653,7 @@ function create_fragment$a(ctx) {
     }
   };
 }
-function instance$a($$self, $$props, $$invalidate) {
+function instance$c($$self, $$props, $$invalidate) {
   const omit_props_names = [];
   compute_rest_props($$props, omit_props_names);
   let $saveSettingsMutation;
@@ -30617,10 +30673,10 @@ function instance$a($$self, $$props, $$invalidate) {
 class Page_giftcard_settings extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$a, create_fragment$a, safe_not_equal, {});
+    init(this, options, instance$c, create_fragment$c, safe_not_equal, {});
   }
 }
-function create_fragment$9(ctx) {
+function create_fragment$b(ctx) {
   let settingsproductselect;
   let updating_value;
   let current;
@@ -30686,7 +30742,7 @@ function create_fragment$9(ctx) {
     }
   };
 }
-function instance$9($$self, $$props, $$invalidate) {
+function instance$b($$self, $$props, $$invalidate) {
   let { selectedProducts } = $$props;
   function settingsproductselect_value_binding(value) {
     if ($$self.$$.not_equal(selectedProducts.value, value)) {
@@ -30703,10 +30759,10 @@ function instance$9($$self, $$props, $$invalidate) {
 class Promotion_rule_product_select extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$9, create_fragment$9, safe_not_equal, { selectedProducts: 0 });
+    init(this, options, instance$b, create_fragment$b, safe_not_equal, { selectedProducts: 0 });
   }
 }
-function create_default_slot$6(ctx) {
+function create_default_slot$7(ctx) {
   let div;
   let span;
   let t_value = (
@@ -30740,7 +30796,7 @@ function create_default_slot$6(ctx) {
     }
   };
 }
-function create_fragment$8(ctx) {
+function create_fragment$a(ctx) {
   let div;
   let settingsselect;
   let updating_value;
@@ -30755,7 +30811,7 @@ function create_fragment$8(ctx) {
       items: Object.entries(
         /*discountType*/
         ctx[1].options
-      ).map(func$1)
+      ).map(func$2)
     },
     { onSelectChange: (
       /*func_1*/
@@ -30793,7 +30849,7 @@ function create_fragment$8(ctx) {
     ctx[4](value);
   }
   let settingsinput_props = {
-    $$slots: { default: [create_default_slot$6] },
+    $$slots: { default: [create_default_slot$7] },
     $$scope: { ctx }
   };
   for (let i = 0; i < settingsinput_spread_levels.length; i += 1) {
@@ -30836,7 +30892,7 @@ function create_fragment$8(ctx) {
           items: Object.entries(
             /*discountType*/
             ctx2[1].options
-          ).map(func$1)
+          ).map(func$2)
         },
         dirty & /*discountValue*/
         1 && { onSelectChange: (
@@ -30902,10 +30958,10 @@ function create_fragment$8(ctx) {
     }
   };
 }
-const func$1 = ([value, { label: name }]) => {
+const func$2 = ([value, { label: name }]) => {
   return { value, name };
 };
-function instance$8($$self, $$props, $$invalidate) {
+function instance$a($$self, $$props, $$invalidate) {
   let { discountValue } = $$props;
   let { discountType } = $$props;
   const func_12 = (selected) => {
@@ -30942,10 +30998,10 @@ function instance$8($$self, $$props, $$invalidate) {
 class Promotion_rule_product_discount_fields extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$8, create_fragment$8, safe_not_equal, { discountValue: 0, discountType: 1 });
+    init(this, options, instance$a, create_fragment$a, safe_not_equal, { discountValue: 0, discountType: 1 });
   }
 }
-function create_if_block_1$1(ctx) {
+function create_if_block_1$2(ctx) {
   let div7;
   let div1;
   let button0;
@@ -31028,7 +31084,7 @@ function create_if_block_1$1(ctx) {
   });
   card_root1 = new Card({
     props: {
-      $$slots: { default: [create_default_slot_1$3] },
+      $$slots: { default: [create_default_slot_1$4] },
       $$scope: { ctx }
     }
   });
@@ -31056,7 +31112,7 @@ function create_if_block_1$1(ctx) {
   });
   let if_block = (
     /*$rule*/
-    ctx[2].status.value !== "publish" && create_if_block_2$1()
+    ctx[2].status.value !== "publish" && create_if_block_2$2()
   );
   button2 = new Button({
     props: {
@@ -31069,7 +31125,7 @@ function create_if_block_1$1(ctx) {
         /*$mutate*/
         ctx[1].isPending
       ),
-      $$slots: { default: [create_default_slot$5] },
+      $$slots: { default: [create_default_slot$6] },
       $$scope: { ctx }
     }
   });
@@ -31217,7 +31273,7 @@ function create_if_block_1$1(ctx) {
         if (if_block)
           ;
         else {
-          if_block = create_if_block_2$1();
+          if_block = create_if_block_2$2();
           if_block.c();
           if_block.m(div3, null);
         }
@@ -31278,7 +31334,7 @@ function create_if_block_1$1(ctx) {
     }
   };
 }
-function create_if_block$5(ctx) {
+function create_if_block$6(ctx) {
   let p;
   let t0;
   let t1_value = (
@@ -32007,7 +32063,7 @@ function create_default_slot_3$2(ctx) {
     }
   };
 }
-function create_default_slot_2$3(ctx) {
+function create_default_slot_2$4(ctx) {
   let div;
   let settingsselect;
   let updating_value;
@@ -32019,7 +32075,7 @@ function create_default_slot_2$3(ctx) {
       items: Object.entries(
         /*$rule*/
         ctx[2].status.options
-      ).map(func)
+      ).map(func$1)
     }
   ];
   function settingsselect_value_binding(value) {
@@ -32061,7 +32117,7 @@ function create_default_slot_2$3(ctx) {
           items: Object.entries(
             /*$rule*/
             ctx2[2].status.options
-          ).map(func)
+          ).map(func$1)
         }
       ]) : {};
       if (!updating_value && dirty & /*$rule*/
@@ -32091,7 +32147,7 @@ function create_default_slot_2$3(ctx) {
     }
   };
 }
-function create_default_slot_1$3(ctx) {
+function create_default_slot_1$4(ctx) {
   let card_header;
   let t;
   let card_content;
@@ -32104,7 +32160,7 @@ function create_default_slot_1$3(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_2$3] },
+      $$slots: { default: [create_default_slot_2$4] },
       $$scope: { ctx }
     }
   });
@@ -32155,7 +32211,7 @@ function create_default_slot_1$3(ctx) {
     }
   };
 }
-function create_if_block_2$1(ctx) {
+function create_if_block_2$2(ctx) {
   let p;
   return {
     c() {
@@ -32173,7 +32229,7 @@ function create_if_block_2$1(ctx) {
     }
   };
 }
-function create_default_slot$5(ctx) {
+function create_default_slot$6(ctx) {
   let t_value = wp.i18n.__("Save rule", "leat-crm") + "";
   let t;
   return {
@@ -32191,12 +32247,12 @@ function create_default_slot$5(ctx) {
     }
   };
 }
-function create_fragment$7(ctx) {
+function create_fragment$9(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$5, create_if_block_1$1];
+  const if_block_creators = [create_if_block$6, create_if_block_1$2];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -32278,10 +32334,10 @@ function create_fragment$7(ctx) {
     }
   };
 }
-const func = ([value, { label: name }]) => {
+const func$1 = ([value, { label: name }]) => {
   return { value, name };
 };
-function instance$7($$self, $$props, $$invalidate) {
+function instance$9($$self, $$props, $$invalidate) {
   let $query;
   let $mutate;
   let $rule;
@@ -32438,7 +32494,7 @@ function instance$7($$self, $$props, $$invalidate) {
 class Page_promotion_rules_id extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$7, create_fragment$7, safe_not_equal, {});
+    init(this, options, instance$9, create_fragment$9, safe_not_equal, {});
   }
 }
 function get_each_context$1(ctx, list, i) {
@@ -32451,7 +32507,7 @@ function get_each_context_1$1(ctx, list, i) {
   child_ctx[13] = list[i];
   return child_ctx;
 }
-function create_if_block_1(ctx) {
+function create_if_block_1$1(ctx) {
   let div1;
   let div0;
   let h2;
@@ -32473,7 +32529,7 @@ function create_if_block_1(ctx) {
   card_root1 = new Card({
     props: {
       class: "col-span-8 sm:order-2 sm:col-span-6",
-      $$slots: { default: [create_default_slot$4] },
+      $$slots: { default: [create_default_slot$5] },
       $$scope: { ctx }
     }
   });
@@ -32548,7 +32604,7 @@ function create_if_block_1(ctx) {
     }
   };
 }
-function create_if_block$4(ctx) {
+function create_if_block$5(ctx) {
   let p;
   let t0;
   let t1_value = (
@@ -33092,7 +33148,7 @@ function create_else_block$2(ctx) {
     }
   };
 }
-function create_if_block_2(ctx) {
+function create_if_block_2$1(ctx) {
   let div;
   return {
     c() {
@@ -33181,7 +33237,7 @@ function create_default_slot_3$1(ctx) {
     }
   };
 }
-function create_default_slot_2$2(ctx) {
+function create_default_slot_2$3(ctx) {
   let t_value = (
     /*webhook*/
     ctx[10].event_type + ""
@@ -33252,7 +33308,7 @@ function create_each_block$1(ctx) {
   badge1 = new Badge({
     props: {
       variant: "outline",
-      $$slots: { default: [create_default_slot_2$2] },
+      $$slots: { default: [create_default_slot_2$3] },
       $$scope: { ctx }
     }
   });
@@ -33384,7 +33440,7 @@ function create_each_block$1(ctx) {
     }
   };
 }
-function create_default_slot_1$2(ctx) {
+function create_default_slot_1$3(ctx) {
   var _a;
   let t;
   let current_block_type_index;
@@ -33402,7 +33458,7 @@ function create_default_slot_1$2(ctx) {
   const out = (i) => transition_out(each_blocks[i], 1, 1, () => {
     each_blocks[i] = null;
   });
-  const if_block_creators = [create_if_block_2, create_else_block$2];
+  const if_block_creators = [create_if_block_2$1, create_else_block$2];
   const if_blocks = [];
   function select_block_type_1(ctx2, dirty) {
     var _a2;
@@ -33510,7 +33566,7 @@ function create_default_slot_1$2(ctx) {
     }
   };
 }
-function create_default_slot$4(ctx) {
+function create_default_slot$5(ctx) {
   let card_header;
   let t;
   let card_content;
@@ -33524,7 +33580,7 @@ function create_default_slot$4(ctx) {
   });
   card_content = new Card_content({
     props: {
-      $$slots: { default: [create_default_slot_1$2] },
+      $$slots: { default: [create_default_slot_1$3] },
       $$scope: { ctx }
     }
   });
@@ -33575,12 +33631,12 @@ function create_default_slot$4(ctx) {
     }
   };
 }
-function create_fragment$6(ctx) {
+function create_fragment$8(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$4, create_if_block_1];
+  const if_block_creators = [create_if_block$5, create_if_block_1$1];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -33664,7 +33720,7 @@ function create_fragment$6(ctx) {
 function formatWebhookName(name) {
   return name.replace("WordPress:", "").trim();
 }
-function instance$6($$self, $$props, $$invalidate) {
+function instance$8($$self, $$props, $$invalidate) {
   var _a;
   let currentUrl;
   let canSync;
@@ -33708,7 +33764,7 @@ function instance$6($$self, $$props, $$invalidate) {
 class Page_webhooks extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$6, create_fragment$6, safe_not_equal, {});
+    init(this, options, instance$8, create_fragment$8, safe_not_equal, {});
   }
 }
 function createHashSource() {
@@ -33751,6 +33807,344 @@ function createHashSource() {
 }
 const history = createHistory(createHashSource());
 function create_else_block$1(ctx) {
+  let a;
+  let current;
+  const default_slot_template = (
+    /*#slots*/
+    ctx[5].default
+  );
+  const default_slot = create_slot(
+    default_slot_template,
+    ctx,
+    /*$$scope*/
+    ctx[6],
+    null
+  );
+  return {
+    c() {
+      a = element("a");
+      if (default_slot)
+        default_slot.c();
+      attr(
+        a,
+        "href",
+        /*href*/
+        ctx[0]
+      );
+      attr(
+        a,
+        "target",
+        /*target*/
+        ctx[1]
+      );
+      attr(
+        a,
+        "class",
+        /*classes*/
+        ctx[3]
+      );
+    },
+    m(target, anchor) {
+      insert(target, a, anchor);
+      if (default_slot) {
+        default_slot.m(a, null);
+      }
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (default_slot) {
+        if (default_slot.p && (!current || dirty & /*$$scope*/
+        64)) {
+          update_slot_base(
+            default_slot,
+            default_slot_template,
+            ctx2,
+            /*$$scope*/
+            ctx2[6],
+            !current ? get_all_dirty_from_scope(
+              /*$$scope*/
+              ctx2[6]
+            ) : get_slot_changes(
+              default_slot_template,
+              /*$$scope*/
+              ctx2[6],
+              dirty,
+              null
+            ),
+            null
+          );
+        }
+      }
+      if (!current || dirty & /*href*/
+      1) {
+        attr(
+          a,
+          "href",
+          /*href*/
+          ctx2[0]
+        );
+      }
+      if (!current || dirty & /*target*/
+      2) {
+        attr(
+          a,
+          "target",
+          /*target*/
+          ctx2[1]
+        );
+      }
+      if (!current || dirty & /*classes*/
+      8) {
+        attr(
+          a,
+          "class",
+          /*classes*/
+          ctx2[3]
+        );
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(default_slot, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(default_slot, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(a);
+      }
+      if (default_slot)
+        default_slot.d(detaching);
+    }
+  };
+}
+function create_if_block$4(ctx) {
+  let link;
+  let current;
+  link = new Link({
+    props: {
+      to: (
+        /*href*/
+        ctx[0]
+      ),
+      class: (
+        /*classes*/
+        ctx[3]
+      ),
+      $$slots: { default: [create_default_slot$4] },
+      $$scope: { ctx }
+    }
+  });
+  return {
+    c() {
+      create_component(link.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(link, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const link_changes = {};
+      if (dirty & /*href*/
+      1)
+        link_changes.to = /*href*/
+        ctx2[0];
+      if (dirty & /*classes*/
+      8)
+        link_changes.class = /*classes*/
+        ctx2[3];
+      if (dirty & /*$$scope*/
+      64) {
+        link_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      link.$set(link_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(link.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(link.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(link, detaching);
+    }
+  };
+}
+function create_default_slot$4(ctx) {
+  let current;
+  const default_slot_template = (
+    /*#slots*/
+    ctx[5].default
+  );
+  const default_slot = create_slot(
+    default_slot_template,
+    ctx,
+    /*$$scope*/
+    ctx[6],
+    null
+  );
+  return {
+    c() {
+      if (default_slot)
+        default_slot.c();
+    },
+    m(target, anchor) {
+      if (default_slot) {
+        default_slot.m(target, anchor);
+      }
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (default_slot) {
+        if (default_slot.p && (!current || dirty & /*$$scope*/
+        64)) {
+          update_slot_base(
+            default_slot,
+            default_slot_template,
+            ctx2,
+            /*$$scope*/
+            ctx2[6],
+            !current ? get_all_dirty_from_scope(
+              /*$$scope*/
+              ctx2[6]
+            ) : get_slot_changes(
+              default_slot_template,
+              /*$$scope*/
+              ctx2[6],
+              dirty,
+              null
+            ),
+            null
+          );
+        }
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(default_slot, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(default_slot, local);
+      current = false;
+    },
+    d(detaching) {
+      if (default_slot)
+        default_slot.d(detaching);
+    }
+  };
+}
+function create_fragment$7(ctx) {
+  let current_block_type_index;
+  let if_block;
+  let if_block_anchor;
+  let current;
+  const if_block_creators = [create_if_block$4, create_else_block$1];
+  const if_blocks = [];
+  function select_block_type(ctx2, dirty) {
+    if (
+      /*type*/
+      ctx2[2] === "link" && /*href*/
+      ctx2[0]
+    )
+      return 0;
+    return 1;
+  }
+  current_block_type_index = select_block_type(ctx);
+  if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
+  return {
+    c() {
+      if_block.c();
+      if_block_anchor = empty();
+    },
+    m(target, anchor) {
+      if_blocks[current_block_type_index].m(target, anchor);
+      insert(target, if_block_anchor, anchor);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      let previous_block_index = current_block_type_index;
+      current_block_type_index = select_block_type(ctx2);
+      if (current_block_type_index === previous_block_index) {
+        if_blocks[current_block_type_index].p(ctx2, dirty);
+      } else {
+        group_outros();
+        transition_out(if_blocks[previous_block_index], 1, 1, () => {
+          if_blocks[previous_block_index] = null;
+        });
+        check_outros();
+        if_block = if_blocks[current_block_type_index];
+        if (!if_block) {
+          if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
+          if_block.c();
+        } else {
+          if_block.p(ctx2, dirty);
+        }
+        transition_in(if_block, 1);
+        if_block.m(if_block_anchor.parentNode, if_block_anchor);
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(if_block);
+      current = true;
+    },
+    o(local) {
+      transition_out(if_block);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(if_block_anchor);
+      }
+      if_blocks[current_block_type_index].d(detaching);
+    }
+  };
+}
+function instance$7($$self, $$props, $$invalidate) {
+  let classes;
+  let { $$slots: slots = {}, $$scope } = $$props;
+  let { href = void 0 } = $$props;
+  let { target = void 0 } = $$props;
+  let { active = false } = $$props;
+  let { type = "link" } = $$props;
+  $$self.$$set = ($$props2) => {
+    if ("href" in $$props2)
+      $$invalidate(0, href = $$props2.href);
+    if ("target" in $$props2)
+      $$invalidate(1, target = $$props2.target);
+    if ("active" in $$props2)
+      $$invalidate(4, active = $$props2.active);
+    if ("type" in $$props2)
+      $$invalidate(2, type = $$props2.type);
+    if ("$$scope" in $$props2)
+      $$invalidate(6, $$scope = $$props2.$$scope);
+  };
+  $$self.$$.update = () => {
+    if ($$self.$$.dirty & /*active*/
+    16) {
+      $$invalidate(3, classes = cn("text-secondary-foreground hover:bg-secondary hover:text-secondary-foreground block rounded-md px-3 py-2 text-base font-medium", active && "bg-secondary"));
+    }
+  };
+  return [href, target, type, classes, active, slots, $$scope];
+}
+class Settings_navigation_link_mobile extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$7, create_fragment$7, safe_not_equal, { href: 0, target: 1, active: 4, type: 2 });
+  }
+}
+function create_else_block(ctx) {
   let a;
   let current;
   const default_slot_template = (
@@ -33987,12 +34381,12 @@ function create_default_slot$3(ctx) {
     }
   };
 }
-function create_fragment$5(ctx) {
+function create_fragment$6(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$3, create_else_block$1];
+  const if_block_creators = [create_if_block$3, create_else_block];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -34055,7 +34449,7 @@ function create_fragment$5(ctx) {
     }
   };
 }
-function instance$5($$self, $$props, $$invalidate) {
+function instance$6($$self, $$props, $$invalidate) {
   let classes;
   let { $$slots: slots = {}, $$scope } = $$props;
   let { href = void 0 } = $$props;
@@ -34077,345 +34471,7 @@ function instance$5($$self, $$props, $$invalidate) {
   $$self.$$.update = () => {
     if ($$self.$$.dirty & /*active*/
     16) {
-      $$invalidate(3, classes = cn("text-secondary-foreground hover:bg-secondary hover:text-secondary-foreground block rounded-md px-3 py-2 text-base font-medium", active && "bg-secondary"));
-    }
-  };
-  return [href, target, type, classes, active, slots, $$scope];
-}
-class Settings_navigation_link_mobile extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance$5, create_fragment$5, safe_not_equal, { href: 0, target: 1, active: 4, type: 2 });
-  }
-}
-function create_else_block(ctx) {
-  let a;
-  let current;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[5].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[6],
-    null
-  );
-  return {
-    c() {
-      a = element("a");
-      if (default_slot)
-        default_slot.c();
-      attr(
-        a,
-        "href",
-        /*href*/
-        ctx[0]
-      );
-      attr(
-        a,
-        "target",
-        /*target*/
-        ctx[1]
-      );
-      attr(
-        a,
-        "class",
-        /*classes*/
-        ctx[3]
-      );
-    },
-    m(target, anchor) {
-      insert(target, a, anchor);
-      if (default_slot) {
-        default_slot.m(a, null);
-      }
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        64)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[6],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[6]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[6],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-      if (!current || dirty & /*href*/
-      1) {
-        attr(
-          a,
-          "href",
-          /*href*/
-          ctx2[0]
-        );
-      }
-      if (!current || dirty & /*target*/
-      2) {
-        attr(
-          a,
-          "target",
-          /*target*/
-          ctx2[1]
-        );
-      }
-      if (!current || dirty & /*classes*/
-      8) {
-        attr(
-          a,
-          "class",
-          /*classes*/
-          ctx2[3]
-        );
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(a);
-      }
-      if (default_slot)
-        default_slot.d(detaching);
-    }
-  };
-}
-function create_if_block$2(ctx) {
-  let link;
-  let current;
-  link = new Link({
-    props: {
-      to: (
-        /*href*/
-        ctx[0]
-      ),
-      class: (
-        /*classes*/
-        ctx[3]
-      ),
-      $$slots: { default: [create_default_slot$2] },
-      $$scope: { ctx }
-    }
-  });
-  return {
-    c() {
-      create_component(link.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(link, target, anchor);
-      current = true;
-    },
-    p(ctx2, dirty) {
-      const link_changes = {};
-      if (dirty & /*href*/
-      1)
-        link_changes.to = /*href*/
-        ctx2[0];
-      if (dirty & /*classes*/
-      8)
-        link_changes.class = /*classes*/
-        ctx2[3];
-      if (dirty & /*$$scope*/
-      64) {
-        link_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      link.$set(link_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(link.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(link.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(link, detaching);
-    }
-  };
-}
-function create_default_slot$2(ctx) {
-  let current;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[5].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[6],
-    null
-  );
-  return {
-    c() {
-      if (default_slot)
-        default_slot.c();
-    },
-    m(target, anchor) {
-      if (default_slot) {
-        default_slot.m(target, anchor);
-      }
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        64)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[6],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[6]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[6],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (default_slot)
-        default_slot.d(detaching);
-    }
-  };
-}
-function create_fragment$4(ctx) {
-  let current_block_type_index;
-  let if_block;
-  let if_block_anchor;
-  let current;
-  const if_block_creators = [create_if_block$2, create_else_block];
-  const if_blocks = [];
-  function select_block_type(ctx2, dirty) {
-    if (
-      /*type*/
-      ctx2[2] === "link" && /*href*/
-      ctx2[0]
-    )
-      return 0;
-    return 1;
-  }
-  current_block_type_index = select_block_type(ctx);
-  if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
-  return {
-    c() {
-      if_block.c();
-      if_block_anchor = empty();
-    },
-    m(target, anchor) {
-      if_blocks[current_block_type_index].m(target, anchor);
-      insert(target, if_block_anchor, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      let previous_block_index = current_block_type_index;
-      current_block_type_index = select_block_type(ctx2);
-      if (current_block_type_index === previous_block_index) {
-        if_blocks[current_block_type_index].p(ctx2, dirty);
-      } else {
-        group_outros();
-        transition_out(if_blocks[previous_block_index], 1, 1, () => {
-          if_blocks[previous_block_index] = null;
-        });
-        check_outros();
-        if_block = if_blocks[current_block_type_index];
-        if (!if_block) {
-          if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
-          if_block.c();
-        } else {
-          if_block.p(ctx2, dirty);
-        }
-        transition_in(if_block, 1);
-        if_block.m(if_block_anchor.parentNode, if_block_anchor);
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(if_block);
-      current = true;
-    },
-    o(local) {
-      transition_out(if_block);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(if_block_anchor);
-      }
-      if_blocks[current_block_type_index].d(detaching);
-    }
-  };
-}
-function instance$4($$self, $$props, $$invalidate) {
-  let classes;
-  let { $$slots: slots = {}, $$scope } = $$props;
-  let { href = void 0 } = $$props;
-  let { target = void 0 } = $$props;
-  let { active = false } = $$props;
-  let { type = "link" } = $$props;
-  $$self.$$set = ($$props2) => {
-    if ("href" in $$props2)
-      $$invalidate(0, href = $$props2.href);
-    if ("target" in $$props2)
-      $$invalidate(1, target = $$props2.target);
-    if ("active" in $$props2)
-      $$invalidate(4, active = $$props2.active);
-    if ("type" in $$props2)
-      $$invalidate(2, type = $$props2.type);
-    if ("$$scope" in $$props2)
-      $$invalidate(6, $$scope = $$props2.$$scope);
-  };
-  $$self.$$.update = () => {
-    if ($$self.$$.dirty & /*active*/
-    16) {
-      $$invalidate(3, classes = cn("flex items-center overflow-hidden  rounded-full px-2.5 py-1 text-sm font-medium hover:bg-white/15", active ? "bg-white/20 text-white hover:text-white" : "bg-transparent text-white hover:bg-white/20 hover:text-white"));
+      $$invalidate(3, classes = cn("text-[13px]] flex items-center  overflow-hidden rounded-full px-2.5 py-1 font-medium hover:bg-white/15", active ? "bg-white/20 text-white hover:text-white" : "bg-transparent text-white hover:bg-white/20 hover:text-white"));
     }
   };
   return [href, target, type, classes, active, slots, $$scope];
@@ -34423,7 +34479,7 @@ function instance$4($$self, $$props, $$invalidate) {
 class Settings_navigation_link extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$4, create_fragment$4, safe_not_equal, { href: 0, target: 1, active: 4, type: 2 });
+    init(this, options, instance$6, create_fragment$6, safe_not_equal, { href: 0, target: 1, active: 4, type: 2 });
   }
 }
 const headerLinks = [
@@ -34445,6 +34501,11 @@ const headerLinks = [
   {
     href: "/giftcards",
     label: wp.i18n.__("Giftcards", "leat-crm"),
+    type: "link"
+  },
+  {
+    href: "/prepaid",
+    label: wp.i18n.__("Prepaid", "leat-crm"),
     type: "link"
   },
   {
@@ -34476,7 +34537,7 @@ function get_each_context_1(ctx, list, i) {
   child_ctx[10] = i;
   return child_ctx;
 }
-function create_default_slot_2$1(ctx) {
+function create_default_slot_2$2(ctx) {
   let logo;
   let current;
   logo = new Settings_logo({ props: { style: "dark" } });
@@ -34504,7 +34565,7 @@ function create_default_slot_2$1(ctx) {
     }
   };
 }
-function create_default_slot_1$1(ctx) {
+function create_default_slot_1$2(ctx) {
   let t0;
   let t1;
   return {
@@ -34551,7 +34612,7 @@ function create_each_block_1(key_1, ctx) {
         ctx[1].pathname === /*href*/
         ctx[5]
       ),
-      $$slots: { default: [create_default_slot_1$1] },
+      $$slots: { default: [create_default_slot_1$2] },
       $$scope: { ctx }
     }
   });
@@ -34600,7 +34661,7 @@ function create_each_block_1(key_1, ctx) {
     }
   };
 }
-function create_default_slot$1(ctx) {
+function create_default_slot$2(ctx) {
   let t0;
   let t1;
   return {
@@ -34647,7 +34708,7 @@ function create_each_block(key_1, ctx) {
         ctx[1].pathname === /*href*/
         ctx[5]
       ),
-      $$slots: { default: [create_default_slot$1] },
+      $$slots: { default: [create_default_slot$2] },
       $$scope: { ctx }
     }
   });
@@ -34696,7 +34757,7 @@ function create_each_block(key_1, ctx) {
     }
   };
 }
-function create_fragment$3(ctx) {
+function create_fragment$5(ctx) {
   let header;
   let div13;
   let div12;
@@ -34738,7 +34799,7 @@ function create_fragment$3(ctx) {
   link = new Link({
     props: {
       to: "/",
-      $$slots: { default: [create_default_slot_2$1] },
+      $$slots: { default: [create_default_slot_2$2] },
       $$scope: { ctx }
     }
   });
@@ -34805,7 +34866,7 @@ function create_fragment$3(ctx) {
       }
       attr(div0, "class", "flex flex-shrink-0 items-center");
       attr(nav, "aria-label", "Global");
-      attr(nav, "class", "hidden xl:ml-6 xl:flex xl:items-center xl:space-x-4");
+      attr(nav, "class", "hidden xl:ml-6 xl:flex xl:items-center xl:space-x-2");
       attr(div1, "class", "flex px-2 xl:px-0");
       attr(span0, "class", "sr-only");
       attr(path0, "stroke-linecap", "round");
@@ -34990,7 +35051,7 @@ function create_fragment$3(ctx) {
     }
   };
 }
-function instance$3($$self, $$props, $$invalidate) {
+function instance$5($$self, $$props, $$invalidate) {
   let $location;
   const location = useLocation();
   component_subscribe($$self, location, (value) => $$invalidate(1, $location = value));
@@ -35007,11 +35068,11 @@ function instance$3($$self, $$props, $$invalidate) {
 class Settings_navigation extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$3, create_fragment$3, safe_not_equal, {});
+    init(this, options, instance$5, create_fragment$5, safe_not_equal, {});
   }
 }
 const layoutWrapper_svelte_svelte_type_style_lang = "";
-function create_if_block$1(ctx) {
+function create_if_block$2(ctx) {
   let navigation;
   let current;
   navigation = new Settings_navigation({});
@@ -35038,7 +35099,7 @@ function create_if_block$1(ctx) {
     }
   };
 }
-function create_fragment$2(ctx) {
+function create_fragment$4(ctx) {
   let main;
   let t;
   let div1;
@@ -35046,7 +35107,7 @@ function create_fragment$2(ctx) {
   let div1_class_value;
   let current;
   let if_block = !/*isOnboarding*/
-  ctx[0] && create_if_block$1();
+  ctx[0] && create_if_block$2();
   const default_slot_template = (
     /*#slots*/
     ctx[4].default
@@ -35097,7 +35158,7 @@ function create_fragment$2(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$1();
+          if_block = create_if_block$2();
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(main, t);
@@ -35164,7 +35225,7 @@ function create_fragment$2(ctx) {
     }
   };
 }
-function instance$2($$self, $$props, $$invalidate) {
+function instance$4($$self, $$props, $$invalidate) {
   let isOnboarding;
   let isMissingApiKey;
   let $location;
@@ -35193,10 +35254,10 @@ function instance$2($$self, $$props, $$invalidate) {
 class Layout_wrapper extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$2, create_fragment$2, safe_not_equal, {});
+    init(this, options, instance$4, create_fragment$4, safe_not_equal, {});
   }
 }
-function create_if_block(ctx) {
+function create_if_block$1(ctx) {
   let alert;
   let current;
   alert = new Alert({
@@ -35229,7 +35290,7 @@ function create_if_block(ctx) {
     }
   };
 }
-function create_fragment$1(ctx) {
+function create_fragment$3(ctx) {
   let form;
   let div;
   let t0;
@@ -35241,7 +35302,7 @@ function create_fragment$1(ctx) {
   let dispose;
   let if_block = (
     /*onboardingComplete*/
-    ctx[0] && create_if_block()
+    ctx[0] && create_if_block$1()
   );
   settingssectiongeneral = new Settings_section_general({});
   settingsformactions = new Settings_form_actions({
@@ -35297,7 +35358,7 @@ function create_fragment$1(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block();
+          if_block = create_if_block$1();
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div, t0);
@@ -35343,7 +35404,7 @@ function create_fragment$1(ctx) {
     }
   };
 }
-function instance$1($$self, $$props, $$invalidate) {
+function instance$3($$self, $$props, $$invalidate) {
   let onboardingComplete;
   const omit_props_names = [];
   compute_rest_props($$props, omit_props_names);
@@ -35381,10 +35442,577 @@ function instance$1($$self, $$props, $$invalidate) {
 class Page_general_settings extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$1, create_fragment$1, safe_not_equal, {});
+    init(this, options, instance$3, create_fragment$3, safe_not_equal, {});
   }
 }
 const global = "";
+function create_if_block_2(ctx) {
+  let div;
+  let settingssection0;
+  let t;
+  let settingssection1;
+  let current;
+  settingssection0 = new Settings_section({
+    props: {
+      title: wp.i18n.__("Selling Prepaid"),
+      $$slots: { default: [create_default_slot_2$1] },
+      $$scope: { ctx }
+    }
+  });
+  settingssection1 = new Settings_section({
+    props: {
+      title: wp.i18n.__("Redeeming Prepaid"),
+      $$slots: { default: [create_default_slot$1] },
+      $$scope: { ctx }
+    }
+  });
+  return {
+    c() {
+      div = element("div");
+      create_component(settingssection0.$$.fragment);
+      t = space();
+      create_component(settingssection1.$$.fragment);
+      attr(div, "class", "grid grid-cols-2 gap-4");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      mount_component(settingssection0, div, null);
+      append(div, t);
+      mount_component(settingssection1, div, null);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const settingssection0_changes = {};
+      if (dirty & /*$$scope, $settingsState*/
+      66) {
+        settingssection0_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      settingssection0.$set(settingssection0_changes);
+      const settingssection1_changes = {};
+      if (dirty & /*$$scope*/
+      64) {
+        settingssection1_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      settingssection1.$set(settingssection1_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(settingssection0.$$.fragment, local);
+      transition_in(settingssection1.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(settingssection0.$$.fragment, local);
+      transition_out(settingssection1.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_component(settingssection0);
+      destroy_component(settingssection1);
+    }
+  };
+}
+function create_if_block_1(ctx) {
+  let p;
+  let t0;
+  let t1_value = (
+    /*$query*/
+    ctx[0].error.message + ""
+  );
+  let t1;
+  return {
+    c() {
+      p = element("p");
+      t0 = text("Error: ");
+      t1 = text(t1_value);
+    },
+    m(target, anchor) {
+      insert(target, p, anchor);
+      append(p, t0);
+      append(p, t1);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*$query*/
+      1 && t1_value !== (t1_value = /*$query*/
+      ctx2[0].error.message + ""))
+        set_data(t1, t1_value);
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(p);
+      }
+    }
+  };
+}
+function create_if_block(ctx) {
+  let p;
+  return {
+    c() {
+      p = element("p");
+      p.textContent = `${wp.i18n.__("Loading settings")}`;
+    },
+    m(target, anchor) {
+      insert(target, p, anchor);
+    },
+    p: noop,
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(p);
+      }
+    }
+  };
+}
+function create_default_slot_2$1(ctx) {
+  let div1;
+  let div0;
+  let settingsselect;
+  let updating_value;
+  let t;
+  let settingscheckboxes;
+  let updating_value_1;
+  let current;
+  const settingsselect_spread_levels = [
+    { class: "pb-4" },
+    /*$settingsState*/
+    ctx[1].prepaid_order_status,
+    {
+      items: Object.entries(
+        /*$settingsState*/
+        ctx[1].prepaid_order_status.options
+      ).map(func)
+    }
+  ];
+  function settingsselect_value_binding(value) {
+    ctx[3](value);
+  }
+  let settingsselect_props = {};
+  for (let i = 0; i < settingsselect_spread_levels.length; i += 1) {
+    settingsselect_props = assign(settingsselect_props, settingsselect_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].prepaid_order_status.value !== void 0
+  ) {
+    settingsselect_props.value = /*$settingsState*/
+    ctx[1].prepaid_order_status.value;
+  }
+  settingsselect = new Settings_select({ props: settingsselect_props });
+  binding_callbacks.push(() => bind(settingsselect, "value", settingsselect_value_binding));
+  const settingscheckboxes_spread_levels = [
+    { class: "pb-4" },
+    /*$settingsState*/
+    ctx[1].prepaid_withdraw_order_statuses
+  ];
+  function settingscheckboxes_value_binding(value) {
+    ctx[4](value);
+  }
+  let settingscheckboxes_props = {};
+  for (let i = 0; i < settingscheckboxes_spread_levels.length; i += 1) {
+    settingscheckboxes_props = assign(settingscheckboxes_props, settingscheckboxes_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].prepaid_withdraw_order_statuses.value !== void 0
+  ) {
+    settingscheckboxes_props.value = /*$settingsState*/
+    ctx[1].prepaid_withdraw_order_statuses.value;
+  }
+  settingscheckboxes = new Settings_checkboxes({ props: settingscheckboxes_props });
+  binding_callbacks.push(() => bind(settingscheckboxes, "value", settingscheckboxes_value_binding));
+  return {
+    c() {
+      div1 = element("div");
+      div0 = element("div");
+      create_component(settingsselect.$$.fragment);
+      t = space();
+      create_component(settingscheckboxes.$$.fragment);
+      attr(div1, "class", "divide-border w-full divide-y");
+    },
+    m(target, anchor) {
+      insert(target, div1, anchor);
+      append(div1, div0);
+      mount_component(settingsselect, div0, null);
+      append(div0, t);
+      mount_component(settingscheckboxes, div0, null);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const settingsselect_changes = dirty & /*$settingsState, Object*/
+      2 ? get_spread_update(settingsselect_spread_levels, [
+        settingsselect_spread_levels[0],
+        dirty & /*$settingsState*/
+        2 && get_spread_object(
+          /*$settingsState*/
+          ctx2[1].prepaid_order_status
+        ),
+        {
+          items: Object.entries(
+            /*$settingsState*/
+            ctx2[1].prepaid_order_status.options
+          ).map(func)
+        }
+      ]) : {};
+      if (!updating_value && dirty & /*$settingsState*/
+      2) {
+        updating_value = true;
+        settingsselect_changes.value = /*$settingsState*/
+        ctx2[1].prepaid_order_status.value;
+        add_flush_callback(() => updating_value = false);
+      }
+      settingsselect.$set(settingsselect_changes);
+      const settingscheckboxes_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingscheckboxes_spread_levels, [
+        settingscheckboxes_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].prepaid_withdraw_order_statuses
+        )
+      ]) : {};
+      if (!updating_value_1 && dirty & /*$settingsState*/
+      2) {
+        updating_value_1 = true;
+        settingscheckboxes_changes.value = /*$settingsState*/
+        ctx2[1].prepaid_withdraw_order_statuses.value;
+        add_flush_callback(() => updating_value_1 = false);
+      }
+      settingscheckboxes.$set(settingscheckboxes_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(settingsselect.$$.fragment, local);
+      transition_in(settingscheckboxes.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(settingsselect.$$.fragment, local);
+      transition_out(settingscheckboxes.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div1);
+      }
+      destroy_component(settingsselect);
+      destroy_component(settingscheckboxes);
+    }
+  };
+}
+function create_default_slot_1$1(ctx) {
+  let p;
+  return {
+    c() {
+      p = element("p");
+      p.textContent = `${wp.i18n.__("Redeeming prepaid is not yet available.", "leat-crm")}`;
+    },
+    m(target, anchor) {
+      insert(target, p, anchor);
+    },
+    p: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(p);
+      }
+    }
+  };
+}
+function create_default_slot$1(ctx) {
+  let div;
+  let alert;
+  let current;
+  alert = new Alert({
+    props: {
+      type: "info",
+      $$slots: { default: [create_default_slot_1$1] },
+      $$scope: { ctx }
+    }
+  });
+  return {
+    c() {
+      div = element("div");
+      create_component(alert.$$.fragment);
+      attr(div, "class", "divide-border w-full divide-y");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      mount_component(alert, div, null);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const alert_changes = {};
+      if (dirty & /*$$scope*/
+      64) {
+        alert_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      alert.$set(alert_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(alert.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(alert.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_component(alert);
+    }
+  };
+}
+function create_fragment$2(ctx) {
+  let current_block_type_index;
+  let if_block;
+  let if_block_anchor;
+  let current;
+  const if_block_creators = [create_if_block, create_if_block_1, create_if_block_2];
+  const if_blocks = [];
+  function select_block_type(ctx2, dirty) {
+    if (
+      /*$query*/
+      ctx2[0].isLoading
+    )
+      return 0;
+    if (
+      /*$query*/
+      ctx2[0].isError
+    )
+      return 1;
+    if (
+      /*$query*/
+      ctx2[0].isSuccess && /*$settingsState*/
+      ctx2[1]
+    )
+      return 2;
+    return -1;
+  }
+  if (~(current_block_type_index = select_block_type(ctx))) {
+    if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
+  }
+  return {
+    c() {
+      if (if_block)
+        if_block.c();
+      if_block_anchor = empty();
+    },
+    m(target, anchor) {
+      if (~current_block_type_index) {
+        if_blocks[current_block_type_index].m(target, anchor);
+      }
+      insert(target, if_block_anchor, anchor);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      let previous_block_index = current_block_type_index;
+      current_block_type_index = select_block_type(ctx2);
+      if (current_block_type_index === previous_block_index) {
+        if (~current_block_type_index) {
+          if_blocks[current_block_type_index].p(ctx2, dirty);
+        }
+      } else {
+        if (if_block) {
+          group_outros();
+          transition_out(if_blocks[previous_block_index], 1, 1, () => {
+            if_blocks[previous_block_index] = null;
+          });
+          check_outros();
+        }
+        if (~current_block_type_index) {
+          if_block = if_blocks[current_block_type_index];
+          if (!if_block) {
+            if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
+            if_block.c();
+          } else {
+            if_block.p(ctx2, dirty);
+          }
+          transition_in(if_block, 1);
+          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+        } else {
+          if_block = null;
+        }
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(if_block);
+      current = true;
+    },
+    o(local) {
+      transition_out(if_block);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(if_block_anchor);
+      }
+      if (~current_block_type_index) {
+        if_blocks[current_block_type_index].d(detaching);
+      }
+    }
+  };
+}
+const func = ([value, { label: name }]) => {
+  return { value, name };
+};
+function instance$2($$self, $$props, $$invalidate) {
+  let $query;
+  let $settingsState;
+  component_subscribe($$self, settingsState, ($$value) => $$invalidate(1, $settingsState = $$value));
+  const service2 = new SettingsAdminService();
+  const query = createQuery({
+    queryKey: [QueryKeys.settings],
+    retry: false,
+    queryFn: async () => await service2.getAllSettings(),
+    refetchOnWindowFocus: true
+  });
+  component_subscribe($$self, query, (value) => $$invalidate(0, $query = value));
+  function settingsselect_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.prepaid_order_status.value, value)) {
+      $settingsState.prepaid_order_status.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingscheckboxes_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.prepaid_withdraw_order_statuses.value, value)) {
+      $settingsState.prepaid_withdraw_order_statuses.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  $$self.$$.update = () => {
+    if ($$self.$$.dirty & /*$query*/
+    1) {
+      if ($query.data && $query.isSuccess) {
+        settingsState.set($query.data);
+      }
+    }
+  };
+  return [
+    $query,
+    $settingsState,
+    query,
+    settingsselect_value_binding,
+    settingscheckboxes_value_binding
+  ];
+}
+class Settings_section_prepaid extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$2, create_fragment$2, safe_not_equal, {});
+  }
+}
+function create_fragment$1(ctx) {
+  let form;
+  let div;
+  let settingssectionprepaid;
+  let t;
+  let settingsformactions;
+  let current;
+  let mounted;
+  let dispose;
+  settingssectionprepaid = new Settings_section_prepaid({});
+  settingsformactions = new Settings_form_actions({
+    props: {
+      saving: (
+        /*$saveSettingsMutation*/
+        ctx[0].isPending
+      )
+    }
+  });
+  return {
+    c() {
+      form = element("form");
+      div = element("div");
+      create_component(settingssectionprepaid.$$.fragment);
+      t = space();
+      create_component(settingsformactions.$$.fragment);
+      attr(div, "class", "grid grid-cols-1 gap-3");
+      attr(form, "class", "relative");
+      attr(form, "method", "POST");
+    },
+    m(target, anchor) {
+      insert(target, form, anchor);
+      append(form, div);
+      mount_component(settingssectionprepaid, div, null);
+      append(div, t);
+      mount_component(settingsformactions, div, null);
+      current = true;
+      if (!mounted) {
+        dispose = listen(
+          form,
+          "submit",
+          /*handleSubmit*/
+          ctx[2]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, [dirty]) {
+      const settingsformactions_changes = {};
+      if (dirty & /*$saveSettingsMutation*/
+      1)
+        settingsformactions_changes.saving = /*$saveSettingsMutation*/
+        ctx2[0].isPending;
+      settingsformactions.$set(settingsformactions_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(settingssectionprepaid.$$.fragment, local);
+      transition_in(settingsformactions.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(settingssectionprepaid.$$.fragment, local);
+      transition_out(settingsformactions.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(form);
+      }
+      destroy_component(settingssectionprepaid);
+      destroy_component(settingsformactions);
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function instance$1($$self, $$props, $$invalidate) {
+  const omit_props_names = [];
+  compute_rest_props($$props, omit_props_names);
+  let $saveSettingsMutation;
+  const client = useQueryClient();
+  const saveSettingsMutation = createMutation(saveSettingsMutationConfig(client));
+  component_subscribe($$self, saveSettingsMutation, (value) => $$invalidate(0, $saveSettingsMutation = value));
+  function handleSubmit(e) {
+    e.preventDefault();
+    $saveSettingsMutation.mutateAsync(settingsState);
+  }
+  $$self.$$set = ($$new_props) => {
+    $$props = assign(assign({}, $$props), exclude_internal_props($$new_props));
+    $$invalidate(4, compute_rest_props($$props, omit_props_names));
+  };
+  return [$saveSettingsMutation, saveSettingsMutation, handleSubmit];
+}
+class Page_prepaid_settings extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$1, create_fragment$1, safe_not_equal, {});
+  }
+}
 function create_default_slot_4(ctx) {
   let route0;
   let t0;
@@ -35513,6 +36141,8 @@ function create_default_slot_2(ctx) {
   let route6;
   let t6;
   let route7;
+  let t7;
+  let route8;
   let current;
   route0 = new Route({
     props: {
@@ -35540,25 +36170,31 @@ function create_default_slot_2(ctx) {
   });
   route4 = new Route({
     props: {
+      path: "prepaid",
+      component: Page_prepaid_settings
+    }
+  });
+  route5 = new Route({
+    props: {
       path: "loyalty-program/*",
       $$slots: { default: [create_default_slot_4] },
       $$scope: { ctx }
     }
   });
-  route5 = new Route({
+  route6 = new Route({
     props: {
       path: "promotions/*",
       $$slots: { default: [create_default_slot_3] },
       $$scope: { ctx }
     }
   });
-  route6 = new Route({
+  route7 = new Route({
     props: {
       path: "webhooks",
       component: Page_webhooks
     }
   });
-  route7 = new Route({
+  route8 = new Route({
     props: {
       path: "onboarding",
       component: Page_onboarding
@@ -35581,6 +36217,8 @@ function create_default_slot_2(ctx) {
       create_component(route6.$$.fragment);
       t6 = space();
       create_component(route7.$$.fragment);
+      t7 = space();
+      create_component(route8.$$.fragment);
     },
     m(target, anchor) {
       mount_component(route0, target, anchor);
@@ -35598,21 +36236,23 @@ function create_default_slot_2(ctx) {
       mount_component(route6, target, anchor);
       insert(target, t6, anchor);
       mount_component(route7, target, anchor);
+      insert(target, t7, anchor);
+      mount_component(route8, target, anchor);
       current = true;
     },
     p(ctx2, dirty) {
-      const route4_changes = {};
-      if (dirty & /*$$scope*/
-      4) {
-        route4_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      route4.$set(route4_changes);
       const route5_changes = {};
       if (dirty & /*$$scope*/
       4) {
         route5_changes.$$scope = { dirty, ctx: ctx2 };
       }
       route5.$set(route5_changes);
+      const route6_changes = {};
+      if (dirty & /*$$scope*/
+      4) {
+        route6_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      route6.$set(route6_changes);
     },
     i(local) {
       if (current)
@@ -35625,6 +36265,7 @@ function create_default_slot_2(ctx) {
       transition_in(route5.$$.fragment, local);
       transition_in(route6.$$.fragment, local);
       transition_in(route7.$$.fragment, local);
+      transition_in(route8.$$.fragment, local);
       current = true;
     },
     o(local) {
@@ -35636,6 +36277,7 @@ function create_default_slot_2(ctx) {
       transition_out(route5.$$.fragment, local);
       transition_out(route6.$$.fragment, local);
       transition_out(route7.$$.fragment, local);
+      transition_out(route8.$$.fragment, local);
       current = false;
     },
     d(detaching) {
@@ -35647,6 +36289,7 @@ function create_default_slot_2(ctx) {
         detach(t4);
         detach(t5);
         detach(t6);
+        detach(t7);
       }
       destroy_component(route0, detaching);
       destroy_component(route1, detaching);
@@ -35656,6 +36299,7 @@ function create_default_slot_2(ctx) {
       destroy_component(route5, detaching);
       destroy_component(route6, detaching);
       destroy_component(route7, detaching);
+      destroy_component(route8, detaching);
     }
   };
 }
