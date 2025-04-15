@@ -4120,72 +4120,108 @@ function outboundUrl({
   });
   return outboundLink.toString();
 }
+let currentNonce = "";
+let currentTimestamp = 0;
+try {
+  const storedNonceValue = window.localStorage.getItem("cpops:storeApiNonce");
+  const parsedNonce = storedNonceValue ? JSON.parse(storedNonceValue) : null;
+  currentNonce = (parsedNonce == null ? void 0 : parsedNonce.nonce) ?? "";
+  currentTimestamp = (parsedNonce == null ? void 0 : parsedNonce.timestamp) ?? 0;
+} catch {
+}
+function isStoreApiRequest(options) {
+  const url = options.url ?? options.path;
+  if (!url) {
+    return false;
+  }
+  if (options.method === "GET") {
+    return false;
+  }
+  return /wc\/store\/v1\//.exec(url) !== null;
+}
+function setNonce(headers) {
+  let nonce = null;
+  let timestamp = null;
+  if (headers instanceof Headers) {
+    nonce = headers.get("Nonce");
+    timestamp = headers.get("Nonce-Timestamp");
+  } else if (typeof headers === "object" && headers !== null) {
+    nonce = headers.Nonce;
+    timestamp = headers["Nonce-Timestamp"];
+  }
+  if (nonce) {
+    updateNonce(nonce, timestamp);
+  }
+}
+function updateNonce(nonce, timestamp) {
+  if (nonce === currentNonce) {
+    return;
+  }
+  if (currentTimestamp && timestamp && Number(timestamp) < currentTimestamp) {
+    return;
+  }
+  currentNonce = nonce;
+  currentTimestamp = Number(timestamp) ?? Date.now() / 1e3;
+  window.localStorage.setItem(
+    "cpops:storeApiNonce",
+    JSON.stringify({
+      nonce: currentNonce,
+      timestamp: currentTimestamp
+    })
+  );
+}
+function appendNonceHeader(request2) {
+  const headers = request2.headers ?? {};
+  request2.headers = {
+    ...headers,
+    Nonce: currentNonce
+  };
+  return request2;
+}
+const wcStoreApiNonceMiddleware = (options, next) => {
+  var _a;
+  if (isStoreApiRequest(options)) {
+    options = appendNonceHeader(options);
+    if (Array.isArray((_a = options == null ? void 0 : options.data) == null ? void 0 : _a.requests)) {
+      options.data.requests = options.data.requests.map(appendNonceHeader);
+    }
+  }
+  return next(options);
+};
+const logMiddleware = (options, next) => {
+  const start = Date.now();
+  const result = next(options);
+  result.then(() => {
+    console.info(`[api: ${options.method}] ${options.path} ${Date.now() - start}ms`);
+  }).catch((e) => {
+    console.error(`[api: ${options.method}] ${options.path} ${Date.now() - start}ms`, e);
+  });
+  return result;
+};
+wp.apiFetch.use(wcStoreApiNonceMiddleware);
+wp.apiFetch.use(logMiddleware);
+wp.apiFetch.setNonce = setNonce;
+updateNonce(
+  window.leatMiddlewareConfig.storeApiNonce,
+  window.leatMiddlewareConfig.wcStoreApiNonceTimestamp
+);
 async function request(method = "GET", path, data, options) {
-  var _a, _b, _c;
-  try {
-    const nonce = (_a = window == null ? void 0 : window.leatMiddlewareConfig) == null ? void 0 : _a.wpApiNonce;
-    if (!nonce) {
-      console.error("WordPress API nonce is missing");
-    }
-    const response = await fetch(path.startsWith("http") ? path : `/wp-json${path}`, {
-      method,
-      headers: {
-        Accept: "application/json, */*;q=0.1",
-        "Cache-Control": "no-cache",
-        Pragma: "no-cache",
-        "X-WP-Nonce": nonce || "",
-        ...method !== "GET" && data ? { "Content-Type": "application/json" } : {},
-        ...(options == null ? void 0 : options.headers) || {}
-      },
-      ...method !== "GET" && data ? { body: JSON.stringify(data) } : {},
-      credentials: "same-origin",
-      mode: "same-origin",
-      // Changed from "cors" to "same-origin"
-      referrerPolicy: "strict-origin-when-cross-origin"
-    });
-    if (!response.ok) {
-      const errorText = await response.text();
-      let errorData;
-      try {
-        errorData = JSON.parse(errorText);
-      } catch {
-        errorData = errorText;
-      }
-      return {
-        data: null,
-        error: {
-          status: response.status,
-          statusText: response.statusText,
-          data: (errorData == null ? void 0 : errorData.message) || errorText
-        }
-      };
-    }
-    const responseData = await response.json();
-    if (responseData == null ? void 0 : responseData.error_code) {
-      return {
-        data: null,
-        error: {
-          status: 200,
-          statusText: responseData.error_code,
-          data: ((_b = responseData == null ? void 0 : responseData.additional_data) == null ? void 0 : _b.message) ?? "Unknown error"
-        }
-      };
-    }
+  return wp.apiFetch({ path, method, data, ...options }).then((data2) => {
     return {
-      data: responseData,
+      data: data2,
       error: null
     };
-  } catch (e) {
+  }).catch((e) => {
     const err = e;
     return {
       data: null,
       error: {
-        status: ((_c = err == null ? void 0 : err.data) == null ? void 0 : _c.status) ? err.data.status : 500,
+        status: err ? err.data.status : 500,
         statusText: err ? err.code : "unknown",
         data: err ? err.message : "unknown"
       }
     };
-  }
+  });
 }
 const api = {
   get: (path, options) => {
@@ -5052,6 +5088,9 @@ function create_if_block_2$b(ctx) {
   let t17;
   let settingstranslateableinput15;
   let updating_value_17;
+  let t18;
+  let settingstranslateableinput16;
+  let updating_value_18;
   let current;
   alert = new Alert({
     props: {
@@ -5430,7 +5469,7 @@ function create_if_block_2$b(ctx) {
   const settingstranslateableinput15_spread_levels = [
     { class: "py-4" },
     /*$settingsState*/
-    ctx[1].dashboard_spend_cta
+    ctx[1].dashboard_coupon_cta
   ];
   function settingstranslateableinput15_value_binding(value) {
     ctx[20](value);
@@ -5441,15 +5480,38 @@ function create_if_block_2$b(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].dashboard_spend_cta.value !== void 0
+    ctx[1].dashboard_coupon_cta.value !== void 0
   ) {
     settingstranslateableinput15_props.value = /*$settingsState*/
-    ctx[1].dashboard_spend_cta.value;
+    ctx[1].dashboard_coupon_cta.value;
   }
   settingstranslateableinput15 = new Settings_translateable_input({
     props: settingstranslateableinput15_props
   });
   binding_callbacks.push(() => bind(settingstranslateableinput15, "value", settingstranslateableinput15_value_binding));
+  const settingstranslateableinput16_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].dashboard_spend_cta
+  ];
+  function settingstranslateableinput16_value_binding(value) {
+    ctx[21](value);
+  }
+  let settingstranslateableinput16_props = {};
+  for (let i = 0; i < settingstranslateableinput16_spread_levels.length; i += 1) {
+    settingstranslateableinput16_props = assign(settingstranslateableinput16_props, settingstranslateableinput16_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].dashboard_spend_cta.value !== void 0
+  ) {
+    settingstranslateableinput16_props.value = /*$settingsState*/
+    ctx[1].dashboard_spend_cta.value;
+  }
+  settingstranslateableinput16 = new Settings_translateable_input({
+    props: settingstranslateableinput16_props
+  });
+  binding_callbacks.push(() => bind(settingstranslateableinput16, "value", settingstranslateableinput16_value_binding));
   return {
     c() {
       create_component(alert.$$.fragment);
@@ -5492,6 +5554,8 @@ function create_if_block_2$b(ctx) {
       create_component(settingstranslateableinput14.$$.fragment);
       t17 = space();
       create_component(settingstranslateableinput15.$$.fragment);
+      t18 = space();
+      create_component(settingstranslateableinput16.$$.fragment);
       attr(div0, "class", "py-4");
       attr(div1, "class", "py-4");
       attr(div2, "class", "divide-border w-full max-w-md divide-y");
@@ -5537,12 +5601,14 @@ function create_if_block_2$b(ctx) {
       mount_component(settingstranslateableinput14, div2, null);
       append(div2, t17);
       mount_component(settingstranslateableinput15, div2, null);
+      append(div2, t18);
+      mount_component(settingstranslateableinput16, div2, null);
       current = true;
     },
     p(ctx2, dirty) {
       const alert_changes = {};
       if (dirty & /*$$scope*/
-      4194304) {
+      8388608) {
         alert_changes.$$scope = { dirty, ctx: ctx2 };
       }
       alert.$set(alert_changes);
@@ -5819,17 +5885,33 @@ function create_if_block_2$b(ctx) {
         settingstranslateableinput15_spread_levels[0],
         get_spread_object(
           /*$settingsState*/
-          ctx2[1].dashboard_spend_cta
+          ctx2[1].dashboard_coupon_cta
         )
       ]) : {};
       if (!updating_value_17 && dirty & /*$settingsState*/
       2) {
         updating_value_17 = true;
         settingstranslateableinput15_changes.value = /*$settingsState*/
-        ctx2[1].dashboard_spend_cta.value;
+        ctx2[1].dashboard_coupon_cta.value;
         add_flush_callback(() => updating_value_17 = false);
       }
       settingstranslateableinput15.$set(settingstranslateableinput15_changes);
+      const settingstranslateableinput16_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput16_spread_levels, [
+        settingstranslateableinput16_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].dashboard_spend_cta
+        )
+      ]) : {};
+      if (!updating_value_18 && dirty & /*$settingsState*/
+      2) {
+        updating_value_18 = true;
+        settingstranslateableinput16_changes.value = /*$settingsState*/
+        ctx2[1].dashboard_spend_cta.value;
+        add_flush_callback(() => updating_value_18 = false);
+      }
+      settingstranslateableinput16.$set(settingstranslateableinput16_changes);
     },
     i(local) {
       if (current)
@@ -5853,6 +5935,7 @@ function create_if_block_2$b(ctx) {
       transition_in(settingstranslateableinput13.$$.fragment, local);
       transition_in(settingstranslateableinput14.$$.fragment, local);
       transition_in(settingstranslateableinput15.$$.fragment, local);
+      transition_in(settingstranslateableinput16.$$.fragment, local);
       current = true;
     },
     o(local) {
@@ -5875,6 +5958,7 @@ function create_if_block_2$b(ctx) {
       transition_out(settingstranslateableinput13.$$.fragment, local);
       transition_out(settingstranslateableinput14.$$.fragment, local);
       transition_out(settingstranslateableinput15.$$.fragment, local);
+      transition_out(settingstranslateableinput16.$$.fragment, local);
       current = false;
     },
     d(detaching) {
@@ -5901,6 +5985,7 @@ function create_if_block_2$b(ctx) {
       destroy_component(settingstranslateableinput13);
       destroy_component(settingstranslateableinput14);
       destroy_component(settingstranslateableinput15);
+      destroy_component(settingstranslateableinput16);
     }
   };
 }
@@ -6099,7 +6184,7 @@ function create_fragment$19(ctx) {
     p(ctx2, [dirty]) {
       const settingssection_changes = {};
       if (dirty & /*$$scope, $query, $settingsState*/
-      4194307) {
+      8388611) {
         settingssection_changes.$$scope = { dirty, ctx: ctx2 };
       }
       settingssection.$set(settingssection_changes);
@@ -6234,6 +6319,12 @@ function instance$17($$self, $$props, $$invalidate) {
     }
   }
   function settingstranslateableinput15_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.dashboard_coupon_cta.value, value)) {
+      $settingsState.dashboard_coupon_cta.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput16_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.dashboard_spend_cta.value, value)) {
       $settingsState.dashboard_spend_cta.value = value;
       settingsState.set($settingsState);
@@ -6268,7 +6359,8 @@ function instance$17($$self, $$props, $$invalidate) {
     settingstranslateableinput12_value_binding,
     settingstranslateableinput13_value_binding,
     settingstranslateableinput14_value_binding,
-    settingstranslateableinput15_value_binding
+    settingstranslateableinput15_value_binding,
+    settingstranslateableinput16_value_binding
   ];
 }
 class Settings_section_dashboard extends SvelteComponent {
@@ -22065,6 +22157,9 @@ function create_fragment$t(ctx) {
       ctx[5] ? "text" : "password"
     ),
     inputWrapperClass: "max-w-lg",
+    autocomplete: "off",
+    "data-1p-ignore": true,
+    "data-lpignore": "true",
     $$slots: { default: [create_default_slot$i] },
     $$scope: { ctx }
   };
@@ -22755,6 +22850,7 @@ var zBasePluginOptions = z.object({
   dashboard_nav_rewards: zTranslatableText,
   dashboard_nav_activity: zTranslatableText,
   dashboard_earn_cta: zTranslatableText,
+  dashboard_coupon_cta: zTranslatableText,
   dashboard_spend_cta: zTranslatableText,
   giftcard_order_status: zSelect,
   giftcard_withdraw_order_statuses: zCheckboxes,

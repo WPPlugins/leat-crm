@@ -229,7 +229,6 @@ class ComposerStaticInitLeatWP
         'Leat\\Domain\\Interfaces\\WPSpendRuleRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/WPSpendRuleRepositoryInterface.php',
         'Leat\\Domain\\Package' => __DIR__ . '/../..' . '/src/Domain/Package.php',
         'Leat\\Domain\\Services\\ApiService' => __DIR__ . '/../..' . '/src/Domain/Services/ApiService.php',
-        'Leat\\Domain\\Services\\Cart\\CartManager' => __DIR__ . '/../..' . '/src/Domain/Services/Cart/CartManager.php',
         'Leat\\Domain\\Services\\Customer\\CustomerAttributeSync' => __DIR__ . '/../..' . '/src/Domain/Services/Customer/CustomerAttributeSync.php',
         'Leat\\Domain\\Services\\Customer\\CustomerCreationHandler' => __DIR__ . '/../..' . '/src/Domain/Services/Customer/CustomerCreationHandler.php',
         'Leat\\Domain\\Services\\Customer\\CustomerProfileDisplay' => __DIR__ . '/../..' . '/src/Domain/Services/Customer/CustomerProfileDisplay.php',

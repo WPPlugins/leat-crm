@@ -34,7 +34,7 @@ var __privateMethod = (obj, member, method) => {
   __accessCheck(obj, member, "access private method");
   return method;
 };
-var _focused, _cleanup, _setup, _a, _online, _cleanup2, _setup2, _b, _gcTimeout, _c, _initialState, _revertState, _cache, _retryer, _defaultOptions, _abortSignalConsumed, _dispatch, dispatch_fn, _d, _queries, _e, _observers, _mutationCache, _retryer2, _dispatch2, dispatch_fn2, _f, _mutations, _scopes, _mutationId, _g, _queryCache, _mutationCache2, _defaultOptions2, _queryDefaults, _mutationDefaults, _mountCount, _unsubscribeFocus, _unsubscribeOnline, _h, _client, _currentQuery, _currentQueryInitialState, _currentResult, _currentResultState, _currentResultOptions, _currentThenable, _selectError, _selectFn, _selectResult, _lastQueryWithDefinedData, _staleTimeoutId, _refetchIntervalId, _currentRefetchInterval, _trackedProps, _executeFetch, executeFetch_fn, _updateStaleTimeout, updateStaleTimeout_fn, _computeRefetchInterval, computeRefetchInterval_fn, _updateRefetchInterval, updateRefetchInterval_fn, _updateTimers, updateTimers_fn, _clearStaleTimeout, clearStaleTimeout_fn, _clearRefetchInterval, clearRefetchInterval_fn, _updateQuery, updateQuery_fn, _notify, notify_fn, _i, _client2, _currentResult2, _currentMutation, _mutateOptions, _updateResult, updateResult_fn, _notify2, notify_fn2, _j;
+var _focused, _cleanup, _setup, _a, _online, _cleanup2, _setup2, _b, _gcTimeout, _c, _initialState, _revertState, _cache, _retryer, _defaultOptions, _abortSignalConsumed, _dispatch, dispatch_fn, _d, _queries, _e, _observers, _mutationCache, _retryer2, _dispatch2, dispatch_fn2, _f, _mutations, _scopes, _mutationId, _g, _queryCache, _mutationCache2, _defaultOptions2, _queryDefaults, _mutationDefaults, _mountCount, _unsubscribeFocus, _unsubscribeOnline, _h, _client, _currentQuery, _currentQueryInitialState, _currentResult, _currentResultState, _currentResultOptions, _currentThenable, _selectError, _selectFn, _selectResult, _lastQueryWithDefinedData, _staleTimeoutId, _refetchIntervalId, _currentRefetchInterval, _trackedProps, _executeFetch, executeFetch_fn, _updateStaleTimeout, updateStaleTimeout_fn, _computeRefetchInterval, computeRefetchInterval_fn, _updateRefetchInterval, updateRefetchInterval_fn, _updateTimers, updateTimers_fn, _clearStaleTimeout, clearStaleTimeout_fn, _clearRefetchInterval, clearRefetchInterval_fn, _updateQuery, updateQuery_fn, _notify, notify_fn, _i, _client2, _result, _queries2, _options, _observers2, _combinedResult, _lastCombine, _lastResult, _trackResult, trackResult_fn, _combineResult, combineResult_fn, _findMatchingObservers, findMatchingObservers_fn, _onUpdate, onUpdate_fn, _notify2, notify_fn2, _j, _client3, _currentResult2, _currentMutation, _mutateOptions, _updateResult, updateResult_fn, _notify3, notify_fn3, _k;
 function noop$2() {
 }
 const identity = (x) => x;
@@ -282,9 +282,6 @@ function set_style(node, key, value, important) {
   } else {
     node.style.setProperty(key, value, important ? "important" : "");
   }
-}
-function toggle_class(element2, name, toggle) {
-  element2.classList.toggle(name, !!toggle);
 }
 class HtmlTag {
   constructor(is_svg = false) {
@@ -1806,7 +1803,7 @@ var Mutation = (_f = class extends Removable {
     this.execute(this.state.variables);
   }
   async execute(variables) {
-    var _a2, _b2, _c2, _d2, _e2, _f2, _g2, _h2, _i2, _j2, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t;
+    var _a2, _b2, _c2, _d2, _e2, _f2, _g2, _h2, _i2, _j2, _k2, _l, _m, _n, _o, _p, _q, _r, _s, _t;
     __privateSet(this, _retryer2, createRetryer({
       fn: () => {
         if (!this.options.mutationFn) {
@@ -1865,7 +1862,7 @@ var Mutation = (_f = class extends Removable {
         this.state.context,
         this
       ));
-      await ((_l = (_k = this.options).onSettled) == null ? void 0 : _l.call(_k, data, null, variables, this.state.context));
+      await ((_l = (_k2 = this.options).onSettled) == null ? void 0 : _l.call(_k2, data, null, variables, this.state.context));
       __privateMethod(this, _dispatch2, dispatch_fn2).call(this, { type: "success", data });
       return data;
     } catch (error) {
@@ -2948,16 +2945,190 @@ function shouldAssignObserverCurrentProperties(observer, optimisticResult) {
   }
   return false;
 }
-var MutationObserver = (_j = class extends Subscribable {
+function difference(array1, array2) {
+  return array1.filter((x) => !array2.includes(x));
+}
+function replaceAt(array, index, value) {
+  const copy = array.slice(0);
+  copy[index] = value;
+  return copy;
+}
+var QueriesObserver = (_j = class extends Subscribable {
+  constructor(client, queries, options) {
+    super();
+    __privateAdd(this, _trackResult);
+    __privateAdd(this, _combineResult);
+    __privateAdd(this, _findMatchingObservers);
+    __privateAdd(this, _onUpdate);
+    __privateAdd(this, _notify2);
+    __privateAdd(this, _client2, void 0);
+    __privateAdd(this, _result, void 0);
+    __privateAdd(this, _queries2, void 0);
+    __privateAdd(this, _options, void 0);
+    __privateAdd(this, _observers2, void 0);
+    __privateAdd(this, _combinedResult, void 0);
+    __privateAdd(this, _lastCombine, void 0);
+    __privateAdd(this, _lastResult, void 0);
+    __privateSet(this, _client2, client);
+    __privateSet(this, _options, options);
+    __privateSet(this, _queries2, []);
+    __privateSet(this, _observers2, []);
+    __privateSet(this, _result, []);
+    this.setQueries(queries);
+  }
+  onSubscribe() {
+    if (this.listeners.size === 1) {
+      __privateGet(this, _observers2).forEach((observer) => {
+        observer.subscribe((result) => {
+          __privateMethod(this, _onUpdate, onUpdate_fn).call(this, observer, result);
+        });
+      });
+    }
+  }
+  onUnsubscribe() {
+    if (!this.listeners.size) {
+      this.destroy();
+    }
+  }
+  destroy() {
+    this.listeners = /* @__PURE__ */ new Set();
+    __privateGet(this, _observers2).forEach((observer) => {
+      observer.destroy();
+    });
+  }
+  setQueries(queries, options, notifyOptions) {
+    __privateSet(this, _queries2, queries);
+    __privateSet(this, _options, options);
+    notifyManager.batch(() => {
+      const prevObservers = __privateGet(this, _observers2);
+      const newObserverMatches = __privateMethod(this, _findMatchingObservers, findMatchingObservers_fn).call(this, __privateGet(this, _queries2));
+      newObserverMatches.forEach(
+        (match) => match.observer.setOptions(match.defaultedQueryOptions, notifyOptions)
+      );
+      const newObservers = newObserverMatches.map((match) => match.observer);
+      const newResult = newObservers.map(
+        (observer) => observer.getCurrentResult()
+      );
+      const hasIndexChange = newObservers.some(
+        (observer, index) => observer !== prevObservers[index]
+      );
+      if (prevObservers.length === newObservers.length && !hasIndexChange) {
+        return;
+      }
+      __privateSet(this, _observers2, newObservers);
+      __privateSet(this, _result, newResult);
+      if (!this.hasListeners()) {
+        return;
+      }
+      difference(prevObservers, newObservers).forEach((observer) => {
+        observer.destroy();
+      });
+      difference(newObservers, prevObservers).forEach((observer) => {
+        observer.subscribe((result) => {
+          __privateMethod(this, _onUpdate, onUpdate_fn).call(this, observer, result);
+        });
+      });
+      __privateMethod(this, _notify2, notify_fn2).call(this);
+    });
+  }
+  getCurrentResult() {
+    return __privateGet(this, _result);
+  }
+  getQueries() {
+    return __privateGet(this, _observers2).map((observer) => observer.getCurrentQuery());
+  }
+  getObservers() {
+    return __privateGet(this, _observers2);
+  }
+  getOptimisticResult(queries, combine) {
+    const matches = __privateMethod(this, _findMatchingObservers, findMatchingObservers_fn).call(this, queries);
+    const result = matches.map(
+      (match) => match.observer.getOptimisticResult(match.defaultedQueryOptions)
+    );
+    return [
+      result,
+      (r2) => {
+        return __privateMethod(this, _combineResult, combineResult_fn).call(this, r2 ?? result, combine);
+      },
+      () => {
+        return __privateMethod(this, _trackResult, trackResult_fn).call(this, result, queries);
+      }
+    ];
+  }
+}, _client2 = new WeakMap(), _result = new WeakMap(), _queries2 = new WeakMap(), _options = new WeakMap(), _observers2 = new WeakMap(), _combinedResult = new WeakMap(), _lastCombine = new WeakMap(), _lastResult = new WeakMap(), _trackResult = new WeakSet(), trackResult_fn = function(result, queries) {
+  const matches = __privateMethod(this, _findMatchingObservers, findMatchingObservers_fn).call(this, queries);
+  return matches.map((match, index) => {
+    const observerResult = result[index];
+    return !match.defaultedQueryOptions.notifyOnChangeProps ? match.observer.trackResult(observerResult, (accessedProp) => {
+      matches.forEach((m) => {
+        m.observer.trackProp(accessedProp);
+      });
+    }) : observerResult;
+  });
+}, _combineResult = new WeakSet(), combineResult_fn = function(input, combine) {
+  if (combine) {
+    if (!__privateGet(this, _combinedResult) || __privateGet(this, _result) !== __privateGet(this, _lastResult) || combine !== __privateGet(this, _lastCombine)) {
+      __privateSet(this, _lastCombine, combine);
+      __privateSet(this, _lastResult, __privateGet(this, _result));
+      __privateSet(this, _combinedResult, replaceEqualDeep(
+        __privateGet(this, _combinedResult),
+        combine(input)
+      ));
+    }
+    return __privateGet(this, _combinedResult);
+  }
+  return input;
+}, _findMatchingObservers = new WeakSet(), findMatchingObservers_fn = function(queries) {
+  const prevObserversMap = new Map(
+    __privateGet(this, _observers2).map((observer) => [observer.options.queryHash, observer])
+  );
+  const observers = [];
+  queries.forEach((options) => {
+    const defaultedOptions = __privateGet(this, _client2).defaultQueryOptions(options);
+    const match = prevObserversMap.get(defaultedOptions.queryHash);
+    if (match) {
+      observers.push({
+        defaultedQueryOptions: defaultedOptions,
+        observer: match
+      });
+    } else {
+      observers.push({
+        defaultedQueryOptions: defaultedOptions,
+        observer: new QueryObserver(__privateGet(this, _client2), defaultedOptions)
+      });
+    }
+  });
+  return observers;
+}, _onUpdate = new WeakSet(), onUpdate_fn = function(observer, result) {
+  const index = __privateGet(this, _observers2).indexOf(observer);
+  if (index !== -1) {
+    __privateSet(this, _result, replaceAt(__privateGet(this, _result), index, result));
+    __privateMethod(this, _notify2, notify_fn2).call(this);
+  }
+}, _notify2 = new WeakSet(), notify_fn2 = function() {
+  var _a2;
+  if (this.hasListeners()) {
+    const previousResult = __privateGet(this, _combinedResult);
+    const newResult = __privateMethod(this, _combineResult, combineResult_fn).call(this, __privateMethod(this, _trackResult, trackResult_fn).call(this, __privateGet(this, _result), __privateGet(this, _queries2)), (_a2 = __privateGet(this, _options)) == null ? void 0 : _a2.combine);
+    if (previousResult !== newResult) {
+      notifyManager.batch(() => {
+        this.listeners.forEach((listener) => {
+          listener(__privateGet(this, _result));
+        });
+      });
+    }
+  }
+}, _j);
+var MutationObserver = (_k = class extends Subscribable {
   constructor(client, options) {
     super();
     __privateAdd(this, _updateResult);
-    __privateAdd(this, _notify2);
-    __privateAdd(this, _client2, void 0);
+    __privateAdd(this, _notify3);
+    __privateAdd(this, _client3, void 0);
     __privateAdd(this, _currentResult2, void 0);
     __privateAdd(this, _currentMutation, void 0);
     __privateAdd(this, _mutateOptions, void 0);
-    __privateSet(this, _client2, client);
+    __privateSet(this, _client3, client);
     this.setOptions(options);
     this.bindMethods();
     __privateMethod(this, _updateResult, updateResult_fn).call(this);
@@ -2969,9 +3140,9 @@ var MutationObserver = (_j = class extends Subscribable {
   setOptions(options) {
     var _a2;
     const prevOptions = this.options;
-    this.options = __privateGet(this, _client2).defaultMutationOptions(options);
+    this.options = __privateGet(this, _client3).defaultMutationOptions(options);
     if (!shallowEqualObjects(this.options, prevOptions)) {
-      __privateGet(this, _client2).getMutationCache().notify({
+      __privateGet(this, _client3).getMutationCache().notify({
         type: "observerOptionsUpdated",
         mutation: __privateGet(this, _currentMutation),
         observer: this
@@ -2991,7 +3162,7 @@ var MutationObserver = (_j = class extends Subscribable {
   }
   onMutationUpdate(action) {
     __privateMethod(this, _updateResult, updateResult_fn).call(this);
-    __privateMethod(this, _notify2, notify_fn2).call(this, action);
+    __privateMethod(this, _notify3, notify_fn3).call(this, action);
   }
   getCurrentResult() {
     return __privateGet(this, _currentResult2);
@@ -3001,17 +3172,17 @@ var MutationObserver = (_j = class extends Subscribable {
     (_a2 = __privateGet(this, _currentMutation)) == null ? void 0 : _a2.removeObserver(this);
     __privateSet(this, _currentMutation, void 0);
     __privateMethod(this, _updateResult, updateResult_fn).call(this);
-    __privateMethod(this, _notify2, notify_fn2).call(this);
+    __privateMethod(this, _notify3, notify_fn3).call(this);
   }
   mutate(variables, options) {
     var _a2;
     __privateSet(this, _mutateOptions, options);
     (_a2 = __privateGet(this, _currentMutation)) == null ? void 0 : _a2.removeObserver(this);
-    __privateSet(this, _currentMutation, __privateGet(this, _client2).getMutationCache().build(__privateGet(this, _client2), this.options));
+    __privateSet(this, _currentMutation, __privateGet(this, _client3).getMutationCache().build(__privateGet(this, _client3), this.options));
     __privateGet(this, _currentMutation).addObserver(this);
     return __privateGet(this, _currentMutation).execute(variables);
   }
-}, _client2 = new WeakMap(), _currentResult2 = new WeakMap(), _currentMutation = new WeakMap(), _mutateOptions = new WeakMap(), _updateResult = new WeakSet(), updateResult_fn = function() {
+}, _client3 = new WeakMap(), _currentResult2 = new WeakMap(), _currentMutation = new WeakMap(), _mutateOptions = new WeakMap(), _updateResult = new WeakSet(), updateResult_fn = function() {
   var _a2;
   const state = ((_a2 = __privateGet(this, _currentMutation)) == null ? void 0 : _a2.state) ?? getDefaultState();
   __privateSet(this, _currentResult2, {
@@ -3023,7 +3194,7 @@ var MutationObserver = (_j = class extends Subscribable {
     mutate: this.mutate,
     reset: this.reset
   });
-}, _notify2 = new WeakSet(), notify_fn2 = function(action) {
+}, _notify3 = new WeakSet(), notify_fn3 = function(action) {
   notifyManager.batch(() => {
     var _a2, _b2, _c2, _d2, _e2, _f2, _g2, _h2;
     if (__privateGet(this, _mutateOptions) && this.hasListeners()) {
@@ -3047,7 +3218,7 @@ var MutationObserver = (_j = class extends Subscribable {
       listener(__privateGet(this, _currentResult2));
     });
   });
-}, _j);
+}, _k);
 const subscriber_queue = [];
 function readable(value, start) {
   return {
@@ -3202,6 +3373,36 @@ function createBaseQuery(options, Observer, queryClient) {
 }
 function createQuery(options, queryClient) {
   return createBaseQuery(options, QueryObserver, queryClient);
+}
+function createQueries({ queries, ...options }, queryClient) {
+  const client = useQueryClient(queryClient);
+  const isRestoring = useIsRestoring();
+  const queriesStore = isSvelteStore(queries) ? queries : readable(queries);
+  const defaultedQueriesStore = derived([queriesStore, isRestoring], ([$queries, $isRestoring]) => {
+    return $queries.map((opts) => {
+      const defaultedOptions = client.defaultQueryOptions(opts);
+      defaultedOptions._optimisticResults = $isRestoring ? "isRestoring" : "optimistic";
+      return defaultedOptions;
+    });
+  });
+  const observer = new QueriesObserver(client, get_store_value(defaultedQueriesStore), options);
+  defaultedQueriesStore.subscribe(($defaultedQueries) => {
+    observer.setQueries($defaultedQueries, options, { listeners: false });
+  });
+  const result = derived([isRestoring], ([$isRestoring], set) => {
+    const unsubscribe = $isRestoring ? noop : observer.subscribe(notifyManager.batchCalls(set));
+    return () => unsubscribe();
+  });
+  const { subscribe: subscribe2 } = derived(
+    [result, defaultedQueriesStore],
+    // @ts-expect-error svelte-check thinks this is unused
+    ([$result, $defaultedQueriesStore]) => {
+      const [rawResult, combineResult, trackResult] = observer.getOptimisticResult($defaultedQueriesStore, options.combine);
+      $result = rawResult;
+      return combineResult(trackResult());
+    }
+  );
+  return { subscribe: subscribe2 };
 }
 function createMutation(options, queryClient) {
   const client = useQueryClient(queryClient);
@@ -4413,7 +4614,7 @@ function create_fragment$4(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "check" },
+    { name: "gift" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -4475,7 +4676,31 @@ function create_fragment$4(ctx) {
 }
 function instance$4($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
-  const iconNode = [["path", { "d": "M20 6 9 17l-5-5" }]];
+  const iconNode = [
+    [
+      "rect",
+      {
+        "x": "3",
+        "y": "8",
+        "width": "18",
+        "height": "4",
+        "rx": "1"
+      }
+    ],
+    ["path", { "d": "M12 8v13" }],
+    [
+      "path",
+      {
+        "d": "M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"
+      }
+    ]
+  ];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
     if ("$$scope" in $$new_props)
@@ -4484,13 +4709,13 @@ function instance$4($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-class Check extends SvelteComponent {
+class Gift extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance$4, create_fragment$4, safe_not_equal, {});
   }
 }
-const Check$1 = Check;
+const Gift$1 = Gift;
 function create_default_slot$2(ctx) {
   let current;
   const default_slot_template = (
@@ -4560,7 +4785,7 @@ function create_fragment$3(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "copy" },
+    { name: "check" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -4622,25 +4847,7 @@ function create_fragment$3(ctx) {
 }
 function instance$3($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
-  const iconNode = [
-    [
-      "rect",
-      {
-        "width": "14",
-        "height": "14",
-        "x": "8",
-        "y": "8",
-        "rx": "2",
-        "ry": "2"
-      }
-    ],
-    [
-      "path",
-      {
-        "d": "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
-      }
-    ]
-  ];
+  const iconNode = [["path", { "d": "M20 6 9 17l-5-5" }]];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
     if ("$$scope" in $$new_props)
@@ -4649,13 +4856,13 @@ function instance$3($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-class Copy extends SvelteComponent {
+class Check extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance$3, create_fragment$3, safe_not_equal, {});
   }
 }
-const Copy$1 = Copy;
+const Check$1 = Check;
 function create_default_slot$1(ctx) {
   let current;
   const default_slot_template = (
@@ -4725,7 +4932,7 @@ function create_fragment$2(ctx) {
   let icon;
   let current;
   const icon_spread_levels = [
-    { name: "gift" },
+    { name: "x" },
     /*$$props*/
     ctx[1],
     { iconNode: (
@@ -4787,31 +4994,7 @@ function create_fragment$2(ctx) {
 }
 function instance$2($$self, $$props, $$invalidate) {
   let { $$slots: slots = {}, $$scope } = $$props;
-  const iconNode = [
-    [
-      "rect",
-      {
-        "x": "3",
-        "y": "8",
-        "width": "18",
-        "height": "4",
-        "rx": "1"
-      }
-    ],
-    ["path", { "d": "M12 8v13" }],
-    [
-      "path",
-      {
-        "d": "M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"
-      }
-    ],
-    [
-      "path",
-      {
-        "d": "M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"
-      }
-    ]
-  ];
+  const iconNode = [["path", { "d": "M18 6 6 18" }], ["path", { "d": "m6 6 12 12" }]];
   $$self.$$set = ($$new_props) => {
     $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
     if ("$$scope" in $$new_props)
@@ -4820,168 +5003,13 @@ function instance$2($$self, $$props, $$invalidate) {
   $$props = exclude_internal_props($$props);
   return [iconNode, $$props, slots, $$scope];
 }
-class Gift extends SvelteComponent {
+class X extends SvelteComponent {
   constructor(options) {
     super();
     init(this, options, instance$2, create_fragment$2, safe_not_equal, {});
   }
 }
-const Gift$1 = Gift;
-function create_default_slot(ctx) {
-  let current;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[2].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[3],
-    null
-  );
-  return {
-    c() {
-      if (default_slot)
-        default_slot.c();
-    },
-    m(target, anchor) {
-      if (default_slot) {
-        default_slot.m(target, anchor);
-      }
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        8)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[3],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[3]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[3],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (default_slot)
-        default_slot.d(detaching);
-    }
-  };
-}
-function create_fragment$1(ctx) {
-  let icon;
-  let current;
-  const icon_spread_levels = [
-    { name: "badge-check" },
-    /*$$props*/
-    ctx[1],
-    { iconNode: (
-      /*iconNode*/
-      ctx[0]
-    ) }
-  ];
-  let icon_props = {
-    $$slots: { default: [create_default_slot] },
-    $$scope: { ctx }
-  };
-  for (let i = 0; i < icon_spread_levels.length; i += 1) {
-    icon_props = assign(icon_props, icon_spread_levels[i]);
-  }
-  icon = new Icon$1({ props: icon_props });
-  return {
-    c() {
-      create_component(icon.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(icon, target, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const icon_changes = dirty & /*$$props, iconNode*/
-      3 ? get_spread_update(icon_spread_levels, [
-        icon_spread_levels[0],
-        dirty & /*$$props*/
-        2 && get_spread_object(
-          /*$$props*/
-          ctx2[1]
-        ),
-        dirty & /*iconNode*/
-        1 && { iconNode: (
-          /*iconNode*/
-          ctx2[0]
-        ) }
-      ]) : {};
-      if (dirty & /*$$scope*/
-      8) {
-        icon_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      icon.$set(icon_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(icon.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(icon.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(icon, detaching);
-    }
-  };
-}
-function instance$1($$self, $$props, $$invalidate) {
-  let { $$slots: slots = {}, $$scope } = $$props;
-  const iconNode = [
-    [
-      "path",
-      {
-        "d": "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
-      }
-    ],
-    ["path", { "d": "m9 12 2 2 4-4" }]
-  ];
-  $$self.$$set = ($$new_props) => {
-    $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
-    if ("$$scope" in $$new_props)
-      $$invalidate(3, $$scope = $$new_props.$$scope);
-  };
-  $$props = exclude_internal_props($$props);
-  return [iconNode, $$props, slots, $$scope];
-}
-class Badge_check extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance$1, create_fragment$1, safe_not_equal, {});
-  }
-}
-const CheckCircle = Badge_check;
+const X$1 = X;
 function addEventListener(target, event, handler, options) {
   const events = Array.isArray(event) ? event : [event];
   events.forEach((_event) => target.addEventListener(_event, handler, options));
@@ -5572,7 +5600,7 @@ function create_dynamic_element(ctx) {
     }
   };
 }
-function create_fragment(ctx) {
+function create_fragment$1(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -5640,7 +5668,7 @@ function create_fragment(ctx) {
     }
   };
 }
-function instance($$self, $$props, $$invalidate) {
+function instance$1($$self, $$props, $$invalidate) {
   const omit_props_names = ["href", "type", "builders"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -5719,7 +5747,7 @@ function instance($$self, $$props, $$invalidate) {
 class Button extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance, create_fragment, safe_not_equal, { href: 0, type: 1, builders: 2 });
+    init(this, options, instance$1, create_fragment$1, safe_not_equal, { href: 0, type: 1, builders: 2 });
   }
 }
 function r(e) {
@@ -5741,6 +5769,161 @@ function clsx() {
     (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
   return n;
 }
+function create_default_slot(ctx) {
+  let current;
+  const default_slot_template = (
+    /*#slots*/
+    ctx[2].default
+  );
+  const default_slot = create_slot(
+    default_slot_template,
+    ctx,
+    /*$$scope*/
+    ctx[3],
+    null
+  );
+  return {
+    c() {
+      if (default_slot)
+        default_slot.c();
+    },
+    m(target, anchor) {
+      if (default_slot) {
+        default_slot.m(target, anchor);
+      }
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (default_slot) {
+        if (default_slot.p && (!current || dirty & /*$$scope*/
+        8)) {
+          update_slot_base(
+            default_slot,
+            default_slot_template,
+            ctx2,
+            /*$$scope*/
+            ctx2[3],
+            !current ? get_all_dirty_from_scope(
+              /*$$scope*/
+              ctx2[3]
+            ) : get_slot_changes(
+              default_slot_template,
+              /*$$scope*/
+              ctx2[3],
+              dirty,
+              null
+            ),
+            null
+          );
+        }
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(default_slot, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(default_slot, local);
+      current = false;
+    },
+    d(detaching) {
+      if (default_slot)
+        default_slot.d(detaching);
+    }
+  };
+}
+function create_fragment(ctx) {
+  let icon;
+  let current;
+  const icon_spread_levels = [
+    { name: "badge-check" },
+    /*$$props*/
+    ctx[1],
+    { iconNode: (
+      /*iconNode*/
+      ctx[0]
+    ) }
+  ];
+  let icon_props = {
+    $$slots: { default: [create_default_slot] },
+    $$scope: { ctx }
+  };
+  for (let i = 0; i < icon_spread_levels.length; i += 1) {
+    icon_props = assign(icon_props, icon_spread_levels[i]);
+  }
+  icon = new Icon$1({ props: icon_props });
+  return {
+    c() {
+      create_component(icon.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(icon, target, anchor);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      const icon_changes = dirty & /*$$props, iconNode*/
+      3 ? get_spread_update(icon_spread_levels, [
+        icon_spread_levels[0],
+        dirty & /*$$props*/
+        2 && get_spread_object(
+          /*$$props*/
+          ctx2[1]
+        ),
+        dirty & /*iconNode*/
+        1 && { iconNode: (
+          /*iconNode*/
+          ctx2[0]
+        ) }
+      ]) : {};
+      if (dirty & /*$$scope*/
+      8) {
+        icon_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      icon.$set(icon_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(icon.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(icon.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(icon, detaching);
+    }
+  };
+}
+function instance($$self, $$props, $$invalidate) {
+  let { $$slots: slots = {}, $$scope } = $$props;
+  const iconNode = [
+    [
+      "path",
+      {
+        "d": "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+      }
+    ],
+    ["path", { "d": "m9 12 2 2 4-4" }]
+  ];
+  $$self.$$set = ($$new_props) => {
+    $$invalidate(1, $$props = assign(assign({}, $$props), exclude_internal_props($$new_props)));
+    if ("$$scope" in $$new_props)
+      $$invalidate(3, $$scope = $$new_props.$$scope);
+  };
+  $$props = exclude_internal_props($$props);
+  return [iconNode, $$props, slots, $$scope];
+}
+class Badge_check extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance, create_fragment, safe_not_equal, {});
+  }
+}
+const CheckCircle = Badge_check;
 function cubicOut(t) {
   const f = t - 1;
   return f * f * f + 1;
@@ -5848,67 +6031,67 @@ function tweened(value, defaults = {}) {
   };
 }
 export {
-  cubicOut as $,
-  empty as A,
-  ensure_array_like as B,
-  Copy$1 as C,
-  destroy_each as D,
-  clsx as E,
-  assign as F,
-  Gift$1 as G,
-  Button as H,
-  get_spread_update as I,
-  get_spread_object as J,
-  compute_rest_props as K,
-  exclude_internal_props as L,
-  bubble as M,
-  create_slot as N,
-  update_slot_base as O,
-  get_all_dirty_from_scope as P,
-  get_slot_changes as Q,
-  svg_element as R,
+  null_to_empty as $,
+  writable as A,
+  Button as B,
+  group_outros as C,
+  check_outros as D,
+  component_subscribe as E,
+  createQuery as F,
+  createMutation as G,
+  text as H,
+  set_data as I,
+  empty as J,
+  listen as K,
+  Gift$1 as L,
+  noop$2 as M,
+  src_url_equal as N,
+  Check$1 as O,
+  ensure_array_like as P,
+  destroy_each as Q,
+  useQueryClient as R,
   SvelteComponent as S,
-  useQueryClient as T,
-  createMutation as U,
-  HtmlTag as V,
-  CheckCircle as W,
-  set_style as X,
-  construct_svelte_component as Y,
-  is_function as Z,
-  tweened as _,
-  space as a,
-  null_to_empty as a0,
-  createQuery as a1,
-  Tag$1 as a2,
-  BadgeEuro as a3,
-  ShoppingBag as a4,
-  Layers$1 as a5,
-  QueryClientProvider$1 as a6,
-  MutationCache as a7,
+  HtmlTag as T,
+  CheckCircle as U,
+  set_style as V,
+  construct_svelte_component as W,
+  X$1 as X,
+  is_function as Y,
+  tweened as Z,
+  cubicOut as _,
+  assign as a,
+  createQueries as a0,
+  Tag$1 as a1,
+  BadgeEuro as a2,
+  ShoppingBag as a3,
+  Layers$1 as a4,
+  QueryClientProvider$1 as a5,
+  MutationCache as a6,
+  onMount as a7,
   QueryClient as a8,
-  attr as b,
-  insert as c,
-  derived as d,
-  element as e,
-  append as f,
-  group_outros as g,
-  transition_out as h,
+  create_component as b,
+  clsx as c,
+  get_spread_object as d,
+  transition_out as e,
+  destroy_component as f,
+  get_spread_update as g,
+  compute_rest_props as h,
   init as i,
-  check_outros as j,
-  transition_in as k,
-  detach as l,
-  component_subscribe as m,
-  text as n,
-  onMount as o,
-  set_data as p,
-  listen as q,
-  create_component as r,
+  exclude_internal_props as j,
+  bubble as k,
+  create_slot as l,
+  mount_component as m,
+  space as n,
+  element as o,
+  insert as p,
+  get_all_dirty_from_scope as q,
+  get_slot_changes as r,
   safe_not_equal as s,
-  toggle_class as t,
-  mount_component as u,
-  noop$2 as v,
-  writable as w,
-  destroy_component as x,
-  src_url_equal as y,
-  Check$1 as z
+  transition_in as t,
+  update_slot_base as u,
+  detach as v,
+  svg_element as w,
+  attr as x,
+  append as y,
+  derived as z
 };

@@ -5,7 +5,7 @@ var __publicField = (obj, key, value) => {
   return value;
 };
 var _a, _b;
-import { d as derived, w as writable, S as SvelteComponent, i as init, s as safe_not_equal, e as element, a as space, b as attr, t as toggle_class, c as insert, f as append, g as group_outros, h as transition_out, j as check_outros, k as transition_in, l as detach, m as component_subscribe, o as onMount, n as text, p as set_data, q as listen, G as Gift, r as create_component, u as mount_component, v as noop, x as destroy_component, y as src_url_equal, C as Copy, z as Check, A as empty, B as ensure_array_like, D as destroy_each, E as clsx, F as assign, H as Button$1, I as get_spread_update, J as get_spread_object, K as compute_rest_props, L as exclude_internal_props, M as bubble, N as create_slot, O as update_slot_base, P as get_all_dirty_from_scope, Q as get_slot_changes, R as svg_element, T as useQueryClient, U as createMutation, V as HtmlTag, W as CheckCircle, X as set_style, Y as construct_svelte_component, Z as is_function, _ as tweened, $ as cubicOut, a0 as null_to_empty, a1 as createQuery, a2 as Tag, a3 as BadgeEuro, a4 as ShoppingBag, a5 as Layers, a6 as QueryClientProvider, a7 as MutationCache, a8 as QueryClient } from "./vendor-a9b77691.js";
+import { c as clsx, S as SvelteComponent, i as init, s as safe_not_equal, a as assign, B as Button$1, b as create_component, m as mount_component, g as get_spread_update, d as get_spread_object, t as transition_in, e as transition_out, f as destroy_component, h as compute_rest_props, j as exclude_internal_props, k as bubble, l as create_slot, n as space, o as element, p as insert, u as update_slot_base, q as get_all_dirty_from_scope, r as get_slot_changes, v as detach, w as svg_element, x as attr, y as append, z as derived, A as writable, C as group_outros, D as check_outros, E as component_subscribe, F as createQuery, G as createMutation, H as text, I as set_data, J as empty, X, K as listen, L as Gift, M as noop, N as src_url_equal, O as Check, P as ensure_array_like, Q as destroy_each, R as useQueryClient, T as HtmlTag, U as CheckCircle, V as set_style, W as construct_svelte_component, Y as is_function, Z as tweened, _ as cubicOut, $ as null_to_empty, a0 as createQueries, a1 as Tag, a2 as BadgeEuro, a3 as ShoppingBag, a4 as Layers, a5 as QueryClientProvider, a6 as MutationCache, a7 as onMount, a8 as QueryClient } from "./vendor-5c3d57ee.js";
 function replaceStrings$1(text2, obj) {
   return obj.reduce((acc, replacementObj) => {
     Object.entries(replacementObj).forEach(([key, value]) => {
@@ -15,72 +15,108 @@ function replaceStrings$1(text2, obj) {
     return acc;
   }, text2);
 }
+let currentNonce = "";
+let currentTimestamp = 0;
+try {
+  const storedNonceValue = window.localStorage.getItem("cpops:storeApiNonce");
+  const parsedNonce = storedNonceValue ? JSON.parse(storedNonceValue) : null;
+  currentNonce = (parsedNonce == null ? void 0 : parsedNonce.nonce) ?? "";
+  currentTimestamp = (parsedNonce == null ? void 0 : parsedNonce.timestamp) ?? 0;
+} catch {
+}
+function isStoreApiRequest(options) {
+  const url = options.url ?? options.path;
+  if (!url) {
+    return false;
+  }
+  if (options.method === "GET") {
+    return false;
+  }
+  return /wc\/store\/v1\//.exec(url) !== null;
+}
+function setNonce(headers) {
+  let nonce = null;
+  let timestamp = null;
+  if (headers instanceof Headers) {
+    nonce = headers.get("Nonce");
+    timestamp = headers.get("Nonce-Timestamp");
+  } else if (typeof headers === "object" && headers !== null) {
+    nonce = headers.Nonce;
+    timestamp = headers["Nonce-Timestamp"];
+  }
+  if (nonce) {
+    updateNonce(nonce, timestamp);
+  }
+}
+function updateNonce(nonce, timestamp) {
+  if (nonce === currentNonce) {
+    return;
+  }
+  if (currentTimestamp && timestamp && Number(timestamp) < currentTimestamp) {
+    return;
+  }
+  currentNonce = nonce;
+  currentTimestamp = Number(timestamp) ?? Date.now() / 1e3;
+  window.localStorage.setItem(
+    "cpops:storeApiNonce",
+    JSON.stringify({
+      nonce: currentNonce,
+      timestamp: currentTimestamp
+    })
+  );
+}
+function appendNonceHeader(request2) {
+  const headers = request2.headers ?? {};
+  request2.headers = {
+    ...headers,
+    Nonce: currentNonce
+  };
+  return request2;
+}
+const wcStoreApiNonceMiddleware = (options, next) => {
+  var _a2;
+  if (isStoreApiRequest(options)) {
+    options = appendNonceHeader(options);
+    if (Array.isArray((_a2 = options == null ? void 0 : options.data) == null ? void 0 : _a2.requests)) {
+      options.data.requests = options.data.requests.map(appendNonceHeader);
+    }
+  }
+  return next(options);
+};
+const logMiddleware = (options, next) => {
+  const start = Date.now();
+  const result = next(options);
+  result.then(() => {
+    console.info(`[api: ${options.method}] ${options.path} ${Date.now() - start}ms`);
+  }).catch((e) => {
+    console.error(`[api: ${options.method}] ${options.path} ${Date.now() - start}ms`, e);
+  });
+  return result;
+};
+wp.apiFetch.use(wcStoreApiNonceMiddleware);
+wp.apiFetch.use(logMiddleware);
+wp.apiFetch.setNonce = setNonce;
+updateNonce(
+  window.leatMiddlewareConfig.storeApiNonce,
+  window.leatMiddlewareConfig.wcStoreApiNonceTimestamp
+);
 async function request(method = "GET", path, data, options) {
-  var _a2, _b2, _c;
-  try {
-    const nonce = (_a2 = window == null ? void 0 : window.leatMiddlewareConfig) == null ? void 0 : _a2.wpApiNonce;
-    if (!nonce) {
-      console.error("WordPress API nonce is missing");
-    }
-    const response = await fetch(path.startsWith("http") ? path : `/wp-json${path}`, {
-      method,
-      headers: {
-        Accept: "application/json, */*;q=0.1",
-        "Cache-Control": "no-cache",
-        Pragma: "no-cache",
-        "X-WP-Nonce": nonce || "",
-        ...method !== "GET" && data ? { "Content-Type": "application/json" } : {},
-        ...(options == null ? void 0 : options.headers) || {}
-      },
-      ...method !== "GET" && data ? { body: JSON.stringify(data) } : {},
-      credentials: "same-origin",
-      mode: "same-origin",
-      // Changed from "cors" to "same-origin"
-      referrerPolicy: "strict-origin-when-cross-origin"
-    });
-    if (!response.ok) {
-      const errorText = await response.text();
-      let errorData;
-      try {
-        errorData = JSON.parse(errorText);
-      } catch {
-        errorData = errorText;
-      }
-      return {
-        data: null,
-        error: {
-          status: response.status,
-          statusText: response.statusText,
-          data: (errorData == null ? void 0 : errorData.message) || errorText
-        }
-      };
-    }
-    const responseData = await response.json();
-    if (responseData == null ? void 0 : responseData.error_code) {
-      return {
-        data: null,
-        error: {
-          status: 200,
-          statusText: responseData.error_code,
-          data: ((_b2 = responseData == null ? void 0 : responseData.additional_data) == null ? void 0 : _b2.message) ?? "Unknown error"
-        }
-      };
-    }
+  return wp.apiFetch({ path, method, data, ...options }).then((data2) => {
     return {
-      data: responseData,
+      data: data2,
       error: null
     };
-  } catch (e) {
+  }).catch((e) => {
     const err = e;
     return {
       data: null,
       error: {
-        status: ((_c = err == null ? void 0 : err.data) == null ? void 0 : _c.status) ? err.data.status : 500,
+        status: err ? err.data.status : 500,
         statusText: err ? err.code : "unknown",
         data: err ? err.message : "unknown"
       }
     };
-  }
+  });
 }
 const api = {
   get: (path, options) => {
@@ -181,6 +217,156 @@ async function claimSpendRule(spendRuleId, userId) {
   }
   return data;
 }
+const baseUrl = "/wc/store/v1";
+async function addSingleItemToCart(id, quantity = 1) {
+  try {
+    const { data, error } = await api.post(`${baseUrl}/cart/add-item`, {
+      id,
+      quantity
+    });
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    if (!data) {
+      throw new LeatApiError(400, "Bad Request", "No data returned from API");
+    }
+    return data;
+  } catch (error) {
+    console.error("Store API error adding single item:", error);
+    throw error;
+  }
+}
+async function addCartItems(items) {
+  try {
+    if (items.length === 1) {
+      return await addSingleItemToCart(items[0].id, items[0].quantity);
+    } else {
+      return await batchAddCartItems(items);
+    }
+  } catch (error) {
+    console.error("Store API error:", error);
+    throw error;
+  }
+}
+async function getCart() {
+  try {
+    const { data, error } = await api.get(`${baseUrl}/cart`);
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    if (!data) {
+      throw new LeatApiError(400, "Bad Request", "No data returned from API");
+    }
+    return data;
+  } catch (error) {
+    console.error("Store API error getting cart:", error);
+    throw error;
+  }
+}
+async function removeCartItem(key) {
+  try {
+    const { data, error } = await api.post(
+      `${baseUrl}/cart/remove-item`,
+      {
+        key
+      }
+    );
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    if (!data) {
+      throw new LeatApiError(400, "Bad Request", "No data returned from API");
+    }
+    return data;
+  } catch (error) {
+    console.error("Store API error removing item:", error);
+    throw error;
+  }
+}
+async function findCartItemKeyByVariationId(variationId) {
+  try {
+    const cart = await getCart();
+    const cartItem = cart.items.find((item) => Number(item.id) === variationId);
+    return (cartItem == null ? void 0 : cartItem.key) || null;
+  } catch (error) {
+    console.error("Failed to find cart item key:", error);
+    return null;
+  }
+}
+async function applyCoupon(code) {
+  try {
+    const { data, error } = await api.post(
+      `${baseUrl}/cart/apply-coupon`,
+      {
+        code
+      }
+    );
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    if (!data) {
+      throw new LeatApiError(400, "Bad Request", "No data returned from API");
+    }
+    return data;
+  } catch (error) {
+    console.error("Store API error applying coupon:", error);
+    throw error;
+  }
+}
+async function removeCoupon(code) {
+  try {
+    const { error } = await api.delete(`${baseUrl}/cart/coupons/${code}`);
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    return true;
+  } catch (error) {
+    console.error("Store API error removing coupon:", error);
+    throw error;
+  }
+}
+async function removeAllCoupons() {
+  try {
+    const { data, error } = await api.delete(`${baseUrl}/cart/coupons`);
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    if (!data) {
+      throw new LeatApiError(400, "Bad Request", "No data returned from API");
+    }
+    return data;
+  } catch (error) {
+    console.error("Store API error removing all coupons:", error);
+    throw error;
+  }
+}
+async function batchAddCartItems(items) {
+  try {
+    const requests = items.map((item) => ({
+      path: `${baseUrl}/cart/add-item`,
+      method: "POST",
+      cache: "no-store",
+      body: {
+        id: item.id,
+        quantity: item.quantity,
+        ...item.variation && { variation: item.variation }
+      }
+    }));
+    const { data, error } = await api.post(`${baseUrl}/batch`, {
+      requests
+    });
+    if (error) {
+      throw new LeatApiError(error.status, error.statusText, error.data);
+    }
+    if (!data || !data.responses.length) {
+      throw new LeatApiError(400, "Bad Request", "No data returned from API");
+    }
+    return data.responses[data.responses.length - 1].body;
+  } catch (error) {
+    console.error("Store API error in batch add:", error);
+    throw error;
+  }
+}
 function replaceStrings(text2, obj) {
   return obj.reduce((acc, replacementObj) => {
     Object.entries(replacementObj).forEach(([key, value]) => {
@@ -221,6 +407,297 @@ function getSpendRuleLabel(text2, credits, creditsName2, discount, discountType)
       "{{ discount }}": get_discount_type()
     }
   ]);
+}
+function cn(...inputs) {
+  return clsx(...inputs);
+}
+const button_svelte_svelte_type_style_lang = "";
+function create_if_block$a(ctx) {
+  let svg;
+  let circle;
+  let path;
+  return {
+    c() {
+      svg = svg_element("svg");
+      circle = svg_element("circle");
+      path = svg_element("path");
+      attr(circle, "class", "leat-spinner-bg svelte-occxly");
+      attr(circle, "cx", "12");
+      attr(circle, "cy", "12");
+      attr(circle, "r", "10");
+      attr(circle, "stroke", "currentColor");
+      attr(circle, "stroke-width", "4");
+      attr(path, "class", "leat-spinner-fr svelte-occxly");
+      attr(path, "fill", "currentColor");
+      attr(path, "d", "M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z");
+      attr(svg, "class", "leat-spinner leat-animate-spin svelte-occxly");
+      attr(svg, "xmlns", "http://www.w3.org/2000/svg");
+      attr(svg, "fill", "none");
+      attr(svg, "viewBox", "0 0 24 24");
+    },
+    m(target, anchor) {
+      insert(target, svg, anchor);
+      append(svg, circle);
+      append(svg, path);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(svg);
+      }
+    }
+  };
+}
+function create_default_slot$5(ctx) {
+  let t;
+  let span;
+  let current;
+  let if_block = (
+    /*loading*/
+    ctx[1] && create_if_block$a()
+  );
+  const default_slot_template = (
+    /*#slots*/
+    ctx[5].default
+  );
+  const default_slot = create_slot(
+    default_slot_template,
+    ctx,
+    /*$$scope*/
+    ctx[8],
+    null
+  );
+  return {
+    c() {
+      if (if_block)
+        if_block.c();
+      t = space();
+      span = element("span");
+      if (default_slot)
+        default_slot.c();
+    },
+    m(target, anchor) {
+      if (if_block)
+        if_block.m(target, anchor);
+      insert(target, t, anchor);
+      insert(target, span, anchor);
+      if (default_slot) {
+        default_slot.m(span, null);
+      }
+      current = true;
+    },
+    p(ctx2, dirty) {
+      if (
+        /*loading*/
+        ctx2[1]
+      ) {
+        if (if_block)
+          ;
+        else {
+          if_block = create_if_block$a();
+          if_block.c();
+          if_block.m(t.parentNode, t);
+        }
+      } else if (if_block) {
+        if_block.d(1);
+        if_block = null;
+      }
+      if (default_slot) {
+        if (default_slot.p && (!current || dirty & /*$$scope*/
+        256)) {
+          update_slot_base(
+            default_slot,
+            default_slot_template,
+            ctx2,
+            /*$$scope*/
+            ctx2[8],
+            !current ? get_all_dirty_from_scope(
+              /*$$scope*/
+              ctx2[8]
+            ) : get_slot_changes(
+              default_slot_template,
+              /*$$scope*/
+              ctx2[8],
+              dirty,
+              null
+            ),
+            null
+          );
+        }
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(default_slot, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(default_slot, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(t);
+        detach(span);
+      }
+      if (if_block)
+        if_block.d(detaching);
+      if (default_slot)
+        default_slot.d(detaching);
+    }
+  };
+}
+function create_fragment$b(ctx) {
+  let buttonprimitive_root;
+  let current;
+  const buttonprimitive_root_spread_levels = [
+    { builders: (
+      /*builders*/
+      ctx[3]
+    ) },
+    {
+      class: cn("leat-button", `leat-button--${/*variant*/
+      ctx[2]}`, {
+        "leat-button--disabled": (
+          /*$$restProps*/
+          ctx[4].disabled
+        ),
+        className: (
+          /*className*/
+          ctx[0]
+        )
+      })
+    },
+    { type: "button" },
+    /*$$restProps*/
+    ctx[4]
+  ];
+  let buttonprimitive_root_props = {
+    $$slots: { default: [create_default_slot$5] },
+    $$scope: { ctx }
+  };
+  for (let i = 0; i < buttonprimitive_root_spread_levels.length; i += 1) {
+    buttonprimitive_root_props = assign(buttonprimitive_root_props, buttonprimitive_root_spread_levels[i]);
+  }
+  buttonprimitive_root = new Button$1({ props: buttonprimitive_root_props });
+  buttonprimitive_root.$on(
+    "click",
+    /*click_handler*/
+    ctx[6]
+  );
+  buttonprimitive_root.$on(
+    "keydown",
+    /*keydown_handler*/
+    ctx[7]
+  );
+  return {
+    c() {
+      create_component(buttonprimitive_root.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(buttonprimitive_root, target, anchor);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      const buttonprimitive_root_changes = dirty & /*builders, variant, $$restProps, className*/
+      29 ? get_spread_update(buttonprimitive_root_spread_levels, [
+        dirty & /*builders*/
+        8 && { builders: (
+          /*builders*/
+          ctx2[3]
+        ) },
+        dirty & /*variant, $$restProps, className*/
+        21 && {
+          class: cn("leat-button", `leat-button--${/*variant*/
+          ctx2[2]}`, {
+            "leat-button--disabled": (
+              /*$$restProps*/
+              ctx2[4].disabled
+            ),
+            className: (
+              /*className*/
+              ctx2[0]
+            )
+          })
+        },
+        buttonprimitive_root_spread_levels[2],
+        dirty & /*$$restProps*/
+        16 && get_spread_object(
+          /*$$restProps*/
+          ctx2[4]
+        )
+      ]) : {};
+      if (dirty & /*$$scope, loading*/
+      258) {
+        buttonprimitive_root_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      buttonprimitive_root.$set(buttonprimitive_root_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(buttonprimitive_root.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(buttonprimitive_root.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(buttonprimitive_root, detaching);
+    }
+  };
+}
+function instance$b($$self, $$props, $$invalidate) {
+  const omit_props_names = ["class", "loading", "variant", "builders"];
+  let $$restProps = compute_rest_props($$props, omit_props_names);
+  let { $$slots: slots = {}, $$scope } = $$props;
+  let { class: className = void 0 } = $$props;
+  let { loading = false } = $$props;
+  let { variant = "primary" } = $$props;
+  let { builders = [] } = $$props;
+  function click_handler(event) {
+    bubble.call(this, $$self, event);
+  }
+  function keydown_handler(event) {
+    bubble.call(this, $$self, event);
+  }
+  $$self.$$set = ($$new_props) => {
+    $$props = assign(assign({}, $$props), exclude_internal_props($$new_props));
+    $$invalidate(4, $$restProps = compute_rest_props($$props, omit_props_names));
+    if ("class" in $$new_props)
+      $$invalidate(0, className = $$new_props.class);
+    if ("loading" in $$new_props)
+      $$invalidate(1, loading = $$new_props.loading);
+    if ("variant" in $$new_props)
+      $$invalidate(2, variant = $$new_props.variant);
+    if ("builders" in $$new_props)
+      $$invalidate(3, builders = $$new_props.builders);
+    if ("$$scope" in $$new_props)
+      $$invalidate(8, $$scope = $$new_props.$$scope);
+  };
+  return [
+    className,
+    loading,
+    variant,
+    builders,
+    $$restProps,
+    slots,
+    click_handler,
+    keydown_handler,
+    $$scope
+  ];
+}
+class Button extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$b, create_fragment$b, safe_not_equal, {
+      class: 0,
+      loading: 1,
+      variant: 2,
+      builders: 3
+    });
+  }
 }
 const currentLanguage = ((_b = window == null ? void 0 : window.leatMiddlewareConfig) == null ? void 0 : _b.currentLanguage) || "en_US";
 const pluginSettings = writable();
@@ -328,6 +805,20 @@ derived(wcSettings, ($opt) => {
     taxTotalDisplayItemized
   };
 });
+const QueryKeys = {
+  earnRules: "earnRules",
+  spendRules: "spendRules",
+  coupons: "coupons",
+  contact: "contact",
+  tiers: "tiers",
+  cart: "cart"
+};
+const MutationKeys = {
+  claimReward: "claimReward",
+  claimSpendRule: "claimSpendRule",
+  joinProgram: "joinProgram",
+  applyCoupon: "applyCoupon"
+};
 const dashboardCouponCard_svelte_svelte_type_style_lang = "";
 function create_else_block_1$1(ctx) {
   let gift;
@@ -357,7 +848,7 @@ function create_else_block_1$1(ctx) {
     }
   };
 }
-function create_if_block_5$2(ctx) {
+function create_if_block_6$2(ctx) {
   let img;
   let img_src_value;
   let img_alt_value;
@@ -369,7 +860,7 @@ function create_if_block_5$2(ctx) {
         attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*coupon*/
       ctx[0].code);
-      attr(img, "class", "svelte-q1xf6y");
+      attr(img, "class", "svelte-1u1v0bi");
     },
     m(target, anchor) {
       insert(target, img, anchor);
@@ -395,7 +886,7 @@ function create_if_block_5$2(ctx) {
     }
   };
 }
-function create_if_block_4$2(ctx) {
+function create_if_block_5$2(ctx) {
   let t_value = getTranslatedText(
     /*coupon*/
     ctx[0].rule.label.value
@@ -423,7 +914,7 @@ function create_if_block_4$2(ctx) {
     }
   };
 }
-function create_if_block_3$4(ctx) {
+function create_if_block_4$2(ctx) {
   var _a2;
   let t_value = getSpendRuleLabel(
     getTranslatedText(
@@ -433,7 +924,7 @@ function create_if_block_3$4(ctx) {
     /*coupon*/
     ctx[0].rule.creditCost.value,
     /*$creditsName*/
-    ctx[3],
+    ctx[7],
     /*coupon*/
     (_a2 = ctx[0].rule.discountValue) == null ? void 0 : _a2.value,
     /*coupon*/
@@ -450,7 +941,7 @@ function create_if_block_3$4(ctx) {
     p(ctx2, dirty) {
       var _a3;
       if (dirty & /*coupon, $creditsName*/
-      9 && t_value !== (t_value = getSpendRuleLabel(
+      129 && t_value !== (t_value = getSpendRuleLabel(
         getTranslatedText(
           /*coupon*/
           ctx2[0].rule.label.value
@@ -458,7 +949,7 @@ function create_if_block_3$4(ctx) {
         /*coupon*/
         ctx2[0].rule.creditCost.value,
         /*$creditsName*/
-        ctx2[3],
+        ctx2[7],
         /*coupon*/
         (_a3 = ctx2[0].rule.discountValue) == null ? void 0 : _a3.value,
         /*coupon*/
@@ -473,7 +964,7 @@ function create_if_block_3$4(ctx) {
     }
   };
 }
-function create_if_block_2$6(ctx) {
+function create_if_block_3$4(ctx) {
   let p;
   let t_value = getTranslatedText(
     /*coupon*/
@@ -484,7 +975,7 @@ function create_if_block_2$6(ctx) {
     c() {
       p = element("p");
       t = text(t_value);
-      attr(p, "class", "leat-dashboard-coupon-card__description svelte-q1xf6y");
+      attr(p, "class", "leat-dashboard-coupon-card__description svelte-1u1v0bi");
     },
     m(target, anchor) {
       insert(target, p, anchor);
@@ -505,19 +996,124 @@ function create_if_block_2$6(ctx) {
     }
   };
 }
-function create_if_block$a(ctx) {
-  let button;
+function create_if_block_2$6(ctx) {
+  let div;
+  let raw_value = (
+    /*getErrorMessage*/
+    ctx[15](
+      /*combinedError*/
+      ctx[5]
+    ) + ""
+  );
+  return {
+    c() {
+      div = element("div");
+      attr(div, "class", "leat-dashboard-coupon-card__error svelte-1u1v0bi");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      div.innerHTML = raw_value;
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*combinedError*/
+      32 && raw_value !== (raw_value = /*getErrorMessage*/
+      ctx2[15](
+        /*combinedError*/
+        ctx2[5]
+      ) + ""))
+        div.innerHTML = raw_value;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+    }
+  };
+}
+function create_else_block$4(ctx) {
+  let t_value = getTranslatedText(
+    /*$pluginSettings*/
+    ctx[8].dashboard_coupon_cta
+  ) + "";
+  let t;
+  return {
+    c() {
+      t = text(t_value);
+    },
+    m(target, anchor) {
+      insert(target, t, anchor);
+    },
+    p(ctx2, dirty) {
+      if (dirty & /*$pluginSettings*/
+      256 && t_value !== (t_value = getTranslatedText(
+        /*$pluginSettings*/
+        ctx2[8].dashboard_coupon_cta
+      ) + ""))
+        set_data(t, t_value);
+    },
+    i: noop,
+    o: noop,
+    d(detaching) {
+      if (detaching) {
+        detach(t);
+      }
+    }
+  };
+}
+function create_if_block_1$7(ctx) {
+  let div;
+  let check;
+  let t0;
+  let span;
+  let current;
+  check = new Check({ props: { size: 16 } });
+  return {
+    c() {
+      div = element("div");
+      create_component(check.$$.fragment);
+      t0 = space();
+      span = element("span");
+      span.textContent = "Applied";
+      attr(span, "class", "leat-sr-only svelte-1u1v0bi");
+      attr(div, "class", "leat-dashboard-coupon-card__button-success svelte-1u1v0bi");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      mount_component(check, div, null);
+      append(div, t0);
+      append(div, span);
+      current = true;
+    },
+    p: noop,
+    i(local) {
+      if (current)
+        return;
+      transition_in(check.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(check.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_component(check);
+    }
+  };
+}
+function create_default_slot$4(ctx) {
   let current_block_type_index;
   let if_block;
+  let if_block_anchor;
   let current;
-  let mounted;
-  let dispose;
   const if_block_creators = [create_if_block_1$7, create_else_block$4];
   const if_blocks = [];
   function select_block_type_2(ctx2, dirty) {
     if (
-      /*isCopied*/
-      ctx2[1]
+      /*isApplied*/
+      ctx2[6]
     )
       return 0;
     return 1;
@@ -526,28 +1122,20 @@ function create_if_block$a(ctx) {
   if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   return {
     c() {
-      button = element("button");
       if_block.c();
-      attr(button, "class", "copy-button svelte-q1xf6y");
+      if_block_anchor = empty();
     },
     m(target, anchor) {
-      insert(target, button, anchor);
-      if_blocks[current_block_type_index].m(button, null);
+      if_blocks[current_block_type_index].m(target, anchor);
+      insert(target, if_block_anchor, anchor);
       current = true;
-      if (!mounted) {
-        dispose = listen(
-          button,
-          "click",
-          /*click_handler*/
-          ctx[5]
-        );
-        mounted = true;
-      }
     },
     p(ctx2, dirty) {
       let previous_block_index = current_block_type_index;
       current_block_type_index = select_block_type_2(ctx2);
-      if (current_block_type_index !== previous_block_index) {
+      if (current_block_type_index === previous_block_index) {
+        if_blocks[current_block_type_index].p(ctx2, dirty);
+      } else {
         group_outros();
         transition_out(if_blocks[previous_block_index], 1, 1, () => {
           if_blocks[previous_block_index] = null;
@@ -557,9 +1145,11 @@ function create_if_block$a(ctx) {
         if (!if_block) {
           if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
           if_block.c();
+        } else {
+          if_block.p(ctx2, dirty);
         }
         transition_in(if_block, 1);
-        if_block.m(button, null);
+        if_block.m(if_block_anchor.parentNode, if_block_anchor);
       }
     },
     i(local) {
@@ -574,84 +1164,90 @@ function create_if_block$a(ctx) {
     },
     d(detaching) {
       if (detaching) {
+        detach(if_block_anchor);
+      }
+      if_blocks[current_block_type_index].d(detaching);
+    }
+  };
+}
+function create_if_block$9(ctx) {
+  let button;
+  let x;
+  let button_disabled_value;
+  let current;
+  let mounted;
+  let dispose;
+  x = new X({ props: { size: 14 } });
+  return {
+    c() {
+      button = element("button");
+      create_component(x.$$.fragment);
+      attr(button, "class", "leat-dashboard-coupon-card__remove-button svelte-1u1v0bi");
+      button.disabled = button_disabled_value = /*$removeCouponMutation*/
+      ctx[1].isPending;
+      attr(button, "aria-label", "Remove coupon");
+    },
+    m(target, anchor) {
+      insert(target, button, anchor);
+      mount_component(x, button, null);
+      current = true;
+      if (!mounted) {
+        dispose = listen(
+          button,
+          "click",
+          /*click_handler_1*/
+          ctx[18]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, dirty) {
+      if (!current || dirty & /*$removeCouponMutation*/
+      2 && button_disabled_value !== (button_disabled_value = /*$removeCouponMutation*/
+      ctx2[1].isPending)) {
+        button.disabled = button_disabled_value;
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(x.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(x.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
         detach(button);
       }
-      if_blocks[current_block_type_index].d();
+      destroy_component(x);
       mounted = false;
       dispose();
     }
   };
 }
-function create_else_block$4(ctx) {
-  let copy;
-  let current;
-  copy = new Copy({ props: { size: 16 } });
-  return {
-    c() {
-      create_component(copy.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(copy, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(copy.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(copy.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(copy, detaching);
-    }
-  };
-}
-function create_if_block_1$7(ctx) {
-  let check;
-  let current;
-  check = new Check({ props: { size: 16 } });
-  return {
-    c() {
-      create_component(check.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(check, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(check.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(check.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(check, detaching);
-    }
-  };
-}
-function create_fragment$b(ctx) {
+function create_fragment$a(ctx) {
   var _a2;
-  let div2;
+  let div5;
   let div0;
   let current_block_type_index;
   let if_block0;
   let t0;
+  let div1;
   let h4;
   let t1;
   let t2;
-  let div1;
-  let input;
-  let input_value_value;
+  let div4;
   let t3;
+  let div3;
+  let div2;
+  let button;
+  let t4;
+  let div2_class_value;
   let current;
-  const if_block_creators = [create_if_block_5$2, create_else_block_1$1];
+  const if_block_creators = [create_if_block_6$2, create_else_block_1$1];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a3, _b2;
@@ -669,30 +1265,66 @@ function create_fragment$b(ctx) {
       /*coupon*/
       ctx2[0].type === "spend_rule"
     )
-      return create_if_block_3$4;
+      return create_if_block_4$2;
     if (
       /*coupon*/
       ctx2[0].type === "promotion_rule"
     )
-      return create_if_block_4$2;
+      return create_if_block_5$2;
   }
   let current_block_type = select_block_type_1(ctx);
   let if_block1 = current_block_type && current_block_type(ctx);
   let if_block2 = (
     /*coupon*/
     ctx[0].type === "spend_rule" && /*coupon*/
-    ((_a2 = ctx[0].rule.instructions) == null ? void 0 : _a2.value) && create_if_block_2$6(ctx)
+    ((_a2 = ctx[0].rule.instructions) == null ? void 0 : _a2.value) && create_if_block_3$4(ctx)
   );
   let if_block3 = (
-    /*isClipboardSupported*/
-    ctx[2] && create_if_block$a(ctx)
+    /*combinedError*/
+    ctx[5] && (!/*isApplied*/
+    ctx[6] || /*$removeCouponMutation*/
+    ctx[1].error) && create_if_block_2$6(ctx)
+  );
+  button = new Button({
+    props: {
+      variant: "primary",
+      loading: (
+        /*$applyCouponMutation*/
+        ctx[4].isPending || /*$addCartItemsMutation*/
+        ctx[3].isPending || /*$removeAllCouponsMutation*/
+        ctx[2].isPending
+      ),
+      disabled: (
+        /*isApplied*/
+        ctx[6] || /*$applyCouponMutation*/
+        ctx[4].isPending || /*$addCartItemsMutation*/
+        ctx[3].isPending || /*$removeAllCouponsMutation*/
+        ctx[2].isPending
+      ),
+      class: (
+        /*isApplied*/
+        ctx[6] ? "leat-dashboard-coupon-card__button--success" : ""
+      ),
+      $$slots: { default: [create_default_slot$4] },
+      $$scope: { ctx }
+    }
+  });
+  button.$on(
+    "click",
+    /*click_handler*/
+    ctx[17]
+  );
+  let if_block4 = (
+    /*isApplied*/
+    ctx[6] && create_if_block$9(ctx)
   );
   return {
     c() {
-      div2 = element("div");
+      div5 = element("div");
       div0 = element("div");
       if_block0.c();
       t0 = space();
+      div1 = element("div");
       h4 = element("h4");
       if (if_block1)
         if_block1.c();
@@ -700,43 +1332,48 @@ function create_fragment$b(ctx) {
       if (if_block2)
         if_block2.c();
       t2 = space();
-      div1 = element("div");
-      input = element("input");
-      t3 = space();
+      div4 = element("div");
       if (if_block3)
         if_block3.c();
-      attr(div0, "class", "leat-dashboard-coupon-card__icon svelte-q1xf6y");
-      attr(h4, "class", "leat-dashboard-coupon-card__header svelte-q1xf6y");
-      attr(input, "class", "coupon-input svelte-q1xf6y");
-      input.readOnly = true;
-      input.value = input_value_value = /*coupon*/
-      ctx[0].code;
-      toggle_class(
-        input,
-        "has-copy-button",
-        /*isClipboardSupported*/
-        ctx[2]
-      );
-      attr(div1, "class", "coupon-input-wrapper svelte-q1xf6y");
-      attr(div2, "class", "leat-dashboard-coupon-card svelte-q1xf6y");
+      t3 = space();
+      div3 = element("div");
+      div2 = element("div");
+      create_component(button.$$.fragment);
+      t4 = space();
+      if (if_block4)
+        if_block4.c();
+      attr(div0, "class", "leat-dashboard-coupon-card__icon svelte-1u1v0bi");
+      attr(h4, "class", "leat-dashboard-coupon-card__header svelte-1u1v0bi");
+      attr(div1, "class", "leat-dashboard-coupon-card__info svelte-1u1v0bi");
+      attr(div2, "class", div2_class_value = "leat-dashboard-coupon-card__button-wrapper " + /*isApplied*/
+      (ctx[6] ? "is-applied" : "") + " svelte-1u1v0bi");
+      attr(div3, "class", "leat-dashboard-coupon-card__button-container svelte-1u1v0bi");
+      attr(div4, "class", "leat-dashboard-coupon-card__action svelte-1u1v0bi");
+      attr(div5, "class", "leat-dashboard-coupon-card svelte-1u1v0bi");
     },
     m(target, anchor) {
-      insert(target, div2, anchor);
-      append(div2, div0);
+      insert(target, div5, anchor);
+      append(div5, div0);
       if_blocks[current_block_type_index].m(div0, null);
-      append(div2, t0);
-      append(div2, h4);
+      append(div5, t0);
+      append(div5, div1);
+      append(div1, h4);
       if (if_block1)
         if_block1.m(h4, null);
-      append(div2, t1);
+      append(div1, t1);
       if (if_block2)
-        if_block2.m(div2, null);
-      append(div2, t2);
-      append(div2, div1);
-      append(div1, input);
-      append(div1, t3);
+        if_block2.m(div1, null);
+      append(div5, t2);
+      append(div5, div4);
       if (if_block3)
-        if_block3.m(div1, null);
+        if_block3.m(div4, null);
+      append(div4, t3);
+      append(div4, div3);
+      append(div3, div2);
+      mount_component(button, div2, null);
+      append(div2, t4);
+      if (if_block4)
+        if_block4.m(div2, null);
       current = true;
     },
     p(ctx2, [dirty]) {
@@ -780,67 +1417,100 @@ function create_fragment$b(ctx) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_2$6(ctx2);
+          if_block2 = create_if_block_3$4(ctx2);
           if_block2.c();
-          if_block2.m(div2, t2);
+          if_block2.m(div1, null);
         }
       } else if (if_block2) {
         if_block2.d(1);
         if_block2 = null;
       }
-      if (!current || dirty & /*coupon*/
-      1 && input_value_value !== (input_value_value = /*coupon*/
-      ctx2[0].code) && input.value !== input_value_value) {
-        input.value = input_value_value;
-      }
-      if (!current || dirty & /*isClipboardSupported*/
-      4) {
-        toggle_class(
-          input,
-          "has-copy-button",
-          /*isClipboardSupported*/
-          ctx2[2]
-        );
-      }
       if (
-        /*isClipboardSupported*/
-        ctx2[2]
+        /*combinedError*/
+        ctx2[5] && (!/*isApplied*/
+        ctx2[6] || /*$removeCouponMutation*/
+        ctx2[1].error)
       ) {
         if (if_block3) {
           if_block3.p(ctx2, dirty);
-          if (dirty & /*isClipboardSupported*/
-          4) {
-            transition_in(if_block3, 1);
-          }
         } else {
-          if_block3 = create_if_block$a(ctx2);
+          if_block3 = create_if_block_2$6(ctx2);
           if_block3.c();
-          transition_in(if_block3, 1);
-          if_block3.m(div1, null);
+          if_block3.m(div4, t3);
         }
       } else if (if_block3) {
+        if_block3.d(1);
+        if_block3 = null;
+      }
+      const button_changes = {};
+      if (dirty & /*$applyCouponMutation, $addCartItemsMutation, $removeAllCouponsMutation*/
+      28)
+        button_changes.loading = /*$applyCouponMutation*/
+        ctx2[4].isPending || /*$addCartItemsMutation*/
+        ctx2[3].isPending || /*$removeAllCouponsMutation*/
+        ctx2[2].isPending;
+      if (dirty & /*isApplied, $applyCouponMutation, $addCartItemsMutation, $removeAllCouponsMutation*/
+      92)
+        button_changes.disabled = /*isApplied*/
+        ctx2[6] || /*$applyCouponMutation*/
+        ctx2[4].isPending || /*$addCartItemsMutation*/
+        ctx2[3].isPending || /*$removeAllCouponsMutation*/
+        ctx2[2].isPending;
+      if (dirty & /*isApplied*/
+      64)
+        button_changes.class = /*isApplied*/
+        ctx2[6] ? "leat-dashboard-coupon-card__button--success" : "";
+      if (dirty & /*$$scope, isApplied, $pluginSettings*/
+      1048896) {
+        button_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      button.$set(button_changes);
+      if (
+        /*isApplied*/
+        ctx2[6]
+      ) {
+        if (if_block4) {
+          if_block4.p(ctx2, dirty);
+          if (dirty & /*isApplied*/
+          64) {
+            transition_in(if_block4, 1);
+          }
+        } else {
+          if_block4 = create_if_block$9(ctx2);
+          if_block4.c();
+          transition_in(if_block4, 1);
+          if_block4.m(div2, null);
+        }
+      } else if (if_block4) {
         group_outros();
-        transition_out(if_block3, 1, 1, () => {
-          if_block3 = null;
+        transition_out(if_block4, 1, 1, () => {
+          if_block4 = null;
         });
         check_outros();
+      }
+      if (!current || dirty & /*isApplied*/
+      64 && div2_class_value !== (div2_class_value = "leat-dashboard-coupon-card__button-wrapper " + /*isApplied*/
+      (ctx2[6] ? "is-applied" : "") + " svelte-1u1v0bi")) {
+        attr(div2, "class", div2_class_value);
       }
     },
     i(local) {
       if (current)
         return;
       transition_in(if_block0);
-      transition_in(if_block3);
+      transition_in(button.$$.fragment, local);
+      transition_in(if_block4);
       current = true;
     },
     o(local) {
       transition_out(if_block0);
-      transition_out(if_block3);
+      transition_out(button.$$.fragment, local);
+      transition_out(if_block4);
       current = false;
     },
     d(detaching) {
       if (detaching) {
-        detach(div2);
+        detach(div5);
       }
       if_blocks[current_block_type_index].d();
       if (if_block1) {
@@ -850,56 +1520,145 @@ function create_fragment$b(ctx) {
         if_block2.d();
       if (if_block3)
         if_block3.d();
+      destroy_component(button);
+      if (if_block4)
+        if_block4.d();
     }
   };
 }
-function instance$b($$self, $$props, $$invalidate) {
+function instance$a($$self, $$props, $$invalidate) {
+  let isApplied;
+  let hasProducts;
+  let combinedError;
+  let $removeCouponMutation;
+  let $removeAllCouponsMutation;
+  let $addCartItemsMutation;
+  let $applyCouponMutation;
+  let $cartQuery;
   let $creditsName;
-  component_subscribe($$self, creditsName, ($$value) => $$invalidate(3, $creditsName = $$value));
+  let $pluginSettings;
+  component_subscribe($$self, creditsName, ($$value) => $$invalidate(7, $creditsName = $$value));
+  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(8, $pluginSettings = $$value));
   let { coupon } = $$props;
-  let isCopied = false;
-  let timeoutId;
-  let isClipboardSupported;
-  onMount(() => {
-    return () => {
-      if (timeoutId)
-        clearTimeout(timeoutId);
-    };
+  const cartQuery = createQuery({
+    queryKey: [QueryKeys.cart],
+    queryFn: getCart
   });
-  function copyToClipboard() {
-    if (isClipboardSupported) {
-      navigator.clipboard.writeText(coupon.code).then(() => {
-        $$invalidate(1, isCopied = true);
-        if (timeoutId)
-          clearTimeout(timeoutId);
-        timeoutId = setTimeout(
-          () => {
-            $$invalidate(1, isCopied = false);
-          },
-          3e3
-        );
-      }).catch((err) => console.error("Failed to copy: ", err));
+  component_subscribe($$self, cartQuery, (value) => $$invalidate(16, $cartQuery = value));
+  const applyCouponMutation = createMutation({
+    mutationFn: applyCoupon,
+    mutationKey: [MutationKeys.applyCoupon, coupon.code],
+    onSuccess: () => {
+      $cartQuery.refetch();
+    },
+    onError: () => {
+    }
+  });
+  component_subscribe($$self, applyCouponMutation, (value) => $$invalidate(4, $applyCouponMutation = value));
+  const removeAllCouponsMutation = createMutation({ mutationFn: removeAllCoupons });
+  component_subscribe($$self, removeAllCouponsMutation, (value) => $$invalidate(2, $removeAllCouponsMutation = value));
+  const addCartItemsMutation = createMutation({ mutationFn: addCartItems });
+  component_subscribe($$self, addCartItemsMutation, (value) => $$invalidate(3, $addCartItemsMutation = value));
+  const removeCouponMutation = createMutation({
+    mutationFn: async (code) => {
+      var _a2;
+      if (hasProducts && ((_a2 = coupon.rule.selectedProducts) == null ? void 0 : _a2.value)) {
+        for (const productId of coupon.rule.selectedProducts.value) {
+          const numProductId = Number(productId);
+          const cartItemKey = await findCartItemKeyByVariationId(numProductId);
+          if (cartItemKey) {
+            await removeCartItem(cartItemKey);
+          }
+        }
+      }
+      return removeCoupon(code);
+    },
+    onSuccess: () => {
+      $cartQuery.refetch();
+    }
+  });
+  component_subscribe($$self, removeCouponMutation, (value) => $$invalidate(1, $removeCouponMutation = value));
+  function handleApplyCoupon(code) {
+    var _a2, _b2;
+    if (isApplied)
+      return;
+    if (hasProducts) {
+      $addCartItemsMutation.mutate(coupon.rule.selectedProducts.value.map((productId) => ({ id: Number(productId), quantity: 1 })), {
+        onSuccess: () => {
+          $applyCouponMutation.mutate(code);
+        }
+      });
+    } else {
+      if (((_a2 = $cartQuery.data) == null ? void 0 : _a2.items_count) === 0 && ((_b2 = $cartQuery.data) == null ? void 0 : _b2.coupons.length) > 0) {
+        $removeAllCouponsMutation.mutate(void 0, {
+          onSuccess: () => {
+            $applyCouponMutation.mutate(code);
+          }
+        });
+      } else {
+        $applyCouponMutation.mutate(code);
+      }
     }
   }
-  const click_handler = () => copyToClipboard();
+  function getErrorMessage(error) {
+    if (error instanceof LeatApiError) {
+      if (typeof error.data === "string") {
+        return error.data || error.statusText || "Error applying coupon";
+      }
+      return error.statusText || "Error applying coupon";
+    }
+    if (error instanceof Error) {
+      return error.message;
+    }
+    return "An unknown error occurred";
+  }
+  const click_handler = () => handleApplyCoupon(coupon.code);
+  const click_handler_1 = () => $removeCouponMutation.mutate(coupon.code);
   $$self.$$set = ($$props2) => {
     if ("coupon" in $$props2)
       $$invalidate(0, coupon = $$props2.coupon);
   };
-  $$invalidate(2, isClipboardSupported = !!navigator.clipboard && !!navigator.clipboard.writeText);
+  $$self.$$.update = () => {
+    var _a2, _b2, _c, _d;
+    if ($$self.$$.dirty & /*$cartQuery, coupon*/
+    65537) {
+      $$invalidate(6, isApplied = ((_b2 = (_a2 = $cartQuery.data) == null ? void 0 : _a2.coupons) == null ? void 0 : _b2.some((c) => c.code === coupon.code)) ?? false);
+    }
+    if ($$self.$$.dirty & /*coupon*/
+    1) {
+      hasProducts = ((_d = (_c = coupon.rule.selectedProducts) == null ? void 0 : _c.value) == null ? void 0 : _d.length) > 0;
+    }
+    if ($$self.$$.dirty & /*$applyCouponMutation, $addCartItemsMutation, $removeAllCouponsMutation, $removeCouponMutation*/
+    30) {
+      $$invalidate(5, combinedError = $applyCouponMutation.error || $addCartItemsMutation.error || $removeAllCouponsMutation.error || $removeCouponMutation.error);
+    }
+  };
   return [
     coupon,
-    isCopied,
-    isClipboardSupported,
+    $removeCouponMutation,
+    $removeAllCouponsMutation,
+    $addCartItemsMutation,
+    $applyCouponMutation,
+    combinedError,
+    isApplied,
     $creditsName,
-    copyToClipboard,
-    click_handler
+    $pluginSettings,
+    cartQuery,
+    applyCouponMutation,
+    removeAllCouponsMutation,
+    addCartItemsMutation,
+    removeCouponMutation,
+    handleApplyCoupon,
+    getErrorMessage,
+    $cartQuery,
+    click_handler,
+    click_handler_1
   ];
 }
 class Dashboard_coupon_card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$b, create_fragment$b, safe_not_equal, { coupon: 0 });
+    init(this, options, instance$a, create_fragment$a, safe_not_equal, { coupon: 0 });
   }
 }
 const dashboardCoupons_svelte_svelte_type_style_lang = "";
@@ -929,7 +1688,7 @@ function get_if_ctx(ctx) {
   child_ctx[7] = constants_2;
   return child_ctx;
 }
-function create_if_block$9(ctx) {
+function create_if_block$8(ctx) {
   var _a2;
   let div1;
   let div0;
@@ -1314,10 +2073,10 @@ function create_each_block$4(ctx) {
     }
   };
 }
-function create_fragment$a(ctx) {
+function create_fragment$9(ctx) {
   let if_block_anchor;
   let current;
-  let if_block = isLoggedIn && create_if_block$9(ctx);
+  let if_block = isLoggedIn && create_if_block$8(ctx);
   return {
     c() {
       if (if_block)
@@ -1353,7 +2112,7 @@ function create_fragment$a(ctx) {
     }
   };
 }
-function instance$a($$self, $$props, $$invalidate) {
+function instance$9($$self, $$props, $$invalidate) {
   let $pluginSettings;
   component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(3, $pluginSettings = $$value));
   let { coupons = void 0 } = $$props;
@@ -1383,314 +2142,11 @@ function instance$a($$self, $$props, $$invalidate) {
 class Dashboard_coupons extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$a, create_fragment$a, safe_not_equal, { coupons: 0, isLoading: 1, isSuccess: 2 });
-  }
-}
-function cn(...inputs) {
-  return clsx(...inputs);
-}
-const button_svelte_svelte_type_style_lang = "";
-function create_if_block$8(ctx) {
-  let svg;
-  let circle;
-  let path;
-  return {
-    c() {
-      svg = svg_element("svg");
-      circle = svg_element("circle");
-      path = svg_element("path");
-      attr(circle, "class", "leat-spinner-bg svelte-7cph0x");
-      attr(circle, "cx", "12");
-      attr(circle, "cy", "12");
-      attr(circle, "r", "10");
-      attr(circle, "stroke", "currentColor");
-      attr(circle, "stroke-width", "4");
-      attr(path, "class", "leat-spinner-fr svelte-7cph0x");
-      attr(path, "fill", "currentColor");
-      attr(path, "d", "M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z");
-      attr(svg, "class", "leat-spinner leat-animate-spin svelte-7cph0x");
-      attr(svg, "xmlns", "http://www.w3.org/2000/svg");
-      attr(svg, "fill", "none");
-      attr(svg, "viewBox", "0 0 24 24");
-    },
-    m(target, anchor) {
-      insert(target, svg, anchor);
-      append(svg, circle);
-      append(svg, path);
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(svg);
-      }
-    }
-  };
-}
-function create_default_slot$4(ctx) {
-  let t;
-  let span;
-  let current;
-  let if_block = (
-    /*loading*/
-    ctx[1] && create_if_block$8()
-  );
-  const default_slot_template = (
-    /*#slots*/
-    ctx[5].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[8],
-    null
-  );
-  return {
-    c() {
-      if (if_block)
-        if_block.c();
-      t = space();
-      span = element("span");
-      if (default_slot)
-        default_slot.c();
-    },
-    m(target, anchor) {
-      if (if_block)
-        if_block.m(target, anchor);
-      insert(target, t, anchor);
-      insert(target, span, anchor);
-      if (default_slot) {
-        default_slot.m(span, null);
-      }
-      current = true;
-    },
-    p(ctx2, dirty) {
-      if (
-        /*loading*/
-        ctx2[1]
-      ) {
-        if (if_block)
-          ;
-        else {
-          if_block = create_if_block$8();
-          if_block.c();
-          if_block.m(t.parentNode, t);
-        }
-      } else if (if_block) {
-        if_block.d(1);
-        if_block = null;
-      }
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        256)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[8],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[8]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[8],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(t);
-        detach(span);
-      }
-      if (if_block)
-        if_block.d(detaching);
-      if (default_slot)
-        default_slot.d(detaching);
-    }
-  };
-}
-function create_fragment$9(ctx) {
-  let buttonprimitive_root;
-  let current;
-  const buttonprimitive_root_spread_levels = [
-    { builders: (
-      /*builders*/
-      ctx[3]
-    ) },
-    {
-      class: cn("leat-button", `leat-button--${/*variant*/
-      ctx[2]}`, {
-        "leat-button--disabled": (
-          /*$$restProps*/
-          ctx[4].disabled
-        ),
-        className: (
-          /*className*/
-          ctx[0]
-        )
-      })
-    },
-    { type: "button" },
-    /*$$restProps*/
-    ctx[4]
-  ];
-  let buttonprimitive_root_props = {
-    $$slots: { default: [create_default_slot$4] },
-    $$scope: { ctx }
-  };
-  for (let i = 0; i < buttonprimitive_root_spread_levels.length; i += 1) {
-    buttonprimitive_root_props = assign(buttonprimitive_root_props, buttonprimitive_root_spread_levels[i]);
-  }
-  buttonprimitive_root = new Button$1({ props: buttonprimitive_root_props });
-  buttonprimitive_root.$on(
-    "click",
-    /*click_handler*/
-    ctx[6]
-  );
-  buttonprimitive_root.$on(
-    "keydown",
-    /*keydown_handler*/
-    ctx[7]
-  );
-  return {
-    c() {
-      create_component(buttonprimitive_root.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(buttonprimitive_root, target, anchor);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      const buttonprimitive_root_changes = dirty & /*builders, variant, $$restProps, className*/
-      29 ? get_spread_update(buttonprimitive_root_spread_levels, [
-        dirty & /*builders*/
-        8 && { builders: (
-          /*builders*/
-          ctx2[3]
-        ) },
-        dirty & /*variant, $$restProps, className*/
-        21 && {
-          class: cn("leat-button", `leat-button--${/*variant*/
-          ctx2[2]}`, {
-            "leat-button--disabled": (
-              /*$$restProps*/
-              ctx2[4].disabled
-            ),
-            className: (
-              /*className*/
-              ctx2[0]
-            )
-          })
-        },
-        buttonprimitive_root_spread_levels[2],
-        dirty & /*$$restProps*/
-        16 && get_spread_object(
-          /*$$restProps*/
-          ctx2[4]
-        )
-      ]) : {};
-      if (dirty & /*$$scope, loading*/
-      258) {
-        buttonprimitive_root_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      buttonprimitive_root.$set(buttonprimitive_root_changes);
-    },
-    i(local) {
-      if (current)
-        return;
-      transition_in(buttonprimitive_root.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(buttonprimitive_root.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(buttonprimitive_root, detaching);
-    }
-  };
-}
-function instance$9($$self, $$props, $$invalidate) {
-  const omit_props_names = ["class", "loading", "variant", "builders"];
-  let $$restProps = compute_rest_props($$props, omit_props_names);
-  let { $$slots: slots = {}, $$scope } = $$props;
-  let { class: className = void 0 } = $$props;
-  let { loading = false } = $$props;
-  let { variant = "primary" } = $$props;
-  let { builders = [] } = $$props;
-  function click_handler(event) {
-    bubble.call(this, $$self, event);
-  }
-  function keydown_handler(event) {
-    bubble.call(this, $$self, event);
-  }
-  $$self.$$set = ($$new_props) => {
-    $$props = assign(assign({}, $$props), exclude_internal_props($$new_props));
-    $$invalidate(4, $$restProps = compute_rest_props($$props, omit_props_names));
-    if ("class" in $$new_props)
-      $$invalidate(0, className = $$new_props.class);
-    if ("loading" in $$new_props)
-      $$invalidate(1, loading = $$new_props.loading);
-    if ("variant" in $$new_props)
-      $$invalidate(2, variant = $$new_props.variant);
-    if ("builders" in $$new_props)
-      $$invalidate(3, builders = $$new_props.builders);
-    if ("$$scope" in $$new_props)
-      $$invalidate(8, $$scope = $$new_props.$$scope);
-  };
-  return [
-    className,
-    loading,
-    variant,
-    builders,
-    $$restProps,
-    slots,
-    click_handler,
-    keydown_handler,
-    $$scope
-  ];
-}
-class Button extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance$9, create_fragment$9, safe_not_equal, {
-      class: 0,
-      loading: 1,
-      variant: 2,
-      builders: 3
-    });
+    init(this, options, instance$9, create_fragment$9, safe_not_equal, { coupons: 0, isLoading: 1, isSuccess: 2 });
   }
 }
 const contactStore = writable(null);
 const hasLeatAccount = derived(contactStore, ($contact) => ($contact == null ? void 0 : $contact.contact) !== null);
-const QueryKeys = {
-  earnRules: "earnRules",
-  spendRules: "spendRules",
-  coupons: "coupons",
-  contact: "contact",
-  tiers: "tiers"
-};
-const MutationKeys = {
-  claimReward: "claimReward",
-  claimSpendRule: "claimSpendRule",
-  joinProgram: "joinProgram"
-};
 const dashboardEarnCard_svelte_svelte_type_style_lang = "";
 function create_if_block_3$2(ctx) {
   let html_tag;
@@ -5349,12 +5805,12 @@ function create_if_block(ctx) {
   dashboardtiers = new Dashboard_tiers({
     props: {
       tiers: (
-        /*$tiersQuery*/
-        (_a2 = ctx[2].data) == null ? void 0 : _a2.tiers
+        /*$queries*/
+        (_a2 = ctx[2][4].data) == null ? void 0 : _a2.tiers
       ),
       currentTier: (
-        /*$contactQuery*/
-        (_b2 = ctx[3].data) == null ? void 0 : _b2.tier
+        /*$queries*/
+        (_b2 = ctx[2][0].data) == null ? void 0 : _b2.tier
       )
     }
   });
@@ -5369,14 +5825,14 @@ function create_if_block(ctx) {
     p(ctx2, dirty) {
       var _a3, _b3;
       const dashboardtiers_changes = {};
-      if (dirty & /*$tiersQuery*/
+      if (dirty & /*$queries*/
       4)
-        dashboardtiers_changes.tiers = /*$tiersQuery*/
-        (_a3 = ctx2[2].data) == null ? void 0 : _a3.tiers;
-      if (dirty & /*$contactQuery*/
-      8)
-        dashboardtiers_changes.currentTier = /*$contactQuery*/
-        (_b3 = ctx2[3].data) == null ? void 0 : _b3.tier;
+        dashboardtiers_changes.tiers = /*$queries*/
+        (_a3 = ctx2[2][4].data) == null ? void 0 : _a3.tiers;
+      if (dirty & /*$queries*/
+      4)
+        dashboardtiers_changes.currentTier = /*$queries*/
+        (_b3 = ctx2[2][0].data) == null ? void 0 : _b3.tier;
       dashboardtiers.$set(dashboardtiers_changes);
     },
     i(local) {
@@ -5408,29 +5864,29 @@ function create_fragment$1(ctx) {
   let current;
   dashboardheaderpts = new Dashboard_header_pts({ props: { navItems: (
     /*navItems*/
-    ctx[4]
+    ctx[3]
   ) } });
   dashboardcoupons = new Dashboard_coupons({
     props: {
       coupons: (
-        /*$couponsQuery*/
-        ctx[5].data
+        /*$queries*/
+        ctx[2][1].data
       ),
       isLoading: (
-        /*$couponsQuery*/
-        ctx[5].isLoading
+        /*$queries*/
+        ctx[2][1].isLoading
       ),
       isSuccess: (
-        /*$couponsQuery*/
-        ctx[5].isSuccess
+        /*$queries*/
+        ctx[2][1].isSuccess
       )
     }
   });
   dashboardearn = new Dashboard_earn({
     props: {
       earnRules: (
-        /*$earnRulesQuery*/
-        ctx[6].data ?? []
+        /*$queries*/
+        ctx[2][2].data ?? []
       )
     }
   });
@@ -5443,9 +5899,9 @@ function create_fragment$1(ctx) {
     }
   });
   let if_block = (
-    /*$tiersQuery*/
-    ((_a2 = ctx[2].data) == null ? void 0 : _a2.tiers) && /*$tiersQuery*/
-    ((_b2 = ctx[2].data) == null ? void 0 : _b2.tiers.length) > 0 && /*$pluginSettings*/
+    /*$queries*/
+    ((_a2 = ctx[2][4].data) == null ? void 0 : _a2.tiers) && /*$queries*/
+    ((_b2 = ctx[2][4].data) == null ? void 0 : _b2.tiers.length) > 0 && /*$pluginSettings*/
     ((_c = ctx[1]) == null ? void 0 : _c.dashboard_show_tiers) === "on" && create_if_block(ctx)
   );
   return {
@@ -5480,29 +5936,29 @@ function create_fragment$1(ctx) {
       var _a3, _b3, _c2;
       const dashboardheaderpts_changes = {};
       if (dirty & /*navItems*/
-      16)
+      8)
         dashboardheaderpts_changes.navItems = /*navItems*/
-        ctx2[4];
+        ctx2[3];
       dashboardheaderpts.$set(dashboardheaderpts_changes);
       const dashboardcoupons_changes = {};
-      if (dirty & /*$couponsQuery*/
-      32)
-        dashboardcoupons_changes.coupons = /*$couponsQuery*/
-        ctx2[5].data;
-      if (dirty & /*$couponsQuery*/
-      32)
-        dashboardcoupons_changes.isLoading = /*$couponsQuery*/
-        ctx2[5].isLoading;
-      if (dirty & /*$couponsQuery*/
-      32)
-        dashboardcoupons_changes.isSuccess = /*$couponsQuery*/
-        ctx2[5].isSuccess;
+      if (dirty & /*$queries*/
+      4)
+        dashboardcoupons_changes.coupons = /*$queries*/
+        ctx2[2][1].data;
+      if (dirty & /*$queries*/
+      4)
+        dashboardcoupons_changes.isLoading = /*$queries*/
+        ctx2[2][1].isLoading;
+      if (dirty & /*$queries*/
+      4)
+        dashboardcoupons_changes.isSuccess = /*$queries*/
+        ctx2[2][1].isSuccess;
       dashboardcoupons.$set(dashboardcoupons_changes);
       const dashboardearn_changes = {};
-      if (dirty & /*$earnRulesQuery*/
-      64)
-        dashboardearn_changes.earnRules = /*$earnRulesQuery*/
-        ctx2[6].data ?? [];
+      if (dirty & /*$queries*/
+      4)
+        dashboardearn_changes.earnRules = /*$queries*/
+        ctx2[2][2].data ?? [];
       dashboardearn.$set(dashboardearn_changes);
       const dashboardrewards_changes = {};
       if (dirty & /*filteredSpendRules*/
@@ -5511,14 +5967,14 @@ function create_fragment$1(ctx) {
         ctx2[0];
       dashboardrewards.$set(dashboardrewards_changes);
       if (
-        /*$tiersQuery*/
-        ((_a3 = ctx2[2].data) == null ? void 0 : _a3.tiers) && /*$tiersQuery*/
-        ((_b3 = ctx2[2].data) == null ? void 0 : _b3.tiers.length) > 0 && /*$pluginSettings*/
+        /*$queries*/
+        ((_a3 = ctx2[2][4].data) == null ? void 0 : _a3.tiers) && /*$queries*/
+        ((_b3 = ctx2[2][4].data) == null ? void 0 : _b3.tiers.length) > 0 && /*$pluginSettings*/
         ((_c2 = ctx2[1]) == null ? void 0 : _c2.dashboard_show_tiers) === "on"
       ) {
         if (if_block) {
           if_block.p(ctx2, dirty);
-          if (dirty & /*$tiersQuery, $pluginSettings*/
+          if (dirty & /*$queries, $pluginSettings*/
           6) {
             transition_in(if_block, 1);
           }
@@ -5575,53 +6031,49 @@ function instance$1($$self, $$props, $$invalidate) {
   let filteredSpendRules;
   let navItems;
   let $pluginSettings;
-  let $tiersQuery;
-  let $spendRulesQuery;
-  let $contactQuery;
-  let $couponsQuery;
-  let $earnRulesQuery;
+  let $queries;
   component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(1, $pluginSettings = $$value));
-  const contactQuery = createQuery({
-    queryKey: [QueryKeys.contact],
-    queryFn: async () => await getContact(window.leatMiddlewareConfig.userId),
-    enabled: window.leatMiddlewareConfig.userId !== null
+  const queries = createQueries({
+    queries: [
+      {
+        queryKey: [QueryKeys.contact],
+        queryFn: async () => await getContact(window.leatMiddlewareConfig.userId),
+        enabled: window.leatMiddlewareConfig.userId !== null
+      },
+      {
+        queryKey: [QueryKeys.coupons],
+        queryFn: async () => await getCoupons(window.leatMiddlewareConfig.userId),
+        enabled: isLoggedIn
+      },
+      {
+        queryKey: [QueryKeys.earnRules],
+        queryFn: async () => await getEarnRules()
+      },
+      {
+        queryKey: [QueryKeys.spendRules],
+        queryFn: async () => await getSpendRules(window.leatMiddlewareConfig.userId),
+        enabled: isLoggedIn
+      },
+      {
+        queryKey: [QueryKeys.tiers],
+        queryFn: async () => await getTiers()
+      }
+    ]
   });
-  component_subscribe($$self, contactQuery, (value) => $$invalidate(3, $contactQuery = value));
-  const couponsQuery = createQuery({
-    queryKey: [QueryKeys.coupons],
-    queryFn: async () => await getCoupons(window.leatMiddlewareConfig.userId),
-    enabled: isLoggedIn
-  });
-  component_subscribe($$self, couponsQuery, (value) => $$invalidate(5, $couponsQuery = value));
-  const earnRulesQuery = createQuery({
-    queryKey: [QueryKeys.earnRules],
-    queryFn: async () => await getEarnRules()
-  });
-  component_subscribe($$self, earnRulesQuery, (value) => $$invalidate(6, $earnRulesQuery = value));
-  const spendRulesQuery = createQuery({
-    queryKey: [QueryKeys.spendRules],
-    queryFn: async () => await getSpendRules(window.leatMiddlewareConfig.userId),
-    enabled: isLoggedIn
-  });
-  component_subscribe($$self, spendRulesQuery, (value) => $$invalidate(12, $spendRulesQuery = value));
-  const tiersQuery = createQuery({
-    queryKey: [QueryKeys.tiers],
-    queryFn: async () => await getTiers()
-  });
-  component_subscribe($$self, tiersQuery, (value) => $$invalidate(2, $tiersQuery = value));
+  component_subscribe($$self, queries, (value) => $$invalidate(2, $queries = value));
   $$self.$$.update = () => {
     var _a2, _b2, _c;
-    if ($$self.$$.dirty & /*$contactQuery*/
-    8) {
-      contactStore.set($contactQuery.data ?? null);
+    if ($$self.$$.dirty & /*$queries*/
+    4) {
+      contactStore.set($queries[0].data ?? null);
     }
-    if ($$self.$$.dirty & /*$spendRulesQuery*/
-    4096) {
-      $$invalidate(0, filteredSpendRules = ((_a2 = $spendRulesQuery.data) == null ? void 0 : _a2.filter((rule) => rule.status.value === "publish" && rule.label.value)) ?? []);
+    if ($$self.$$.dirty & /*$queries*/
+    4) {
+      $$invalidate(0, filteredSpendRules = ((_a2 = $queries[3].data) == null ? void 0 : _a2.filter((rule) => rule.status.value === "publish" && rule.label.value)) ?? []);
     }
-    if ($$self.$$.dirty & /*$pluginSettings, filteredSpendRules, $tiersQuery*/
+    if ($$self.$$.dirty & /*$pluginSettings, filteredSpendRules, $queries*/
     7) {
-      $$invalidate(4, navItems = [
+      $$invalidate(3, navItems = [
         {
           icon: Tag,
           id: "coupons",
@@ -5644,26 +6096,12 @@ function instance$1($$self, $$props, $$invalidate) {
           icon: Layers,
           id: "tiers",
           text: getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.dashboard_nav_tiers),
-          show: !!(((_b2 = $tiersQuery.data) == null ? void 0 : _b2.tiers) && ((_c = $tiersQuery.data) == null ? void 0 : _c.tiers.length) > 0 && ($pluginSettings == null ? void 0 : $pluginSettings.dashboard_show_tiers) === "on")
+          show: !!(((_b2 = $queries[4].data) == null ? void 0 : _b2.tiers) && ((_c = $queries[4].data) == null ? void 0 : _c.tiers.length) > 0 && ($pluginSettings == null ? void 0 : $pluginSettings.dashboard_show_tiers) === "on")
         }
       ]);
     }
   };
-  return [
-    filteredSpendRules,
-    $pluginSettings,
-    $tiersQuery,
-    $contactQuery,
-    navItems,
-    $couponsQuery,
-    $earnRulesQuery,
-    contactQuery,
-    couponsQuery,
-    earnRulesQuery,
-    spendRulesQuery,
-    tiersQuery,
-    $spendRulesQuery
-  ];
+  return [filteredSpendRules, $pluginSettings, $queries, navItems, queries];
 }
 class Dashboard extends SvelteComponent {
   constructor(options) {

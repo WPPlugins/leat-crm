@@ -162,7 +162,6 @@ return array(
     'Leat\\Domain\\Interfaces\\WPSpendRuleRepositoryInterface' => $baseDir . '/src/Domain/Interfaces/WPSpendRuleRepositoryInterface.php',
     'Leat\\Domain\\Package' => $baseDir . '/src/Domain/Package.php',
     'Leat\\Domain\\Services\\ApiService' => $baseDir . '/src/Domain/Services/ApiService.php',
-    'Leat\\Domain\\Services\\Cart\\CartManager' => $baseDir . '/src/Domain/Services/Cart/CartManager.php',
     'Leat\\Domain\\Services\\Customer\\CustomerAttributeSync' => $baseDir . '/src/Domain/Services/Customer/CustomerAttributeSync.php',
     'Leat\\Domain\\Services\\Customer\\CustomerCreationHandler' => $baseDir . '/src/Domain/Services/Customer/CustomerCreationHandler.php',
     'Leat\\Domain\\Services\\Customer\\CustomerProfileDisplay' => $baseDir . '/src/Domain/Services/Customer/CustomerProfileDisplay.php',
