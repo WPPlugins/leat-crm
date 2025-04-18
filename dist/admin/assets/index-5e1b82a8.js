@@ -2791,7 +2791,7 @@ const Input2 = Select_input;
 const Value = Select_value;
 function get_each_context$e(ctx, list, i) {
   const child_ctx = ctx.slice();
-  child_ctx[18] = list[i];
+  child_ctx[19] = list[i];
   return child_ctx;
 }
 function create_default_slot_5$c(ctx) {
@@ -2847,7 +2847,7 @@ function create_default_slot_4$f(ctx) {
 function create_default_slot_3$h(ctx) {
   let t_value = (
     /*language*/
-    ctx[18] + ""
+    ctx[19] + ""
   );
   let t;
   return {
@@ -2872,11 +2872,11 @@ function create_each_block$e(ctx) {
     props: {
       value: (
         /*language*/
-        ctx[18]
+        ctx[19]
       ),
       label: (
         /*language*/
-        ctx[18]
+        ctx[19]
       ),
       $$slots: { default: [create_default_slot_3$h] },
       $$scope: { ctx }
@@ -2893,7 +2893,7 @@ function create_each_block$e(ctx) {
     p(ctx2, dirty) {
       const select_item_changes = {};
       if (dirty & /*$$scope*/
-      2097152) {
+      4194304) {
         select_item_changes.$$scope = { dirty, ctx: ctx2 };
       }
       select_item.$set(select_item_changes);
@@ -2959,7 +2959,7 @@ function create_default_slot_2$k(ctx) {
     p(ctx2, dirty) {
       const select_label_changes = {};
       if (dirty & /*$$scope*/
-      2097152) {
+      4194304) {
         select_label_changes.$$scope = { dirty, ctx: ctx2 };
       }
       select_label.$set(select_label_changes);
@@ -3036,7 +3036,7 @@ function create_default_slot_1$o(ctx) {
     p(ctx2, dirty) {
       const select_group_changes = {};
       if (dirty & /*$$scope*/
-      2097152) {
+      4194304) {
         select_group_changes.$$scope = { dirty, ctx: ctx2 };
       }
       select_group.$set(select_group_changes);
@@ -3096,13 +3096,13 @@ function create_default_slot$F(ctx) {
     p(ctx2, dirty) {
       const select_trigger_changes = {};
       if (dirty & /*$$scope*/
-      2097152) {
+      4194304) {
         select_trigger_changes.$$scope = { dirty, ctx: ctx2 };
       }
       select_trigger.$set(select_trigger_changes);
       const select_content_changes = {};
       if (dirty & /*$$scope*/
-      2097152) {
+      4194304) {
         select_content_changes.$$scope = { dirty, ctx: ctx2 };
       }
       select_content.$set(select_content_changes);
@@ -3326,7 +3326,7 @@ function create_fragment$1c(ctx) {
         select_root_changes.onOpenChange = /*func*/
         ctx2[15];
       if (dirty & /*$$scope*/
-      2097152) {
+      4194304) {
         select_root_changes.$$scope = { dirty, ctx: ctx2 };
       }
       select_root.$set(select_root_changes);
@@ -3376,8 +3376,20 @@ function instance$1a($$self, $$props, $$invalidate) {
   let { placeholder = void 0 } = $$props;
   let { value = {} } = $$props;
   let { id } = $$props;
-  const languages = window.leatMiddlewareConfig.languages;
-  const currentLanguage = window.leatMiddlewareConfig.currentLanguage;
+  if (!value || typeof value !== "object") {
+    value = {};
+  }
+  const config = window.leatMiddlewareConfig || {};
+  const languages = Array.isArray(config.languages) && config.languages.length > 0 ? config.languages : [config.currentLanguage || "en_US"];
+  if (value && typeof value === "object") {
+    const valueLanguages = Object.keys(value).filter((lang) => lang !== "default");
+    valueLanguages.forEach((lang) => {
+      if (!languages.includes(lang)) {
+        languages.push(lang);
+      }
+    });
+  }
+  const currentLanguage = config.currentLanguage || languages[0] || "en_US";
   const items = languages.map((language) => ({ value: language, label: language }));
   let selected = items.find((item) => item.value === currentLanguage) || items[0];
   let inputValue = void 0;
@@ -3387,7 +3399,7 @@ function instance$1a($$self, $$props, $$invalidate) {
       if (Object.keys(value).length === 0) {
         $$invalidate(4, inputValue = "");
       } else {
-        $$invalidate(4, inputValue = value[selected.value] || Object.values(value)[0] || "");
+        $$invalidate(4, inputValue = value[selected.value] || value.default || Object.values(value)[0] || "");
       }
     }
   }
@@ -3396,9 +3408,10 @@ function instance$1a($$self, $$props, $$invalidate) {
     const inputVal = target.value;
     if (selected && inputVal !== void 0) {
       $$invalidate(11, value = { ...value, [selected.value]: inputVal });
-      if (Object.keys(value).length === 1) {
+      if (Object.keys(value).length === 1 || !value.default) {
+        $$invalidate(11, value.default = inputVal, value);
         for (const lang of languages) {
-          if (lang !== selected.value) {
+          if (lang !== selected.value && !value[lang]) {
             $$invalidate(11, value[lang] = inputVal, value);
           }
         }
