@@ -1,18 +1,18 @@
 {
-  "_vendor-2e664a4e.js": {
-    "file": "assets/vendor-2e664a4e.js"
+  "_vendor-7a0156ec.js": {
+    "file": "assets/vendor-7a0156ec.js"
   },
   "ts/admin/index.css": {
-    "file": "assets/index-98f86f59.css",
+    "file": "assets/index-348006be.css",
     "src": "ts/admin/index.css"
   },
   "ts/admin/index.ts": {
     "css": [
-      "assets/index-98f86f59.css"
+      "assets/index-348006be.css"
     ],
-    "file": "assets/index-5e1b82a8.js",
+    "file": "assets/index-4f2fa127.js",
     "imports": [
-      "_vendor-2e664a4e.js"
+      "_vendor-7a0156ec.js"
     ],
     "isEntry": true,
     "src": "ts/admin/index.ts"

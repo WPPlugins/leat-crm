@@ -255,7 +255,7 @@ class SpendRulesService
 
         switch ($formatted_spend_rule['type']['value']) {
             case 'FREE_PRODUCT':
-                $coupon->set_amount(0);
+                $coupon->set_amount($rule_amount);
 
                 if ('fixed' === $discount_type) {
                     $coupon->set_discount_type('fixed_product');

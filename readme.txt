@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.7.1
-Stable tag: 1.2.2
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -214,3 +214,8 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 * Enhancement: Added support for translatable text settings across multiple languages
 * Enhancement: Added fallback mechanisms for missing language configurations
 * Bug fix: Fixed issues with language detection in admin settings
+
+= 1.3.2 =
+
+* Enhancement: Add video tutorials
+* Bug fix: Fix an issue where coupons sometimes would be set with no amount
