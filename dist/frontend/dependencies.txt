@@ -470,7 +470,7 @@ SOFTWARE.
 ---
 
 Name: bits-ui
-Version: 0.21.16
+Version: 0.22.0
 License: MIT
 Private: false
 Description: The headless components for Svelte.

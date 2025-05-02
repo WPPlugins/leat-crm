@@ -45,6 +45,19 @@ class Coupons
     }
 
     /**
+     * Generate a random coupon code.
+     *
+     * @return string
+     */
+    public static function generate_coupon_code()
+    {
+        $chars = apply_filters('leat_wc_coupon_code_generator_characters', 'ABCDEFGHJKMNPQRSTUVWXYZ23456789');
+        $length = apply_filters('leat_wc_coupon_code_generator_character_length', 8);
+
+        return substr(str_shuffle($chars), 0, $length);
+    }
+
+    /**
      * Find coupons by email. Unfortunately, WooCommerce doesn't store the email in the coupon meta table, so we have to use this workaround.
      *
      * @param string $email

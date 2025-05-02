@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leat CRM 1.3.2\n"
+"Project-Id-Version: Leat CRM 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/leat-crm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-04-23T10:27:29+00:00\n"
+"POT-Creation-Date: 2025-05-02T09:55:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: leat-crm\n"
@@ -47,19 +47,19 @@ msgstr ""
 msgid "An unexpected error occurred while fetching shops."
 msgstr ""
 
-#: src/Api/Routes/V1/AbstractRoute.php:187
-#: src/Api/Routes/V1/AbstractRoute.php:192
+#: src/Api/Routes/V1/AbstractRoute.php:197
+#: src/Api/Routes/V1/AbstractRoute.php:202
 msgid "Invalid API Key"
 msgstr ""
 
-#: src/Api/Routes/V1/AbstractRoute.php:309
-#: src/Api/Routes/V1/AbstractRoute.php:323
-#: src/Api/Routes/V1/AbstractRoute.php:337
-#: src/Api/Routes/V1/AbstractRoute.php:351
+#: src/Api/Routes/V1/AbstractRoute.php:332
+#: src/Api/Routes/V1/AbstractRoute.php:346
+#: src/Api/Routes/V1/AbstractRoute.php:360
+#: src/Api/Routes/V1/AbstractRoute.php:374
 msgid "Method not implemented"
 msgstr ""
 
-#: src/Api/Routes/V1/AbstractRoute.php:410
+#: src/Api/Routes/V1/AbstractRoute.php:433
 msgid "Scope under which the request is made; determines fields present in response."
 msgstr ""
 
@@ -339,7 +339,7 @@ msgstr ""
 msgid "Credit cost to redeem the reward"
 msgstr ""
 
-#: src/Api/Schemas/V1/CouponsSchema.php:35
+#: src/Api/Schemas/V1/CouponsSchema.php:37
 msgid "List of coupon codes"
 msgstr ""
 
@@ -379,11 +379,11 @@ msgstr ""
 msgid "Title of the category"
 msgstr ""
 
-#: src/Api/Schemas/V1/WCProductsSearchSchema.php:14
+#: src/Api/Schemas/V1/WCProductsSearchSchema.php:16
 msgid "Unique identifier for the product or variation"
 msgstr ""
 
-#: src/Api/Schemas/V1/WCProductsSearchSchema.php:18
+#: src/Api/Schemas/V1/WCProductsSearchSchema.php:20
 msgid "Title of the product or variation"
 msgstr ""
 
@@ -468,22 +468,22 @@ msgstr ""
 #: src/Domain/Services/EarnRules.php:98
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:27
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:29
-#: dist/admin/assets/index-9708f372.js:14395
-#: dist/admin/assets/index-9708f372.js:17101
+#: dist/admin/assets/index-3953ee77.js:14395
+#: dist/admin/assets/index-3953ee77.js:17101
 msgid "Status"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:102
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:31
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:33
-#: dist/admin/assets/index-9708f372.js:9681
+#: dist/admin/assets/index-3953ee77.js:9681
 msgid "Active"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:103
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:32
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:34
-#: dist/admin/assets/index-9708f372.js:9683
+#: dist/admin/assets/index-3953ee77.js:9683
 msgid "Inactive"
 msgstr ""
 
@@ -494,8 +494,8 @@ msgstr ""
 #: src/Domain/Services/EarnRules.php:110
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:59
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:41
-#: dist/admin/assets/index-9708f372.js:14359
-#: dist/admin/assets/index-9708f372.js:17065
+#: dist/admin/assets/index-3953ee77.js:14359
+#: dist/admin/assets/index-3953ee77.js:17065
 msgid "Title"
 msgstr ""
 
@@ -509,27 +509,27 @@ msgid "Type"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:123
-#: dist/admin/assets/index-9708f372.js:15203
+#: dist/admin/assets/index-3953ee77.js:15203
 msgid "Like on Facebook"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:124
-#: dist/admin/assets/index-9708f372.js:15207
+#: dist/admin/assets/index-3953ee77.js:15207
 msgid "Follow on TikTok"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:125
-#: dist/admin/assets/index-9708f372.js:15211
+#: dist/admin/assets/index-3953ee77.js:15211
 msgid "Follow on Instagram"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:126
-#: dist/admin/assets/index-9708f372.js:15215
+#: dist/admin/assets/index-3953ee77.js:15215
 msgid "Place an order"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:128
-#: dist/admin/assets/index-9708f372.js:15220
+#: dist/admin/assets/index-3953ee77.js:15220
 msgid "Create an account"
 msgstr ""
 
@@ -645,29 +645,29 @@ msgstr ""
 msgid "The handle of the social network account that the user must like or follow"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:218
-#: src/Domain/Services/GiftcardCouponService.php:339
+#: src/Domain/Services/GiftcardCouponService.php:219
+#: src/Domain/Services/GiftcardCouponService.php:342
 msgid "This gift card could not be applied."
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:359
+#: src/Domain/Services/GiftcardCouponService.php:362
 msgid "This gift card is invalid or has a zero balance."
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:412
+#: src/Domain/Services/GiftcardCouponService.php:413
 #: src/Domain/Services/GiftcardCouponService.php:1191
 msgid "✅ Gift card %s detected and applied to order."
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:655
+#: src/Domain/Services/GiftcardCouponService.php:656
 msgid "Gift card %s used: %s. Remaining balance: %s"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:671
+#: src/Domain/Services/GiftcardCouponService.php:672
 msgid "Gift card %s used: %s. Remaining balance: %s (calculated)"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:688
+#: src/Domain/Services/GiftcardCouponService.php:689
 msgid "No gift card found in Leat. Deducting balance from WooCommerce coupon %s used: %s. Remaining balance: %s (calculated)"
 msgstr ""
 
@@ -711,135 +711,143 @@ msgstr ""
 msgid "Leat - Gift Card"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1355
-#: src/Domain/Services/GiftcardCouponService.php:1394
+#: src/Domain/Services/GiftcardCouponService.php:1373
+#: src/Domain/Services/GiftcardCouponService.php:1416
 #: src/Utils/GiftcardDisplay.php:44
 #: src/Utils/GiftcardDisplay.php:55
 #: src/Utils/GiftcardDisplay.php:62
 msgid "N/A"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:176
+#: src/Domain/Services/GiftcardProductService.php:183
 msgid "Gift card recipient email is disabled in settings. No email will be sent."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:178
+#: src/Domain/Services/GiftcardProductService.php:185
 msgid "No gift card recipient email was found. This could mean that something went wrong with the checkout process."
 msgstr ""
 
 #. translators: 1: quantity of gift cards, 2: product name.
-#: src/Domain/Services/GiftcardProductService.php:209
+#: src/Domain/Services/GiftcardProductService.php:216
 msgid "Starting to create %1$d gift card(s) for %2$s."
 msgstr ""
 
 #. translators: 1: product name.
-#: src/Domain/Services/GiftcardProductService.php:222
+#: src/Domain/Services/GiftcardProductService.php:229
 msgid "Invalid amount (0 or negative) for gift card for %1$s."
 msgstr ""
 
 #. translators: 1: product name.
-#: src/Domain/Services/GiftcardProductService.php:235
+#: src/Domain/Services/GiftcardProductService.php:242
 msgid "Failed to create gift card for %1$s."
 msgstr ""
 
 #. translators: 1: gift card code.
-#: src/Domain/Services/GiftcardProductService.php:249
+#: src/Domain/Services/GiftcardProductService.php:256
 msgid "Gift Card Code: %s"
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: amount.
-#: src/Domain/Services/GiftcardProductService.php:261
+#: src/Domain/Services/GiftcardProductService.php:268
 msgid "Gift card %1$s created with amount %2$s successfully."
 msgstr ""
 
 #. translators: 1: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:277
+#: src/Domain/Services/GiftcardProductService.php:284
 msgid "Gift card %1$s created. Gift Card input field is disabled in settings, so no email will be sent."
 msgstr ""
 
 #. translators: 1: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:286
+#: src/Domain/Services/GiftcardProductService.php:293
 msgid "Gift card %1$s created but no recipient email was found to send it to."
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: recipient email.
-#: src/Domain/Services/GiftcardProductService.php:298
+#: src/Domain/Services/GiftcardProductService.php:305
 msgid "Gift card %1$s email sent to %2$s."
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: recipient email.
-#: src/Domain/Services/GiftcardProductService.php:308
+#: src/Domain/Services/GiftcardProductService.php:315
 msgid "Failed to send gift card %1$s email to %2$s."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:320
+#: src/Domain/Services/GiftcardProductService.php:327
 msgid "Gift card processing completed."
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:494
+#: src/Domain/Services/GiftcardProductService.php:511
 msgid "Gift card %s has been withdrawn due to refund."
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:501
-#: src/Domain/Services/GiftcardProductService.php:590
+#: src/Domain/Services/GiftcardProductService.php:518
+#: src/Domain/Services/GiftcardProductService.php:607
 msgid "Failed to withdraw gift card %s."
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: error message
-#: src/Domain/Services/GiftcardProductService.php:509
-#: src/Domain/Services/GiftcardProductService.php:598
+#: src/Domain/Services/GiftcardProductService.php:526
+#: src/Domain/Services/GiftcardProductService.php:615
 msgid "Error withdrawing gift card %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:583
+#: src/Domain/Services/GiftcardProductService.php:600
 msgid "Gift card %s has been withdrawn due to order status change."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:631
+#: src/Domain/Services/GiftcardProductService.php:648
 msgid "Please enter a recipient email address for the gift card."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:633
+#: src/Domain/Services/GiftcardProductService.php:650
 msgid "Please enter a valid recipient email address for the gift card."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:646
+#: src/Domain/Services/GiftcardProductService.php:663
 msgid "Leat: Giftcard Settings"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:672
+#: src/Domain/Services/GiftcardProductService.php:689
 msgid "Select a program"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:682
+#: src/Domain/Services/GiftcardProductService.php:699
 msgid "Giftcard Program"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:683
+#: src/Domain/Services/GiftcardProductService.php:700
 msgid "Select the giftcard program this product is connected to"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:753
+#: src/Domain/Services/GiftcardProductService.php:770
 msgid "Gift Card Recipient Email"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:754
+#: src/Domain/Services/GiftcardProductService.php:771
 msgid "Enter recipient email address"
 msgstr ""
 
+#: src/Domain/Services/GiftcardProductService.php:785
+msgid "Gift Card Message"
+msgstr ""
+
+#: src/Domain/Services/GiftcardProductService.php:786
+msgid "Add a personal message (optional)"
+msgstr ""
+
 #. translators: %d: number of gift cards
-#: src/Domain/Services/GiftcardProductService.php:765
+#: src/Domain/Services/GiftcardProductService.php:798
 msgid "Important: You are purchasing %d gift cards. All gift cards will be sent to the same recipient email address entered above. If you want to send gift cards to different recipients, please place separate orders."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:869
+#: src/Domain/Services/GiftcardProductService.php:918
 msgid "Note:"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:869
+#: src/Domain/Services/GiftcardProductService.php:918
 msgid "This order contains gift cards. Refunding will withdraw the gift card balance if possible."
 msgstr ""
 
@@ -903,7 +911,7 @@ msgid "Enable this to make purchasing this variation add value to the customer's
 msgstr ""
 
 #. translators: %s: The promotion rule name
-#: src/Domain/Syncing/SyncVouchers.php:399
+#: src/Domain/Syncing/SyncVouchers.php:427
 msgid "Leat Promotion Voucher: %s"
 msgstr ""
 
@@ -1102,7 +1110,7 @@ msgid "Limit the discount to a specific number of items. Set to 0 for unlimited.
 msgstr ""
 
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:164
-msgid "The products that are selected for the spend rule."
+msgid "The products that are selected for the spend rule. If you select a variable product, the discount will be applied to all variations of that product, however if you select variations, the discount will only be applied to the selected variations."
 msgstr ""
 
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:192
@@ -1650,7 +1658,7 @@ msgid "Show the tiers on the dashboard."
 msgstr ""
 
 #: src/Settings.php:196
-#: dist/admin/assets/index-9708f372.js:34817
+#: dist/admin/assets/index-3953ee77.js:37243
 msgid "Loyalty Program"
 msgstr ""
 
@@ -1812,52 +1820,60 @@ msgid "If enabled, customers will not be asked for a recipient email during chec
 msgstr ""
 
 #: src/Settings.php:341
-msgid "Checking Balance Text"
+msgid "Disable Gift Card Recipient Message"
 msgstr ""
 
 #: src/Settings.php:342
+msgid "If enabled, customers will not be asked for an optional custom message to be added to the gift card when purchasing a gift card."
+msgstr ""
+
+#: src/Settings.php:349
+msgid "Checking Balance Text"
+msgstr ""
+
+#: src/Settings.php:350
 msgid "The text shown while checking a gift card balance."
 msgstr ""
 
-#: src/Settings.php:344
+#: src/Settings.php:352
 msgid "Checking gift card balance..."
 msgstr ""
 
-#: src/Settings.php:351
+#: src/Settings.php:359
 msgid "Gift Card Applied Success Message"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:353
+#: src/Settings.php:361
 msgid "The success message shown when a gift card is applied. Use placeholders: %s"
 msgstr ""
 
 #. translators: %1$s: gift card code, %2$s: gift card balance
-#: src/Settings.php:356
+#: src/Settings.php:364
 msgid "Gift card {{ code }} applied. Balance: {{ balance }}"
 msgstr ""
 
-#: src/Settings.php:363
+#: src/Settings.php:371
 msgid "Only Reward Known Contacts"
 msgstr ""
 
-#: src/Settings.php:364
+#: src/Settings.php:372
 msgid "If enabled, credits will only be attributed to contacts that already exist in Leat. New contacts will not be created automatically."
 msgstr ""
 
-#: src/Settings.php:372
+#: src/Settings.php:380
 msgid "Prepaid Top-up Order Status"
 msgstr ""
 
-#: src/Settings.php:373
+#: src/Settings.php:381
 msgid "Select the order status that triggers adding value to the customer's prepaid balance."
 msgstr ""
 
-#: src/Settings.php:380
+#: src/Settings.php:388
 msgid "Reverse Prepaid Top-up Statuses"
 msgstr ""
 
-#: src/Settings.php:381
+#: src/Settings.php:389
 msgid "Select order statuses that should reverse a previously completed prepaid top-up transaction."
 msgstr ""
 
@@ -1875,171 +1891,179 @@ msgstr ""
 msgid "✅ Gift card {{ code }} applied. Balance: {{ balance }}"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:614
+#: dist/admin/assets/index-3953ee77.js:614
 msgid "Save settings"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:632
+#: dist/admin/assets/index-3953ee77.js:632
 msgid "Go to Leat dashboard"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:2904
+#: dist/admin/assets/index-3953ee77.js:2904
 msgid "Select a language"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:2932
+#: dist/admin/assets/index-3953ee77.js:2932
 msgid "Languages"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:6173
-#: dist/admin/assets/index-9708f372.js:35628
+#: dist/admin/assets/index-3953ee77.js:6173
+#: dist/admin/assets/index-3953ee77.js:38054
 msgid "Learn how to display the dashboard"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:8310
-#: dist/admin/assets/index-9708f372.js:8633
+#: dist/admin/assets/index-3953ee77.js:8310
+#: dist/admin/assets/index-3953ee77.js:8633
 msgid "Rule settings"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:8333
+#: dist/admin/assets/index-3953ee77.js:8333
 msgid "The amount of credits customers will earn will be calculated based on the rules you have set up in the Leat Dashboard."
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:8893
+#: dist/admin/assets/index-3953ee77.js:8893
 msgid "Select an option"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:10181
-#: dist/admin/assets/index-9708f372.js:11006
-#: dist/admin/assets/index-9708f372.js:28734
-#: dist/admin/assets/index-9708f372.js:29936
-#: dist/admin/assets/index-9708f372.js:31764
-#: dist/admin/assets/index-9708f372.js:32557
+#: dist/admin/assets/index-3953ee77.js:10181
+#: dist/admin/assets/index-3953ee77.js:11006
+#: dist/admin/assets/index-3953ee77.js:30402
+#: dist/admin/assets/index-3953ee77.js:31604
+#: dist/admin/assets/index-3953ee77.js:33623
+#: dist/admin/assets/index-3953ee77.js:34416
 msgid "Save rule"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:10199
-#: dist/admin/assets/index-9708f372.js:28752
-#: dist/admin/assets/index-9708f372.js:34812
+#: dist/admin/assets/index-3953ee77.js:10199
+#: dist/admin/assets/index-3953ee77.js:30420
+#: dist/admin/assets/index-3953ee77.js:37238
 msgid "General"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:10261
+#: dist/admin/assets/index-3953ee77.js:10261
 msgid "Credit Calculation"
 msgstr ""
 
 #. translators: %s: Link to the Leat Dashboard
-#: dist/admin/assets/index-9708f372.js:10293
+#: dist/admin/assets/index-3953ee77.js:10293
 msgid "These settings control the appearance on your WordPress site. The actual credit calculation is configured in the <a href=\"%s\" class=\"underline\" target=\"_blank\" rel=\"noopener noreferrer\">Leat Dashboard</a>."
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:10740
-#: dist/admin/assets/index-9708f372.js:29670
+#: dist/admin/assets/index-3953ee77.js:10740
+#: dist/admin/assets/index-3953ee77.js:31338
 msgid "Details"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:11135
-#: dist/admin/assets/index-9708f372.js:30077
+#: dist/admin/assets/index-3953ee77.js:11135
+#: dist/admin/assets/index-3953ee77.js:31745
 msgid "New rule"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:14377
-#: dist/admin/assets/index-9708f372.js:17083
+#: dist/admin/assets/index-3953ee77.js:14377
+#: dist/admin/assets/index-3953ee77.js:17083
 msgid "Created at"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:15131
+#: dist/admin/assets/index-3953ee77.js:15131
 msgid "Create rules that reward customers with credits when they perform certain actions. For example, you can reward customers with credits when they create an account or place an order."
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:19727
+#: dist/admin/assets/index-3953ee77.js:19727
 msgid "Existing Leat user?"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:19728
+#: dist/admin/assets/index-3953ee77.js:19728
 msgid "Connect your account to get started."
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:19738
+#: dist/admin/assets/index-3953ee77.js:19738
 msgid "New to Leat?"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:19739
+#: dist/admin/assets/index-3953ee77.js:19739
 msgid "Create a new account to get started."
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:21853
+#: dist/admin/assets/index-3953ee77.js:21853
 msgid "Show"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:21870
+#: dist/admin/assets/index-3953ee77.js:21870
 msgid "Hide"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:21977
+#: dist/admin/assets/index-3953ee77.js:21977
 msgid "Save API Key"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:21986
+#: dist/admin/assets/index-3953ee77.js:21986
 msgid "Save your API key to connect to a shop"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:22214
+#: dist/admin/assets/index-3953ee77.js:22214
 msgid "There was an error loading your shops. Please try again later."
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:22256
+#: dist/admin/assets/index-3953ee77.js:22256
 msgid "Loading your shops..."
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:22497
+#: dist/admin/assets/index-3953ee77.js:22497
 msgid "API key must be exactly 53 characters long"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:22631
+#: dist/admin/assets/index-3953ee77.js:22631
 msgid "Learn how to get your API key"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:22669
+#: dist/admin/assets/index-3953ee77.js:22669
 msgid "Connect to Leat"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:24598
+#: dist/admin/assets/index-3953ee77.js:24599
 msgid "Only customers who have an account on your store will be included in the loyalty program."
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:25005
+#: dist/admin/assets/index-3953ee77.js:25006
 msgid "Back"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:25023
+#: dist/admin/assets/index-3953ee77.js:25024
 msgid "Save and continue"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:30534
+#: dist/admin/assets/index-3953ee77.js:32013
+msgid "Allowing customers to enter a gift card recipient email during checkout is not supported for the WooCommerce Checkout Block, because dynamic fields are not supported in the WooCommerce Checkout Block yet."
+msgstr ""
+
+#: dist/admin/assets/index-3953ee77.js:32065
+msgid "You are allowing customers to enter a custom message when sending a gift card by email. Make sure to include the {{ custom.message }} merge tag in your gift card email template in the Leat dashboard."
+msgstr ""
+
+#: dist/admin/assets/index-3953ee77.js:32382
 msgid "Learn how to sell gift cards"
 msgstr ""
 
-#: dist/admin/assets/index-9708f372.js:34827
-msgid "Giftcards"
-msgstr ""
-
-#: dist/admin/assets/index-9708f372.js:34832
-msgid "Prepaid"
-msgstr ""
-
-#: dist/admin/assets/index-9708f372.js:34837
-msgid "Customer Dashboard"
-msgstr ""
-
-#: dist/admin/assets/index-9708f372.js:36085
+#: dist/admin/assets/index-3953ee77.js:36218
 msgid "Redeeming prepaid is not yet available."
 msgstr ""
 
-#: dist/frontend/assets/index-1b33fdcf.js:4391
+#: dist/admin/assets/index-3953ee77.js:37253
+msgid "Giftcards"
+msgstr ""
+
+#: dist/admin/assets/index-3953ee77.js:37258
+msgid "Prepaid"
+msgstr ""
+
+#: dist/admin/assets/index-3953ee77.js:37263
+msgid "Customer Dashboard"
+msgstr ""
+
+#: dist/frontend/assets/index-27a106a2.js:4340
 msgid "Reward image"
 msgstr ""
 
-#: dist/frontend/assets/index-1b33fdcf.js:5366
+#: dist/frontend/assets/index-27a106a2.js:5315
 msgid "Tier image"
 msgstr ""

@@ -94,6 +94,9 @@ class Coupons extends AbstractRoute
 			'promotion_rules_coupons' => $promotion_rules_coupons,
 		);
 
-		return rest_ensure_response($response_objects);
+		$data     = $this->prepare_item_for_response($response_objects, $request);
+		$response = $this->prepare_response_for_collection($data);
+
+		return rest_ensure_response($response);
 	}
 }

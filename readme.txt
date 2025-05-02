@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.7.1
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -219,3 +219,10 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 
 * Enhancement: Add video tutorials
 * Bug fix: Fix an issue where coupons sometimes would be set with no amount
+
+= 1.4.0 =
+
+* Feature: Added multi-product reward selection. Customers can now receive multiple predefined products in their cart when claiming a reward
+* Feature: Introduced custom gift card messages in classic checkout. Add personalized notes to gift cards using the `{{ custom.message }}` merge tag in your Leat email templates
+* Enhancement: Redesigned coupon code format. Replaced lengthy UUIDs with a shorter, more user-friendly format for improved readability
+* Bug fix: Optimized giftcard API interactions by preventing unnecessary calls during coupon processing and voucher synchronization

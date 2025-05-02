@@ -141,6 +141,11 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
         add_filter('parse_query', [$this, 'filter_coupon_list_by_giftcard']);
     }
 
+    private function is_giftcard_coupon(string $coupon_code): bool
+    {
+        return strlen($coupon_code) === 9;
+    }
+
     /**
      * Check if a coupon code is a gift card and create a coupon if needed.
      * This is called before the checkout and cart forms are displayed.
@@ -149,17 +154,15 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
      */
     public function maybe_create_giftcard_coupon_from_code(): void
     {
-        //
         $applied_coupons = WC()->cart ? WC()->cart->get_applied_coupons() : [];
 
         foreach ($applied_coupons as $coupon_code) {
 
-            if (strlen($coupon_code) !== 9) {
+            if (!$this->is_giftcard_coupon($coupon_code)) {
                 continue;
             }
 
             try {
-
                 $giftcard = $this->leatGiftcardRepository->find_by_hash($coupon_code);
 
                 if ($giftcard) {
@@ -171,7 +174,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
                         $this->create_giftcard_coupon($giftcard);
                         $this->logger->info('Pre-emptively created gift card coupon', [
                             'coupon_code' => $coupon_code,
-                        ]);
+                        ], true);
                     }
                 }
             } catch (\Exception $e) {
@@ -193,13 +196,11 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
      */
     public function maybe_create_giftcard_coupon_before_apply(bool $apply, string $coupon_code): bool
     {
-
-        if (strlen($coupon_code) !== 9 || !$apply) {
+        if (!$this->is_giftcard_coupon($coupon_code) || !$apply) {
             return $apply;
         }
 
         try {
-
             $giftcard = $this->leatGiftcardRepository->find_by_hash($coupon_code);
 
             if ($giftcard) {
@@ -211,7 +212,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
                     $coupon = $this->create_giftcard_coupon($giftcard);
                     $this->logger->info('Created gift card coupon during application', [
                         'coupon_code' => $coupon_code,
-                    ]);
+                    ], true);
 
 
                     if (!$coupon) {
@@ -310,7 +311,6 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
      */
     public function validate_giftcard_coupon_on_store_api($response, $server, $request)
     {
-
         if (is_wp_error($response)) {
             return $response;
         }
@@ -321,6 +321,9 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
             $coupon_code = $request->get_param('code');
 
             try {
+                if (!$this->is_giftcard_coupon($coupon_code)) {
+                    return $response;
+                }
 
                 $giftcard = $this->leatGiftcardRepository->find_by_hash($coupon_code);
 
@@ -380,11 +383,9 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
      */
     private function add_giftcard_detected_note(string $coupon_code): void
     {
-
         if (!is_checkout() && !defined('WOOCOMMERCE_CHECKOUT')) {
             return;
         }
-
 
         $order_id = get_query_var('order-received', 0);
         if (!$order_id) {
@@ -805,7 +806,6 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
      */
     public function handle_giftcard_coupon_refund(int $order_id, int $refund_id): void
     {
-        // Log that the refund handler is being called
         $this->logger->info('Gift card refund handler called', [
             'order_id' => $order_id,
             'refund_id' => $refund_id,
@@ -1258,13 +1258,28 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
      */
     public function maybe_create_giftcard_coupon_on_get_data($data, string $coupon_code)
     {
+        $syncing_info = get_transient('leat_syncing_vouchers');
+
+        if ($syncing_info) {
+            if (is_array($syncing_info) && isset($syncing_info['timestamp'])) {
+                $max_age = 2 * HOUR_IN_SECONDS;
+                if (time() - $syncing_info['timestamp'] < $max_age) {
+                    return $data;
+                }
+
+                delete_transient('leat_syncing_vouchers');
+            } else {
+                return $data;
+            }
+        }
+
         // If the coupon data is already found, return it
         if ($data !== false) {
             return $data;
         }
 
         // Check if this might be a gift card (hash is 9 characters)
-        if (strlen($coupon_code) !== 9) {
+        if (!$this->is_giftcard_coupon($coupon_code)) {
             return $data;
         }
 
@@ -1306,7 +1321,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
             $this->logger->info('Created gift card coupon during lookup', [
                 'coupon_code' => $coupon_code,
                 'coupon_id' => $coupon->get_id(),
-            ]);
+            ], true);
 
             // Track applied gift cards in session
             if (WC()->session) {
@@ -1345,6 +1360,9 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
      */
     public function maybe_show_giftcard_success_message(string $coupon_code): void
     {
+        if (!$this->is_giftcard_coupon($coupon_code)) {
+            return;
+        }
 
         $giftcard = $this->leatGiftcardRepository->find_by_hash($coupon_code);
 
@@ -1387,6 +1405,10 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface
         $applied_coupons = WC()->cart->get_applied_coupons();
 
         foreach ($applied_coupons as $coupon_code) {
+            if (!$this->is_giftcard_coupon($coupon_code)) {
+                continue;
+            }
+
             $giftcard = $this->leatGiftcardRepository->find_by_hash($coupon_code);
             if ($giftcard) {
                 // Get the current balance

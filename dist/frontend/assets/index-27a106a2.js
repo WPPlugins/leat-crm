@@ -5,7 +5,7 @@ var __publicField = (obj, key, value) => {
   return value;
 };
 var _a, _b;
-import { c as clsx, S as SvelteComponent, i as init, s as safe_not_equal, a as assign, B as Button$1, b as create_component, m as mount_component, g as get_spread_update, d as get_spread_object, t as transition_in, e as transition_out, f as destroy_component, h as compute_rest_props, j as exclude_internal_props, k as bubble, l as create_slot, n as space, o as element, p as insert, u as update_slot_base, q as get_all_dirty_from_scope, r as get_slot_changes, v as detach, w as svg_element, x as attr, y as append, z as derived, A as writable, C as group_outros, D as check_outros, E as component_subscribe, F as createQuery, G as createMutation, H as text, I as set_data, J as empty, X, K as listen, L as Gift, M as noop, N as src_url_equal, O as Check, P as ensure_array_like, Q as destroy_each, R as useQueryClient, T as HtmlTag, U as CheckCircle, V as set_style, W as construct_svelte_component, Y as is_function, Z as tweened, _ as cubicOut, $ as null_to_empty, a0 as createQueries, a1 as Tag, a2 as BadgeEuro, a3 as ShoppingBag, a4 as Layers, a5 as QueryClientProvider, a6 as MutationCache, a7 as onMount, a8 as QueryClient } from "./vendor-5c3d57ee.js";
+import { c as clsx, S as SvelteComponent, i as init, s as safe_not_equal, a as assign, B as Button$1, b as create_component, m as mount_component, g as get_spread_update, d as get_spread_object, t as transition_in, e as transition_out, f as destroy_component, h as compute_rest_props, j as exclude_internal_props, k as bubble, l as create_slot, n as space, o as element, p as insert, u as update_slot_base, q as get_all_dirty_from_scope, r as get_slot_changes, v as detach, w as svg_element, x as attr, y as append, z as derived, A as writable, C as text, D as group_outros, E as check_outros, F as set_data, G as component_subscribe, H as createQuery, I as createMutation, J as empty, X, K as listen, L as Gift, M as noop, N as src_url_equal, O as Check, P as ensure_array_like, Q as destroy_each, R as useQueryClient, T as HtmlTag, U as CheckCircle, V as set_style, W as construct_svelte_component, Y as is_function, Z as tweened, _ as cubicOut, $ as null_to_empty, a0 as createQueries, a1 as Tag, a2 as BadgeEuro, a3 as ShoppingBag, a4 as Layers, a5 as QueryClientProvider, a6 as MutationCache, a7 as onMount, a8 as QueryClient } from "./vendor-d306d4d2.js";
 function replaceStrings$1(text2, obj) {
   return obj.reduce((acc, replacementObj) => {
     Object.entries(replacementObj).forEach(([key, value]) => {
@@ -217,37 +217,16 @@ async function claimSpendRule(spendRuleId, userId) {
   }
   return data;
 }
+async function customApplyCoupon(couponCode) {
+  const { data, error } = await api.post(`/leat/v1/apply-coupon`, {
+    couponCode
+  });
+  if (error) {
+    throw new LeatApiError(error.status, error.statusText, error.data);
+  }
+  return data;
+}
 const baseUrl = "/wc/store/v1";
-async function addSingleItemToCart(id, quantity = 1) {
-  try {
-    const { data, error } = await api.post(`${baseUrl}/cart/add-item`, {
-      id,
-      quantity
-    });
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    if (!data) {
-      throw new LeatApiError(400, "Bad Request", "No data returned from API");
-    }
-    return data;
-  } catch (error) {
-    console.error("Store API error adding single item:", error);
-    throw error;
-  }
-}
-async function addCartItems(items) {
-  try {
-    if (items.length === 1) {
-      return await addSingleItemToCart(items[0].id, items[0].quantity);
-    } else {
-      return await batchAddCartItems(items);
-    }
-  } catch (error) {
-    console.error("Store API error:", error);
-    throw error;
-  }
-}
 async function getCart() {
   try {
     const { data, error } = await api.get(`${baseUrl}/cart`);
@@ -293,26 +272,6 @@ async function findCartItemKeyByVariationId(variationId) {
     return null;
   }
 }
-async function applyCoupon(code) {
-  try {
-    const { data, error } = await api.post(
-      `${baseUrl}/cart/apply-coupon`,
-      {
-        code
-      }
-    );
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    if (!data) {
-      throw new LeatApiError(400, "Bad Request", "No data returned from API");
-    }
-    return data;
-  } catch (error) {
-    console.error("Store API error applying coupon:", error);
-    throw error;
-  }
-}
 async function removeCoupon(code) {
   try {
     const { error } = await api.delete(`${baseUrl}/cart/coupons/${code}`);
@@ -337,33 +296,6 @@ async function removeAllCoupons() {
     return data;
   } catch (error) {
     console.error("Store API error removing all coupons:", error);
-    throw error;
-  }
-}
-async function batchAddCartItems(items) {
-  try {
-    const requests = items.map((item) => ({
-      path: `${baseUrl}/cart/add-item`,
-      method: "POST",
-      cache: "no-store",
-      body: {
-        id: item.id,
-        quantity: item.quantity,
-        ...item.variation && { variation: item.variation }
-      }
-    }));
-    const { data, error } = await api.post(`${baseUrl}/batch`, {
-      requests
-    });
-    if (error) {
-      throw new LeatApiError(error.status, error.statusText, error.data);
-    }
-    if (!data || !data.responses.length) {
-      throw new LeatApiError(400, "Bad Request", "No data returned from API");
-    }
-    return data.responses[data.responses.length - 1].body;
-  } catch (error) {
-    console.error("Store API error in batch add:", error);
     throw error;
   }
 }
@@ -860,7 +792,7 @@ function create_if_block_6$2(ctx) {
         attr(img, "src", img_src_value);
       attr(img, "alt", img_alt_value = /*coupon*/
       ctx[0].code);
-      attr(img, "class", "svelte-1u1v0bi");
+      attr(img, "class", "svelte-148dlwh");
     },
     m(target, anchor) {
       insert(target, img, anchor);
@@ -924,7 +856,7 @@ function create_if_block_4$2(ctx) {
     /*coupon*/
     ctx[0].rule.creditCost.value,
     /*$creditsName*/
-    ctx[7],
+    ctx[6],
     /*coupon*/
     (_a2 = ctx[0].rule.discountValue) == null ? void 0 : _a2.value,
     /*coupon*/
@@ -941,7 +873,7 @@ function create_if_block_4$2(ctx) {
     p(ctx2, dirty) {
       var _a3;
       if (dirty & /*coupon, $creditsName*/
-      129 && t_value !== (t_value = getSpendRuleLabel(
+      65 && t_value !== (t_value = getSpendRuleLabel(
         getTranslatedText(
           /*coupon*/
           ctx2[0].rule.label.value
@@ -949,7 +881,7 @@ function create_if_block_4$2(ctx) {
         /*coupon*/
         ctx2[0].rule.creditCost.value,
         /*$creditsName*/
-        ctx2[7],
+        ctx2[6],
         /*coupon*/
         (_a3 = ctx2[0].rule.discountValue) == null ? void 0 : _a3.value,
         /*coupon*/
@@ -975,7 +907,7 @@ function create_if_block_3$4(ctx) {
     c() {
       p = element("p");
       t = text(t_value);
-      attr(p, "class", "leat-dashboard-coupon-card__description svelte-1u1v0bi");
+      attr(p, "class", "leat-dashboard-coupon-card__description svelte-148dlwh");
     },
     m(target, anchor) {
       insert(target, p, anchor);
@@ -1000,15 +932,15 @@ function create_if_block_2$6(ctx) {
   let div;
   let raw_value = (
     /*getErrorMessage*/
-    ctx[15](
+    ctx[13](
       /*combinedError*/
-      ctx[5]
+      ctx[4]
     ) + ""
   );
   return {
     c() {
       div = element("div");
-      attr(div, "class", "leat-dashboard-coupon-card__error svelte-1u1v0bi");
+      attr(div, "class", "leat-dashboard-coupon-card__error svelte-148dlwh");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -1016,10 +948,10 @@ function create_if_block_2$6(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*combinedError*/
-      32 && raw_value !== (raw_value = /*getErrorMessage*/
-      ctx2[15](
+      16 && raw_value !== (raw_value = /*getErrorMessage*/
+      ctx2[13](
         /*combinedError*/
-        ctx2[5]
+        ctx2[4]
       ) + ""))
         div.innerHTML = raw_value;
     },
@@ -1033,7 +965,7 @@ function create_if_block_2$6(ctx) {
 function create_else_block$4(ctx) {
   let t_value = getTranslatedText(
     /*$pluginSettings*/
-    ctx[8].dashboard_coupon_cta
+    ctx[7].dashboard_coupon_cta
   ) + "";
   let t;
   return {
@@ -1045,9 +977,9 @@ function create_else_block$4(ctx) {
     },
     p(ctx2, dirty) {
       if (dirty & /*$pluginSettings*/
-      256 && t_value !== (t_value = getTranslatedText(
+      128 && t_value !== (t_value = getTranslatedText(
         /*$pluginSettings*/
-        ctx2[8].dashboard_coupon_cta
+        ctx2[7].dashboard_coupon_cta
       ) + ""))
         set_data(t, t_value);
     },
@@ -1074,8 +1006,8 @@ function create_if_block_1$7(ctx) {
       t0 = space();
       span = element("span");
       span.textContent = "Applied";
-      attr(span, "class", "leat-sr-only svelte-1u1v0bi");
-      attr(div, "class", "leat-dashboard-coupon-card__button-success svelte-1u1v0bi");
+      attr(span, "class", "leat-sr-only svelte-148dlwh");
+      attr(div, "class", "leat-dashboard-coupon-card__button-success svelte-148dlwh");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -1113,7 +1045,7 @@ function create_default_slot$4(ctx) {
   function select_block_type_2(ctx2, dirty) {
     if (
       /*isApplied*/
-      ctx2[6]
+      ctx2[5]
     )
       return 0;
     return 1;
@@ -1182,7 +1114,7 @@ function create_if_block$9(ctx) {
     c() {
       button = element("button");
       create_component(x.$$.fragment);
-      attr(button, "class", "leat-dashboard-coupon-card__remove-button svelte-1u1v0bi");
+      attr(button, "class", "leat-dashboard-coupon-card__remove-button svelte-148dlwh");
       button.disabled = button_disabled_value = /*$removeCouponMutation*/
       ctx[1].isPending;
       attr(button, "aria-label", "Remove coupon");
@@ -1196,7 +1128,7 @@ function create_if_block$9(ctx) {
           button,
           "click",
           /*click_handler_1*/
-          ctx[18]
+          ctx[16]
         );
         mounted = true;
       }
@@ -1230,22 +1162,30 @@ function create_if_block$9(ctx) {
 }
 function create_fragment$a(ctx) {
   var _a2;
-  let div5;
+  let div6;
   let div0;
   let current_block_type_index;
   let if_block0;
   let t0;
-  let div1;
+  let div2;
   let h4;
   let t1;
   let t2;
-  let div4;
+  let div1;
+  let span;
+  let t3_value = (
+    /*coupon*/
+    ctx[0].code + ""
+  );
   let t3;
-  let div3;
-  let div2;
-  let button;
   let t4;
-  let div2_class_value;
+  let div5;
+  let t5;
+  let div4;
+  let div3;
+  let button;
+  let t6;
+  let div3_class_value;
   let current;
   const if_block_creators = [create_if_block_6$2, create_else_block_1$1];
   const if_blocks = [];
@@ -1281,8 +1221,8 @@ function create_fragment$a(ctx) {
   );
   let if_block3 = (
     /*combinedError*/
-    ctx[5] && (!/*isApplied*/
-    ctx[6] || /*$removeCouponMutation*/
+    ctx[4] && (!/*isApplied*/
+    ctx[5] || /*$removeCouponMutation*/
     ctx[1].error) && create_if_block_2$6(ctx)
   );
   button = new Button({
@@ -1290,20 +1230,18 @@ function create_fragment$a(ctx) {
       variant: "primary",
       loading: (
         /*$applyCouponMutation*/
-        ctx[4].isPending || /*$addCartItemsMutation*/
         ctx[3].isPending || /*$removeAllCouponsMutation*/
         ctx[2].isPending
       ),
       disabled: (
         /*isApplied*/
-        ctx[6] || /*$applyCouponMutation*/
-        ctx[4].isPending || /*$addCartItemsMutation*/
+        ctx[5] || /*$applyCouponMutation*/
         ctx[3].isPending || /*$removeAllCouponsMutation*/
         ctx[2].isPending
       ),
       class: (
         /*isApplied*/
-        ctx[6] ? "leat-dashboard-coupon-card__button--success" : ""
+        ctx[5] ? "leat-dashboard-coupon-card__button--success" : ""
       ),
       $$slots: { default: [create_default_slot$4] },
       $$scope: { ctx }
@@ -1312,19 +1250,19 @@ function create_fragment$a(ctx) {
   button.$on(
     "click",
     /*click_handler*/
-    ctx[17]
+    ctx[15]
   );
   let if_block4 = (
     /*isApplied*/
-    ctx[6] && create_if_block$9(ctx)
+    ctx[5] && create_if_block$9(ctx)
   );
   return {
     c() {
-      div5 = element("div");
+      div6 = element("div");
       div0 = element("div");
       if_block0.c();
       t0 = space();
-      div1 = element("div");
+      div2 = element("div");
       h4 = element("h4");
       if (if_block1)
         if_block1.c();
@@ -1332,48 +1270,58 @@ function create_fragment$a(ctx) {
       if (if_block2)
         if_block2.c();
       t2 = space();
-      div4 = element("div");
+      div1 = element("div");
+      span = element("span");
+      t3 = text(t3_value);
+      t4 = space();
+      div5 = element("div");
       if (if_block3)
         if_block3.c();
-      t3 = space();
+      t5 = space();
+      div4 = element("div");
       div3 = element("div");
-      div2 = element("div");
       create_component(button.$$.fragment);
-      t4 = space();
+      t6 = space();
       if (if_block4)
         if_block4.c();
-      attr(div0, "class", "leat-dashboard-coupon-card__icon svelte-1u1v0bi");
-      attr(h4, "class", "leat-dashboard-coupon-card__header svelte-1u1v0bi");
-      attr(div1, "class", "leat-dashboard-coupon-card__info svelte-1u1v0bi");
-      attr(div2, "class", div2_class_value = "leat-dashboard-coupon-card__button-wrapper " + /*isApplied*/
-      (ctx[6] ? "is-applied" : "") + " svelte-1u1v0bi");
-      attr(div3, "class", "leat-dashboard-coupon-card__button-container svelte-1u1v0bi");
-      attr(div4, "class", "leat-dashboard-coupon-card__action svelte-1u1v0bi");
-      attr(div5, "class", "leat-dashboard-coupon-card svelte-1u1v0bi");
+      attr(div0, "class", "leat-dashboard-coupon-card__icon svelte-148dlwh");
+      attr(h4, "class", "leat-dashboard-coupon-card__header svelte-148dlwh");
+      attr(span, "class", "leat-dashboard-coupon-card__code-value");
+      attr(div1, "class", "leat-dashboard-coupon-card__code svelte-148dlwh");
+      attr(div2, "class", "leat-dashboard-coupon-card__info svelte-148dlwh");
+      attr(div3, "class", div3_class_value = "leat-dashboard-coupon-card__button-wrapper " + /*isApplied*/
+      (ctx[5] ? "is-applied" : "") + " svelte-148dlwh");
+      attr(div4, "class", "leat-dashboard-coupon-card__button-container svelte-148dlwh");
+      attr(div5, "class", "leat-dashboard-coupon-card__action svelte-148dlwh");
+      attr(div6, "class", "leat-dashboard-coupon-card svelte-148dlwh");
     },
     m(target, anchor) {
-      insert(target, div5, anchor);
-      append(div5, div0);
+      insert(target, div6, anchor);
+      append(div6, div0);
       if_blocks[current_block_type_index].m(div0, null);
-      append(div5, t0);
-      append(div5, div1);
-      append(div1, h4);
+      append(div6, t0);
+      append(div6, div2);
+      append(div2, h4);
       if (if_block1)
         if_block1.m(h4, null);
-      append(div1, t1);
+      append(div2, t1);
       if (if_block2)
-        if_block2.m(div1, null);
-      append(div5, t2);
-      append(div5, div4);
+        if_block2.m(div2, null);
+      append(div2, t2);
+      append(div2, div1);
+      append(div1, span);
+      append(span, t3);
+      append(div6, t4);
+      append(div6, div5);
       if (if_block3)
-        if_block3.m(div4, null);
-      append(div4, t3);
+        if_block3.m(div5, null);
+      append(div5, t5);
+      append(div5, div4);
       append(div4, div3);
-      append(div3, div2);
-      mount_component(button, div2, null);
-      append(div2, t4);
+      mount_component(button, div3, null);
+      append(div3, t6);
       if (if_block4)
-        if_block4.m(div2, null);
+        if_block4.m(div3, null);
       current = true;
     },
     p(ctx2, [dirty]) {
@@ -1419,16 +1367,20 @@ function create_fragment$a(ctx) {
         } else {
           if_block2 = create_if_block_3$4(ctx2);
           if_block2.c();
-          if_block2.m(div1, null);
+          if_block2.m(div2, t2);
         }
       } else if (if_block2) {
         if_block2.d(1);
         if_block2 = null;
       }
+      if ((!current || dirty & /*coupon*/
+      1) && t3_value !== (t3_value = /*coupon*/
+      ctx2[0].code + ""))
+        set_data(t3, t3_value);
       if (
         /*combinedError*/
-        ctx2[5] && (!/*isApplied*/
-        ctx2[6] || /*$removeCouponMutation*/
+        ctx2[4] && (!/*isApplied*/
+        ctx2[5] || /*$removeCouponMutation*/
         ctx2[1].error)
       ) {
         if (if_block3) {
@@ -1436,50 +1388,48 @@ function create_fragment$a(ctx) {
         } else {
           if_block3 = create_if_block_2$6(ctx2);
           if_block3.c();
-          if_block3.m(div4, t3);
+          if_block3.m(div5, t5);
         }
       } else if (if_block3) {
         if_block3.d(1);
         if_block3 = null;
       }
       const button_changes = {};
-      if (dirty & /*$applyCouponMutation, $addCartItemsMutation, $removeAllCouponsMutation*/
-      28)
+      if (dirty & /*$applyCouponMutation, $removeAllCouponsMutation*/
+      12)
         button_changes.loading = /*$applyCouponMutation*/
-        ctx2[4].isPending || /*$addCartItemsMutation*/
         ctx2[3].isPending || /*$removeAllCouponsMutation*/
         ctx2[2].isPending;
-      if (dirty & /*isApplied, $applyCouponMutation, $addCartItemsMutation, $removeAllCouponsMutation*/
-      92)
+      if (dirty & /*isApplied, $applyCouponMutation, $removeAllCouponsMutation*/
+      44)
         button_changes.disabled = /*isApplied*/
-        ctx2[6] || /*$applyCouponMutation*/
-        ctx2[4].isPending || /*$addCartItemsMutation*/
+        ctx2[5] || /*$applyCouponMutation*/
         ctx2[3].isPending || /*$removeAllCouponsMutation*/
         ctx2[2].isPending;
       if (dirty & /*isApplied*/
-      64)
+      32)
         button_changes.class = /*isApplied*/
-        ctx2[6] ? "leat-dashboard-coupon-card__button--success" : "";
+        ctx2[5] ? "leat-dashboard-coupon-card__button--success" : "";
       if (dirty & /*$$scope, isApplied, $pluginSettings*/
-      1048896) {
+      262304) {
         button_changes.$$scope = { dirty, ctx: ctx2 };
       }
       button.$set(button_changes);
       if (
         /*isApplied*/
-        ctx2[6]
+        ctx2[5]
       ) {
         if (if_block4) {
           if_block4.p(ctx2, dirty);
           if (dirty & /*isApplied*/
-          64) {
+          32) {
             transition_in(if_block4, 1);
           }
         } else {
           if_block4 = create_if_block$9(ctx2);
           if_block4.c();
           transition_in(if_block4, 1);
-          if_block4.m(div2, null);
+          if_block4.m(div3, null);
         }
       } else if (if_block4) {
         group_outros();
@@ -1489,9 +1439,9 @@ function create_fragment$a(ctx) {
         check_outros();
       }
       if (!current || dirty & /*isApplied*/
-      64 && div2_class_value !== (div2_class_value = "leat-dashboard-coupon-card__button-wrapper " + /*isApplied*/
-      (ctx2[6] ? "is-applied" : "") + " svelte-1u1v0bi")) {
-        attr(div2, "class", div2_class_value);
+      32 && div3_class_value !== (div3_class_value = "leat-dashboard-coupon-card__button-wrapper " + /*isApplied*/
+      (ctx2[5] ? "is-applied" : "") + " svelte-148dlwh")) {
+        attr(div3, "class", div3_class_value);
       }
     },
     i(local) {
@@ -1510,7 +1460,7 @@ function create_fragment$a(ctx) {
     },
     d(detaching) {
       if (detaching) {
-        detach(div5);
+        detach(div6);
       }
       if_blocks[current_block_type_index].d();
       if (if_block1) {
@@ -1532,33 +1482,38 @@ function instance$a($$self, $$props, $$invalidate) {
   let combinedError;
   let $removeCouponMutation;
   let $removeAllCouponsMutation;
-  let $addCartItemsMutation;
   let $applyCouponMutation;
   let $cartQuery;
   let $creditsName;
   let $pluginSettings;
-  component_subscribe($$self, creditsName, ($$value) => $$invalidate(7, $creditsName = $$value));
-  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(8, $pluginSettings = $$value));
+  component_subscribe($$self, creditsName, ($$value) => $$invalidate(6, $creditsName = $$value));
+  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(7, $pluginSettings = $$value));
   let { coupon } = $$props;
   const cartQuery = createQuery({
     queryKey: [QueryKeys.cart],
     queryFn: getCart
   });
-  component_subscribe($$self, cartQuery, (value) => $$invalidate(16, $cartQuery = value));
+  component_subscribe($$self, cartQuery, (value) => $$invalidate(14, $cartQuery = value));
   const applyCouponMutation = createMutation({
-    mutationFn: applyCoupon,
+    mutationFn: customApplyCoupon,
     mutationKey: [MutationKeys.applyCoupon, coupon.code],
     onSuccess: () => {
+      var _a2, _b2;
+      const cart = (_a2 = window.leatWcSettings.storePages.cart) == null ? void 0 : _a2.permalink;
+      const checkout = (_b2 = window.leatWcSettings.storePages.checkout) == null ? void 0 : _b2.permalink;
+      if (cart) {
+        window.location.href = cart;
+      } else if (checkout) {
+        window.location.href = checkout;
+      }
       $cartQuery.refetch();
     },
     onError: () => {
     }
   });
-  component_subscribe($$self, applyCouponMutation, (value) => $$invalidate(4, $applyCouponMutation = value));
+  component_subscribe($$self, applyCouponMutation, (value) => $$invalidate(3, $applyCouponMutation = value));
   const removeAllCouponsMutation = createMutation({ mutationFn: removeAllCoupons });
   component_subscribe($$self, removeAllCouponsMutation, (value) => $$invalidate(2, $removeAllCouponsMutation = value));
-  const addCartItemsMutation = createMutation({ mutationFn: addCartItems });
-  component_subscribe($$self, addCartItemsMutation, (value) => $$invalidate(3, $addCartItemsMutation = value));
   const removeCouponMutation = createMutation({
     mutationFn: async (code) => {
       var _a2;
@@ -1583,11 +1538,7 @@ function instance$a($$self, $$props, $$invalidate) {
     if (isApplied)
       return;
     if (hasProducts) {
-      $addCartItemsMutation.mutate(coupon.rule.selectedProducts.value.map((productId) => ({ id: Number(productId), quantity: 1 })), {
-        onSuccess: () => {
-          $applyCouponMutation.mutate(code);
-        }
-      });
+      $applyCouponMutation.mutate(code);
     } else {
       if (((_a2 = $cartQuery.data) == null ? void 0 : _a2.items_count) === 0 && ((_b2 = $cartQuery.data) == null ? void 0 : _b2.coupons.length) > 0) {
         $removeAllCouponsMutation.mutate(void 0, {
@@ -1621,23 +1572,22 @@ function instance$a($$self, $$props, $$invalidate) {
   $$self.$$.update = () => {
     var _a2, _b2, _c, _d;
     if ($$self.$$.dirty & /*$cartQuery, coupon*/
-    65537) {
-      $$invalidate(6, isApplied = ((_b2 = (_a2 = $cartQuery.data) == null ? void 0 : _a2.coupons) == null ? void 0 : _b2.some((c) => c.code === coupon.code)) ?? false);
+    16385) {
+      $$invalidate(5, isApplied = ((_b2 = (_a2 = $cartQuery.data) == null ? void 0 : _a2.coupons) == null ? void 0 : _b2.some((c) => c.code === coupon.code)) ?? false);
     }
     if ($$self.$$.dirty & /*coupon*/
     1) {
       hasProducts = ((_d = (_c = coupon.rule.selectedProducts) == null ? void 0 : _c.value) == null ? void 0 : _d.length) > 0;
     }
-    if ($$self.$$.dirty & /*$applyCouponMutation, $addCartItemsMutation, $removeAllCouponsMutation, $removeCouponMutation*/
-    30) {
-      $$invalidate(5, combinedError = $applyCouponMutation.error || $addCartItemsMutation.error || $removeAllCouponsMutation.error || $removeCouponMutation.error);
+    if ($$self.$$.dirty & /*$applyCouponMutation, $removeAllCouponsMutation, $removeCouponMutation*/
+    14) {
+      $$invalidate(4, combinedError = $applyCouponMutation.error || $removeAllCouponsMutation.error || $removeCouponMutation.error);
     }
   };
   return [
     coupon,
     $removeCouponMutation,
     $removeAllCouponsMutation,
-    $addCartItemsMutation,
     $applyCouponMutation,
     combinedError,
     isApplied,
@@ -1646,7 +1596,6 @@ function instance$a($$self, $$props, $$invalidate) {
     cartQuery,
     applyCouponMutation,
     removeAllCouponsMutation,
-    addCartItemsMutation,
     removeCouponMutation,
     handleApplyCoupon,
     getErrorMessage,
@@ -6038,7 +5987,7 @@ function instance$1($$self, $$props, $$invalidate) {
       {
         queryKey: [QueryKeys.contact],
         queryFn: async () => await getContact(window.leatMiddlewareConfig.userId),
-        enabled: window.leatMiddlewareConfig.userId !== null
+        enabled: isLoggedIn && window.leatMiddlewareConfig.userId !== null
       },
       {
         queryKey: [QueryKeys.coupons],
@@ -6056,7 +6005,8 @@ function instance$1($$self, $$props, $$invalidate) {
       },
       {
         queryKey: [QueryKeys.tiers],
-        queryFn: async () => await getTiers()
+        queryFn: async () => await getTiers(),
+        enabled: isLoggedIn
       }
     ]
   });

@@ -50,6 +50,30 @@ class WPGiftcardRepository
     }
 
     /**
+     * Get gift card recipient message for an order.
+     *
+     * @param int $order_id The order ID.
+     * @return string|null The recipient message or null if not found.
+     */
+    public function get_recipient_message_for_order($order_id): ?string
+    {
+        $message = get_post_meta($order_id, WCOrders::GIFT_CARD_RECIPIENT_MESSAGE, true);
+        return !empty($message) ? $message : null;
+    }
+
+    /**
+     * Save gift card recipient message for an order.
+     *
+     * @param int $order_id The order ID.
+     * @param string $message The recipient message.
+     * @return void
+     */
+    public function save_recipient_message_for_order($order_id, $message): void
+    {
+        update_post_meta($order_id, WCOrders::GIFT_CARD_RECIPIENT_MESSAGE, sanitize_textarea_field(wp_unslash($message)));
+    }
+
+    /**
      * Save gift card program UUID for a product.
      *
      * @param int $product_id The product ID.

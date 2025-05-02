@@ -7,10 +7,10 @@ class Logger
 	private $logger;
 	private $source;
 
-	public function __construct($source = 'leat')
+	public function __construct($source = null)
 	{
 		$this->logger = wc_get_logger();
-		$this->source = 'Leat ' . '[' . $source . ']';
+		$this->source = "Leat" . ($source ? "[$source]" : "");
 	}
 
 	public function debug($message, $context = [], $only_in_dev = false)

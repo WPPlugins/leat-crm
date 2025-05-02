@@ -93,6 +93,13 @@ class SyncVouchers extends BackgroundProcess
 		}
 
 		try {
+			// Set a transient to indicate voucher syncing is in progress - expires in 1 hour
+			// Include a timestamp to allow for stuck transient detection
+			set_transient('leat_syncing_vouchers', [
+				'timestamp' => time(),
+				'process_id' => $this->get_chain_id()
+			], HOUR_IN_SECONDS);
+
 			$this->logger->info('Starting voucher sync');
 
 			$active_promotions = $this->promotion_rules_service->get_active_rules();
@@ -107,9 +114,23 @@ class SyncVouchers extends BackgroundProcess
 
 			return true;
 		} catch (\Throwable $th) {
+			// Clean up the transient on error
+			delete_transient('leat_syncing_vouchers');
 			$this->logger->error('Failed to start voucher sync: ' . $th->getMessage());
 			throw $th;
 		}
+	}
+
+	/**
+	 * Called when background process has completed.
+	 */
+	protected function completed()
+	{
+		// Clean up the transient when process completes
+		delete_transient('leat_syncing_vouchers');
+
+		// Call parent completed method
+		parent::completed();
 	}
 
 	/**
@@ -193,6 +214,13 @@ class SyncVouchers extends BackgroundProcess
 	 */
 	protected function task($item)
 	{
+		// Refresh the transient to ensure it doesn't expire during long-running tasks
+		// Update the timestamp to prevent it from being considered stuck
+		set_transient('leat_syncing_vouchers', [
+			'timestamp' => time(),
+			'process_id' => $this->get_chain_id()
+		], HOUR_IN_SECONDS);
+
 		try {
 			if (! empty($item['vouchers'])) {
 				$this->sync_vouchers_to_woocommerce($item['promotion_rule'], $item['vouchers']);

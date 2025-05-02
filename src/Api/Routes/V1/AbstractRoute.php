@@ -15,6 +15,7 @@ use Leat\Domain\Services\SpendRulesService;
 use Leat\Domain\Services\TierService;
 use Leat\Domain\Syncing\SyncRewards;
 use Leat\Infrastructure\Repositories\WPGiftcardCouponRepository;
+use Automattic\WooCommerce\StoreApi\Utilities\CartController;
 use Leat\Settings;
 use Leat\Utils\Logger;
 use WP_Error;
@@ -24,6 +25,13 @@ use WP_Error;
  */
 abstract class AbstractRoute implements RouteInterface
 {
+	/**
+	 * Cart controller instance.
+	 *
+	 * @var CartController
+	 */
+	protected $cart_controller;
+
 	/**
 	 * Schema class instance.
 	 *
@@ -157,6 +165,8 @@ abstract class AbstractRoute implements RouteInterface
 		WPGiftcardCouponRepository $wp_giftcard_coupon_repository,
 		TierService $tier_service
 	) {
+		$this->cart_controller              = new CartController();
+
 		$this->schema_controller = $schema_controller;
 		$this->logger            = $logger;
 		$this->schema            = $schema;
@@ -231,6 +241,8 @@ abstract class AbstractRoute implements RouteInterface
 	 */
 	public function get_response(\WP_REST_Request $request)
 	{
+		$this->load_cart_session($request);
+
 		$response = null;
 
 		try {
@@ -293,6 +305,17 @@ abstract class AbstractRoute implements RouteInterface
 		}
 
 		return new \WP_REST_Response($data, $status);
+	}
+
+	/**
+	 * Load the cart session before handling responses.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 */
+	protected function load_cart_session(\WP_REST_Request $request)
+	{
+		$this->cart_controller->load_cart();
+		$this->cart_controller->normalize_cart();
 	}
 
 	/**

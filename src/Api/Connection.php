@@ -1131,7 +1131,7 @@ class Connection
 				if (! $this->attribute_exists($attributes_list, $attr['name'])) {
 					try {
 						// Create single attribute at a time.
-						$response = ApiClient::post(CustomAttribute::resourceUri, $attr);
+						ApiClient::post(CustomAttribute::resourceUri, $attr);
 					} catch (\Exception $e) {
 						$this->log_exception($e, 'Attribute "' . $attr['name'] . '" Create Error');
 					}
@@ -1569,7 +1569,16 @@ class Connection
 		];
 	}
 
-	public function send_giftcard_email($giftcard_uuid, $contact_uuid, $email_uuid = null, $merge_tags = [])
+	/**
+	 * Send a gift card email.
+	 *
+	 * @param string $giftcard_uuid The gift card UUID.
+	 * @param string $contact_uuid The contact UUID.
+	 * @param string|null $message The message to include with the gift card.
+	 *
+	 * @return bool|array The response from the API or false on failure.
+	 */
+	public function send_giftcard_email($giftcard_uuid, $contact_uuid, $message = null)
 	{
 		$client = $this->init_client();
 
@@ -1578,13 +1587,15 @@ class Connection
 		}
 
 		try {
+			$merge_tags = [];
+
+			if ($message) {
+				$merge_tags['custom.message'] = $message;
+			}
+
 			$payload = [
 				'contact_uuid' => $contact_uuid,
 			];
-
-			if ($email_uuid) {
-				$payload['email_uuid'] = $email_uuid;
-			}
 
 			if (! empty($merge_tags)) {
 				// Ensure merge tags are prefixed with 'custom.'.
@@ -1594,6 +1605,7 @@ class Connection
 					$key                    = strpos($key, 'custom.') === 0 ? $key : 'custom.' . $key;
 					$formatted_tags[$key] = $value;
 				}
+
 				$payload['merge_tags'] = $formatted_tags;
 			}
 

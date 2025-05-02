@@ -161,7 +161,7 @@ class WPSpendRuleFormatter
                 'default'     => [],
                 'value'       => Post::get_post_meta_data($post->ID, WPSpendRuleMetaKeys::SELECTED_PRODUCTS, []),
                 'type'        => 'products_select',
-                'description' => __('The products that are selected for the spend rule.', 'leat-crm'),
+                'description' => __('The products that are selected for the spend rule. If you select a variable product, the discount will be applied to all variations of that product, however if you select variations, the discount will only be applied to the selected variations.', 'leat-crm'),
             ],
             'discountValue' => [
                 'id'          => 'discount_value',

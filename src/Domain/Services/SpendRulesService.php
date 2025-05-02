@@ -223,19 +223,19 @@ class SpendRulesService
      */
     public function create_coupon_for_spend_rule($formatted_spend_rule, $user_id): string
     {
-        $coupon_code = wp_generate_uuid4();
+        $coupon_code = Coupons::generate_coupon_code();
 
         $existing_coupon = new \WC_Coupon($coupon_code);
 
         if ($existing_coupon) {
-            $coupon_code = wp_generate_uuid4();
+            $coupon_code = Coupons::generate_coupon_code();
         }
 
         $rule_amount = $formatted_spend_rule['discountValue']['value'];
         $rule_limit_usage_to_x_items = $formatted_spend_rule['limitUsageToXItems']['value'];
 
         $coupon = new \WC_Coupon();
-        $coupon->set_code($coupon_code);
+        $coupon->set_code(strtoupper($coupon_code));
         $coupon->set_description('Leat Spend Rule: ' . $formatted_spend_rule['title']['value']);
         $coupon->set_usage_limit(1);
         $coupon->set_individual_use(true);
@@ -317,6 +317,12 @@ class SpendRulesService
         }
 
         $coupon->save();
+
+        $this->logger->info('Coupon created', [
+            'coupon_code' => $coupon_code,
+            'coupon' => $coupon,
+            'formatted_spend_rule' => $formatted_spend_rule,
+        ], true);
 
         return $coupon_code;
     }

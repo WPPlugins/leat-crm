@@ -46,7 +46,7 @@ class LeatTierRepository implements LeatTierRepositoryInterface
 
             return $tiers;
         } catch (\Exception $e) {
-            $this->apiService->log_exception($e, 'Error finding gift card by hash');
+            $this->apiService->log_exception($e, 'Error finding tiers');
 
             return null;
         }

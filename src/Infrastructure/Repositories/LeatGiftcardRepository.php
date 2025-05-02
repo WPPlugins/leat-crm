@@ -61,7 +61,7 @@ class LeatGiftcardRepository implements LeatGiftcardRepositoryInterface
             $giftcard = Giftcard::findOneBy(['hash' => strtoupper($hash)]);
             return $giftcard;
         } catch (\Exception $e) {
-            $this->apiService->log_exception($e, 'Error finding gift card by hash');
+            $this->apiService->log_exception($e, "Error finding gift card by hash: {$hash}");
 
             return null;
         }

@@ -83,10 +83,7 @@ class GiftcardProductService
 
         // Recipient email.
         add_action('woocommerce_before_order_notes', [$this, 'add_giftcard_recipient_field']);
-
-        // Ensure this hook runs with a high priority to avoid conflicts
         add_action('woocommerce_checkout_update_order_meta', [$this, 'save_giftcard_recipient_email'], 99);
-
         add_action('woocommerce_checkout_process', [$this, 'validate_giftcard_recipient_email']);
 
         // Handle refunds for giftcard orders.
@@ -166,6 +163,16 @@ class GiftcardProductService
         $this->logger->info("Retrieved recipient email for order {$order_id}: " . ($recipient_email ?: 'null'), [
             'order_id' => $order_id,
         ], true);
+
+        // Get recipient message if not disabled
+        $recipient_message = '';
+        $disable_recipient_message = $this->settings->get_setting_value_by_id('giftcard_disable_recipient_message');
+        if ($disable_recipient_message !== 'on') {
+            $recipient_message = $this->repository->get_recipient_message_for_order($order_id);
+            $this->logger->info("Retrieved recipient message for order {$order_id}: " . ($recipient_message ? 'yes' : 'no'), [
+                'order_id' => $order_id,
+            ], true);
+        }
 
         $disable_recipient_email = $this->settings->get_setting_value_by_id('giftcard_disable_recipient_email');
         $this->logger->info("Gift card recipient email disabled setting: " . ($disable_recipient_email === 'on' ? 'yes' : 'no'), [
@@ -288,7 +295,7 @@ class GiftcardProductService
                         )
                     );
                 } else {
-                    $email_sent = $this->send_giftcard_email($giftcard_uuid, $recipient_email);
+                    $email_sent = $this->send_giftcard_email($giftcard_uuid, $recipient_email, $recipient_message);
 
                     if ($email_sent) {
                         OrderNotes::add_success(
@@ -386,13 +393,15 @@ class GiftcardProductService
      *
      * @param string $giftcard_uuid The gift card UUID.
      * @param string $recipient_email The recipient email.
+     * @param string $message Optional custom message to include with the gift card.
      * @return bool Whether the email was sent successfully.
      */
-    private function send_giftcard_email($giftcard_uuid, $recipient_email): bool
+    private function send_giftcard_email($giftcard_uuid, $recipient_email, $message = ''): bool
     {
         $this->logger->info("Attempting to send gift card email", [
             'giftcard_uuid' => $giftcard_uuid,
-            'recipient_email' => $recipient_email
+            'recipient_email' => $recipient_email,
+            'has_message' => !empty($message)
         ]);
 
         try {
@@ -409,10 +418,18 @@ class GiftcardProductService
 
             $this->logger->info("Sending gift card email to contact", [
                 'giftcard_uuid' => $giftcard_uuid,
-                'contact_uuid' => $contact['uuid']
+                'contact_uuid' => $contact['uuid'],
+                'has_message' => !empty($message)
             ]);
 
-            $response = $this->connection->send_giftcard_email($giftcard_uuid, $contact['uuid']);
+            // Add the message to the API call if provided
+            $params = ['giftcard_uuid' => $giftcard_uuid, 'contact_uuid' => $contact['uuid']];
+            if (!empty($message)) {
+                $params['message'] = $message;
+                $this->logger->info("Including custom message with gift card");
+            }
+
+            $response = $this->connection->send_giftcard_email($giftcard_uuid, $contact['uuid'], $message);
 
             // Log the raw response for debugging
             $this->logger->info("Raw response from send_giftcard_email: " . json_encode($response));
@@ -757,6 +774,22 @@ class GiftcardProductService
                 esc_attr($checkout->get_value('giftcard_recipient_email'))
             );
 
+            // Add recipient message field if not disabled
+            $disable_recipient_message = $this->settings->get_setting_value_by_id('giftcard_disable_recipient_message');
+            if ($disable_recipient_message !== 'on') {
+                woocommerce_form_field(
+                    'giftcard_recipient_message',
+                    [
+                        'type'        => 'textarea',
+                        'class'       => ['form-row-wide'],
+                        'label'       => __('Gift Card Message', 'leat-crm'),
+                        'placeholder' => __('Add a personal message (optional)', 'leat-crm'),
+                        'required'    => false,
+                    ],
+                    esc_attr($checkout->get_value('giftcard_recipient_message'))
+                );
+            }
+
             if ($giftcard_count > 1) {
                 printf(
                     '<p class="giftcard-notice"><em>%s</em></p>',
@@ -816,6 +849,22 @@ class GiftcardProductService
             $this->logger->info("Verified saved gift card recipient email for order {$order_id}: " . ($saved_email ?: 'null'));
         } else {
             $this->logger->warning("No gift card recipient email provided for order: {$order_id}");
+        }
+
+        // Save recipient message if provided
+        $disable_recipient_message = $this->settings->get_setting_value_by_id('giftcard_disable_recipient_message');
+        if ($disable_recipient_message !== 'on' && isset($_POST['giftcard_recipient_message'])) {
+            $message = sanitize_textarea_field(wp_unslash($_POST['giftcard_recipient_message']));
+            $this->logger->info("Saving gift card recipient message for order {$order_id}");
+
+            $this->repository->save_recipient_message_for_order(
+                $order_id,
+                $message
+            );
+
+            // Verify the message was saved correctly
+            $saved_message = $this->repository->get_recipient_message_for_order($order_id);
+            $this->logger->info("Verified saved gift card recipient message for order {$order_id}: " . ($saved_message ? 'yes' : 'no'));
         }
     }
 

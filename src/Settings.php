@@ -336,6 +336,14 @@ class Settings
 		);
 
 		$settings[] = array(
+			'id'          => 'giftcard_disable_recipient_message',
+			'type'        => 'switch',
+			'label'       => __('Disable Gift Card Recipient Message', 'leat-crm'),
+			'description' => __('If enabled, customers will not be asked for an optional custom message to be added to the gift card when purchasing a gift card.', 'leat-crm'),
+			'default'     => 'on',
+		);
+
+		$settings[] = array(
 			'id'          => 'giftcard_checking_balance_text',
 			'type'        => 'translatable_text',
 			'label'       => __('Checking Balance Text', 'leat-crm'),
