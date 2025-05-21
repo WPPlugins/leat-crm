@@ -220,7 +220,7 @@ class GiftcardProductService
             );
 
             for ($i = 1; $i <= $quantity; $i++) {
-                $amount_in_cents = $this->calculate_giftcard_amount($product, $item, $i, $order_id);
+                $amount_in_cents = $this->calculate_giftcard_amount($product, $item);
                 if ($amount_in_cents <= 0) {
                     OrderNotes::add_error(
                         $order,
@@ -333,25 +333,29 @@ class GiftcardProductService
      *
      * @param WC_Product            $product The product object.
      * @param \WC_Order_Item_Product $item The order item object.
-     * @param int                   $quantity The quantity of the product.
-     * @param int                   $order_id The order ID.
      * @return int The amount in cents.
      */
-    private function calculate_giftcard_amount($product, $item, $quantity, $order_id): int
+    private function calculate_giftcard_amount($product, $item): int
     {
+        $item_quantity = max(1, (int) $item->get_quantity());
+
         /**
          * WPC Name Your Price for WooCommerce integration.
+         *
+         * If the Name-Your-Price plugin is active we still rely on the amount that was
+         * actually charged for the order item, because that reflects the customer's
+         * chosen value.
          *
          * @see https://wordpress.org/plugins/wpc-name-your-price/
          */
         if (class_exists('WPCleverWoonp') && $product->is_type('simple')) {
-            $amount_in_cents = ($item->get_total() / $quantity) * 100;
-
-            return $amount_in_cents;
+            return (int) round(($item->get_total() / $item_quantity) * 100);
         }
 
-        // Default WooCommerce pricing (simple, and variable products).
-        return $product->get_price() * 100;
+        // For every other case (simple, variation, variable, etc.) use the line-item
+        // total to be absolutely sure we pick up the correct variation price and any
+        // discounts that were applied.
+        return (int) round(($item->get_total() / $item_quantity) * 100);
     }
 
     /**

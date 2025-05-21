@@ -137,15 +137,15 @@ class Settings extends AbstractRoute
 				return rest_ensure_response(null);
 			}
 
-			// Mask API key if user doesn't have manage_options capability
-			if ($id === 'api_key' && !current_user_can('manage_options')) {
+			// Mask API key if user doesn't have manage_woocommerce capability
+			if ($id === 'api_key' && !current_user_can('manage_woocommerce')) {
 				$setting = $this->mask_api_key($setting);
 			}
 
 			return rest_ensure_response($setting);
 		}
 
-		$include_api_key = current_user_can('manage_options');
+		$include_api_key = current_user_can('manage_woocommerce');
 		$all_settings    = $this->settings->get_all_settings_with_values($include_api_key);
 
 		// Returns settings as an object rather than an array.
@@ -153,8 +153,8 @@ class Settings extends AbstractRoute
 		$return = [];
 		foreach ($all_settings as $item) {
 			$data                  = $this->prepare_item_for_response($item['id'], $request);
-			// Mask API key in the full settings response if user doesn't have manage_options
-			if ($item['id'] === 'api_key' && !current_user_can('manage_options')) {
+			// Mask API key in the full settings response if user doesn't have manage_woocommerce
+			if ($item['id'] === 'api_key' && !current_user_can('manage_woocommerce')) {
 				$data = $this->mask_api_key($data);
 			}
 			$return[$item['id']] = $this->prepare_response_for_collection($data);

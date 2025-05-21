@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leat CRM 1.4.0\n"
+"Project-Id-Version: Leat CRM 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/leat-crm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-02T09:55:23+00:00\n"
+"POT-Creation-Date: 2025-05-21T12:57:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: leat-crm\n"
@@ -116,9 +116,9 @@ msgstr ""
 msgid "Coupon code"
 msgstr ""
 
-#: src/Api/Routes/V1/Middleware.php:22
-#: src/Api/Routes/V1/Middleware.php:53
-#: src/Api/Routes/V1/Middleware.php:76
+#: src/Api/Routes/V1/Middleware.php:24
+#: src/Api/Routes/V1/Middleware.php:57
+#: src/Api/Routes/V1/Middleware.php:81
 msgid "You are not allowed to make this request. Please make sure you are logged in."
 msgstr ""
 
@@ -424,12 +424,12 @@ msgid "Webhook signature for verification"
 msgstr ""
 
 #. translators: %s: Required WooCommerce version
-#: src/Domain/Bootstrap.php:201
+#: src/Domain/Bootstrap.php:204
 msgid "The Leat plugin requires at least version %s of WooCommerce and has been deactivated. Please update WooCommerce."
 msgstr ""
 
 #. translators: %1$s is the install command, %2$s is the build command, %3$s is the watch command.
-#: src/Domain/Bootstrap.php:263
+#: src/Domain/Bootstrap.php:266
 msgid "Leat requires files to be built—it looks like the dist folder is empty. From the plugin directory, run %1$s to install dependencies, %2$s to build the files or %3$s to build the files and watch for changes."
 msgstr ""
 
@@ -777,77 +777,77 @@ msgid "Gift card processing completed."
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:511
+#: src/Domain/Services/GiftcardProductService.php:515
 msgid "Gift card %s has been withdrawn due to refund."
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:518
-#: src/Domain/Services/GiftcardProductService.php:607
+#: src/Domain/Services/GiftcardProductService.php:522
+#: src/Domain/Services/GiftcardProductService.php:611
 msgid "Failed to withdraw gift card %s."
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: error message
-#: src/Domain/Services/GiftcardProductService.php:526
-#: src/Domain/Services/GiftcardProductService.php:615
+#: src/Domain/Services/GiftcardProductService.php:530
+#: src/Domain/Services/GiftcardProductService.php:619
 msgid "Error withdrawing gift card %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:600
+#: src/Domain/Services/GiftcardProductService.php:604
 msgid "Gift card %s has been withdrawn due to order status change."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:648
+#: src/Domain/Services/GiftcardProductService.php:652
 msgid "Please enter a recipient email address for the gift card."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:650
+#: src/Domain/Services/GiftcardProductService.php:654
 msgid "Please enter a valid recipient email address for the gift card."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:663
+#: src/Domain/Services/GiftcardProductService.php:667
 msgid "Leat: Giftcard Settings"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:689
+#: src/Domain/Services/GiftcardProductService.php:693
 msgid "Select a program"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:699
+#: src/Domain/Services/GiftcardProductService.php:703
 msgid "Giftcard Program"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:700
+#: src/Domain/Services/GiftcardProductService.php:704
 msgid "Select the giftcard program this product is connected to"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:770
+#: src/Domain/Services/GiftcardProductService.php:774
 msgid "Gift Card Recipient Email"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:771
+#: src/Domain/Services/GiftcardProductService.php:775
 msgid "Enter recipient email address"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:785
+#: src/Domain/Services/GiftcardProductService.php:789
 msgid "Gift Card Message"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:786
+#: src/Domain/Services/GiftcardProductService.php:790
 msgid "Add a personal message (optional)"
 msgstr ""
 
 #. translators: %d: number of gift cards
-#: src/Domain/Services/GiftcardProductService.php:798
+#: src/Domain/Services/GiftcardProductService.php:802
 msgid "Important: You are purchasing %d gift cards. All gift cards will be sent to the same recipient email address entered above. If you want to send gift cards to different recipients, please place separate orders."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:918
+#: src/Domain/Services/GiftcardProductService.php:922
 msgid "Note:"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:918
+#: src/Domain/Services/GiftcardProductService.php:922
 msgid "This order contains gift cards. Refunding will withdraw the gift card balance if possible."
 msgstr ""
 
@@ -2060,10 +2060,10 @@ msgstr ""
 msgid "Customer Dashboard"
 msgstr ""
 
-#: dist/frontend/assets/index-27a106a2.js:4340
+#: dist/frontend/assets/index-7bfab39b.js:4348
 msgid "Reward image"
 msgstr ""
 
-#: dist/frontend/assets/index-27a106a2.js:5315
+#: dist/frontend/assets/index-7bfab39b.js:5323
 msgid "Tier image"
 msgstr ""

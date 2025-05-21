@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'leat/plugin',
-        'pretty_version' => '1.4.1',
-        'version' => '1.4.1.0',
-        'reference' => '1c4d026eeaa7057ac44bed0df1e987986290504f',
+        'pretty_version' => '1.5.0',
+        'version' => '1.5.0.0',
+        'reference' => 'f835c97fad44bd31cad780ad08491d6f02b3f4fe',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -38,9 +38,9 @@
             'dev_requirement' => false,
         ),
         'leat/plugin' => array(
-            'pretty_version' => '1.4.1',
-            'version' => '1.4.1.0',
-            'reference' => '1c4d026eeaa7057ac44bed0df1e987986290504f',
+            'pretty_version' => '1.5.0',
+            'version' => '1.5.0.0',
+            'reference' => 'f835c97fad44bd31cad780ad08491d6f02b3f4fe',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

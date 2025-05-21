@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.7.1
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,3 +226,14 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 * Feature: Introduced custom gift card messages in classic checkout. Add personalized notes to gift cards using the `{{ custom.message }}` merge tag in your Leat email templates
 * Enhancement: Redesigned coupon code format. Replaced lengthy UUIDs with a shorter, more user-friendly format for improved readability
 * Bug fix: Optimized giftcard API interactions by preventing unnecessary calls during coupon processing and voucher synchronization
+
+= 1.4.1 =
+
+* Bug fix: Various tweaks
+
+= 1.5.0 =
+
+* Enhancement: Various small tweaks to UI.
+* Bug fix: Fixed gift card amount calculation to properly handle variations and discounts
+* Feature: Added "Leat Support" role with restricted access to WooCommerce reports
+* Enhancement: Improved gift card amount calculation to use correct totals.

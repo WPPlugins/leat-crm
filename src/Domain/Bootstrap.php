@@ -105,6 +105,9 @@ class Bootstrap
 					do_action('leat_loaded');
 				}
 			);
+
+			add_action('init', [$this, 'create_leat_support_role']);
+			add_action('admin_menu', [$this, 'hide_reports_for_leat_support'], 999);
 		}
 	}
 
@@ -603,6 +606,49 @@ class Bootstrap
 					$integration_registry->register(new GiftcardCouponIntegration($this->container->get(Package::class), $this->container->get(Settings::class)));
 				}
 			);
+		}
+	}
+
+	/**
+	 * Create the Leat Support role.
+	 *
+	 * @return void
+	 * @since 1.4.2
+	 */
+	public function create_leat_support_role()
+	{
+		// Get the Shop Manager role to clone capabilities
+		$shop_manager = get_role('shop_manager');
+
+		if (!$shop_manager) {
+			return;
+		}
+
+		// Copy capabilities from Shop Manager
+		$capabilities = $shop_manager->capabilities;
+
+		// Remove report-related capabilities
+		unset($capabilities['view_woocommerce_reports']);
+		unset($capabilities['view_sales_reports']);
+		unset($capabilities['manage_woocommerce_reports']);
+
+		// Remove existing role if it exists
+		remove_role('leat_support');
+
+		// Add the new role
+		add_role('leat_support', 'Leat Support', $capabilities);
+	}
+
+	/**
+	 * Hide reports for the Leat Support role.
+	 *
+	 * @return void
+	 * @since 1.4.2
+	 */
+	public function hide_reports_for_leat_support()
+	{
+		if (current_user_can('leat_support')) {
+			remove_menu_page('wc-reports'); // WooCommerce > Reports
 		}
 	}
 

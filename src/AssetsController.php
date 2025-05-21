@@ -94,7 +94,7 @@ final class AssetsController
 		$this->plugin_screen_hook_suffix = add_menu_page(
 			'Leat',
 			'Leat',
-			'manage_options',
+			'manage_woocommerce',
 			'leat',
 			[$this, 'render_admin_mount'],
 			$icon_svg,
@@ -105,7 +105,7 @@ final class AssetsController
 			'leat',
 			'Logs',
 			'Logs',
-			'manage_options',
+			'manage_woocommerce',
 			'admin.php?page=wc-status&tab=logs&source=leat&paged=1',
 			''
 		);
