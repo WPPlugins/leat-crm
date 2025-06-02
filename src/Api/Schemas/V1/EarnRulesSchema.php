@@ -11,6 +11,7 @@ use Leat\Domain\Services\EarnRules as EarnRulesService;
  * @internal
  */
 class EarnRulesSchema extends AbstractSchema {
+
 	/**
 	 * The Earn Rules service.
 	 *
@@ -113,7 +114,7 @@ class EarnRulesSchema extends AbstractSchema {
 	/**
 	 * Convert a Earn Rule post into an object suitable for the response.
 	 *
-	 * @param \WP_Post $post Earn Rule post object.
+	 * @param  \WP_Post $post Earn Rule post object.
 	 * @return array
 	 */
 	public function get_item_response( $post ) {

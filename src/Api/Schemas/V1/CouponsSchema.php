@@ -9,8 +9,8 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  *
  * @internal
  */
-class CouponsSchema extends AbstractSchema
-{
+class CouponsSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *
@@ -30,11 +30,10 @@ class CouponsSchema extends AbstractSchema
 	 *
 	 * @return array
 	 */
-	public function get_properties()
-	{
+	public function get_properties() {
 		return [
 			'coupons' => [
-				'description' => __('List of coupon codes', 'leat-crm'),
+				'description' => __( 'List of coupon codes', 'leat-crm' ),
 				'type'        => 'array',
 				'items'       => [
 					'type' => 'string',
@@ -46,11 +45,10 @@ class CouponsSchema extends AbstractSchema
 	/**
 	 * Convert a Coupon into an object suitable for the response.
 	 *
-	 * @param array $coupon Coupon object.
+	 * @param  array $coupon Coupon object.
 	 * @return array
 	 */
-	public function get_item_response($coupon)
-	{
+	public function get_item_response( $coupon ) {
 		return $coupon;
 	}
 }

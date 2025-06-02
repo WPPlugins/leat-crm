@@ -3,6 +3,7 @@
 namespace Leat;
 
 class RedirectController {
+
 	public function init() {
 		add_action( 'admin_init', array( $this, 'maybe_redirect_to_onboarding' ) );
 	}

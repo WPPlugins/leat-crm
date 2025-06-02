@@ -1,12 +1,13 @@
 <?php
 
-namespace  Leat\Api\Routes\V1;
+namespace Leat\Api\Routes\V1;
 
 use Leat\Api\Routes\V1\AbstractRoute;
 use Leat\Api\Routes\V1\Middleware;
 use WP_REST_Request;
 
 class WCProductsSearch extends AbstractRoute {
+
 
 	const IDENTIFIER  = 'wc-products';
 	const SCHEMA_TYPE = 'wc-products';
@@ -135,7 +136,7 @@ class WCProductsSearch extends AbstractRoute {
 			function ( $item ) {
 				return ! empty( $item );
 			}
-			);
+		);
 
 		return rest_ensure_response( $response_objects );
 	}

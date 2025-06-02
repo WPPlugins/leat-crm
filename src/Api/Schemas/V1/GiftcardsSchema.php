@@ -9,8 +9,8 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  *
  * @internal
  */
-class GiftcardsSchema extends AbstractSchema
-{
+class GiftcardsSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *
@@ -30,10 +30,9 @@ class GiftcardsSchema extends AbstractSchema
 	 *
 	 * @return array
 	 */
-	public function get_properties()
-	{
+	public function get_properties() {
 		return [
-			'balance'          => [
+			'balance' => [
 				'type' => 'number',
 			],
 		];
@@ -42,15 +41,14 @@ class GiftcardsSchema extends AbstractSchema
 	/**
 	 * Convert a Giftcard coupon into an object suitable for the response.
 	 *
-	 * @param \WC_Coupon $coupon The giftcard coupon.
+	 * @param  \WC_Coupon $coupon The giftcard coupon.
 	 * @return array
 	 */
-	public function get_item_response($coupon)
-	{
+	public function get_item_response( $coupon ) {
 		$amount = $coupon->get_amount();
 
 		return [
-			'balance' => wc_price($amount),
+			'balance'     => wc_price( $amount ),
 			'balance_raw' => $amount,
 		];
 	}

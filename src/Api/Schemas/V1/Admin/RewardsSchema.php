@@ -9,6 +9,7 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  * @internal
  */
 class RewardsSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *

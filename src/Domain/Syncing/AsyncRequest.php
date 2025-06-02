@@ -15,12 +15,13 @@ namespace Leat\Domain\Syncing;
  */
 abstract class AsyncRequest {
 
+
 	/**
 	 * Prefix
 	 *
 	 * (default value: 'wp')
 	 *
-	 * @var string
+	 * @var    string
 	 * @access protected
 	 */
 	protected $prefix = 'wp';
@@ -30,7 +31,7 @@ abstract class AsyncRequest {
 	 *
 	 * (default value: 'async_request')
 	 *
-	 * @var string
+	 * @var    string
 	 * @access protected
 	 */
 	protected $action = 'async_request';
@@ -38,7 +39,7 @@ abstract class AsyncRequest {
 	/**
 	 * Identifier
 	 *
-	 * @var mixed
+	 * @var    mixed
 	 * @access protected
 	 */
 	protected $identifier;
@@ -48,7 +49,7 @@ abstract class AsyncRequest {
 	 *
 	 * (default value: array())
 	 *
-	 * @var array
+	 * @var    array
 	 * @access protected
 	 */
 	protected $data = array();

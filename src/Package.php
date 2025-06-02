@@ -10,25 +10,23 @@ use Leat\Domain\Services\FeatureGating;
 /**
  * Main package class.
  */
-class Package
-{
+class Package {
+
 
 	/**
 	 * Get the package instance.
 	 *
 	 * @return Package  The Package instance class
 	 */
-	protected static function get_package()
-	{
-		return self::container()->get(NewPackage::class);
+	protected static function get_package() {
+		return self::container()->get( NewPackage::class );
 	}
 
 	/**
 	 * Init the package
 	 */
-	public static function init()
-	{
-		self::container()->get(Bootstrap::class);
+	public static function init() {
+		self::container()->get( Bootstrap::class );
 	}
 
 	/**
@@ -36,8 +34,7 @@ class Package
 	 *
 	 * @return string
 	 */
-	public static function get_version()
-	{
+	public static function get_version() {
 		return self::get_package()->get_version();
 	}
 
@@ -46,8 +43,7 @@ class Package
 	 *
 	 * @return string
 	 */
-	public static function get_path()
-	{
+	public static function get_path() {
 		return self::get_package()->get_path();
 	}
 
@@ -56,8 +52,7 @@ class Package
 	 *
 	 * @return FeatureGating
 	 */
-	public static function feature()
-	{
+	public static function feature() {
 		return self::get_package()->feature();
 	}
 
@@ -68,27 +63,26 @@ class Package
 	 *                       Note: this means all dependencies will be
 	 *                       reconstructed.
 	 */
-	public static function container($reset = false)
-	{
+	public static function container( $reset = false ) {
 		static $container;
-		if (! $container instanceof Container || $reset) {
+		if ( ! $container instanceof Container || $reset ) {
 			$container = new Container();
 			// register Package.
 			$container->register(
 				NewPackage::class,
-				function ($container) {
+				function ( $container ) {
 					// TODO: Need to construct this from the plugin file.
 					$version = LEAT_VERSION;
 					return new NewPackage(
 						$version,
-						dirname(__DIR__)
+						dirname( __DIR__ )
 					);
 				}
 			);
 			// register Bootstrap.
 			$container->register(
 				Bootstrap::class,
-				function ($container) {
+				function ( $container ) {
 					return new Bootstrap(
 						$container
 					);
@@ -98,7 +92,7 @@ class Package
 			$container->register(
 				Migration::class,
 				function () {
-					return new Migration();
+						return new Migration();
 				}
 			);
 		}

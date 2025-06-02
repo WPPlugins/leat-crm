@@ -7,6 +7,7 @@ namespace Leat\Integrations;
  * Integrations must use this interface when registering themselves with blocks,
  */
 interface IntegrationInterface {
+
 	/**
 	 * The name of the integration.
 	 *

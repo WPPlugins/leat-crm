@@ -13,10 +13,9 @@ use Leat\Utils\Post;
  *
  * This class manages promotion rules including CRUD operations, formatting,
  * and coupon-related functionality for the Leat CRM system.
- *
  */
-class PromotionRulesService
-{
+class PromotionRulesService {
+
 	/**
 	 * Repository instance.
 	 *
@@ -36,8 +35,7 @@ class PromotionRulesService
 	 *
 	 * @param WPPromotionRuleRepositoryInterface $repository The repository instance.
 	 */
-	public function __construct(WPPromotionRuleRepositoryInterface $repository)
-	{
+	public function __construct( WPPromotionRuleRepositoryInterface $repository ) {
 		$this->repository = $repository;
 		$this->logger     = new Logger();
 	}
@@ -45,34 +43,31 @@ class PromotionRulesService
 	/**
 	 * Retrieves a promotion rule by its ID.
 	 *
-	 * @param int $id The promotion rule ID.
+	 * @param  int $id The promotion rule ID.
 	 * @return array|null Formatted promotion rule data or null if not found.
 	 */
-	public function get_by_id($id): ?array
-	{
-		return $this->repository->get_by_id($id);
+	public function get_by_id( $id ): ?array {
+		return $this->repository->get_by_id( $id );
 	}
 
 	/**
 	 * Retrieves a promotion rule by its Leat UUID.
 	 *
-	 * @param string $uuid The Leat promotion UUID.
+	 * @param  string $uuid The Leat promotion UUID.
 	 * @return array|null Formatted promotion rule data or null if not found.
 	 */
-	public function get_by_uuid($uuid): ?array
-	{
-		return $this->repository->get_by_uuid($uuid);
+	public function get_by_uuid( $uuid ): ?array {
+		return $this->repository->get_by_uuid( $uuid );
 	}
 
 	/**
 	 * Retrieves all promotion rules.
 	 *
-	 * @param array $status The status of the promotion rules to retrieve.
+	 * @param  array $status The status of the promotion rules to retrieve.
 	 * @return array Array of formatted promotion rules.
 	 */
-	public function get_rules(array $status = ['publish']): array
-	{
-		return $this->repository->get_rules($status);
+	public function get_rules( array $status = [ 'publish' ] ): array {
+		return $this->repository->get_rules( $status );
 	}
 
 	/**
@@ -80,8 +75,7 @@ class PromotionRulesService
 	 *
 	 * @return array Array of formatted active promotion rules.
 	 */
-	public function get_active_rules(): array
-	{
+	public function get_active_rules(): array {
 		return $this->repository->get_active_rules();
 	}
 
@@ -91,9 +85,8 @@ class PromotionRulesService
 	 * @param array    $promotion        The promotion data.
 	 * @param int|null $existing_post_id Optional. The existing post ID to update.
 	 */
-	public function create_or_update(array $promotion, ?int $existing_post_id = null): void
-	{
-		$this->repository->create_or_update($promotion, $existing_post_id);
+	public function create_or_update( array $promotion, ?int $existing_post_id = null ): void {
+		$this->repository->create_or_update( $promotion, $existing_post_id );
 	}
 
 	/**
@@ -101,9 +94,8 @@ class PromotionRulesService
 	 *
 	 * @param string $uuid The Leat promotion UUID.
 	 */
-	public function delete($uuid): void
-	{
-		$this->repository->delete($uuid);
+	public function delete( $uuid ): void {
+		$this->repository->delete( $uuid );
 	}
 
 	/**
@@ -112,9 +104,8 @@ class PromotionRulesService
 	 *
 	 * @param array $uuids Array of UUIDs to check for duplicates.
 	 */
-	public function handle_duplicates(array $uuids): void
-	{
-		$this->repository->handle_duplicates($uuids);
+	public function handle_duplicates( array $uuids ): void {
+		$this->repository->handle_duplicates( $uuids );
 	}
 
 	/**
@@ -122,8 +113,7 @@ class PromotionRulesService
 	 *
 	 * @return int Number of deleted promotion rules.
 	 */
-	public function delete_with_empty_uuid(): int
-	{
+	public function delete_with_empty_uuid(): int {
 		return $this->repository->delete_with_empty_uuid();
 	}
 
@@ -132,31 +122,30 @@ class PromotionRulesService
 	 * Fetches and validates coupons associated with a user, checking expiration
 	 * dates and usage limits.
 	 *
-	 * @param int $user_id The WordPress user ID.
+	 * @param  int $user_id The WordPress user ID.
 	 * @return array Array of valid coupon data with associated promotion rules.
 	 */
-	public function get_coupons_by_user_id($user_id): array
-	{
-		$user = get_user_by('id', $user_id);
+	public function get_coupons_by_user_id( $user_id ): array {
+		$user = get_user_by( 'id', $user_id );
 
-		if (!$user || is_wp_error($user)) {
+		if ( ! $user || is_wp_error( $user ) ) {
 			return [];
 		}
 
 		$coupon_codes = array();
-		$coupons = Coupons::get_coupons_for_user($user);
+		$coupons      = Coupons::get_coupons_for_user( $user );
 
-		foreach ($coupons as $coupon) {
-			$post_id = Post::get_post_meta_data($coupon['id'], WCCoupons::PROMOTION_RULE_ID);
+		foreach ( $coupons as $coupon ) {
+			$post_id = Post::get_post_meta_data( $coupon['id'], WCCoupons::PROMOTION_RULE_ID );
 
-			if (!$post_id) {
+			if ( ! $post_id ) {
 				continue;
 			}
 
 			$coupon_codes[] = array(
 				'type' => 'promotion_rule',
 				'code' => $coupon['code'],
-				'rule' => $this->get_by_id($post_id),
+				'rule' => $this->get_by_id( $post_id ),
 			);
 		}
 
@@ -166,14 +155,13 @@ class PromotionRulesService
 	/**
 	 * Converts internal discount type to WooCommerce discount type.
 	 *
-	 * @param string $value The internal discount type ('percentage' or 'fixed').
+	 * @param  string $value The internal discount type ('percentage' or 'fixed').
 	 * @return string|null The WooCommerce discount type or null if invalid.
 	 */
-	public function get_discount_type($value): ?string
-	{
-		if ('percentage' === $value) {
+	public function get_discount_type( $value ): ?string {
+		if ( 'percentage' === $value ) {
 			return 'percent';
-		} elseif ('fixed' === $value) {
+		} elseif ( 'fixed' === $value ) {
 			return 'fixed_product';
 		}
 

@@ -7,12 +7,13 @@ use Leat\Assets\Api as AssetApi;
  * AbstractShortcode class.
  */
 abstract class AbstractShortcode {
+
 	/**
 	 * Shortcode namespaces.
 	 *
 	 * @var array
 	 */
-	protected $namespaces = [ 'leat' ];
+	protected $shortcode_namespaces = [ 'leat' ];
 
 	/**
 	 * Shortcode name within these namespaces.
@@ -70,8 +71,8 @@ abstract class AbstractShortcode {
 	 * Registers the shortcode type with WordPress.
 	 */
 	protected function register_shortcode_type() {
-		foreach ( $this->namespaces as $namespace ) {
-			$shortcode_type = $namespace . '_' . $this->shortcode_name;
+		foreach ( $this->shortcode_namespaces as $shortcode_namespace ) {
+			$shortcode_type = $shortcode_namespace . '_' . $this->shortcode_name;
 			if ( ! shortcode_exists( $shortcode_type ) ) {
 				add_shortcode( $shortcode_type, [ $this, 'render_callback' ] );
 			}
@@ -89,8 +90,8 @@ abstract class AbstractShortcode {
 	/**
 	 * The callback function to render the shortcode.
 	 *
-	 * @param array  $attributes The shortcode attributes.
-	 * @param string $content The shortcode content.
+	 * @param  array  $attributes The shortcode attributes.
+	 * @param  string $content    The shortcode content.
 	 * @return string The rendered shortcode content.
 	 */
 	public function render_callback( $attributes, string $content = '' ) {
@@ -116,11 +117,11 @@ abstract class AbstractShortcode {
 	/**
 	 * Generate the shortcode output.
 	 *
-	 * @param array  $attributes The shortcode attributes.
-	 * @param string $content The shortcode content.
+	 * @param  array  $attributes The shortcode attributes.
+	 * @param  string $content    The shortcode content.
 	 * @return string The rendered shortcode content.
 	 */
-	abstract protected function shortcode_output( $attributes, $content = '');
+	abstract protected function shortcode_output( $attributes, $content = '' );
 
 	/**
 	 * Get the shortcode types.
@@ -129,17 +130,17 @@ abstract class AbstractShortcode {
 	 */
 	protected function get_shortcode_types() {
 		return array_map(
-			function( $namespace ) {
+			function ( $namespace ) {
 				return $namespace . '_' . $this->shortcode_name;
 			},
-			$this->namespaces
-			);
+			$this->shortcode_namespaces
+		);
 	}
 
 	/**
 	 * Determine if the current post has the shortcode.
 	 *
-	 * @param string $content The content to search in.
+	 * @param  string $content The content to search in.
 	 * @return bool
 	 */
 	protected function has_shortcode( string $content ) {
@@ -161,7 +162,7 @@ abstract class AbstractShortcode {
 		}
 
 		foreach ( $assets as $asset ) {
-				$this->register_script( $asset );
+			$this->register_script( $asset );
 		}
 	}
 

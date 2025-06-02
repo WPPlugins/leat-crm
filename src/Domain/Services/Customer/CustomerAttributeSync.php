@@ -2,115 +2,125 @@
 
 namespace Leat\Domain\Services\Customer;
 
-use Leat\Api\Connection;
+use Leat\Infrastructure\Repositories\LeatContactRepository;
 use Leat\Utils\Logger;
 
 /**
  * Handles synchronization of customer attributes during login/logout events.
  *
  * @package Leat\Domain\Services\Customer
-
  */
-class CustomerAttributeSync
-{
-    /**
-     * API connection instance.
-     *
+class CustomerAttributeSync {
 
-     * @var Connection
-     */
-    private $connection;
+	/**
+	 * @var LeatContactRepository
+	 */
+	private $contact_repository;
 
-    /**
-     * Logger instance.
-     *
+	/**
+	 * @var Logger
+	 */
+	private $logger;
 
-     * @var Logger
-     */
-    private $logger;
+	/**
+	 * Constructor.
+	 *
+	 * @param LeatContactRepository $contact_repository
+	 */
+	public function __construct( LeatContactRepository $contact_repository ) {
+		$this->contact_repository = $contact_repository;
+		$this->logger             = new Logger();
+	}
 
-    /**
-     * Constructor.
-     *
+	/**
+	 * Initialize the service and register hooks.
+	 */
+	public function init(): void {
+		add_action( 'profile_update', [ $this, 'sync_on_profile_update' ], 10, 2 );
+		add_action( 'wp_login', [ $this, 'sync_on_login' ], 10, 2 );
+		add_action( 'wp_logout', [ $this, 'sync_on_logout' ] );
+	}
 
-     *
-     * @param Connection $connection API connection instance.
-     * @param Logger     $logger     Logger instance.
-     */
-    public function __construct(Connection $connection, Logger $logger)
-    {
-        $this->connection = $connection;
-        $this->logger = $logger;
-    }
+	/**
+	 * Sync user attributes when profile is updated.
+	 *
+	 * @param int      $user_id       User ID.
+	 * @param \WP_User $old_user_data Old user data.
+	 */
+	public function sync_on_profile_update( $user_id, $old_user_data ): void {
+		$uuid = get_user_meta( $user_id, 'leat_uuid', true );
 
-    /**
-     * Synchronizes user attributes when a user logs in.
-     *
-     * Updates the last login timestamp and syncs user attributes with the external service.
-     *
+		if ( ! $uuid ) {
+			$this->logger->info( 'No Leat UUID found for user, skipping sync', [ 'user_id' => $user_id ] );
+			return;
+		}
 
-     *
-     * @param string   $user_login The user's login name.
-     * @param \WP_User $user      WordPress user object.
-     * @return void
-     */
-    public function sync_attributes_on_login($user_login, $user): void
-    {
-        try {
-            $client = $this->connection->init_client();
+		$this->logger->info(
+			'Syncing user attributes on profile update',
+			[
+				'user_id' => $user_id,
+				'uuid'    => $uuid,
+			]
+		);
 
-            if (!$client) {
-                return;
-            }
+		$this->contact_repository->update_with_user_attributes( $uuid, $user_id );
+	}
 
-            $user_id = $user->ID;
-            $contact = $this->connection->get_contact_by_wp_id($user_id);
-            $uuid = $contact['uuid'];
+	/**
+	 * Sync user attributes and update last login on login.
+	 *
+	 * @param string   $user_login Username.
+	 * @param \WP_User $user       User object.
+	 */
+	public function sync_on_login( $user_login, $user ): void {
+		try {
+			$user_id = $user->ID;
 
-            $this->update_last_login($user_id);
-            $this->connection->sync_user_attributes($user_id, $uuid);
-        } catch (\Throwable $th) {
-            $this->logger->error('Error syncing attributes on login: ' . $th->getMessage());
-        }
-    }
+			// Update last login time
+			update_user_meta( $user_id, 'leat_last_login', current_time( 'mysql' ) );
 
-    /**
-     * Synchronizes user attributes when a user logs out.
-     *
+			$uuid = get_user_meta( $user_id, 'leat_uuid', true );
 
-     *
-     * @return void
-     */
-    public function sync_attributes_on_logout(): void
-    {
-        try {
-            $user_id = get_current_user_id();
+			if ( ! $uuid ) {
+				$this->logger->info( 'No Leat UUID found for user, skipping sync', [ 'user_id' => $user_id ] );
 
-            if (!$user_id) {
-                return;
-            }
+				return;
+			}
 
-            $contact = $this->connection->get_contact_by_wp_id($user_id);
-            $uuid = $contact['uuid'];
+			$this->logger->info(
+				'Syncing user attributes on login',
+				[
+					'user_id' => $user_id,
+					'uuid'    => $uuid,
+				],
+				true
+			);
 
-            $this->connection->sync_user_attributes($user_id, $uuid);
-        } catch (\Throwable $th) {
-            $this->logger->error('Error syncing attributes on logout: ' . $th->getMessage());
-        }
-    }
+			$this->contact_repository->update_with_user_attributes( $uuid, $user_id );
+		} catch ( \Throwable $th ) {
+			$this->logger->error( 'Error syncing attributes on login: ' . $th->getMessage() );
+		}
+	}
 
-    /**
-     * Updates the user's last login timestamp.
-     *
+	public function sync_on_logout(): void {
+		try {
+			$user_id = get_current_user_id();
 
-     *
-     * @param int $user_id WordPress user ID.
-     * @return string MySQL formatted timestamp of the last login.
-     */
-    private function update_last_login(int $user_id): string
-    {
-        $last_login = current_time('mysql');
-        update_user_meta($user_id, 'leat_last_login', $last_login);
-        return $last_login;
-    }
+			if ( ! $user_id ) {
+				return;
+			}
+
+			$contact = $this->contact_repository->get_by_wp_id( $user_id, false );
+
+			if ( ! $contact ) {
+				return;
+			}
+
+			$uuid = $contact['uuid'];
+
+			$this->contact_repository->update_with_user_attributes( $uuid, $user_id );
+		} catch ( \Throwable $th ) {
+			$this->logger->error( 'Error syncing attributes on logout: ' . $th->getMessage() );
+		}
+	}
 }

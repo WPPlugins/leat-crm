@@ -5,6 +5,7 @@ namespace Leat\Api\Routes;
  * RouteInterface.
  */
 interface RouteInterface {
+
 	/**
 	 * Get the path of this REST route.
 	 *

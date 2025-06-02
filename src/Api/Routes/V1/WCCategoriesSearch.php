@@ -8,6 +8,7 @@ use WP_REST_Request;
 
 class WCCategoriesSearch extends AbstractRoute {
 
+
 	const IDENTIFIER  = 'wc-categories';
 	const SCHEMA_TYPE = 'wc-categories';
 

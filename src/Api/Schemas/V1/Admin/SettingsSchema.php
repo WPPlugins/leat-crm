@@ -9,8 +9,8 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  *
  * @internal
  */
-class SettingsSchema extends AbstractSchema
-{
+class SettingsSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *
@@ -30,8 +30,7 @@ class SettingsSchema extends AbstractSchema
 	 *
 	 * @return array
 	 */
-	public function get_properties()
-	{
+	public function get_properties() {
 		return [];
 	}
 
@@ -40,8 +39,7 @@ class SettingsSchema extends AbstractSchema
 	 *
 	 * @return string
 	 */
-	public function get_item_response($id)
-	{
-		return $this->settings->get_item_response($id);
+	public function get_item_response( $id ) {
+		return $this->settings->get_item_response( $id );
 	}
 }

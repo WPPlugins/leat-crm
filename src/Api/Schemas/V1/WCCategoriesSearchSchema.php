@@ -5,6 +5,7 @@ namespace Leat\Api\Schemas\V1;
 use Leat\Api\Schemas\V1\AbstractSchema;
 
 class WCCategoriesSearchSchema extends AbstractSchema {
+
 	protected $title = 'wc-categories';
 	const IDENTIFIER = 'wc-categories';
 
@@ -24,7 +25,7 @@ class WCCategoriesSearchSchema extends AbstractSchema {
 	/**
 	 * Get the item response
 	 *
-	 * @param \WP_Term $term
+	 * @param  \WP_Term $term
 	 * @return array
 	 */
 	public function get_item_response( $term ) {

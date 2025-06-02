@@ -5,7 +5,7 @@ var __publicField = (obj, key, value) => {
   return value;
 };
 var _a, _b;
-import { c as clsx, S as SvelteComponent, i as init, s as safe_not_equal, a as assign, B as Button$1, b as create_component, m as mount_component, g as get_spread_update, d as get_spread_object, t as transition_in, e as transition_out, f as destroy_component, h as compute_rest_props, j as exclude_internal_props, k as bubble, l as create_slot, n as space, o as element, p as insert, u as update_slot_base, q as get_all_dirty_from_scope, r as get_slot_changes, v as detach, w as svg_element, x as attr, y as append, z as derived, A as writable, C as text, D as group_outros, E as check_outros, F as set_data, G as component_subscribe, H as createQuery, I as createMutation, J as empty, X, K as listen, L as Gift, M as noop, N as src_url_equal, O as Check, P as ensure_array_like, Q as destroy_each, R as useQueryClient, T as HtmlTag, U as CheckCircle, V as set_style, W as construct_svelte_component, Y as is_function, Z as tweened, _ as cubicOut, $ as null_to_empty, a0 as createQueries, a1 as Tag, a2 as BadgeEuro, a3 as ShoppingBag, a4 as Layers, a5 as QueryClientProvider, a6 as MutationCache, a7 as onMount, a8 as QueryClient } from "./vendor-d306d4d2.js";
+import { c as clsx, S as SvelteComponent, i as init, s as safe_not_equal, a as assign, B as Button$1, b as create_component, m as mount_component, g as get_spread_update, d as get_spread_object, t as transition_in, e as transition_out, f as destroy_component, h as compute_rest_props, j as exclude_internal_props, k as bubble, l as create_slot, n as space, o as element, p as insert, u as update_slot_base, q as get_all_dirty_from_scope, r as get_slot_changes, v as detach, w as svg_element, x as attr, y as append, z as derived, A as writable, C as text, D as group_outros, E as check_outros, F as set_data, G as component_subscribe, H as createQuery, I as createMutation, J as empty, X, K as listen, L as Gift, M as noop, N as src_url_equal, O as Check, P as ensure_array_like, Q as destroy_each, R as useQueryClient, T as HtmlTag, U as CheckCircle, V as set_style, W as construct_svelte_component, Y as is_function, Z as tweened, _ as cubicOut, $ as null_to_empty, a0 as Share2, a1 as Users, a2 as UserCheck, a3 as Copy, a4 as createQueries, a5 as Tag, a6 as BadgeEuro, a7 as ShoppingBag, a8 as Layers, a9 as QueryClientProvider, aa as MutationCache, ab as onMount, ac as QueryClient } from "./vendor-d10cda1d.js";
 function replaceStrings$1(text2, obj) {
   return obj.reduce((acc, replacementObj) => {
     Object.entries(replacementObj).forEach(([key, value]) => {
@@ -344,7 +344,7 @@ function cn(...inputs) {
   return clsx(...inputs);
 }
 const button_svelte_svelte_type_style_lang = "";
-function create_if_block$a(ctx) {
+function create_if_block$b(ctx) {
   let svg;
   let circle;
   let path;
@@ -379,13 +379,13 @@ function create_if_block$a(ctx) {
     }
   };
 }
-function create_default_slot$5(ctx) {
+function create_default_slot$6(ctx) {
   let t;
   let span;
   let current;
   let if_block = (
     /*loading*/
-    ctx[1] && create_if_block$a()
+    ctx[1] && create_if_block$b()
   );
   const default_slot_template = (
     /*#slots*/
@@ -425,7 +425,7 @@ function create_default_slot$5(ctx) {
         if (if_block)
           ;
         else {
-          if_block = create_if_block$a();
+          if_block = create_if_block$b();
           if_block.c();
           if_block.m(t.parentNode, t);
         }
@@ -479,7 +479,7 @@ function create_default_slot$5(ctx) {
     }
   };
 }
-function create_fragment$b(ctx) {
+function create_fragment$d(ctx) {
   let buttonprimitive_root;
   let current;
   const buttonprimitive_root_spread_levels = [
@@ -505,7 +505,7 @@ function create_fragment$b(ctx) {
     ctx[4]
   ];
   let buttonprimitive_root_props = {
-    $$slots: { default: [create_default_slot$5] },
+    $$slots: { default: [create_default_slot$6] },
     $$scope: { ctx }
   };
   for (let i = 0; i < buttonprimitive_root_spread_levels.length; i += 1) {
@@ -580,7 +580,7 @@ function create_fragment$b(ctx) {
     }
   };
 }
-function instance$b($$self, $$props, $$invalidate) {
+function instance$d($$self, $$props, $$invalidate) {
   const omit_props_names = ["class", "loading", "variant", "builders"];
   let $$restProps = compute_rest_props($$props, omit_props_names);
   let { $$slots: slots = {}, $$scope } = $$props;
@@ -623,7 +623,7 @@ function instance$b($$self, $$props, $$invalidate) {
 class Button extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$b, create_fragment$b, safe_not_equal, {
+    init(this, options, instance$d, create_fragment$d, safe_not_equal, {
       class: 0,
       loading: 1,
       variant: 2,
@@ -962,7 +962,7 @@ function create_if_block_2$6(ctx) {
     }
   };
 }
-function create_else_block$4(ctx) {
+function create_else_block$5(ctx) {
   let t_value = getTranslatedText(
     /*$pluginSettings*/
     ctx[7].dashboard_coupon_cta
@@ -992,7 +992,7 @@ function create_else_block$4(ctx) {
     }
   };
 }
-function create_if_block_1$7(ctx) {
+function create_if_block_1$8(ctx) {
   let div;
   let check;
   let t0;
@@ -1035,12 +1035,12 @@ function create_if_block_1$7(ctx) {
     }
   };
 }
-function create_default_slot$4(ctx) {
+function create_default_slot$5(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block_1$7, create_else_block$4];
+  const if_block_creators = [create_if_block_1$8, create_else_block$5];
   const if_blocks = [];
   function select_block_type_2(ctx2, dirty) {
     if (
@@ -1102,7 +1102,7 @@ function create_default_slot$4(ctx) {
     }
   };
 }
-function create_if_block$9(ctx) {
+function create_if_block$a(ctx) {
   let button;
   let x;
   let button_disabled_value;
@@ -1160,7 +1160,7 @@ function create_if_block$9(ctx) {
     }
   };
 }
-function create_fragment$a(ctx) {
+function create_fragment$c(ctx) {
   var _a2;
   let div6;
   let div0;
@@ -1243,7 +1243,7 @@ function create_fragment$a(ctx) {
         /*isApplied*/
         ctx[5] ? "leat-dashboard-coupon-card__button--success" : ""
       ),
-      $$slots: { default: [create_default_slot$4] },
+      $$slots: { default: [create_default_slot$5] },
       $$scope: { ctx }
     }
   });
@@ -1254,7 +1254,7 @@ function create_fragment$a(ctx) {
   );
   let if_block4 = (
     /*isApplied*/
-    ctx[5] && create_if_block$9(ctx)
+    ctx[5] && create_if_block$a(ctx)
   );
   return {
     c() {
@@ -1426,7 +1426,7 @@ function create_fragment$a(ctx) {
             transition_in(if_block4, 1);
           }
         } else {
-          if_block4 = create_if_block$9(ctx2);
+          if_block4 = create_if_block$a(ctx2);
           if_block4.c();
           transition_in(if_block4, 1);
           if_block4.m(div3, null);
@@ -1476,7 +1476,7 @@ function create_fragment$a(ctx) {
     }
   };
 }
-function instance$a($$self, $$props, $$invalidate) {
+function instance$c($$self, $$props, $$invalidate) {
   let isApplied;
   let hasProducts;
   let combinedError;
@@ -1607,7 +1607,7 @@ function instance$a($$self, $$props, $$invalidate) {
 class Dashboard_coupon_card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$a, create_fragment$a, safe_not_equal, { coupon: 0 });
+    init(this, options, instance$c, create_fragment$c, safe_not_equal, { coupon: 0 });
   }
 }
 const dashboardCoupons_svelte_svelte_type_style_lang = "";
@@ -1637,7 +1637,7 @@ function get_if_ctx(ctx) {
   child_ctx[7] = constants_2;
   return child_ctx;
 }
-function create_if_block$8(ctx) {
+function create_if_block$9(ctx) {
   var _a2;
   let div1;
   let div0;
@@ -1660,7 +1660,7 @@ function create_if_block$8(ctx) {
   let if_block1 = (
     /*isSuccess*/
     ctx[2] && /*coupons*/
-    ctx[0] && create_if_block_1$6(get_if_ctx(ctx))
+    ctx[0] && create_if_block_1$7(get_if_ctx(ctx))
   );
   return {
     c() {
@@ -1675,7 +1675,7 @@ function create_if_block$8(ctx) {
       if (if_block1)
         if_block1.c();
       attr(h3, "class", "leat-dashboard__header");
-      attr(div1, "class", "leat-dashboard-coupons svelte-jzvfga");
+      attr(div1, "class", "leat-dashboard-section leat-dashboard-coupons");
     },
     m(target, anchor) {
       insert(target, div1, anchor);
@@ -1726,7 +1726,7 @@ function create_if_block$8(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block_1$6(get_if_ctx(ctx2));
+          if_block1 = create_if_block_1$7(get_if_ctx(ctx2));
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div1, null);
@@ -1774,7 +1774,7 @@ function create_if_block_3$3(ctx) {
       div = element("div");
       p = element("p");
       t = text(t_value);
-      attr(div, "class", "leat-dashboard-coupons__loading");
+      attr(div, "class", "leat-dashboard-coupons__loading svelte-iyv9ub");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -1797,12 +1797,12 @@ function create_if_block_3$3(ctx) {
     }
   };
 }
-function create_if_block_1$6(ctx) {
+function create_if_block_1$7(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block_2$5, create_else_block$3];
+  const if_block_creators = [create_if_block_2$5, create_else_block$4];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -1864,7 +1864,7 @@ function create_if_block_1$6(ctx) {
     }
   };
 }
-function create_else_block$3(ctx) {
+function create_else_block$4(ctx) {
   var _a2;
   let div;
   let p;
@@ -1878,7 +1878,7 @@ function create_else_block$3(ctx) {
       div = element("div");
       p = element("p");
       t = text(t_value);
-      attr(div, "class", "leat-dashboard-coupons__empty");
+      attr(div, "class", "leat-dashboard-coupons__empty svelte-iyv9ub");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -1923,7 +1923,7 @@ function create_if_block_2$5(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div, "class", "leat-dashboard-coupons__cards svelte-jzvfga");
+      attr(div, "class", "leat-dashboard-cards-grid leat-dashboard-coupons__cards");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -2022,10 +2022,10 @@ function create_each_block$4(ctx) {
     }
   };
 }
-function create_fragment$9(ctx) {
+function create_fragment$b(ctx) {
   let if_block_anchor;
   let current;
-  let if_block = isLoggedIn && create_if_block$8(ctx);
+  let if_block = isLoggedIn && create_if_block$9(ctx);
   return {
     c() {
       if (if_block)
@@ -2061,7 +2061,7 @@ function create_fragment$9(ctx) {
     }
   };
 }
-function instance$9($$self, $$props, $$invalidate) {
+function instance$b($$self, $$props, $$invalidate) {
   let $pluginSettings;
   component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(3, $pluginSettings = $$value));
   let { coupons = void 0 } = $$props;
@@ -2091,7 +2091,7 @@ function instance$9($$self, $$props, $$invalidate) {
 class Dashboard_coupons extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$9, create_fragment$9, safe_not_equal, { coupons: 0, isLoading: 1, isSuccess: 2 });
+    init(this, options, instance$b, create_fragment$b, safe_not_equal, { coupons: 0, isLoading: 1, isSuccess: 2 });
   }
 }
 const contactStore = writable(null);
@@ -2142,12 +2142,12 @@ function create_if_block_3$2(ctx) {
     }
   };
 }
-function create_if_block$7(ctx) {
+function create_if_block$8(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
   let current;
-  const if_block_creators = [create_if_block_1$5, create_else_block$2];
+  const if_block_creators = [create_if_block_1$6, create_else_block$3];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (!/*hasClaimed*/
@@ -2208,7 +2208,7 @@ function create_if_block$7(ctx) {
     }
   };
 }
-function create_else_block$2(ctx) {
+function create_else_block$3(ctx) {
   let checkcircle;
   let current;
   checkcircle = new CheckCircle({ props: { size: "24", color: "#3da121" } });
@@ -2236,7 +2236,7 @@ function create_else_block$2(ctx) {
     }
   };
 }
-function create_if_block_1$5(ctx) {
+function create_if_block_1$6(ctx) {
   let button;
   let t;
   let if_block_anchor;
@@ -2252,7 +2252,7 @@ function create_if_block_1$5(ctx) {
         ctx[3].isPending
       ),
       variant: "primary",
-      $$slots: { default: [create_default_slot$3] },
+      $$slots: { default: [create_default_slot$4] },
       $$scope: { ctx }
     }
   });
@@ -2333,7 +2333,7 @@ function create_if_block_1$5(ctx) {
     }
   };
 }
-function create_default_slot$3(ctx) {
+function create_default_slot$4(ctx) {
   let t_value = getTranslatedText(
     /*$pluginSettings*/
     ctx[5].dashboard_earn_cta
@@ -2393,7 +2393,7 @@ function create_if_block_2$4(ctx) {
     }
   };
 }
-function create_fragment$8(ctx) {
+function create_fragment$a(ctx) {
   let div2;
   let div1;
   let div0;
@@ -2411,7 +2411,7 @@ function create_fragment$8(ctx) {
   );
   let if_block1 = isLoggedIn && /*isSocial*/
   ctx[2] && /*$hasLeatAccount*/
-  ctx[4] && create_if_block$7(ctx);
+  ctx[4] && create_if_block$8(ctx);
   return {
     c() {
       div2 = element("div");
@@ -2472,7 +2472,7 @@ function create_fragment$8(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$7(ctx2);
+          if_block1 = create_if_block$8(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div1, null);
@@ -2518,7 +2518,7 @@ function getSocialLink(type, handle) {
       return "";
   }
 }
-function instance$8($$self, $$props, $$invalidate) {
+function instance$a($$self, $$props, $$invalidate) {
   let isSocial;
   let isClaimableOnce;
   let hasClaimed;
@@ -2604,16 +2604,15 @@ function instance$8($$self, $$props, $$invalidate) {
 class Dashboard_earn_card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$8, create_fragment$8, safe_not_equal, { earnRule: 0 });
+    init(this, options, instance$a, create_fragment$a, safe_not_equal, { earnRule: 0 });
   }
 }
-const dashboardEarn_svelte_svelte_type_style_lang = "";
 function get_each_context$3(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[4] = list[i];
   return child_ctx;
 }
-function create_if_block$6(ctx) {
+function create_if_block$7(ctx) {
   let div1;
   let div0;
   let h3;
@@ -2630,7 +2629,7 @@ function create_if_block$6(ctx) {
   let if_block = (
     /*earnRules*/
     ctx[0] && /*earnRules*/
-    ctx[0].length > 0 && create_if_block_1$4(ctx)
+    ctx[0].length > 0 && create_if_block_1$5(ctx)
   );
   return {
     c() {
@@ -2642,7 +2641,7 @@ function create_if_block$6(ctx) {
       if (if_block)
         if_block.c();
       attr(h3, "class", "leat-dashboard__header");
-      attr(div1, "class", "leat-dashboard-earn svelte-hklxlu");
+      attr(div1, "class", "leat-dashboard-section leat-dashboard-earn");
     },
     m(target, anchor) {
       insert(target, div1, anchor);
@@ -2674,7 +2673,7 @@ function create_if_block$6(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_1$4(ctx2);
+          if_block = create_if_block_1$5(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div0, null);
@@ -2706,7 +2705,7 @@ function create_if_block$6(ctx) {
     }
   };
 }
-function create_if_block_1$4(ctx) {
+function create_if_block_1$5(ctx) {
   let div;
   let current;
   let each_value = ensure_array_like(
@@ -2726,7 +2725,7 @@ function create_if_block_1$4(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div, "class", "leat-dashboard-earn__cards svelte-hklxlu");
+      attr(div, "class", "leat-dashboard-cards-grid leat-dashboard-earn__cards");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -2888,12 +2887,12 @@ function create_each_block$3(ctx) {
     }
   };
 }
-function create_fragment$7(ctx) {
+function create_fragment$9(ctx) {
   let if_block_anchor;
   let current;
   let if_block = (
     /*earnRules*/
-    ctx[0] && create_if_block$6(ctx)
+    ctx[0] && create_if_block$7(ctx)
   );
   return {
     c() {
@@ -2919,7 +2918,7 @@ function create_fragment$7(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$6(ctx2);
+          if_block = create_if_block$7(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -2951,7 +2950,7 @@ function create_fragment$7(ctx) {
     }
   };
 }
-function instance$7($$self, $$props, $$invalidate) {
+function instance$9($$self, $$props, $$invalidate) {
   let $creditsName;
   let $pluginSettings;
   component_subscribe($$self, creditsName, ($$value) => $$invalidate(3, $creditsName = $$value));
@@ -2975,7 +2974,7 @@ function instance$7($$self, $$props, $$invalidate) {
 class Dashboard_earn extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$7, create_fragment$7, safe_not_equal, { earnRules: 0 });
+    init(this, options, instance$9, create_fragment$9, safe_not_equal, { earnRules: 0 });
   }
 }
 const dashboardHeaderPts_svelte_svelte_type_style_lang = "";
@@ -3070,10 +3069,10 @@ function create_if_block_8(ctx) {
       ctx2[2]
     )
       return create_if_block_9;
-    return create_else_block$1;
+    return create_else_block$2;
   }
   function select_block_ctx(ctx2, type) {
-    if (type === create_else_block$1)
+    if (type === create_else_block$2)
       return get_else_ctx(ctx2);
     return ctx2;
   }
@@ -3188,7 +3187,7 @@ function create_if_block_11(ctx) {
     }
   };
 }
-function create_else_block$1(ctx) {
+function create_else_block$2(ctx) {
   let if_block_anchor;
   function select_block_type_2(ctx2, dirty) {
     if (
@@ -3599,7 +3598,7 @@ function create_if_block_3$1(ctx) {
     props: {
       href: (_a2 = window.leatWcSettings.storePages.leat_dashboard) == null ? void 0 : _a2.permalink,
       variant: "primary",
-      $$slots: { default: [create_default_slot$2] },
+      $$slots: { default: [create_default_slot$3] },
       $$scope: { ctx }
     }
   });
@@ -3742,7 +3741,7 @@ function create_default_slot_1(ctx) {
     }
   };
 }
-function create_default_slot$2(ctx) {
+function create_default_slot$3(ctx) {
   let t_value = getTranslatedText(
     /*$pluginSettings*/
     ctx[4].dashboard_login_cta
@@ -3770,7 +3769,7 @@ function create_default_slot$2(ctx) {
     }
   };
 }
-function create_if_block$5(ctx) {
+function create_if_block$6(ctx) {
   let nav;
   let ul;
   let current;
@@ -3855,7 +3854,7 @@ function create_if_block$5(ctx) {
     }
   };
 }
-function create_if_block_1$3(ctx) {
+function create_if_block_1$4(ctx) {
   let li;
   let button;
   let switch_instance;
@@ -3974,7 +3973,7 @@ function create_each_block$2(ctx) {
   let current;
   let if_block = (
     /*show*/
-    ctx[15] && create_if_block_1$3(ctx)
+    ctx[15] && create_if_block_1$4(ctx)
   );
   return {
     c() {
@@ -4000,7 +3999,7 @@ function create_each_block$2(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_1$3(ctx2);
+          if_block = create_if_block_1$4(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -4032,7 +4031,7 @@ function create_each_block$2(ctx) {
     }
   };
 }
-function create_fragment$6(ctx) {
+function create_fragment$8(ctx) {
   let section;
   let h2;
   let t0;
@@ -4068,7 +4067,7 @@ function create_fragment$6(ctx) {
     if_block1 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   }
   let if_block2 = isLoggedIn && !/*isContactNull*/
-  ctx[2] && create_if_block$5(ctx);
+  ctx[2] && create_if_block$6(ctx);
   return {
     c() {
       section = element("section");
@@ -4135,7 +4134,7 @@ function create_fragment$6(ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block$5(ctx2);
+          if_block2 = create_if_block$6(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(section, null);
@@ -4181,7 +4180,7 @@ function handleScrollNavigation(id) {
     }
   };
 }
-function instance$6($$self, $$props, $$invalidate) {
+function instance$8($$self, $$props, $$invalidate) {
   let isContactNull;
   let $hasLeatAccount;
   let $joinProgramMutation;
@@ -4272,7 +4271,7 @@ function instance$6($$self, $$props, $$invalidate) {
 class Dashboard_header_pts extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$6, create_fragment$6, safe_not_equal, { navItems: 0, signupCredits: 1 });
+    init(this, options, instance$8, create_fragment$8, safe_not_equal, { navItems: 0, signupCredits: 1 });
   }
 }
 const dashboardSpendRuleCard_svelte_svelte_type_style_lang = "";
@@ -4308,7 +4307,7 @@ function create_if_block_7(ctx) {
     }
   };
 }
-function create_else_block(ctx) {
+function create_else_block$1(ctx) {
   let gift;
   let current;
   gift = new Gift({ props: { size: 48 } });
@@ -4563,7 +4562,7 @@ function create_if_block_3(ctx) {
     }
   };
 }
-function create_if_block$4(ctx) {
+function create_if_block$5(ctx) {
   let div;
   let button;
   let t;
@@ -4580,7 +4579,7 @@ function create_if_block$4(ctx) {
         ctx[3]
       ),
       variant: "primary",
-      $$slots: { default: [create_default_slot$1] },
+      $$slots: { default: [create_default_slot$2] },
       $$scope: { ctx }
     }
   });
@@ -4591,7 +4590,7 @@ function create_if_block$4(ctx) {
   );
   let if_block = (
     /*$claimSpendRuleMutation*/
-    ctx[8].isError && create_if_block_1$2(ctx)
+    ctx[8].isError && create_if_block_1$3(ctx)
   );
   return {
     c() {
@@ -4633,7 +4632,7 @@ function create_if_block$4(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block_1$2(ctx2);
+          if_block = create_if_block_1$3(ctx2);
           if_block.c();
           if_block.m(div, null);
         }
@@ -4662,7 +4661,7 @@ function create_if_block$4(ctx) {
     }
   };
 }
-function create_default_slot$1(ctx) {
+function create_default_slot$2(ctx) {
   let t_value = getTranslatedText(
     /*$pluginSettings*/
     ctx[6].dashboard_spend_cta
@@ -4690,7 +4689,7 @@ function create_default_slot$1(ctx) {
     }
   };
 }
-function create_if_block_1$2(ctx) {
+function create_if_block_1$3(ctx) {
   let div;
   let t_value = (
     /*$claimSpendRuleMutation*/
@@ -4722,7 +4721,7 @@ function create_if_block_1$2(ctx) {
     }
   };
 }
-function create_fragment$5(ctx) {
+function create_fragment$7(ctx) {
   let div1;
   let t0;
   let div0;
@@ -4738,7 +4737,7 @@ function create_fragment$5(ctx) {
     /*creditsRequired*/
     ctx[2] && create_if_block_7(ctx)
   );
-  const if_block_creators = [create_if_block_6, create_else_block];
+  const if_block_creators = [create_if_block_6, create_else_block$1];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a2, _b2;
@@ -4764,7 +4763,7 @@ function create_fragment$5(ctx) {
     ctx[2] && isLoggedIn && create_if_block_2$1(ctx)
   );
   let if_block5 = isLoggedIn && /*$hasLeatAccount*/
-  ctx[7] && create_if_block$4(ctx);
+  ctx[7] && create_if_block$5(ctx);
   return {
     c() {
       div1 = element("div");
@@ -4902,7 +4901,7 @@ function create_fragment$5(ctx) {
             transition_in(if_block5, 1);
           }
         } else {
-          if_block5 = create_if_block$4(ctx2);
+          if_block5 = create_if_block$5(ctx2);
           if_block5.c();
           transition_in(if_block5, 1);
           if_block5.m(div1, null);
@@ -4945,7 +4944,7 @@ function create_fragment$5(ctx) {
     }
   };
 }
-function instance$5($$self, $$props, $$invalidate) {
+function instance$7($$self, $$props, $$invalidate) {
   let creditsAccumulated;
   let creditsRequired;
   let hasEnoughCredits;
@@ -5049,16 +5048,15 @@ function instance$5($$self, $$props, $$invalidate) {
 class Dashboard_spend_rule_card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$5, create_fragment$5, safe_not_equal, { rule: 0 });
+    init(this, options, instance$7, create_fragment$7, safe_not_equal, { rule: 0 });
   }
 }
-const dashboardRewards_svelte_svelte_type_style_lang = "";
 function get_each_context$1(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[5] = list[i];
   return child_ctx;
 }
-function create_if_block$3(ctx) {
+function create_if_block$4(ctx) {
   let div2;
   let div1;
   let h3;
@@ -5096,8 +5094,8 @@ function create_if_block$3(ctx) {
         each_blocks[i].c();
       }
       attr(h3, "class", "leat-dashboard__header");
-      attr(div0, "class", "leat-dashboard-rewards__cards svelte-4zpdci");
-      attr(div2, "class", "leat-dashboard-rewards svelte-4zpdci");
+      attr(div0, "class", "leat-dashboard-cards-grid leat-dashboard-rewards__cards");
+      attr(div2, "class", "leat-dashboard-section leat-dashboard-rewards");
     },
     m(target, anchor) {
       insert(target, div2, anchor);
@@ -5208,13 +5206,13 @@ function create_each_block$1(ctx) {
     }
   };
 }
-function create_fragment$4(ctx) {
+function create_fragment$6(ctx) {
   let if_block_anchor;
   let current;
   let if_block = (
     /*orderedSpendRules*/
     ctx[0] && /*orderedSpendRules*/
-    ctx[0].length > 0 && create_if_block$3(ctx)
+    ctx[0].length > 0 && create_if_block$4(ctx)
   );
   return {
     c() {
@@ -5241,7 +5239,7 @@ function create_fragment$4(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$3(ctx2);
+          if_block = create_if_block$4(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -5273,7 +5271,7 @@ function create_fragment$4(ctx) {
     }
   };
 }
-function instance$4($$self, $$props, $$invalidate) {
+function instance$6($$self, $$props, $$invalidate) {
   let orderedSpendRules;
   let $creditsName;
   let $pluginSettings;
@@ -5304,11 +5302,11 @@ function instance$4($$self, $$props, $$invalidate) {
 class Dashboard_rewards extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$4, create_fragment$4, safe_not_equal, { spendRules: 3 });
+    init(this, options, instance$6, create_fragment$6, safe_not_equal, { spendRules: 3 });
   }
 }
 const dashboardTierCard_svelte_svelte_type_style_lang = "";
-function create_if_block_1$1(ctx) {
+function create_if_block_1$2(ctx) {
   let div;
   let img;
   let img_src_value;
@@ -5343,7 +5341,7 @@ function create_if_block_1$1(ctx) {
     }
   };
 }
-function create_if_block$2(ctx) {
+function create_if_block$3(ctx) {
   let p;
   let t_value = (
     /*tier*/
@@ -5373,7 +5371,7 @@ function create_if_block$2(ctx) {
     }
   };
 }
-function create_fragment$3(ctx) {
+function create_fragment$5(ctx) {
   var _a2;
   let div;
   let t0;
@@ -5387,11 +5385,11 @@ function create_fragment$3(ctx) {
   let div_class_value;
   let if_block0 = (
     /*tier*/
-    ((_a2 = ctx[0].media) == null ? void 0 : _a2.value) && create_if_block_1$1(ctx)
+    ((_a2 = ctx[0].media) == null ? void 0 : _a2.value) && create_if_block_1$2(ctx)
   );
   let if_block1 = (
     /*tier*/
-    ctx[0].description && create_if_block$2(ctx)
+    ctx[0].description && create_if_block$3(ctx)
   );
   return {
     c() {
@@ -5431,7 +5429,7 @@ function create_fragment$3(ctx) {
         if (if_block0) {
           if_block0.p(ctx2, dirty);
         } else {
-          if_block0 = create_if_block_1$1(ctx2);
+          if_block0 = create_if_block_1$2(ctx2);
           if_block0.c();
           if_block0.m(div, t0);
         }
@@ -5450,7 +5448,7 @@ function create_fragment$3(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block$2(ctx2);
+          if_block1 = create_if_block$3(ctx2);
           if_block1.c();
           if_block1.m(div, null);
         }
@@ -5480,7 +5478,7 @@ function create_fragment$3(ctx) {
     }
   };
 }
-function instance$3($$self, $$props, $$invalidate) {
+function instance$5($$self, $$props, $$invalidate) {
   let { tier } = $$props;
   let { isCurrentTier } = $$props;
   $$self.$$set = ($$props2) => {
@@ -5494,16 +5492,15 @@ function instance$3($$self, $$props, $$invalidate) {
 class Dashboard_tier_card extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$3, create_fragment$3, safe_not_equal, { tier: 0, isCurrentTier: 1 });
+    init(this, options, instance$5, create_fragment$5, safe_not_equal, { tier: 0, isCurrentTier: 1 });
   }
 }
-const dashboardTiers_svelte_svelte_type_style_lang = "";
 function get_each_context(ctx, list, i) {
   const child_ctx = ctx.slice();
   child_ctx[4] = list[i];
   return child_ctx;
 }
-function create_if_block$1(ctx) {
+function create_if_block$2(ctx) {
   let div;
   let current;
   let each_value = ensure_array_like(
@@ -5523,7 +5520,7 @@ function create_if_block$1(ctx) {
       for (let i = 0; i < each_blocks.length; i += 1) {
         each_blocks[i].c();
       }
-      attr(div, "class", "leat-dashboard-tiers__cards svelte-4nix8u");
+      attr(div, "class", "leat-dashboard-cards-grid leat-dashboard-tiers__cards");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -5638,7 +5635,7 @@ function create_each_block(ctx) {
     }
   };
 }
-function create_fragment$2(ctx) {
+function create_fragment$4(ctx) {
   var _a2;
   let div1;
   let div0;
@@ -5653,7 +5650,7 @@ function create_fragment$2(ctx) {
   let if_block = (
     /*tiersPositioned*/
     ctx[1] && /*tiersPositioned*/
-    ctx[1].length > 0 && create_if_block$1(ctx)
+    ctx[1].length > 0 && create_if_block$2(ctx)
   );
   return {
     c() {
@@ -5665,7 +5662,7 @@ function create_fragment$2(ctx) {
       if (if_block)
         if_block.c();
       attr(h3, "class", "leat-dashboard__header");
-      attr(div1, "class", "leat-dashboard-tiers svelte-4nix8u");
+      attr(div1, "class", "leat-dashboard-section leat-dashboard-tiers");
     },
     m(target, anchor) {
       insert(target, div1, anchor);
@@ -5697,7 +5694,7 @@ function create_fragment$2(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$1(ctx2);
+          if_block = create_if_block$2(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div1, null);
@@ -5729,7 +5726,7 @@ function create_fragment$2(ctx) {
     }
   };
 }
-function instance$2($$self, $$props, $$invalidate) {
+function instance$4($$self, $$props, $$invalidate) {
   let tiersPositioned;
   let $pluginSettings;
   component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(2, $pluginSettings = $$value));
@@ -5752,8 +5749,637 @@ function instance$2($$self, $$props, $$invalidate) {
 class Dashboard_tiers extends SvelteComponent {
   constructor(options) {
     super();
-    init(this, options, instance$2, create_fragment$2, safe_not_equal, { tiers: 3, currentTier: 0 });
+    init(this, options, instance$4, create_fragment$4, safe_not_equal, { tiers: 3, currentTier: 0 });
   }
+}
+const dashboardReferralCard_svelte_svelte_type_style_lang = "";
+function create_fragment$3(ctx) {
+  let div2;
+  let div0;
+  let switch_instance;
+  let t0;
+  let h4;
+  let t1;
+  let t2;
+  let div1;
+  let t3;
+  let current;
+  var switch_value = (
+    /*icon*/
+    ctx[0]
+  );
+  function switch_props(ctx2, dirty) {
+    return { props: { size: 32 } };
+  }
+  if (switch_value) {
+    switch_instance = construct_svelte_component(switch_value, switch_props());
+  }
+  return {
+    c() {
+      div2 = element("div");
+      div0 = element("div");
+      if (switch_instance)
+        create_component(switch_instance.$$.fragment);
+      t0 = space();
+      h4 = element("h4");
+      t1 = text(
+        /*title*/
+        ctx[1]
+      );
+      t2 = space();
+      div1 = element("div");
+      t3 = text(
+        /*value*/
+        ctx[2]
+      );
+      attr(div0, "class", "leat-dashboard-referral-card__icon svelte-6k8wq4");
+      attr(h4, "class", "leat-dashboard-referral-card__title svelte-6k8wq4");
+      attr(div1, "class", "leat-dashboard-referral-card__value svelte-6k8wq4");
+      attr(div2, "class", "leat-dashboard-card leat-dashboard-referral-card svelte-6k8wq4");
+    },
+    m(target, anchor) {
+      insert(target, div2, anchor);
+      append(div2, div0);
+      if (switch_instance)
+        mount_component(switch_instance, div0, null);
+      append(div2, t0);
+      append(div2, h4);
+      append(h4, t1);
+      append(div2, t2);
+      append(div2, div1);
+      append(div1, t3);
+      current = true;
+    },
+    p(ctx2, [dirty]) {
+      if (dirty & /*icon*/
+      1 && switch_value !== (switch_value = /*icon*/
+      ctx2[0])) {
+        if (switch_instance) {
+          group_outros();
+          const old_component = switch_instance;
+          transition_out(old_component.$$.fragment, 1, 0, () => {
+            destroy_component(old_component, 1);
+          });
+          check_outros();
+        }
+        if (switch_value) {
+          switch_instance = construct_svelte_component(switch_value, switch_props());
+          create_component(switch_instance.$$.fragment);
+          transition_in(switch_instance.$$.fragment, 1);
+          mount_component(switch_instance, div0, null);
+        } else {
+          switch_instance = null;
+        }
+      }
+      if (!current || dirty & /*title*/
+      2)
+        set_data(
+          t1,
+          /*title*/
+          ctx2[1]
+        );
+      if (!current || dirty & /*value*/
+      4)
+        set_data(
+          t3,
+          /*value*/
+          ctx2[2]
+        );
+    },
+    i(local) {
+      if (current)
+        return;
+      if (switch_instance)
+        transition_in(switch_instance.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      if (switch_instance)
+        transition_out(switch_instance.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div2);
+      }
+      if (switch_instance)
+        destroy_component(switch_instance);
+    }
+  };
+}
+function instance$3($$self, $$props, $$invalidate) {
+  let { icon } = $$props;
+  let { title } = $$props;
+  let { value = void 0 } = $$props;
+  $$self.$$set = ($$props2) => {
+    if ("icon" in $$props2)
+      $$invalidate(0, icon = $$props2.icon);
+    if ("title" in $$props2)
+      $$invalidate(1, title = $$props2.title);
+    if ("value" in $$props2)
+      $$invalidate(2, value = $$props2.value);
+  };
+  return [icon, title, value];
+}
+class Dashboard_referral_card extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$3, create_fragment$3, safe_not_equal, { icon: 0, title: 1, value: 2 });
+  }
+}
+const dashboardReferrals_svelte_svelte_type_style_lang = "";
+function create_else_block(ctx) {
+  let copy;
+  let current;
+  copy = new Copy({ props: { size: 16 } });
+  return {
+    c() {
+      create_component(copy.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(copy, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(copy.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(copy.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(copy, detaching);
+    }
+  };
+}
+function create_if_block$1(ctx) {
+  let check;
+  let current;
+  check = new Check({ props: { size: 16 } });
+  return {
+    c() {
+      create_component(check.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(check, target, anchor);
+      current = true;
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(check.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(check.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(check, detaching);
+    }
+  };
+}
+function create_default_slot$1(ctx) {
+  var _a2;
+  let t_value = getTranslatedText(
+    /*$pluginSettings*/
+    (_a2 = ctx[3]) == null ? void 0 : _a2.dashboard_referrals_share_button
+  ) + "";
+  let t;
+  return {
+    c() {
+      t = text(t_value);
+    },
+    m(target, anchor) {
+      insert(target, t, anchor);
+    },
+    p(ctx2, dirty) {
+      var _a3;
+      if (dirty & /*$pluginSettings*/
+      8 && t_value !== (t_value = getTranslatedText(
+        /*$pluginSettings*/
+        (_a3 = ctx2[3]) == null ? void 0 : _a3.dashboard_referrals_share_button
+      ) + ""))
+        set_data(t, t_value);
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(t);
+      }
+    }
+  };
+}
+function create_fragment$2(ctx) {
+  var _a2, _b2, _c, _d, _e;
+  let div6;
+  let div5;
+  let h3;
+  let t0_value = getTranslatedText(
+    /*$pluginSettings*/
+    (_a2 = ctx[3]) == null ? void 0 : _a2.dashboard_nav_referrals
+  ) + "";
+  let t0;
+  let t1;
+  let div0;
+  let p;
+  let t2_value = (getTranslatedText(
+    /*$pluginSettings*/
+    (_b2 = ctx[3]) == null ? void 0 : _b2.dashboard_referrals_description
+  ) || "Share your referral link with friends and earn rewards when they sign up!") + "";
+  let t2;
+  let t3;
+  let div4;
+  let div3;
+  let div1;
+  let share2;
+  let t4;
+  let h4;
+  let t5_value = (getTranslatedText(
+    /*$pluginSettings*/
+    (_c = ctx[3]) == null ? void 0 : _c.dashboard_referrals_link_title
+  ) || "Your Referral Link") + "";
+  let t5;
+  let t6;
+  let div2;
+  let span;
+  let t8;
+  let button0;
+  let current_block_type_index;
+  let if_block;
+  let t9;
+  let button1;
+  let t10;
+  let dashboardreferralcard0;
+  let t11;
+  let dashboardreferralcard1;
+  let current;
+  let mounted;
+  let dispose;
+  share2 = new Share2({ props: { size: 24 } });
+  const if_block_creators = [create_if_block$1, create_else_block];
+  const if_blocks = [];
+  function select_block_type(ctx2, dirty) {
+    if (
+      /*copiedUrl*/
+      ctx2[2]
+    )
+      return 0;
+    return 1;
+  }
+  current_block_type_index = select_block_type(ctx);
+  if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
+  button1 = new Button({
+    props: {
+      variant: "primary",
+      $$slots: { default: [create_default_slot$1] },
+      $$scope: { ctx }
+    }
+  });
+  button1.$on(
+    "click",
+    /*shareReferralUrl*/
+    ctx[6]
+  );
+  dashboardreferralcard0 = new Dashboard_referral_card({
+    props: {
+      icon: Users,
+      title: getTranslatedText(
+        /*$pluginSettings*/
+        (_d = ctx[3]) == null ? void 0 : _d.dashboard_referrals_referred_title
+      ),
+      value: (
+        /*referredContacts*/
+        ctx[1]
+      )
+    }
+  });
+  dashboardreferralcard1 = new Dashboard_referral_card({
+    props: {
+      icon: UserCheck,
+      title: getTranslatedText(
+        /*$pluginSettings*/
+        (_e = ctx[3]) == null ? void 0 : _e.dashboard_referrals_completed_title
+      ),
+      value: (
+        /*completedReferrals*/
+        ctx[0]
+      )
+    }
+  });
+  return {
+    c() {
+      div6 = element("div");
+      div5 = element("div");
+      h3 = element("h3");
+      t0 = text(t0_value);
+      t1 = space();
+      div0 = element("div");
+      p = element("p");
+      t2 = text(t2_value);
+      t3 = space();
+      div4 = element("div");
+      div3 = element("div");
+      div1 = element("div");
+      create_component(share2.$$.fragment);
+      t4 = space();
+      h4 = element("h4");
+      t5 = text(t5_value);
+      t6 = space();
+      div2 = element("div");
+      span = element("span");
+      span.textContent = `${/*getReferralUrl*/
+      ctx[4]()}`;
+      t8 = space();
+      button0 = element("button");
+      if_block.c();
+      t9 = space();
+      create_component(button1.$$.fragment);
+      t10 = space();
+      create_component(dashboardreferralcard0.$$.fragment);
+      t11 = space();
+      create_component(dashboardreferralcard1.$$.fragment);
+      attr(h3, "class", "leat-dashboard__header");
+      attr(div0, "class", "leat-dashboard__description");
+      attr(h4, "class", "svelte-1mdgdul");
+      attr(div1, "class", "leat-dashboard-referrals__url-header svelte-1mdgdul");
+      attr(span, "class", "leat-dashboard-referrals__url-value svelte-1mdgdul");
+      attr(button0, "class", "leat-dashboard-referrals__copy-button svelte-1mdgdul");
+      attr(button0, "aria-label", "Copy referral URL");
+      attr(div2, "class", "leat-dashboard-referrals__url-display svelte-1mdgdul");
+      attr(div3, "class", "leat-dashboard-referrals__url-card svelte-1mdgdul");
+      attr(div4, "class", "leat-dashboard-cards-grid leat-dashboard-referrals__cards svelte-1mdgdul");
+      attr(div6, "class", "leat-dashboard-section leat-dashboard-referrals");
+    },
+    m(target, anchor) {
+      insert(target, div6, anchor);
+      append(div6, div5);
+      append(div5, h3);
+      append(h3, t0);
+      append(div5, t1);
+      append(div5, div0);
+      append(div0, p);
+      append(p, t2);
+      append(div5, t3);
+      append(div5, div4);
+      append(div4, div3);
+      append(div3, div1);
+      mount_component(share2, div1, null);
+      append(div1, t4);
+      append(div1, h4);
+      append(h4, t5);
+      append(div3, t6);
+      append(div3, div2);
+      append(div2, span);
+      append(div2, t8);
+      append(div2, button0);
+      if_blocks[current_block_type_index].m(button0, null);
+      append(div3, t9);
+      mount_component(button1, div3, null);
+      append(div4, t10);
+      mount_component(dashboardreferralcard0, div4, null);
+      append(div4, t11);
+      mount_component(dashboardreferralcard1, div4, null);
+      current = true;
+      if (!mounted) {
+        dispose = listen(
+          button0,
+          "click",
+          /*click_handler*/
+          ctx[8]
+        );
+        mounted = true;
+      }
+    },
+    p(ctx2, [dirty]) {
+      var _a3, _b3, _c2, _d2, _e2;
+      if ((!current || dirty & /*$pluginSettings*/
+      8) && t0_value !== (t0_value = getTranslatedText(
+        /*$pluginSettings*/
+        (_a3 = ctx2[3]) == null ? void 0 : _a3.dashboard_nav_referrals
+      ) + ""))
+        set_data(t0, t0_value);
+      if ((!current || dirty & /*$pluginSettings*/
+      8) && t2_value !== (t2_value = (getTranslatedText(
+        /*$pluginSettings*/
+        (_b3 = ctx2[3]) == null ? void 0 : _b3.dashboard_referrals_description
+      ) || "Share your referral link with friends and earn rewards when they sign up!") + ""))
+        set_data(t2, t2_value);
+      if ((!current || dirty & /*$pluginSettings*/
+      8) && t5_value !== (t5_value = (getTranslatedText(
+        /*$pluginSettings*/
+        (_c2 = ctx2[3]) == null ? void 0 : _c2.dashboard_referrals_link_title
+      ) || "Your Referral Link") + ""))
+        set_data(t5, t5_value);
+      let previous_block_index = current_block_type_index;
+      current_block_type_index = select_block_type(ctx2);
+      if (current_block_type_index !== previous_block_index) {
+        group_outros();
+        transition_out(if_blocks[previous_block_index], 1, 1, () => {
+          if_blocks[previous_block_index] = null;
+        });
+        check_outros();
+        if_block = if_blocks[current_block_type_index];
+        if (!if_block) {
+          if_block = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx2);
+          if_block.c();
+        }
+        transition_in(if_block, 1);
+        if_block.m(button0, null);
+      }
+      const button1_changes = {};
+      if (dirty & /*$$scope, $pluginSettings*/
+      1032) {
+        button1_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      button1.$set(button1_changes);
+      const dashboardreferralcard0_changes = {};
+      if (dirty & /*$pluginSettings*/
+      8)
+        dashboardreferralcard0_changes.title = getTranslatedText(
+          /*$pluginSettings*/
+          (_d2 = ctx2[3]) == null ? void 0 : _d2.dashboard_referrals_referred_title
+        );
+      if (dirty & /*referredContacts*/
+      2)
+        dashboardreferralcard0_changes.value = /*referredContacts*/
+        ctx2[1];
+      dashboardreferralcard0.$set(dashboardreferralcard0_changes);
+      const dashboardreferralcard1_changes = {};
+      if (dirty & /*$pluginSettings*/
+      8)
+        dashboardreferralcard1_changes.title = getTranslatedText(
+          /*$pluginSettings*/
+          (_e2 = ctx2[3]) == null ? void 0 : _e2.dashboard_referrals_completed_title
+        );
+      if (dirty & /*completedReferrals*/
+      1)
+        dashboardreferralcard1_changes.value = /*completedReferrals*/
+        ctx2[0];
+      dashboardreferralcard1.$set(dashboardreferralcard1_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(share2.$$.fragment, local);
+      transition_in(if_block);
+      transition_in(button1.$$.fragment, local);
+      transition_in(dashboardreferralcard0.$$.fragment, local);
+      transition_in(dashboardreferralcard1.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(share2.$$.fragment, local);
+      transition_out(if_block);
+      transition_out(button1.$$.fragment, local);
+      transition_out(dashboardreferralcard0.$$.fragment, local);
+      transition_out(dashboardreferralcard1.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div6);
+      }
+      destroy_component(share2);
+      if_blocks[current_block_type_index].d();
+      destroy_component(button1);
+      destroy_component(dashboardreferralcard0);
+      destroy_component(dashboardreferralcard1);
+      mounted = false;
+      dispose();
+    }
+  };
+}
+function instance$2($$self, $$props, $$invalidate) {
+  let $pluginSettings;
+  let $wcSettings;
+  component_subscribe($$self, pluginSettings, ($$value) => $$invalidate(3, $pluginSettings = $$value));
+  component_subscribe($$self, wcSettings, ($$value) => $$invalidate(9, $wcSettings = $$value));
+  let { referralCode } = $$props;
+  let { completedReferrals = void 0 } = $$props;
+  let { referredContacts = void 0 } = $$props;
+  let copiedUrl = false;
+  function getReferralUrl() {
+    return `${$wcSettings.homeUrl}?ref=${referralCode}`;
+  }
+  async function copyToClipboard(text2) {
+    try {
+      await navigator.clipboard.writeText(text2);
+      $$invalidate(2, copiedUrl = true);
+      setTimeout(() => $$invalidate(2, copiedUrl = false), 2e3);
+    } catch (err) {
+      console.error("Failed to copy:", err);
+    }
+  }
+  function shareReferralUrl() {
+    const url = getReferralUrl();
+    const text2 = getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.dashboard_referrals_share_text) || "Join me and start earning rewards!";
+    if (navigator.share) {
+      navigator.share({
+        title: getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.dashboard_referrals_share_title) || "Referral Link",
+        text: text2,
+        url
+      }).catch((error) => {
+        if (error.name !== "AbortError") {
+          copyToClipboard(url);
+        }
+      });
+    } else {
+      copyToClipboard(url);
+    }
+  }
+  const click_handler = () => copyToClipboard(getReferralUrl());
+  $$self.$$set = ($$props2) => {
+    if ("referralCode" in $$props2)
+      $$invalidate(7, referralCode = $$props2.referralCode);
+    if ("completedReferrals" in $$props2)
+      $$invalidate(0, completedReferrals = $$props2.completedReferrals);
+    if ("referredContacts" in $$props2)
+      $$invalidate(1, referredContacts = $$props2.referredContacts);
+  };
+  return [
+    completedReferrals,
+    referredContacts,
+    copiedUrl,
+    $pluginSettings,
+    getReferralUrl,
+    copyToClipboard,
+    shareReferralUrl,
+    referralCode,
+    click_handler
+  ];
+}
+class Dashboard_referrals extends SvelteComponent {
+  constructor(options) {
+    super();
+    init(this, options, instance$2, create_fragment$2, safe_not_equal, {
+      referralCode: 7,
+      completedReferrals: 0,
+      referredContacts: 1
+    });
+  }
+}
+function create_if_block_1$1(ctx) {
+  var _a2, _b2, _c, _d, _e, _f;
+  let dashboardreferrals;
+  let current;
+  dashboardreferrals = new Dashboard_referrals({
+    props: {
+      referralCode: (
+        /*$queries*/
+        (_b2 = (_a2 = ctx[1][0].data) == null ? void 0 : _a2.contact) == null ? void 0 : _b2.attributes.referral_code
+      ),
+      completedReferrals: (
+        /*$queries*/
+        (_d = (_c = ctx[1][0].data) == null ? void 0 : _c.contact) == null ? void 0 : _d.attributes.number_of_completed_referrals
+      ),
+      referredContacts: (
+        /*$queries*/
+        (_f = (_e = ctx[1][0].data) == null ? void 0 : _e.contact) == null ? void 0 : _f.attributes.number_of_referred_contacts
+      )
+    }
+  });
+  return {
+    c() {
+      create_component(dashboardreferrals.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(dashboardreferrals, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      var _a3, _b3, _c2, _d2, _e2, _f2;
+      const dashboardreferrals_changes = {};
+      if (dirty & /*$queries*/
+      2)
+        dashboardreferrals_changes.referralCode = /*$queries*/
+        (_b3 = (_a3 = ctx2[1][0].data) == null ? void 0 : _a3.contact) == null ? void 0 : _b3.attributes.referral_code;
+      if (dirty & /*$queries*/
+      2)
+        dashboardreferrals_changes.completedReferrals = /*$queries*/
+        (_d2 = (_c2 = ctx2[1][0].data) == null ? void 0 : _c2.contact) == null ? void 0 : _d2.attributes.number_of_completed_referrals;
+      if (dirty & /*$queries*/
+      2)
+        dashboardreferrals_changes.referredContacts = /*$queries*/
+        (_f2 = (_e2 = ctx2[1][0].data) == null ? void 0 : _e2.contact) == null ? void 0 : _f2.attributes.number_of_referred_contacts;
+      dashboardreferrals.$set(dashboardreferrals_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(dashboardreferrals.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(dashboardreferrals.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(dashboardreferrals, detaching);
+    }
+  };
 }
 function create_if_block(ctx) {
   var _a2, _b2;
@@ -5808,7 +6434,7 @@ function create_if_block(ctx) {
   };
 }
 function create_fragment$1(ctx) {
-  var _a2, _b2, _c;
+  var _a2, _b2, _c, _d, _e, _f;
   let dashboardheaderpts;
   let t0;
   let dashboardcoupons;
@@ -5817,7 +6443,8 @@ function create_fragment$1(ctx) {
   let t2;
   let dashboardrewards;
   let t3;
-  let if_block_anchor;
+  let t4;
+  let if_block1_anchor;
   let current;
   dashboardheaderpts = new Dashboard_header_pts({
     props: {
@@ -5863,11 +6490,16 @@ function create_fragment$1(ctx) {
       )
     }
   });
-  let if_block = (
+  let if_block0 = (
     /*$queries*/
-    ((_a2 = ctx[1][4].data) == null ? void 0 : _a2.tiers) && /*$queries*/
-    ((_b2 = ctx[1][4].data) == null ? void 0 : _b2.tiers.length) > 0 && /*$pluginSettings*/
-    ((_c = ctx[2]) == null ? void 0 : _c.dashboard_show_tiers) === "on" && create_if_block(ctx)
+    ((_b2 = (_a2 = ctx[1][0].data) == null ? void 0 : _a2.contact) == null ? void 0 : _b2.attributes.referral_code) && /*$pluginSettings*/
+    ((_c = ctx[2]) == null ? void 0 : _c.dashboard_show_referrals) === "on" && create_if_block_1$1(ctx)
+  );
+  let if_block1 = (
+    /*$queries*/
+    ((_d = ctx[1][4].data) == null ? void 0 : _d.tiers) && /*$queries*/
+    ((_e = ctx[1][4].data) == null ? void 0 : _e.tiers.length) > 0 && /*$pluginSettings*/
+    ((_f = ctx[2]) == null ? void 0 : _f.dashboard_show_tiers) === "on" && create_if_block(ctx)
   );
   return {
     c() {
@@ -5879,9 +6511,12 @@ function create_fragment$1(ctx) {
       t2 = space();
       create_component(dashboardrewards.$$.fragment);
       t3 = space();
-      if (if_block)
-        if_block.c();
-      if_block_anchor = empty();
+      if (if_block0)
+        if_block0.c();
+      t4 = space();
+      if (if_block1)
+        if_block1.c();
+      if_block1_anchor = empty();
     },
     m(target, anchor) {
       mount_component(dashboardheaderpts, target, anchor);
@@ -5892,13 +6527,16 @@ function create_fragment$1(ctx) {
       insert(target, t2, anchor);
       mount_component(dashboardrewards, target, anchor);
       insert(target, t3, anchor);
-      if (if_block)
-        if_block.m(target, anchor);
-      insert(target, if_block_anchor, anchor);
+      if (if_block0)
+        if_block0.m(target, anchor);
+      insert(target, t4, anchor);
+      if (if_block1)
+        if_block1.m(target, anchor);
+      insert(target, if_block1_anchor, anchor);
       current = true;
     },
     p(ctx2, [dirty]) {
-      var _a3, _b3, _c2;
+      var _a3, _b3, _c2, _d2, _e2, _f2;
       const dashboardheaderpts_changes = {};
       if (dirty & /*navItems*/
       16)
@@ -5937,26 +6575,50 @@ function create_fragment$1(ctx) {
       dashboardrewards.$set(dashboardrewards_changes);
       if (
         /*$queries*/
-        ((_a3 = ctx2[1][4].data) == null ? void 0 : _a3.tiers) && /*$queries*/
-        ((_b3 = ctx2[1][4].data) == null ? void 0 : _b3.tiers.length) > 0 && /*$pluginSettings*/
-        ((_c2 = ctx2[2]) == null ? void 0 : _c2.dashboard_show_tiers) === "on"
+        ((_b3 = (_a3 = ctx2[1][0].data) == null ? void 0 : _a3.contact) == null ? void 0 : _b3.attributes.referral_code) && /*$pluginSettings*/
+        ((_c2 = ctx2[2]) == null ? void 0 : _c2.dashboard_show_referrals) === "on"
       ) {
-        if (if_block) {
-          if_block.p(ctx2, dirty);
+        if (if_block0) {
+          if_block0.p(ctx2, dirty);
           if (dirty & /*$queries, $pluginSettings*/
           6) {
-            transition_in(if_block, 1);
+            transition_in(if_block0, 1);
           }
         } else {
-          if_block = create_if_block(ctx2);
-          if_block.c();
-          transition_in(if_block, 1);
-          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+          if_block0 = create_if_block_1$1(ctx2);
+          if_block0.c();
+          transition_in(if_block0, 1);
+          if_block0.m(t4.parentNode, t4);
         }
-      } else if (if_block) {
+      } else if (if_block0) {
         group_outros();
-        transition_out(if_block, 1, 1, () => {
-          if_block = null;
+        transition_out(if_block0, 1, 1, () => {
+          if_block0 = null;
+        });
+        check_outros();
+      }
+      if (
+        /*$queries*/
+        ((_d2 = ctx2[1][4].data) == null ? void 0 : _d2.tiers) && /*$queries*/
+        ((_e2 = ctx2[1][4].data) == null ? void 0 : _e2.tiers.length) > 0 && /*$pluginSettings*/
+        ((_f2 = ctx2[2]) == null ? void 0 : _f2.dashboard_show_tiers) === "on"
+      ) {
+        if (if_block1) {
+          if_block1.p(ctx2, dirty);
+          if (dirty & /*$queries, $pluginSettings*/
+          6) {
+            transition_in(if_block1, 1);
+          }
+        } else {
+          if_block1 = create_if_block(ctx2);
+          if_block1.c();
+          transition_in(if_block1, 1);
+          if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
+        }
+      } else if (if_block1) {
+        group_outros();
+        transition_out(if_block1, 1, 1, () => {
+          if_block1 = null;
         });
         check_outros();
       }
@@ -5968,7 +6630,8 @@ function create_fragment$1(ctx) {
       transition_in(dashboardcoupons.$$.fragment, local);
       transition_in(dashboardearn.$$.fragment, local);
       transition_in(dashboardrewards.$$.fragment, local);
-      transition_in(if_block);
+      transition_in(if_block0);
+      transition_in(if_block1);
       current = true;
     },
     o(local) {
@@ -5976,7 +6639,8 @@ function create_fragment$1(ctx) {
       transition_out(dashboardcoupons.$$.fragment, local);
       transition_out(dashboardearn.$$.fragment, local);
       transition_out(dashboardrewards.$$.fragment, local);
-      transition_out(if_block);
+      transition_out(if_block0);
+      transition_out(if_block1);
       current = false;
     },
     d(detaching) {
@@ -5985,14 +6649,17 @@ function create_fragment$1(ctx) {
         detach(t1);
         detach(t2);
         detach(t3);
-        detach(if_block_anchor);
+        detach(t4);
+        detach(if_block1_anchor);
       }
       destroy_component(dashboardheaderpts, detaching);
       destroy_component(dashboardcoupons, detaching);
       destroy_component(dashboardearn, detaching);
       destroy_component(dashboardrewards, detaching);
-      if (if_block)
-        if_block.d(detaching);
+      if (if_block0)
+        if_block0.d(detaching);
+      if (if_block1)
+        if_block1.d(detaching);
     }
   };
 }
@@ -6033,7 +6700,7 @@ function instance$1($$self, $$props, $$invalidate) {
   });
   component_subscribe($$self, queries, (value) => $$invalidate(1, $queries = value));
   $$self.$$.update = () => {
-    var _a2, _b2, _c, _d, _e, _f;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i;
     if ($$self.$$.dirty & /*$queries*/
     2) {
       contactStore.set($queries[0].data ?? null);
@@ -6064,16 +6731,22 @@ function instance$1($$self, $$props, $$invalidate) {
           show: !!filteredSpendRules.length
         },
         {
+          icon: Share2,
+          id: "referrals",
+          text: getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.dashboard_nav_referrals),
+          show: !!(isLoggedIn && ((_b2 = $queries[0].data) == null ? void 0 : _b2.contact) && ((_d = (_c = $queries[0].data) == null ? void 0 : _c.contact) == null ? void 0 : _d.attributes.referral_code) && ($pluginSettings == null ? void 0 : $pluginSettings.dashboard_show_referrals) === "on")
+        },
+        {
           icon: Layers,
           id: "tiers",
           text: getTranslatedText($pluginSettings == null ? void 0 : $pluginSettings.dashboard_nav_tiers),
-          show: !!(((_b2 = $queries[4].data) == null ? void 0 : _b2.tiers) && ((_c = $queries[4].data) == null ? void 0 : _c.tiers.length) > 0 && ($pluginSettings == null ? void 0 : $pluginSettings.dashboard_show_tiers) === "on")
+          show: !!(((_e = $queries[4].data) == null ? void 0 : _e.tiers) && ((_f = $queries[4].data) == null ? void 0 : _f.tiers.length) > 0 && ($pluginSettings == null ? void 0 : $pluginSettings.dashboard_show_tiers) === "on")
         }
       ]);
     }
     if ($$self.$$.dirty & /*$queries*/
     2) {
-      $$invalidate(3, signupCredits = ((_f = (_e = (_d = $queries[2].data) == null ? void 0 : _d.find((rule) => rule.type.value === "CREATE_ACCOUNT")) == null ? void 0 : _e.credits) == null ? void 0 : _f.value) ?? null);
+      $$invalidate(3, signupCredits = ((_i = (_h = (_g = $queries[2].data) == null ? void 0 : _g.find((rule) => rule.type.value === "CREATE_ACCOUNT")) == null ? void 0 : _h.credits) == null ? void 0 : _i.value) ?? null);
     }
   };
   return [

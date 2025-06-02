@@ -11,8 +11,8 @@ use Leat\Api\Routes\V1\Middleware;
  *
  * @internal
  */
-class Tiers extends AbstractRoute
-{
+class Tiers extends AbstractRoute {
+
 	/**
 	 * The route identifier.
 	 *
@@ -32,8 +32,7 @@ class Tiers extends AbstractRoute
 	 *
 	 * @return string
 	 */
-	public function get_path()
-	{
+	public function get_path() {
 		return '/tiers';
 	}
 
@@ -42,15 +41,14 @@ class Tiers extends AbstractRoute
 	 *
 	 * @return array An array of endpoints.
 	 */
-	public function get_args()
-	{
+	public function get_args() {
 		return [
 			[
 				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => [$this, 'get_response'],
-				'permission_callback' => [Middleware::class, 'is_authorized'],
+				'callback'            => [ $this, 'get_response' ],
+				'permission_callback' => [ Middleware::class, 'is_logged_in' ],
 			],
-			'schema' => [$this->schema, 'get_public_item_schema'],
+			'schema' => [ $this->schema, 'get_public_item_schema' ],
 		];
 	}
 
@@ -63,8 +61,7 @@ class Tiers extends AbstractRoute
 	 *
 	 * @throws RouteException If the user ID is not provided.
 	 */
-	public function get_route_response(\WP_REST_Request $request)
-	{
+	public function get_route_response( \WP_REST_Request $request ) {
 		$tiers = $this->tier_service->get_tiers();
 
 		$response = rest_ensure_response(

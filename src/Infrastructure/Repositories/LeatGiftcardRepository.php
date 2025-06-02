@@ -15,147 +15,144 @@ use Piggy\Api\Models\Giftcards\GiftcardTransaction;
  *
  * @package Leat\Infrastructure\Repositories
  */
-class LeatGiftcardRepository implements LeatGiftcardRepositoryInterface
-{
-    /**
-     * Logger instance.
-     *
-     * @var Logger
-     */
-    private Logger $logger;
+class LeatGiftcardRepository implements LeatGiftcardRepositoryInterface {
 
-    /**
-     * Leat connection instance.
-     *
-     * @var ApiService
-     */
-    private ApiService $apiService;
+	/**
+	 * Logger instance.
+	 *
+	 * @var Logger
+	 */
+	private Logger $logger;
 
-    /**
-     * Constructor.
-     *
-     * @param ApiService $apiService The Leat API service instance.
-     */
-    public function __construct(ApiService $apiService)
-    {
-        $this->apiService = $apiService;
-        $this->logger = new Logger();
-    }
+	/**
+	 * Leat connection instance.
+	 *
+	 * @var ApiService
+	 */
+	private ApiService $api_service;
 
-    /**
-     * Find a gift card by its hash.
-     *
-     * @param string $hash The gift card hash.
-     * @return Giftcard|null The gift card object or null if not found.
-     */
-    public function find_by_hash(string $hash): ?Giftcard
-    {
-        try {
-            $client = $this->apiService->init_client();
+	/**
+	 * Constructor.
+	 *
+	 * @param ApiService $api_service The Leat API service instance.
+	 */
+	public function __construct( ApiService $api_service ) {
+		$this->api_service = $api_service;
+		$this->logger     = new Logger();
+	}
 
-            if (!$client) {
+	/**
+	 * Find a gift card by its hash.
+	 *
+	 * @param  string $hash The gift card hash.
+	 * @return Giftcard|null The gift card object or null if not found.
+	 */
+	public function find_by_hash( string $hash ): ?Giftcard {
+		try {
+			$client = $this->api_service->init_client();
 
-                return null;
-            }
+			if ( ! $client ) {
 
-            $giftcard = Giftcard::findOneBy(['hash' => strtoupper($hash)]);
-            return $giftcard;
-        } catch (\Exception $e) {
-            $this->apiService->log_exception($e, "Error finding gift card by hash: {$hash}");
+				return null;
+			}
 
-            return null;
-        }
-    }
+			$giftcard = Giftcard::findOneBy( [ 'hash' => strtoupper( $hash ) ] );
+			return $giftcard;
+		} catch ( \Exception $e ) {
+			$this->api_service->log_exception( $e, "Error finding gift card by hash: {$hash}" );
 
-    /**
-     * Get the transactions for a gift card.
-     *
-     * @param string $uuid The gift card UUID.
-     * @return array|null The transactions or null if not found.
-     */
-    public function get_transactions(string $uuid): ?array
-    {
-        try {
-            $client = $this->apiService->init_client();
+			return null;
+		}
+	}
 
-            if (!$client) {
+	/**
+	 * Get the transactions for a gift card.
+	 *
+	 * @param  string $uuid The gift card UUID.
+	 * @return array|null The transactions or null if not found.
+	 */
+	public function get_transactions( string $uuid ): ?array {
+		try {
+			$client = $this->api_service->init_client();
 
-                return null;
-            }
+			if ( ! $client ) {
 
-            $transactions = GiftcardTransaction::list([
-                'giftcard_uuid' => $uuid,
-            ]);
+				return null;
+			}
 
-            return $transactions;
-        } catch (\Exception $e) {
-            $this->apiService->log_exception($e, 'Error getting gift card transactions');
+			$transactions = GiftcardTransaction::list(
+				[
+					'giftcard_uuid' => $uuid,
+				]
+			);
 
-            return null;
-        }
-    }
+			return $transactions;
+		} catch ( \Exception $e ) {
+			$this->api_service->log_exception( $e, 'Error getting gift card transactions' );
 
-    /**
-     * Create giftcard transaction.
-     *
-     * @param string $uuid The gift card UUID.
-     * @param int $amount The amount to create the transaction for.
-     * @return GiftcardTransaction The created transaction or null on failure.
-     */
-    public function create_transaction(string $uuid, int $amount): ?GiftcardTransaction
-    {
-        try {
-            $client = $this->apiService->init_client();
+			return null;
+		}
+	}
 
-            if (! $client) {
-                return null;
-            }
+	/**
+	 * Create giftcard transaction.
+	 *
+	 * @param  string $uuid   The gift card UUID.
+	 * @param  int    $amount The amount to create the transaction for.
+	 * @return GiftcardTransaction The created transaction or null on failure.
+	 */
+	public function create_transaction( string $uuid, int $amount ): ?GiftcardTransaction {
+		try {
+			$client = $this->api_service->init_client();
 
-            $shop_uuid = $this->apiService->get_shop_uuid();
+			if ( ! $client ) {
+				return null;
+			}
 
-            if (! $shop_uuid) {
-                return null;
-            }
+			$shop_uuid = $this->api_service->get_shop_uuid();
 
-            $giftcard_transaction = GiftcardTransaction::create(
-                [
-                    'shop_uuid'       => $shop_uuid,
-                    'giftcard_uuid'   => $uuid,
-                    'amount_in_cents' => $amount,
-                    'type'            => 1,
-                ]
-            );
+			if ( ! $shop_uuid ) {
+				return null;
+			}
 
-            return $giftcard_transaction;
-        } catch (\Exception $e) {
-            $this->apiService->log_exception($e, 'Error creating gift card transaction');
+			$giftcard_transaction = GiftcardTransaction::create(
+				[
+					'shop_uuid'       => $shop_uuid,
+					'giftcard_uuid'   => $uuid,
+					'amount_in_cents' => $amount,
+					'type'            => 1,
+				]
+			);
 
-            return null;
-        }
-    }
+			return $giftcard_transaction;
+		} catch ( \Exception $e ) {
+			$this->api_service->log_exception( $e, 'Error creating gift card transaction' );
 
-    /**
-     * Reverse a gift card transaction.
-     *
-     * @param string $tx_uuid The gift card transaction UUID.
-     * @return GiftcardTransaction The reversed transaction or null on failure.
-     */
-    public function reverse_transaction(string $tx_uuid): ?GiftcardTransaction
-    {
-        try {
-            $client = $this->apiService->init_client();
+			return null;
+		}
+	}
 
-            if (! $client) {
-                return null;
-            }
+	/**
+	 * Reverse a gift card transaction.
+	 *
+	 * @param  string $tx_uuid The gift card transaction UUID.
+	 * @return GiftcardTransaction The reversed transaction or null on failure.
+	 */
+	public function reverse_transaction( string $tx_uuid ): ?GiftcardTransaction {
+		try {
+			$client = $this->api_service->init_client();
 
-            $giftcard_transaction = GiftcardTransaction::reverse($tx_uuid);
+			if ( ! $client ) {
+				return null;
+			}
 
-            return $giftcard_transaction;
-        } catch (\Exception $e) {
-            $this->apiService->log_exception($e, 'Error reversing gift card transaction');
+			$giftcard_transaction = GiftcardTransaction::reverse( $tx_uuid );
 
-            return null;
-        }
-    }
+			return $giftcard_transaction;
+		} catch ( \Exception $e ) {
+			$this->api_service->log_exception( $e, 'Error reversing gift card transaction' );
+
+			return null;
+		}
+	}
 }

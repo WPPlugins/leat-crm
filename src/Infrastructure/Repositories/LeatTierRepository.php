@@ -13,61 +13,58 @@ use Piggy\Api\Models\Tiers\Tier;
  *
  * @package Leat\Infrastructure\Repositories
  */
-class LeatTierRepository implements LeatTierRepositoryInterface
-{
-    /**
-     * Leat connection instance.
-     *
-     * @var ApiService
-     */
-    private ApiService $apiService;
+class LeatTierRepository implements LeatTierRepositoryInterface {
 
-    /**
-     * Constructor.
-     *
-     * @param ApiService $apiService The Leat API service instance.
-     */
-    public function __construct(ApiService $apiService)
-    {
-        $this->apiService = $apiService;
-    }
+	/**
+	 * Leat connection instance.
+	 *
+	 * @var ApiService
+	 */
+	private ApiService $api_service;
 
-    public function list(): ?array
-    {
-        try {
-            $client = $this->apiService->init_client();
+	/**
+	 * Constructor.
+	 *
+	 * @param ApiService $api_service The Leat API service instance.
+	 */
+	public function __construct( ApiService $api_service ) {
+		$this->api_service = $api_service;
+	}
 
-            if (!$client) {
+	public function list(): ?array {
+		try {
+			$client = $this->api_service->init_client();
 
-                return null;
-            }
+			if ( ! $client ) {
 
-            $tiers = Tier::list();
+				return null;
+			}
 
-            return $tiers;
-        } catch (\Exception $e) {
-            $this->apiService->log_exception($e, 'Error finding tiers');
+			$tiers = Tier::list();
 
-            return null;
-        }
-    }
+			return $tiers;
+		} catch ( \Exception $e ) {
+			$this->api_service->log_exception( $e, 'Error finding tiers' );
 
-    public function get_by_contact_uuid(string $contact_uuid): ?Tier
-    {
-        try {
-            $client = $this->apiService->init_client();
+			return null;
+		}
+	}
 
-            if (!$client) {
-                return null;
-            }
+	public function get_by_contact_uuid( string $contact_uuid ): ?Tier {
+		try {
+			$client = $this->api_service->init_client();
 
-            $tier = Tier::findBy($contact_uuid);
+			if ( ! $client ) {
+				return null;
+			}
 
-            return $tier;
-        } catch (\Exception $e) {
-            $this->apiService->log_exception($e, 'Error finding tier by contact UUID');
+			$tier = Tier::findBy( $contact_uuid );
 
-            return null;
-        }
-    }
+			return $tier;
+		} catch ( \Exception $e ) {
+			$this->api_service->log_exception( $e, 'Error finding tier by contact UUID' );
+
+			return null;
+		}
+	}
 }

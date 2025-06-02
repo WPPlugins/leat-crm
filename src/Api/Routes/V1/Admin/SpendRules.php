@@ -11,155 +11,153 @@ use Leat\Api\Routes\V1\Middleware;
  *
  * @internal
  */
-class SpendRules extends AbstractRoute
-{
-    /**
-     * The route identifier.
-     *
-     * @var string
-     */
-    const IDENTIFIER = 'spend-rules';
+class SpendRules extends AbstractRoute {
 
-    /**
-     * The schema item identifier.
-     *
-     * @var string
-     */
-    const SCHEMA_TYPE = 'spend-rules';
+	/**
+	 * The route identifier.
+	 *
+	 * @var string
+	 */
+	const IDENTIFIER = 'spend-rules';
 
-    /**
-     * Get the path of this REST route.
-     *
-     * @return string
-     */
-    public function get_path()
-    {
-        return '/spend-rules';
-    }
+	/**
+	 * The schema item identifier.
+	 *
+	 * @var string
+	 */
+	const SCHEMA_TYPE = 'spend-rules';
 
-    /**
-     * Get method arguments for this REST route.
-     *
-     * @return array An array of endpoints.
-     */
-    public function get_args()
-    {
-        return [
-            [
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => [$this, 'get_response'],
-                'permission_callback' => [MIddleware::class, 'is_authorized'],
-                'args'                => [
-                    'settings' => [
-                        'description' => __('Spend rules', 'leat-crm'),
-                        'type'        => 'object',
-                    ],
-                ],
-            ],
-            [
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => [$this, 'get_response'],
-                'permission_callback' => [Middleware::class, 'is_public'],
-                'args'                => [
-                    'id'     => [
-                        'description' => __('Spend rule ID', 'leat-crm'),
-                        'type'        => 'string',
-                    ],
-                    'status' => [
-                        'description' => __('Spend rule status', 'leat-crm'),
-                        'type'        => 'string',
-                    ],
-                ],
-            ],
-            'schema'      => [$this->schema, 'get_public_item_schema'],
-            'allow_batch' => ['v1' => true],
-        ];
-    }
+	/**
+	 * Get the path of this REST route.
+	 *
+	 * @return string
+	 */
+	public function get_path() {
+		return '/spend-rules';
+	}
 
-    /**
-     * Saves spend rule
-     *
-     * @param  \WP_REST_Request $request Request object.
-     *
-     * @return bool|string|\WP_Error|\WP_REST_Response
-     */
-    protected function get_route_post_response(\WP_REST_Request $request)
-    {
-        $data = array(
-            'label'                 => $request->get_param('label'),
-            'type'                  => $request->get_param('type'),
-            'status'                => $request->get_param('status'),
-            'title'                 => $request->get_param('title'),
-            'starts_at'             => $request->get_param('starts_at'),
-            'expires_at'             => $request->get_param('expires_at'),
-            'completed'             => $request->get_param('completed'),
-            'description'           => $request->get_param('description'),
-            'instructions'          => $request->get_param('instructions'),
-            'fulfillment'           => $request->get_param('fulfillment'),
-            'discount_value'         => $request->get_param('discountValue'),
-            'discount_type'          => $request->get_param('discountType'),
-            'limit_usage_to_x_items'    => $request->get_param('limitUsageToXItems'),
-            'minimum_purchase_amount' => $request->get_param('minimumPurchaseAmount'),
-            'selected_products'      => $request->get_param('selectedProducts'),
-            'selected_categories'    => $request->get_param('selectedCategories'),
-        );
+	/**
+	 * Get method arguments for this REST route.
+	 *
+	 * @return array An array of endpoints.
+	 */
+	public function get_args() {
+		return [
+			[
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => [ $this, 'get_response' ],
+				'permission_callback' => [ MIddleware::class, 'is_authorized' ],
+				'args'                => [
+					'settings' => [
+						'description' => __( 'Spend rules', 'leat-crm' ),
+						'type'        => 'object',
+					],
+				],
+			],
+			[
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_response' ],
+				'permission_callback' => [ Middleware::class, 'is_public' ],
+				'args'                => [
+					'id'     => [
+						'description' => __( 'Spend rule ID', 'leat-crm' ),
+						'type'        => 'string',
+					],
+					'status' => [
+						'description' => __( 'Spend rule status', 'leat-crm' ),
+						'type'        => 'string',
+					],
+				],
+			],
+			'schema'      => [ $this->schema, 'get_public_item_schema' ],
+			'allow_batch' => [ 'v1' => true ],
+		];
+	}
 
-        try {
-            $this->spend_rules_service->create_or_update($data, $request->get_param('id'));
+	/**
+	 * Saves spend rule
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return bool|string|\WP_Error|\WP_REST_Response
+	 */
+	protected function get_route_post_response( \WP_REST_Request $request ) {
+		$data = array(
+			'label'                   => $request->get_param( 'label' ),
+			'type'                    => $request->get_param( 'type' ),
+			'status'                  => $request->get_param( 'status' ),
+			'title'                   => $request->get_param( 'title' ),
+			'starts_at'               => $request->get_param( 'starts_at' ),
+			'expires_at'              => $request->get_param( 'expires_at' ),
+			'completed'               => $request->get_param( 'completed' ),
+			'description'             => $request->get_param( 'description' ),
+			'instructions'            => $request->get_param( 'instructions' ),
+			'fulfillment'             => $request->get_param( 'fulfillment' ),
+			'discount_value'          => $request->get_param( 'discountValue' ),
+			'discount_type'           => $request->get_param( 'discountType' ),
+			'limit_usage_to_x_items'  => $request->get_param( 'limitUsageToXItems' ),
+			'minimum_purchase_amount' => $request->get_param( 'minimumPurchaseAmount' ),
+			'selected_products'       => $request->get_param( 'selectedProducts' ),
+			'selected_categories'     => $request->get_param( 'selectedCategories' ),
+		);
 
-            $response = $this->prepare_item_for_response(
-                $this->spend_rules_service->get_by_id($request->get_param('id')),
-                $request
-            );
+		try {
+			$this->spend_rules_service->create_or_update( $data, $request->get_param( 'id' ) );
 
-            return rest_ensure_response($response);
-        } catch (\Exception $e) {
-            $this->logger->error('Failed to save spend rule', ['error' => $e->getMessage()]);
+			$response = $this->prepare_item_for_response(
+				$this->spend_rules_service->get_by_id( $request->get_param( 'id' ) ),
+				$request
+			);
 
-            throw new RouteException('spend-rules', 'Failed to save spend rule', 500);
-        }
-    }
+			return rest_ensure_response( $response );
+		} catch ( \Exception $e ) {
+			$this->logger->error( 'Failed to save spend rule', [ 'error' => $e->getMessage() ] );
 
-    /**
-     * Get spend rules or a specific spend rule
-     *
-     * @param  \WP_REST_Request $request Request object.
-     *
-     * @return bool|string|\WP_Error|\WP_REST_Response
-     */
-    protected function get_route_response(\WP_REST_Request $request)
-    {
-        $id = $request->get_param('id');
-        $status = $request->get_param('status') ? explode(',', $request->get_param('status')) : ['publish'];
+			throw new RouteException( 'spend-rules', 'Failed to save spend rule', 500 );
+		}
+	}
 
-        $posts = $id
-            ? $this->get_single_post($id)
-            : $this->spend_rules_service->get_rules($status);
+	/**
+	 * Get spend rules or a specific spend rule
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 *
+	 * @return bool|string|\WP_Error|\WP_REST_Response
+	 */
+	protected function get_route_response( \WP_REST_Request $request ) {
+		$id     = $request->get_param( 'id' );
+		$status = $request->get_param( 'status' ) ? explode( ',', $request->get_param( 'status' ) ) : [ 'publish' ];
 
-        $response_objects = array_map(function ($post) use ($request) {
-            return $this->prepare_response_for_collection(
-                $this->prepare_item_for_response($post, $request)
-            );
-        }, $posts);
+		$posts = $id
+			? $this->get_single_post( $id )
+			: $this->spend_rules_service->get_rules( $status );
 
-        return rest_ensure_response($response_objects);
-    }
+		$response_objects = array_map(
+			function ( $post ) use ( $request ) {
+				return $this->prepare_response_for_collection(
+					$this->prepare_item_for_response( $post, $request )
+				);
+			},
+			$posts
+		);
 
-    /**
-     * Helper method to get and validate a single post
-     *
-     * @param string $id Post ID
-     * @return array Single post in an array
-     * @throws \WP_Error If post not found
-     */
-    private function get_single_post($id)
-    {
-        $post = $this->spend_rules_service->get_by_id($id);
+		return rest_ensure_response( $response_objects );
+	}
 
-        if (empty($post)) {
-            throw new RouteException('spend-rules', 'Spend rule not found', 404);
-        }
+	/**
+	 * Helper method to get and validate a single post
+	 *
+	 * @param  string $id Post ID
+	 * @return array Single post in an array
+	 * @throws \WP_Error If post not found
+	 */
+	private function get_single_post( $id ) {
+		$post = $this->spend_rules_service->get_by_id( $id );
 
-        return [$post];
-    }
+		if ( empty( $post ) ) {
+			throw new RouteException( 'spend-rules', 'Spend rule not found', 404 );
+		}
+
+		return [ $post ];
+	}
 }

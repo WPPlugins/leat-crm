@@ -8,91 +8,85 @@ use Leat\Utils\TranslatedText;
  * Handles WooCommerce account integration for Leat.
  * Adds and manages the Leat dashboard tab in the WooCommerce My Account area.
  */
-class WooCommerceAccountTab
-{
-    /**
-     * @var Settings
-     */
-    protected $settings;
+class WooCommerceAccountTab {
 
-    /**
-     * Initialize dependencies.
-     *
-     * @param Settings $settings
-     */
-    public function __construct(Settings $settings)
-    {
-        $this->settings = $settings;
-    }
+	/**
+	 * @var Settings
+	 */
+	protected $settings;
 
-    /**
-     * Initialize hooks.
-     */
-    public function init()
-    {
-        // Register activation hook
-        register_activation_hook(LEAT_URL, [$this, 'set_flush_rewrite_rules']);
+	/**
+	 * Initialize dependencies.
+	 *
+	 * @param Settings $settings
+	 */
+	public function __construct( Settings $settings ) {
+		$this->settings = $settings;
+	}
 
-        // Add a new tab to the My Account page
-        add_filter('woocommerce_account_menu_items', array($this, 'add_leat_dashboard_tab'));
+	/**
+	 * Initialize hooks.
+	 */
+	public function init() {
+		// Register activation hook
+		register_activation_hook( LEAT_URL, [ $this, 'set_flush_rewrite_rules' ] );
 
-        // Add endpoint for the new tab
-        add_action('init', array($this, 'add_leat_dashboard_endpoint'));
+		// Add a new tab to the My Account page
+		add_filter( 'woocommerce_account_menu_items', array( $this, 'add_leat_dashboard_tab' ) );
 
-        // Add content to the new tab
-        add_action('woocommerce_account_leat-dashboard_endpoint', array($this, 'leat_dashboard_content'));
-    }
+		// Add endpoint for the new tab
+		add_action( 'init', array( $this, 'add_leat_dashboard_endpoint' ) );
 
-    /**
-     * Flush rewrite rules if needed.
-     */
-    public function set_flush_rewrite_rules()
-    {
-        update_option('leat_flush_rewrite_rules', 'yes');
-    }
+		// Add content to the new tab
+		add_action( 'woocommerce_account_leat-dashboard_endpoint', array( $this, 'leat_dashboard_content' ) );
+	}
 
-    /**
-     * Add Leat Dashboard endpoint.
-     */
-    public function add_leat_dashboard_endpoint()
-    {
-        add_rewrite_endpoint('leat-dashboard', EP_ROOT | EP_PAGES);
+	/**
+	 * Flush rewrite rules if needed.
+	 */
+	public function set_flush_rewrite_rules() {
+		update_option( 'leat_flush_rewrite_rules', 'yes' );
+	}
 
-        // Check if we need to flush rewrite rules
-        if (get_option('leat_flush_rewrite_rules', 'no') === 'yes') {
-            flush_rewrite_rules();
-            update_option('leat_flush_rewrite_rules', 'no');
-        }
-    }
+	/**
+	 * Add Leat Dashboard endpoint.
+	 */
+	public function add_leat_dashboard_endpoint() {
+		add_rewrite_endpoint( 'leat-dashboard', EP_ROOT | EP_PAGES );
 
-    /**
-     * Add Leat Dashboard tab to My Account menu.
-     *
-     * @param array $items Account menu items.
-     * @return array
-     */
-    public function add_leat_dashboard_tab($items)
-    {
-        $title_setting = $this->settings->get_setting_value_by_id('dashboard_myaccount_title');
-        $title_text = TranslatedText::get_text($title_setting);
+		// Check if we need to flush rewrite rules
+		if ( get_option( 'leat_flush_rewrite_rules', 'no' ) === 'yes' ) {
+			flush_rewrite_rules();
+			update_option( 'leat_flush_rewrite_rules', 'no' );
+		}
+	}
 
-        // Get the position where we want to insert our tab (after Dashboard)
-        $dashboard_position = array_search('dashboard', array_keys($items), true);
+	/**
+	 * Add Leat Dashboard tab to My Account menu.
+	 *
+	 * @param  array $items Account menu items.
+	 * @return array
+	 */
+	public function add_leat_dashboard_tab( $items ) {
+		$title_setting = $this->settings->get_setting_value_by_id( 'dashboard_myaccount_title' );
+		$title_text    = TranslatedText::get_text( $title_setting );
 
-        // Insert our item after the Dashboard
-        $new_items = array_slice($items, 0, $dashboard_position + 1, true);
-        $new_items['leat-dashboard'] = $title_text;
-        $new_items += array_slice($items, $dashboard_position + 1, count($items), true);
+		// Get the position where we want to insert our tab (after Dashboard)
+		$dashboard_position = array_search( 'dashboard', array_keys( $items ), true );
 
-        return $new_items;
-    }
+		// Insert our item after the Dashboard
+		$new_items                   = array_slice( $items, 0, $dashboard_position + 1, true );
+		$new_items['leat-dashboard'] = $title_text;
+		$new_items                  += array_slice( $items, $dashboard_position + 1, count( $items ), true );
 
-    /**
-     * Add content to the Leat Dashboard tab.
-     */
-    public function leat_dashboard_content()
-    {
-        // Output the customer dashboard shortcode
-        echo do_shortcode('[leat_dashboard]');
-    }
+		return $new_items;
+	}
+
+	/**
+	 * Add content to the Leat Dashboard tab.
+	 */
+	public function leat_dashboard_content() {
+		// Output the customer dashboard shortcode
+		echo do_shortcode( '[leat_dashboard]' );
+	}
 }

@@ -11,288 +11,286 @@ use Leat\Utils\Logger;
  * complex relationships or dependencies. Best suited for straightforward, independent
  * data structures where items can be processed individually.
  */
-abstract class AbstractSync
-{
-    protected Connection $connection;
-    protected Logger $logger;
-    protected string $prefix = 'leat';
-    protected const BATCH_SIZE = 20;
+abstract class AbstractSync {
 
-    protected array $stats = [
-        'total_items' => 0,
-        'items_processed' => 0,
-        'items_updated' => 0,
-        'items_created' => 0,
-        'items_deleted' => 0,
-        'is_processing' => false,
-        'last_sync' => null,
-    ];
+	protected Connection $connection;
+	protected Logger $logger;
+	protected string $prefix   = 'leat';
+	protected const BATCH_SIZE = 20;
 
-    /**
-     * Constructor.
-     *
-     * @param Connection $connection The Connection instance.
-     */
-    public function __construct(Connection $connection)
-    {
-        $this->connection = $connection;
-        $this->logger = new Logger();
-    }
+	protected array $stats = [
+		'total_items'     => 0,
+		'items_processed' => 0,
+		'items_updated'   => 0,
+		'items_created'   => 0,
+		'items_deleted'   => 0,
+		'is_processing'   => false,
+		'last_sync'       => null,
+	];
 
-    /**
-     * Initialize the sync. Also add any hooks here.
-     *
-     * @return void
-     */
-    abstract public function init(): void;
+	/**
+	 * Constructor.
+	 *
+	 * @param Connection $connection The Connection instance.
+	 */
+	public function __construct( Connection $connection ) {
+		$this->connection = $connection;
+		$this->logger     = new Logger();
+	}
 
-    /**
-     * Get the post type for this sync.
-     *
-     * @return string
-     */
-    abstract protected function get_post_type(): string;
+	/**
+	 * Initialize the sync. Also add any hooks here.
+	 *
+	 * @return void
+	 */
+	abstract public function init(): void;
 
-    /**
-     * Get the action name for this sync.
-     *
-     * @return string
-     */
-    abstract protected function get_action_name(): string;
+	/**
+	 * Get the post type for this sync.
+	 *
+	 * @return string
+	 */
+	abstract protected function get_post_type(): string;
 
-    /**
-     * Format the data from API for storage.
-     *
-     * @param array $item
-     * @return array
-     */
-    abstract protected function format_data(array $item): array;
+	/**
+	 * Get the action name for this sync.
+	 *
+	 * @return string
+	 */
+	abstract protected function get_action_name(): string;
 
-    /**
-     * Get the UUID meta key.
-     *
-     * @return string
-     */
-    abstract protected function get_uuid_meta_key(): string;
+	/**
+	 * Format the data from API for storage.
+	 *
+	 * @param  array $item
+	 * @return array
+	 */
+	abstract protected function format_data( array $item ): array;
 
-    /**
-     * Create or update an item.
-     *
-     * @param array $data
-     * @param int|null $existing_id
-     * @return void
-     */
-    abstract protected function upsert_item(array $data, ?int $existing_id = null): void;
+	/**
+	 * Get the UUID meta key.
+	 *
+	 * @return string
+	 */
+	abstract protected function get_uuid_meta_key(): string;
 
-    /**
-     * Get information about the current sync process
-     *
-     * @return array{
-     *     is_processing: bool,
-     *     total_items: int,
-     *     items_processed: int,
-     *     items_updated: int,
-     *     items_created: int,
-     *     items_deleted: int,
-     *     last_sync: ?array
-     * }
-     */
-    public function get_sync_status(): array
-    {
-        return [
-            'type' => 'sync',
-            'is_processing' => $this->stats['is_processing'],
-            'total_items' => $this->stats['total_items'],
-            'items_processed' => $this->stats['items_processed'],
-            'items_updated' => $this->stats['items_updated'],
-            'items_created' => $this->stats['items_created'],
-            'items_deleted' => $this->stats['items_deleted'],
-            'last_sync' => $this->stats['last_sync']
-        ];
-    }
+	/**
+	 * Create or update an item.
+	 *
+	 * @param  array    $data
+	 * @param  int|null $existing_id
+	 * @return void
+	 */
+	abstract protected function upsert_item( array $data, ?int $existing_id = null ): void;
 
-    /**
-     * Start the sync process.
-     *
-     * @return bool
-     * @throws \Throwable
-     */
-    public function start_sync(): bool
-    {
-        try {
-            $this->stats['is_processing'] = true;
+	/**
+	 * Get information about the current sync process
+	 *
+	 * @return array{
+	 *     is_processing: bool,
+	 *     total_items: int,
+	 *     items_processed: int,
+	 *     items_updated: int,
+	 *     items_created: int,
+	 *     items_deleted: int,
+	 *     last_sync: ?array
+	 * }
+	 */
+	public function get_sync_status(): array {
+		return [
+			'type'            => 'sync',
+			'is_processing'   => $this->stats['is_processing'],
+			'total_items'     => $this->stats['total_items'],
+			'items_processed' => $this->stats['items_processed'],
+			'items_updated'   => $this->stats['items_updated'],
+			'items_created'   => $this->stats['items_created'],
+			'items_deleted'   => $this->stats['items_deleted'],
+			'last_sync'       => $this->stats['last_sync'],
+		];
+	}
 
-            $client = $this->connection->init_client();
-            if (!$client) {
-                $this->update_sync_failure('Failed to initialize client');
-                return false;
-            }
+	/**
+	 * Start the sync process.
+	 *
+	 * @return bool
+	 * @throws \Throwable
+	 */
+	public function start_sync(): bool {
+		try {
+			$this->stats['is_processing'] = true;
 
-            $items = $this->connection->get_items_for_sync($this->get_action_name());
-            if (!$items) {
-                $this->logger->info("No items found for {$this->get_action_name()} sync");
+			$client = $this->connection->init_client();
+			if ( ! $client ) {
+				$this->update_sync_failure( 'Failed to initialize client' );
+				return false;
+			}
 
-                // IF that's the case, we'll delete all posts for this sync.
-                $this->delete_all_posts();
+			$items = $this->connection->get_items_for_sync( $this->get_action_name() );
+			if ( ! $items ) {
+				$this->logger->info( "No items found for {$this->get_action_name()} sync" );
 
-                $this->update_sync_success();
-                return true;
-            }
+				// IF that's the case, we'll delete all posts for this sync.
+				$this->delete_all_posts();
 
-            $this->stats['total_items'] = count($items);
-            $this->logger->info("Starting {$this->get_action_name()} sync. Total items: " . count($items));
+				$this->update_sync_success();
+				return true;
+			}
 
-            // Get all UUIDs from the API response
-            $api_uuids = array_column($items, 'uuid');
+			$this->stats['total_items'] = count( $items );
+			$this->logger->info( "Starting {$this->get_action_name()} sync. Total items: " . count( $items ) );
 
-            // Get all existing posts
-            $existing_posts = get_posts([
-                'post_type' => $this->get_post_type(),
-                'posts_per_page' => -1,
-                'post_status' => ['publish', 'draft', 'pending'],
-            ]);
+			// Get all UUIDs from the API response
+			$api_uuids = array_column( $items, 'uuid' );
 
-            // Delete posts that don't exist in the API response
-            foreach ($existing_posts as $post) {
-                $post_uuid = get_post_meta($post->ID, $this->get_uuid_meta_key(), true);
-                if (!in_array($post_uuid, $api_uuids, true)) {
-                    $this->logger->info("Deleting orphaned post ID: {$post->ID} with UUID: {$post_uuid}");
-                    if (wp_delete_post($post->ID, true)) {
-                        $this->stats['items_deleted']++;
-                    }
-                }
-            }
+			// Get all existing posts
+			$existing_posts = get_posts(
+				[
+					'post_type'      => $this->get_post_type(),
+					'posts_per_page' => -1,
+					'post_status'    => [ 'publish', 'draft', 'pending' ],
+				]
+			);
 
-            // Process items in batches
-            $chunks = array_chunk($items, static::BATCH_SIZE);
+			// Delete posts that don't exist in the API response
+			foreach ( $existing_posts as $post ) {
+				$post_uuid = get_post_meta( $post->ID, $this->get_uuid_meta_key(), true );
+				if ( ! in_array( $post_uuid, $api_uuids, true ) ) {
+					$this->logger->info( "Deleting orphaned post ID: {$post->ID} with UUID: {$post_uuid}" );
+					if ( wp_delete_post( $post->ID, true ) ) {
+						++$this->stats['items_deleted'];
+					}
+				}
+			}
 
-            foreach ($chunks as $batch) {
-                $this->process_batch($batch);
+			// Process items in batches
+			$chunks = array_chunk( $items, static::BATCH_SIZE );
 
-                // Add a small delay between batches to prevent overwhelming
-                if (count($chunks) > 1) {
-                    usleep(100000); // 100ms delay
-                }
-            }
+			foreach ( $chunks as $batch ) {
+				$this->process_batch( $batch );
 
-            // Move duplicate handling to after all items are processed
-            $this->handle_duplicates($api_uuids);
+				// Add a small delay between batches to prevent overwhelming
+				if ( count( $chunks ) > 1 ) {
+					usleep( 100000 ); // 100ms delay
+				}
+			}
 
-            $this->logger->info("Sync completed. Updated: {$this->stats['items_updated']}, Created: {$this->stats['items_created']}, Deleted: {$this->stats['items_deleted']}");
-            $this->update_sync_success();
-            return true;
-        } catch (\Throwable $th) {
-            $this->update_sync_failure($th->getMessage());
-            $this->logger->error("Failed to start {$this->get_action_name()} sync: " . $th->getMessage());
-            throw $th;
-        }
-    }
+			// Move duplicate handling to after all items are processed
+			$this->handle_duplicates( $api_uuids );
 
-    protected function delete_all_posts(): void
-    {
-        $posts = get_posts([
-            'post_type' => $this->get_post_type(),
-            'posts_per_page' => -1,
-            'post_status' => ['publish', 'draft', 'pending'],
-        ]);
+			$this->logger->info( "Sync completed. Updated: {$this->stats['items_updated']}, Created: {$this->stats['items_created']}, Deleted: {$this->stats['items_deleted']}" );
+			$this->update_sync_success();
+			return true;
+		} catch ( \Throwable $th ) {
+			$this->update_sync_failure( $th->getMessage() );
+			$this->logger->error( "Failed to start {$this->get_action_name()} sync: " . $th->getMessage() );
+			throw $th;
+		}
+	}
 
-        foreach ($posts as $post) {
-            wp_delete_post($post->ID, true);
-        }
-    }
+	protected function delete_all_posts(): void {
+		$posts = get_posts(
+			[
+				'post_type'      => $this->get_post_type(),
+				'posts_per_page' => -1,
+				'post_status'    => [ 'publish', 'draft', 'pending' ],
+			]
+		);
 
-    protected function process_batch(array $batch): void
-    {
-        // Get existing items for this batch
-        $formatted_batch = array_map([$this, 'format_data'], $batch);
-        $batch_uuids = array_column($formatted_batch, 'uuid');
+		foreach ( $posts as $post ) {
+			wp_delete_post( $post->ID, true );
+		}
+	}
 
-        $existing_items = get_posts([
-            'post_type' => $this->get_post_type(),
-            'posts_per_page' => -1,
-            'post_status' => ['publish', 'draft', 'pending'],
-            'meta_query' => [
-                [
-                    'key' => $this->get_uuid_meta_key(),
-                    'value' => $batch_uuids,
-                    'compare' => 'IN'
-                ]
-            ]
-        ]);
+	protected function process_batch( array $batch ): void {
+		// Get existing items for this batch
+		$formatted_batch = array_map( [ $this, 'format_data' ], $batch );
+		$batch_uuids     = array_column( $formatted_batch, 'uuid' );
 
-        $existing_uuids = array_column($existing_items, $this->get_uuid_meta_key(), 'ID');
+		$existing_items = get_posts(
+			[
+				'post_type'      => $this->get_post_type(),
+				'posts_per_page' => -1,
+				'post_status'    => [ 'publish', 'draft', 'pending' ],
+				'meta_query'     => [
+					[
+						'key'     => $this->get_uuid_meta_key(),
+						'value'   => $batch_uuids,
+						'compare' => 'IN',
+					],
+				],
+			]
+		);
 
-        foreach ($formatted_batch as $item) {
-            $existing_post_id = array_search($item['uuid'], $existing_uuids, true);
+		$existing_uuids = array_column( $existing_items, $this->get_uuid_meta_key(), 'ID' );
 
-            if (false !== $existing_post_id) {
-                if ($this->upsert_item($item, $existing_post_id)) {
-                    $this->stats['items_updated']++;
-                }
-            } else {
-                if ($this->upsert_item($item)) {
-                    $this->stats['items_created']++;
-                }
-            }
-            $this->stats['items_processed']++;
-        }
-    }
+		foreach ( $formatted_batch as $item ) {
+			$existing_post_id = array_search( $item['uuid'], $existing_uuids, true );
 
-    protected function handle_duplicates(array $uuids): void
-    {
-        $this->logger->info("Starting duplicate handling for " . count($uuids) . " UUIDs");
+			if ( false !== $existing_post_id ) {
+				if ( $this->upsert_item( $item, $existing_post_id ) ) {
+					++$this->stats['items_updated'];
+				}
+			} elseif ( $this->upsert_item( $item ) ) {
+					++$this->stats['items_created'];
+			}
+			++$this->stats['items_processed'];
+		}
+	}
 
-        foreach ($uuids as $uuid) {
-            // Use get_posts to find all posts with this UUID
-            $posts = get_posts([
-                'post_type' => $this->get_post_type(),
-                'posts_per_page' => -1,
-                'post_status' => ['publish', 'draft', 'pending'],
-                'meta_query' => [
-                    [
-                        'key' => $this->get_uuid_meta_key(),
-                        'value' => $uuid,
-                        'compare' => '='
-                    ]
-                ],
-                'orderby' => 'ID',
-                'order' => 'DESC'
-            ]);
+	protected function handle_duplicates( array $uuids ): void {
+		$this->logger->info( 'Starting duplicate handling for ' . count( $uuids ) . ' UUIDs' );
 
-            if (count($posts) > 1) {
-                $keep_post = array_shift($posts); // Keep the most recent post (highest ID)
-                $this->logger->info("Found duplicate posts for UUID: $uuid. Keeping post ID: {$keep_post->ID}, deleting: " . implode(', ', array_map(fn($p) => $p->ID, $posts)));
+		foreach ( $uuids as $uuid ) {
+			// Use get_posts to find all posts with this UUID
+			$posts = get_posts(
+				[
+					'post_type'      => $this->get_post_type(),
+					'posts_per_page' => -1,
+					'post_status'    => [ 'publish', 'draft', 'pending' ],
+					'meta_query'     => [
+						[
+							'key'     => $this->get_uuid_meta_key(),
+							'value'   => $uuid,
+							'compare' => '=',
+						],
+					],
+					'orderby'        => 'ID',
+					'order'          => 'DESC',
+				]
+			);
 
-                foreach ($posts as $post) {
-                    $result = wp_delete_post($post->ID, true);
-                    if ($result) {
-                        $this->stats['items_deleted']++;
-                    } else {
-                        $this->logger->error("Failed to delete duplicate post ID: {$post->ID}");
-                    }
-                }
-            }
-        }
+			if ( count( $posts ) > 1 ) {
+				$keep_post = array_shift( $posts ); // Keep the most recent post (highest ID)
+				$this->logger->info( "Found duplicate posts for UUID: $uuid. Keeping post ID: {$keep_post->ID}, deleting: " . implode( ', ', array_map( fn( $p ) => $p->ID, $posts ) ) );
 
-        $this->logger->info("Completed duplicate handling. Total deleted: {$this->stats['items_deleted']}");
-    }
+				foreach ( $posts as $post ) {
+					$result = wp_delete_post( $post->ID, true );
+					if ( $result ) {
+						++$this->stats['items_deleted'];
+					} else {
+						$this->logger->error( "Failed to delete duplicate post ID: {$post->ID}" );
+					}
+				}
+			}
+		}
 
-    protected function update_sync_success(): void
-    {
-        $this->stats['is_processing'] = false;
-        $this->stats['last_sync'] = [
-            'timestamp' => current_time('mysql'),
-            'success' => true
-        ];
-    }
+		$this->logger->info( "Completed duplicate handling. Total deleted: {$this->stats['items_deleted']}" );
+	}
 
-    protected function update_sync_failure(string $error): void
-    {
-        $this->stats['is_processing'] = false;
-        $this->stats['last_sync'] = [
-            'timestamp' => current_time('mysql'),
-            'success' => false,
-            'error' => $error
-        ];
-    }
+	protected function update_sync_success(): void {
+		$this->stats['is_processing'] = false;
+		$this->stats['last_sync']     = [
+			'timestamp' => current_time( 'mysql' ),
+			'success'   => true,
+		];
+	}
+
+	protected function update_sync_failure( string $error ): void {
+		$this->stats['is_processing'] = false;
+		$this->stats['last_sync']     = [
+			'timestamp' => current_time( 'mysql' ),
+			'success'   => false,
+			'error'     => $error,
+		];
+	}
 }

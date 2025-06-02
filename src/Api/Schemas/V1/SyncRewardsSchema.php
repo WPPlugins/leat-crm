@@ -9,8 +9,8 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  *
  * @internal
  */
-class SyncRewardsSchema extends AbstractSchema
-{
+class SyncRewardsSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *
@@ -30,26 +30,25 @@ class SyncRewardsSchema extends AbstractSchema
 	 *
 	 * @return array
 	 */
-	public function get_properties()
-	{
+	public function get_properties() {
 		return [
 			'success' => [
-				'type' => 'boolean',
+				'type'        => 'boolean',
 				'description' => 'Whether the sync request was successful',
-				'readonly' => true,
+				'readonly'    => true,
 			],
-			'status' => [
-				'type' => 'object',
+			'status'  => [
+				'type'        => 'object',
 				'description' => 'Sync process status information',
-				'readonly' => true,
-				'properties' => [
+				'readonly'    => true,
+				'properties'  => [
 					'is_running' => [
-						'type' => 'boolean',
+						'type'        => 'boolean',
 						'description' => 'Whether a sync process is currently running',
 					],
-					'last_sync' => [
-						'type' => 'string',
-						'format' => 'date-time',
+					'last_sync'  => [
+						'type'        => 'string',
+						'format'      => 'date-time',
 						'description' => 'Timestamp of the last successful sync',
 					],
 				],

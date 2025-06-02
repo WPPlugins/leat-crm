@@ -5,6 +5,7 @@ namespace Leat\Shortcodes;
 use Leat\Shortcodes\AbstractShortcode;
 
 class CustomerDashboardShortcode extends AbstractShortcode {
+
 	/**
 	 * Shortcode name within this namespace.
 	 *
@@ -16,7 +17,8 @@ class CustomerDashboardShortcode extends AbstractShortcode {
 		return array();
 	}
 
-	public function init_hooks() {}
+	public function init_hooks() {
+	}
 
 	/**
 	 * Sets the shortcode default attributes.

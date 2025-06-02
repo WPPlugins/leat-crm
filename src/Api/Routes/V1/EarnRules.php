@@ -11,6 +11,7 @@ use Leat\Api\Routes\V1\Middleware;
  * @internal
  */
 class EarnRules extends AbstractRoute {
+
 	/**
 	 * The route identifier.
 	 *
@@ -75,7 +76,7 @@ class EarnRules extends AbstractRoute {
 	/**
 	 * Saves earn rule
 	 *
-	 * @param  \WP_REST_Request $request Request object.
+	 * @param \WP_REST_Request $request Request object.
 	 *
 	 * @return bool|string|\WP_Error|\WP_REST_Response
 	 */
@@ -135,7 +136,7 @@ class EarnRules extends AbstractRoute {
 	/**
 	 * Get earn rules or a specific earn rule
 	 *
-	 * @param  \WP_REST_Request $request Request object.
+	 * @param \WP_REST_Request $request Request object.
 	 *
 	 * @return bool|string|\WP_Error|\WP_REST_Response
 	 */

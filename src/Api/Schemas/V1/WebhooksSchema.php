@@ -9,8 +9,8 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  *
  * @internal
  */
-class WebhooksSchema extends AbstractSchema
-{
+class WebhooksSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *
@@ -30,11 +30,10 @@ class WebhooksSchema extends AbstractSchema
 	 *
 	 * @return array
 	 */
-	public function get_properties()
-	{
+	public function get_properties() {
 		return [
 			'event_type' => [
-				'description' => __('Type of webhook event', 'leat-crm'),
+				'description' => __( 'Type of webhook event', 'leat-crm' ),
 				'type'        => 'string',
 				'enum'        => [
 					'voucher_created',
@@ -44,39 +43,39 @@ class WebhooksSchema extends AbstractSchema
 				],
 			],
 			'data'       => [
-				'description' => __('Webhook payload data', 'leat-crm'),
+				'description' => __( 'Webhook payload data', 'leat-crm' ),
 				'type'        => 'object',
 				'properties'  => [
 					'uuid'           => [
-						'description' => __('UUID of the affected resource', 'leat-crm'),
+						'description' => __( 'UUID of the affected resource', 'leat-crm' ),
 						'type'        => 'string',
 					],
 					'contact_uuid'   => [
-						'description' => __('UUID of the related contact', 'leat-crm'),
+						'description' => __( 'UUID of the related contact', 'leat-crm' ),
 						'type'        => 'string',
 					],
 					'promotion_uuid' => [
-						'description' => __('UUID of the related promotion', 'leat-crm'),
+						'description' => __( 'UUID of the related promotion', 'leat-crm' ),
 						'type'        => 'string',
 					],
 					'status'         => [
-						'description' => __('Status of the resource', 'leat-crm'),
+						'description' => __( 'Status of the resource', 'leat-crm' ),
 						'type'        => 'string',
 					],
 					'created_at'     => [
-						'description' => __('Creation timestamp', 'leat-crm'),
+						'description' => __( 'Creation timestamp', 'leat-crm' ),
 						'type'        => 'string',
 						'format'      => 'date-time',
 					],
 					'updated_at'     => [
-						'description' => __('Last update timestamp', 'leat-crm'),
+						'description' => __( 'Last update timestamp', 'leat-crm' ),
 						'type'        => 'string',
 						'format'      => 'date-time',
 					],
 				],
 			],
 			'signature'  => [
-				'description' => __('Webhook signature for verification', 'leat-crm'),
+				'description' => __( 'Webhook signature for verification', 'leat-crm' ),
 				'type'        => 'string',
 			],
 		];

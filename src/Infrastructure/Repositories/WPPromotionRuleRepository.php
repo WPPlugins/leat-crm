@@ -14,239 +14,230 @@ use Leat\Utils\Post;
  *
  * @package Leat\Infrastructure\Repositories
  */
-class WPPromotionRuleRepository implements WPPromotionRuleRepositoryInterface
-{
-    /**
-     * Logger instance.
-     *
-     * @var Logger
-     */
-    private $logger;
+class WPPromotionRuleRepository implements WPPromotionRuleRepositoryInterface {
 
-    /**
-     * Formatter instance.
-     *
-     * @var WPPromotionRuleFormatter
-     */
-    private $formatter;
+	/**
+	 * Logger instance.
+	 *
+	 * @var Logger
+	 */
+	private $logger;
 
-    /**
-     * Constructor.
-     */
-    public function __construct()
-    {
-        $this->logger = new Logger();
-        $this->formatter = new WPPromotionRuleFormatter();
-    }
+	/**
+	 * Formatter instance.
+	 *
+	 * @var WPPromotionRuleFormatter
+	 */
+	private $formatter;
 
-    public function get_by_id($id): ?array
-    {
-        $post = get_post($id);
+	/**
+	 * Constructor.
+	 */
+	public function __construct() {
+		$this->logger    = new Logger();
+		$this->formatter = new WPPromotionRuleFormatter();
+	}
 
-        if (empty($post) || WPPostTypes::PROMOTION_RULE !== $post->post_type) {
-            return null;
-        }
+	public function get_by_id( $id ): ?array {
+		$post = get_post( $id );
 
-        return $this->formatter->format($post);
-    }
+		if ( empty( $post ) || WPPostTypes::PROMOTION_RULE !== $post->post_type ) {
+			return null;
+		}
 
-    public function get_by_uuid($uuid): ?array
-    {
-        $args = array(
-            'post_type'      => WPPostTypes::PROMOTION_RULE,
-            'posts_per_page' => 1,
-            'meta_query'     => array(
-                array(
-                    'key'     => '_leat_promotion_uuid',
-                    'value'   => $uuid,
-                    'compare' => '=',
-                ),
-            ),
-        );
+		return $this->formatter->format( $post );
+	}
 
-        $posts = get_posts($args);
+	public function get_by_uuid( $uuid ): ?array {
+		$args = array(
+			'post_type'      => WPPostTypes::PROMOTION_RULE,
+			'posts_per_page' => 1,
+			'meta_query'     => array(
+				array(
+					'key'     => '_leat_promotion_uuid',
+					'value'   => $uuid,
+					'compare' => '=',
+				),
+			),
+		);
 
-        if (!empty($posts)) {
-            return $this->formatter->format($posts[0]);
-        }
+		$posts = get_posts( $args );
 
-        return null;
-    }
+		if ( ! empty( $posts ) ) {
+			return $this->formatter->format( $posts[0] );
+		}
 
-    public function get_rules(array $status = ['publish']): array
-    {
-        $args = array(
-            'post_type'      => WPPostTypes::PROMOTION_RULE,
-            'post_status'    => $status,
-            'posts_per_page' => -1,
-        );
+		return null;
+	}
 
-        $formatted_posts = [];
-        $posts = get_posts($args);
+	public function get_rules( array $status = [ 'publish' ] ): array {
+		$args = array(
+			'post_type'      => WPPostTypes::PROMOTION_RULE,
+			'post_status'    => $status,
+			'posts_per_page' => -1,
+		);
 
-        foreach ($posts as $post) {
-            $uuid = Post::get_post_meta_data($post->ID, WPPromotionRuleMetaKeys::UUID, null, true);
+		$formatted_posts = [];
+		$posts           = get_posts( $args );
 
-            if ($uuid) {
-                $formatted_posts[] = $this->formatter->format($post);
-            }
-        }
+		foreach ( $posts as $post ) {
+			$uuid = Post::get_post_meta_data( $post->ID, WPPromotionRuleMetaKeys::UUID, null, true );
 
-        return $formatted_posts;
-    }
+			if ( $uuid ) {
+				$formatted_posts[] = $this->formatter->format( $post );
+			}
+		}
 
-    public function get_active_rules(): array
-    {
-        $args = array(
-            'post_type'      => WPPostTypes::PROMOTION_RULE,
-            'post_status'    => 'publish',
-            'posts_per_page' => -1,
-        );
+		return $formatted_posts;
+	}
 
-        $formatted_posts = [];
-        $posts = get_posts($args);
+	public function get_active_rules(): array {
+		$args = array(
+			'post_type'      => WPPostTypes::PROMOTION_RULE,
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+		);
 
-        foreach ($posts as $post) {
-            $uuid = Post::get_post_meta_data($post->ID, WPPromotionRuleMetaKeys::UUID, null, true);
+		$formatted_posts = [];
+		$posts           = get_posts( $args );
 
-            if ($uuid) {
-                $formatted_posts[] = $this->formatter->format($post);
-            }
-        }
+		foreach ( $posts as $post ) {
+			$uuid = Post::get_post_meta_data( $post->ID, WPPromotionRuleMetaKeys::UUID, null, true );
 
-        return $formatted_posts;
-    }
+			if ( $uuid ) {
+				$formatted_posts[] = $this->formatter->format( $post );
+			}
+		}
 
-    public function create_or_update(array $promotion, ?int $existing_post_id = null): void
-    {
-        $post_data = array(
-            'post_type'  => WPPostTypes::PROMOTION_RULE,
-            'post_title' => $promotion['title'],
-            'meta_input' => array(),
-        );
+		return $formatted_posts;
+	}
 
-        // Set post status if provided
-        if (isset($promotion['status'])) {
-            $post_data['post_status'] = $promotion['status'];
-        }
+	public function create_or_update( array $promotion, ?int $existing_post_id = null ): void {
+		$post_data = array(
+			'post_type'  => WPPostTypes::PROMOTION_RULE,
+			'post_title' => $promotion['title'],
+			'meta_input' => array(),
+		);
 
-        // Only set UUID for new posts, not for updates
-        if (!$existing_post_id) {
-            $post_data['meta_input'][WPPromotionRuleMetaKeys::UUID] = $promotion['uuid'];
-        }
+		// Set post status if provided
+		if ( isset( $promotion['status'] ) ) {
+			$post_data['post_status'] = $promotion['status'];
+		}
 
-        $optional_meta_fields = [
-            'label' => WPPromotionRuleMetaKeys::LABEL,
-            'image' => WPPromotionRuleMetaKeys::IMAGE,
-            'selected_products' => WPPromotionRuleMetaKeys::SELECTED_PRODUCTS,
-            'discount_value' => WPPromotionRuleMetaKeys::DISCOUNT_VALUE,
-            'discount_type' => WPPromotionRuleMetaKeys::DISCOUNT_TYPE,
-            'minimum_purchase_amount' => WPPromotionRuleMetaKeys::MINIMUM_PURCHASE_AMOUNT,
-            'voucher_limit' => WPPromotionRuleMetaKeys::VOUCHER_LIMIT,
-            'individual_use' => WPPromotionRuleMetaKeys::INDIVIDUAL_USE,
-            'limit_per_contact' => WPPromotionRuleMetaKeys::LIMIT_PER_CONTACT,
-            'expiration_duration' => WPPromotionRuleMetaKeys::EXPIRATION_DURATION,
-            'redemptions_per_voucher' => WPPromotionRuleMetaKeys::REDEMPTIONS_PER_VOUCHER,
-        ];
+		// Only set UUID for new posts, not for updates
+		if ( ! $existing_post_id ) {
+			$post_data['meta_input'][ WPPromotionRuleMetaKeys::UUID ] = $promotion['uuid'];
+		}
 
-        foreach ($optional_meta_fields as $key => $meta_key) {
-            if (isset($promotion[$key])) {
-                $post_data['meta_input'][$meta_key] = $promotion[$key];
-            }
-        }
+		$optional_meta_fields = [
+			'label'                   => WPPromotionRuleMetaKeys::LABEL,
+			'image'                   => WPPromotionRuleMetaKeys::IMAGE,
+			'selected_products'       => WPPromotionRuleMetaKeys::SELECTED_PRODUCTS,
+			'discount_value'          => WPPromotionRuleMetaKeys::DISCOUNT_VALUE,
+			'discount_type'           => WPPromotionRuleMetaKeys::DISCOUNT_TYPE,
+			'minimum_purchase_amount' => WPPromotionRuleMetaKeys::MINIMUM_PURCHASE_AMOUNT,
+			'voucher_limit'           => WPPromotionRuleMetaKeys::VOUCHER_LIMIT,
+			'individual_use'          => WPPromotionRuleMetaKeys::INDIVIDUAL_USE,
+			'limit_per_contact'       => WPPromotionRuleMetaKeys::LIMIT_PER_CONTACT,
+			'expiration_duration'     => WPPromotionRuleMetaKeys::EXPIRATION_DURATION,
+			'redemptions_per_voucher' => WPPromotionRuleMetaKeys::REDEMPTIONS_PER_VOUCHER,
+		];
 
-        if ($existing_post_id) {
-            $post_data['ID'] = $existing_post_id;
-            wp_update_post($post_data);
-        } else {
-            $post_data['post_status'] = 'draft';
-            wp_insert_post($post_data);
-        }
-    }
+		foreach ( $optional_meta_fields as $key => $meta_key ) {
+			if ( isset( $promotion[ $key ] ) ) {
+				$post_data['meta_input'][ $meta_key ] = $promotion[ $key ];
+			}
+		}
 
-    public function delete($uuid): void
-    {
-        $args = array(
-            'post_type'      => WPPostTypes::PROMOTION_RULE,
-            'posts_per_page' => 1,
-            'meta_query'     => array(
-                array(
-                    'key'     => WPPromotionRuleMetaKeys::UUID,
-                    'value'   => $uuid,
-                    'compare' => '=',
-                ),
-            ),
-        );
+		if ( $existing_post_id ) {
+			$post_data['ID'] = $existing_post_id;
+			wp_update_post( $post_data );
+		} else {
+			$post_data['post_status'] = 'draft';
+			wp_insert_post( $post_data );
+		}
+	}
 
-        $posts = get_posts($args);
+	public function delete( $uuid ): void {
+		$args = array(
+			'post_type'      => WPPostTypes::PROMOTION_RULE,
+			'posts_per_page' => 1,
+			'meta_query'     => array(
+				array(
+					'key'     => WPPromotionRuleMetaKeys::UUID,
+					'value'   => $uuid,
+					'compare' => '=',
+				),
+			),
+		);
 
-        if (!empty($posts)) {
-            wp_delete_post($posts[0]->ID);
-        }
-    }
+		$posts = get_posts( $args );
 
-    public function handle_duplicates(array $uuids): void
-    {
-        $this->logger->info('Handling duplicated promotion rules for UUIDs: ' . implode(', ', $uuids));
+		if ( ! empty( $posts ) ) {
+			wp_delete_post( $posts[0]->ID );
+		}
+	}
 
-        foreach ($uuids as $uuid) {
-            $args = array(
-                'post_type'      => WPPostTypes::PROMOTION_RULE,
-                'fields'         => 'ids',
-                'orderby'        => 'ID',
-                'order'          => 'DESC',
-                'posts_per_page' => -1,
-                'meta_query'     => array(
-                    array(
-                        'key'     => WPPromotionRuleMetaKeys::UUID,
-                        'value'   => $uuid,
-                        'compare' => '=',
-                    ),
-                ),
-            );
+	public function handle_duplicates( array $uuids ): void {
+		$this->logger->info( 'Handling duplicated promotion rules for UUIDs: ' . implode( ', ', $uuids ) );
 
-            $post_ids = get_posts($args);
+		foreach ( $uuids as $uuid ) {
+			$args = array(
+				'post_type'      => WPPostTypes::PROMOTION_RULE,
+				'fields'         => 'ids',
+				'orderby'        => 'ID',
+				'order'          => 'DESC',
+				'posts_per_page' => -1,
+				'meta_query'     => array(
+					array(
+						'key'     => WPPromotionRuleMetaKeys::UUID,
+						'value'   => $uuid,
+						'compare' => '=',
+					),
+				),
+			);
 
-            if (count($post_ids) > 1) {
-                $keep_id = array_shift($post_ids);
-                $this->logger->info("Keeping promotion rule with post ID: $keep_id for UUID: $uuid");
+			$post_ids = get_posts( $args );
 
-                foreach ($post_ids as $post_id) {
-                    $this->logger->info("Deleting duplicate promotion rule with post ID: $post_id for UUID: $uuid");
-                    wp_delete_post($post_id, true);
-                }
-            }
-        }
+			if ( count( $post_ids ) > 1 ) {
+				$keep_id = array_shift( $post_ids );
+				$this->logger->info( "Keeping promotion rule with post ID: $keep_id for UUID: $uuid" );
 
-        $this->logger->info('Finished handling duplicated promotion rules');
-    }
+				foreach ( $post_ids as $post_id ) {
+					$this->logger->info( "Deleting duplicate promotion rule with post ID: $post_id for UUID: $uuid" );
+					wp_delete_post( $post_id, true );
+				}
+			}
+		}
 
-    public function delete_with_empty_uuid(): int
-    {
-        $args = array(
-            'post_type'      => WPPostTypes::PROMOTION_RULE,
-            'posts_per_page' => -1,
-            'post_status'    => array('publish', 'draft'),
-            'meta_query'     => array(
-                'relation' => 'OR',
-                array(
-                    'key'     => WPPromotionRuleMetaKeys::UUID,
-                    'value'   => '',
-                    'compare' => '=',
-                ),
-                array(
-                    'key'     => WPPromotionRuleMetaKeys::UUID,
-                    'compare' => 'NOT EXISTS',
-                ),
-            ),
-        );
+		$this->logger->info( 'Finished handling duplicated promotion rules' );
+	}
 
-        $posts = get_posts($args);
+	public function delete_with_empty_uuid(): int {
+		$args = array(
+			'post_type'      => WPPostTypes::PROMOTION_RULE,
+			'posts_per_page' => -1,
+			'post_status'    => array( 'publish', 'draft' ),
+			'meta_query'     => array(
+				'relation' => 'OR',
+				array(
+					'key'     => WPPromotionRuleMetaKeys::UUID,
+					'value'   => '',
+					'compare' => '=',
+				),
+				array(
+					'key'     => WPPromotionRuleMetaKeys::UUID,
+					'compare' => 'NOT EXISTS',
+				),
+			),
+		);
 
-        foreach ($posts as $post) {
-            wp_delete_post($post->ID, true);
-        }
+		$posts = get_posts( $args );
 
-        return count($posts);
-    }
+		foreach ( $posts as $post ) {
+			wp_delete_post( $post->ID, true );
+		}
+
+		return count( $posts );
+	}
 }

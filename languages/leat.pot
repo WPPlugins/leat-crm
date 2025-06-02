@@ -9,9 +9,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-21T12:57:15+00:00\n"
+"POT-Creation-Date: 2025-06-02T13:58:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: leat-crm\n"
 
 #. Plugin Name of the plugin
@@ -39,553 +39,525 @@ msgstr ""
 msgid "https://leat.com"
 msgstr ""
 
-#: src/Api/Connection.php:474
+#: src/Api/Connection.php:179
 msgid "The API key is invalid or has expired."
 msgstr ""
 
-#: src/Api/Connection.php:481
+#: src/Api/Connection.php:186
 msgid "An unexpected error occurred while fetching shops."
 msgstr ""
 
-#: src/Api/Routes/V1/AbstractRoute.php:197
-#: src/Api/Routes/V1/AbstractRoute.php:202
+#: src/Api/Routes/V1/AbstractRoute.php:216
+#: src/Api/Routes/V1/AbstractRoute.php:221
 msgid "Invalid API Key"
 msgstr ""
 
-#: src/Api/Routes/V1/AbstractRoute.php:332
-#: src/Api/Routes/V1/AbstractRoute.php:346
-#: src/Api/Routes/V1/AbstractRoute.php:360
-#: src/Api/Routes/V1/AbstractRoute.php:374
+#: src/Api/Routes/V1/AbstractRoute.php:343
+#: src/Api/Routes/V1/AbstractRoute.php:356
+#: src/Api/Routes/V1/AbstractRoute.php:369
+#: src/Api/Routes/V1/AbstractRoute.php:382
 msgid "Method not implemented"
 msgstr ""
 
-#: src/Api/Routes/V1/AbstractRoute.php:433
+#: src/Api/Routes/V1/AbstractRoute.php:437
 msgid "Scope under which the request is made; determines fields present in response."
 msgstr ""
 
-#: src/Api/Routes/V1/Admin/Settings.php:53
+#: src/Api/Routes/V1/Admin/Settings.php:51
 msgid "Settings"
 msgstr ""
 
-#: src/Api/Routes/V1/Admin/Settings.php:64
+#: src/Api/Routes/V1/Admin/Settings.php:62
 msgid "Setting ID"
 msgstr ""
 
-#: src/Api/Routes/V1/Admin/SpendRules.php:54
+#: src/Api/Routes/V1/Admin/SpendRules.php:52
 msgid "Spend rules"
 msgstr ""
 
-#: src/Api/Routes/V1/Admin/SpendRules.php:65
-#: src/Api/Routes/V1/SpendRules.php:57
+#: src/Api/Routes/V1/Admin/SpendRules.php:63
+#: src/Api/Routes/V1/SpendRules.php:55
 msgid "Spend rule ID"
 msgstr ""
 
-#: src/Api/Routes/V1/Admin/SpendRules.php:69
-#: src/Api/Routes/V1/EarnRules.php:65
-#: src/Api/Routes/V1/SpendRules.php:61
+#: src/Api/Routes/V1/Admin/SpendRules.php:67
+#: src/Api/Routes/V1/EarnRules.php:66
+#: src/Api/Routes/V1/SpendRules.php:59
 msgid "Spend rule status"
 msgstr ""
 
-#: src/Api/Routes/V1/EarnReward.php:58
-#: src/Api/Schemas/V1/EarnRewardSchema.php:48
+#: src/Api/Routes/V1/EarnReward.php:56
+#: src/Api/Schemas/V1/EarnRewardSchema.php:49
 msgid "The Earn Rule ID"
 msgstr ""
 
-#: src/Api/Routes/V1/EarnReward.php:63
-#: src/Api/Schemas/V1/EarnRewardSchema.php:53
+#: src/Api/Routes/V1/EarnReward.php:61
+#: src/Api/Schemas/V1/EarnRewardSchema.php:54
 msgid "The Customer ID"
 msgstr ""
 
-#: src/Api/Routes/V1/EarnReward.php:99
+#: src/Api/Routes/V1/EarnReward.php:96
 msgid "You have already claimed this."
 msgstr ""
 
-#: src/Api/Routes/V1/EarnRules.php:50
+#: src/Api/Routes/V1/EarnRules.php:51
 msgid "Earn rules"
 msgstr ""
 
-#: src/Api/Routes/V1/EarnRules.php:61
+#: src/Api/Routes/V1/EarnRules.php:62
 msgid "Earn rule ID"
 msgstr ""
 
-#: src/Api/Routes/V1/EarnRules.php:127
+#: src/Api/Routes/V1/EarnRules.php:128
 msgid "Failed to save earn rule"
 msgstr ""
 
-#: src/Api/Routes/V1/Giftcards.php:57
+#: src/Api/Routes/V1/Giftcards.php:55
 msgid "Coupon code"
 msgstr ""
 
-#: src/Api/Routes/V1/Middleware.php:24
-#: src/Api/Routes/V1/Middleware.php:57
-#: src/Api/Routes/V1/Middleware.php:81
+#: src/Api/Routes/V1/Middleware.php:23
+#: src/Api/Routes/V1/Middleware.php:54
+#: src/Api/Routes/V1/Middleware.php:77
 msgid "You are not allowed to make this request. Please make sure you are logged in."
 msgstr ""
 
-#: src/Api/Routes/V1/PromotionRules.php:54
+#: src/Api/Routes/V1/PromotionRules.php:52
 msgid "Promotion rules"
 msgstr ""
 
-#: src/Api/Routes/V1/PromotionRules.php:65
+#: src/Api/Routes/V1/PromotionRules.php:63
 msgid "Promotion rule ID"
 msgstr ""
 
-#: src/Api/Routes/V1/PromotionRules.php:69
+#: src/Api/Routes/V1/PromotionRules.php:67
 msgid "Promotion rule status"
 msgstr ""
 
-#: src/Api/Routes/V1/SpendRules.php:65
+#: src/Api/Routes/V1/SpendRules.php:63
 msgid "User ID to get applicable spend rules for"
 msgstr ""
 
-#: src/Api/Routes/V1/SpendRulesClaim.php:139
+#: src/Api/Routes/V1/SpendRulesClaim.php:135
 msgid "Insufficient credits"
 msgstr ""
 
-#: src/Api/Routes/V1/SyncVouchers.php:56
-#: src/Api/Routes/V1/SyncVouchers.php:67
+#: src/Api/Routes/V1/SyncVouchers.php:54
+#: src/Api/Routes/V1/SyncVouchers.php:65
 msgid "Sync voucher ID"
 msgstr ""
 
-#: src/Api/Routes/V1/WCCategoriesSearch.php:32
-#: src/Api/Routes/V1/WCProductsSearch.php:32
+#: src/Api/Routes/V1/WCCategoriesSearch.php:33
+#: src/Api/Routes/V1/WCProductsSearch.php:33
 msgid "Search term"
 msgstr ""
 
-#: src/Api/Routes/V1/WCCategoriesSearch.php:36
-#: src/Api/Routes/V1/WCProductsSearch.php:36
+#: src/Api/Routes/V1/WCCategoriesSearch.php:37
+#: src/Api/Routes/V1/WCProductsSearch.php:37
 msgid "Limit"
 msgstr ""
 
-#: src/Api/Routes/V1/WCCategoriesSearch.php:40
-#: src/Api/Routes/V1/WCProductsSearch.php:40
+#: src/Api/Routes/V1/WCCategoriesSearch.php:41
+#: src/Api/Routes/V1/WCProductsSearch.php:41
 msgid "Include IDs"
 msgstr ""
 
-#: src/Api/Routes/V1/WCCategoriesSearch.php:47
-#: src/Api/Routes/V1/WCProductsSearch.php:47
+#: src/Api/Routes/V1/WCCategoriesSearch.php:48
+#: src/Api/Routes/V1/WCProductsSearch.php:48
 msgid "Exclude IDs"
 msgstr ""
 
 #. translators: %s: extension namespace
-#: src/Api/Schemas/ExtendSchema.php:329
-#: src/Api/Schemas/ExtendSchema.php:337
+#: src/Api/Schemas/ExtendSchema.php:330
+#: src/Api/Schemas/ExtendSchema.php:338
+#, php-format
 msgid "Extension data registered by %s"
 msgstr ""
 
-#: src/Api/Schemas/V1/AbstractSchema.php:381
+#: src/Api/Schemas/V1/AbstractSchema.php:368
 msgid "Currency code (in ISO format) for returned prices."
 msgstr ""
 
-#: src/Api/Schemas/V1/AbstractSchema.php:387
+#: src/Api/Schemas/V1/AbstractSchema.php:374
 msgid "Currency symbol for the currency which can be used to format returned prices."
 msgstr ""
 
-#: src/Api/Schemas/V1/AbstractSchema.php:393
+#: src/Api/Schemas/V1/AbstractSchema.php:380
 msgid "Currency minor unit (number of digits after the decimal separator) for returned prices."
 msgstr ""
 
-#: src/Api/Schemas/V1/AbstractSchema.php:399
+#: src/Api/Schemas/V1/AbstractSchema.php:386
 msgid "Decimal separator for the currency which can be used to format returned prices."
 msgstr ""
 
-#: src/Api/Schemas/V1/AbstractSchema.php:405
+#: src/Api/Schemas/V1/AbstractSchema.php:392
 msgid "Thousand separator for the currency which can be used to format returned prices."
 msgstr ""
 
-#: src/Api/Schemas/V1/AbstractSchema.php:411
-#: src/Api/Schemas/V1/AbstractSchema.php:417
+#: src/Api/Schemas/V1/AbstractSchema.php:398
+#: src/Api/Schemas/V1/AbstractSchema.php:404
 msgid "Price prefix for the currency which can be used to format returned prices."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/RewardsSchema.php:34
+#: src/Api/Schemas/V1/Admin/RewardsSchema.php:35
 msgid "The reward's unique id."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/RewardsSchema.php:39
+#: src/Api/Schemas/V1/Admin/RewardsSchema.php:40
 msgid "The reward's name."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/RewardsSchema.php:44
+#: src/Api/Schemas/V1/Admin/RewardsSchema.php:45
 msgid "The reward's required credits."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/RewardsSchema.php:49
+#: src/Api/Schemas/V1/Admin/RewardsSchema.php:50
 msgid "The reward's type."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/RewardsSchema.php:54
+#: src/Api/Schemas/V1/Admin/RewardsSchema.php:55
 msgid "The reward's active status."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/RewardsSchema.php:59
+#: src/Api/Schemas/V1/Admin/RewardsSchema.php:60
 msgid "The reward's attributes."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/ShopsSchema.php:34
+#: src/Api/Schemas/V1/Admin/ShopsSchema.php:35
 msgid "The shops's unique id."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/ShopsSchema.php:39
+#: src/Api/Schemas/V1/Admin/ShopsSchema.php:40
 msgid "The shops's name."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:45
-#: src/Api/Schemas/V1/EarnRulesSchema.php:47
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:37
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:45
-#: src/Api/Schemas/V1/SpendRulesSchema.php:45
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:37
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:37
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:44
+#: src/Api/Schemas/V1/EarnRulesSchema.php:48
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:36
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:44
+#: src/Api/Schemas/V1/SpendRulesSchema.php:44
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:36
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:38
 msgid "Unique identifier for the rule"
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:49
-#: src/Api/Schemas/V1/EarnRulesSchema.php:51
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:41
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:49
-#: src/Api/Schemas/V1/SpendRulesSchema.php:49
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:41
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:41
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:48
+#: src/Api/Schemas/V1/EarnRulesSchema.php:52
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:40
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:48
+#: src/Api/Schemas/V1/SpendRulesSchema.php:48
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:40
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:42
 msgid "Status of the rule"
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:53
-#: src/Api/Schemas/V1/EarnRulesSchema.php:55
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:45
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:53
-#: src/Api/Schemas/V1/SpendRulesSchema.php:53
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:45
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:45
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:52
+#: src/Api/Schemas/V1/EarnRulesSchema.php:56
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:44
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:52
+#: src/Api/Schemas/V1/SpendRulesSchema.php:52
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:44
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:46
 msgid "Title of the rule"
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:57
-#: src/Api/Schemas/V1/EarnRulesSchema.php:59
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:49
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:57
-#: src/Api/Schemas/V1/SpendRulesSchema.php:57
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:49
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:49
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:56
+#: src/Api/Schemas/V1/EarnRulesSchema.php:60
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:48
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:56
+#: src/Api/Schemas/V1/SpendRulesSchema.php:56
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:48
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:50
 msgid "Date rule was created."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:61
-#: src/Api/Schemas/V1/EarnRulesSchema.php:63
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:53
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:61
-#: src/Api/Schemas/V1/SpendRulesSchema.php:61
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:53
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:53
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:60
+#: src/Api/Schemas/V1/EarnRulesSchema.php:64
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:52
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:60
+#: src/Api/Schemas/V1/SpendRulesSchema.php:60
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:52
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:54
 msgid "Date rule was last updated."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:65
-#: src/Api/Schemas/V1/EarnRulesSchema.php:67
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:57
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:65
-#: src/Api/Schemas/V1/SpendRulesSchema.php:65
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:57
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:57
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:64
+#: src/Api/Schemas/V1/EarnRulesSchema.php:68
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:56
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:64
+#: src/Api/Schemas/V1/SpendRulesSchema.php:64
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:56
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:58
 msgid "Description of the rule"
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:69
-#: src/Api/Schemas/V1/EarnRulesSchema.php:71
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:61
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:69
-#: src/Api/Schemas/V1/SpendRulesSchema.php:69
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:61
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:61
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:68
+#: src/Api/Schemas/V1/EarnRulesSchema.php:72
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:60
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:68
+#: src/Api/Schemas/V1/SpendRulesSchema.php:68
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:60
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:62
 msgid "Type of the rule"
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:73
-#: src/Api/Schemas/V1/EarnRulesSchema.php:79
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:65
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:73
-#: src/Api/Schemas/V1/SpendRulesSchema.php:73
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:65
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:65
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:72
+#: src/Api/Schemas/V1/EarnRulesSchema.php:80
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:64
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:72
+#: src/Api/Schemas/V1/SpendRulesSchema.php:72
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:64
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:66
 msgid "Date rule starts."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:77
-#: src/Api/Schemas/V1/EarnRulesSchema.php:83
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:69
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:77
-#: src/Api/Schemas/V1/SpendRulesSchema.php:77
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:69
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:69
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:76
+#: src/Api/Schemas/V1/EarnRulesSchema.php:84
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:68
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:76
+#: src/Api/Schemas/V1/SpendRulesSchema.php:76
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:68
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:70
 msgid "Date rule expires."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:81
-#: src/Api/Schemas/V1/EarnRulesSchema.php:87
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:73
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:81
-#: src/Api/Schemas/V1/SpendRulesSchema.php:81
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:73
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:73
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:80
+#: src/Api/Schemas/V1/EarnRulesSchema.php:88
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:72
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:80
+#: src/Api/Schemas/V1/SpendRulesSchema.php:80
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:72
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:74
 msgid "Whether rule has been completed."
 msgstr ""
 
-#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:85
-#: src/Api/Schemas/V1/PromotionRulesSchema.php:77
-#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:85
-#: src/Api/Schemas/V1/SpendRulesSchema.php:85
-#: src/Api/Schemas/V1/SyncPromotionsSchema.php:77
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:77
+#: src/Api/Schemas/V1/Admin/SpendRulesSchema.php:84
+#: src/Api/Schemas/V1/PromotionRulesSchema.php:76
+#: src/Api/Schemas/V1/SpendRulesClaimSchema.php:84
+#: src/Api/Schemas/V1/SpendRulesSchema.php:84
+#: src/Api/Schemas/V1/SyncPromotionsSchema.php:76
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:78
 msgid "Credit cost to redeem the reward"
 msgstr ""
 
-#: src/Api/Schemas/V1/CouponsSchema.php:37
+#: src/Api/Schemas/V1/CouponsSchema.php:36
 msgid "List of coupon codes"
 msgstr ""
 
-#: src/Api/Schemas/V1/EarnRulesSchema.php:75
+#: src/Api/Schemas/V1/EarnRulesSchema.php:76
 msgid "Leat tier UUIDs that rule is applicable to."
 msgstr ""
 
-#: src/Api/Schemas/V1/EarnRulesSchema.php:91
+#: src/Api/Schemas/V1/EarnRulesSchema.php:92
 msgid "Credits awarded for completing the rule"
 msgstr ""
 
-#: src/Api/Schemas/V1/EarnRulesSchema.php:95
+#: src/Api/Schemas/V1/EarnRulesSchema.php:96
 msgid "URL of the social network."
 msgstr ""
 
-#: src/Api/Schemas/V1/EarnRulesSchema.php:99
+#: src/Api/Schemas/V1/EarnRulesSchema.php:100
 msgid "Collection IDs that are excluded from the rule"
 msgstr ""
 
-#: src/Api/Schemas/V1/EarnRulesSchema.php:103
+#: src/Api/Schemas/V1/EarnRulesSchema.php:104
 msgid "Product IDs that are excluded from the rule"
 msgstr ""
 
-#: src/Api/Schemas/V1/EarnRulesSchema.php:107
+#: src/Api/Schemas/V1/EarnRulesSchema.php:108
 msgid "Minimum order subtotal in cents."
 msgstr ""
 
-#: src/Api/Schemas/V1/JoinProgramSchema.php:35
+#: src/Api/Schemas/V1/JoinProgramSchema.php:36
 msgid "The ID of the user joining the program"
 msgstr ""
 
-#: src/Api/Schemas/V1/WCCategoriesSearchSchema.php:14
+#: src/Api/Schemas/V1/WCCategoriesSearchSchema.php:15
 msgid "Unique identifier for the category"
 msgstr ""
 
-#: src/Api/Schemas/V1/WCCategoriesSearchSchema.php:18
+#: src/Api/Schemas/V1/WCCategoriesSearchSchema.php:19
 msgid "Title of the category"
 msgstr ""
 
-#: src/Api/Schemas/V1/WCProductsSearchSchema.php:16
+#: src/Api/Schemas/V1/WCProductsSearchSchema.php:15
 msgid "Unique identifier for the product or variation"
 msgstr ""
 
-#: src/Api/Schemas/V1/WCProductsSearchSchema.php:20
+#: src/Api/Schemas/V1/WCProductsSearchSchema.php:19
 msgid "Title of the product or variation"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:37
+#: src/Api/Schemas/V1/WebhooksSchema.php:36
 msgid "Type of webhook event"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:47
+#: src/Api/Schemas/V1/WebhooksSchema.php:46
 msgid "Webhook payload data"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:51
+#: src/Api/Schemas/V1/WebhooksSchema.php:50
 msgid "UUID of the affected resource"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:55
+#: src/Api/Schemas/V1/WebhooksSchema.php:54
 msgid "UUID of the related contact"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:59
+#: src/Api/Schemas/V1/WebhooksSchema.php:58
 msgid "UUID of the related promotion"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:63
+#: src/Api/Schemas/V1/WebhooksSchema.php:62
 msgid "Status of the resource"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:67
+#: src/Api/Schemas/V1/WebhooksSchema.php:66
 msgid "Creation timestamp"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:72
+#: src/Api/Schemas/V1/WebhooksSchema.php:71
 msgid "Last update timestamp"
 msgstr ""
 
-#: src/Api/Schemas/V1/WebhooksSchema.php:79
+#: src/Api/Schemas/V1/WebhooksSchema.php:78
 msgid "Webhook signature for verification"
 msgstr ""
 
 #. translators: %s: Required WooCommerce version
-#: src/Domain/Bootstrap.php:204
+#: src/Domain/Bootstrap.php:205
+#, php-format
 msgid "The Leat plugin requires at least version %s of WooCommerce and has been deactivated. Please update WooCommerce."
 msgstr ""
 
 #. translators: %1$s is the install command, %2$s is the build command, %3$s is the watch command.
-#: src/Domain/Bootstrap.php:266
+#: src/Domain/Bootstrap.php:265
+#, php-format
 msgid "Leat requires files to be built—it looks like the dist folder is empty. From the plugin directory, run %1$s to install dependencies, %2$s to build the files or %3$s to build the files and watch for changes."
 msgstr ""
 
-#: src/Domain/Services/Customer/CustomerProfileDisplay.php:50
-msgid "Leat Claimed Rewards"
-msgstr ""
-
-#: src/Domain/Services/Customer/CustomerProfileDisplay.php:53
-msgid "Claimed Rewards"
-msgstr ""
-
-#: src/Domain/Services/Customer/CustomerProfileDisplay.php:60
-msgid "Earn Rule ID: "
-msgstr ""
-
-#: src/Domain/Services/Customer/CustomerProfileDisplay.php:61
-msgid "Credits: "
-msgstr ""
-
-#: src/Domain/Services/Customer/CustomerProfileDisplay.php:62
-msgid "Timestamp: "
-msgstr ""
-
-#: src/Domain/Services/Customer/CustomerProfileDisplay.php:67
-msgid "No claimed rewards."
-msgstr ""
-
-#: src/Domain/Services/Customer/CustomerProfileDisplay.php:89
-msgid "Leat"
-msgstr ""
-
-#: src/Domain/Services/Customer/CustomerProfileDisplay.php:92
-msgid "Contact ID"
-msgstr ""
-
-#: src/Domain/Services/EarnRules.php:98
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:27
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:29
-#: dist/admin/assets/index-3953ee77.js:14395
-#: dist/admin/assets/index-3953ee77.js:17101
+#: src/Domain/Services/EarnRules.php:88
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:26
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:28
+#: dist/admin/assets/index-a49fe9e0.js:15202
+#: dist/admin/assets/index-a49fe9e0.js:17908
 msgid "Status"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:102
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:31
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:33
-#: dist/admin/assets/index-3953ee77.js:9681
+#: src/Domain/Services/EarnRules.php:92
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:30
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:32
+#: dist/admin/assets/index-a49fe9e0.js:10488
 msgid "Active"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:103
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:32
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:34
-#: dist/admin/assets/index-3953ee77.js:9683
+#: src/Domain/Services/EarnRules.php:93
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:31
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:33
+#: dist/admin/assets/index-a49fe9e0.js:10490
 msgid "Inactive"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:106
+#: src/Domain/Services/EarnRules.php:96
 msgid "Set the status of the rule. Inactive earn rules will not be displayed to users."
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:110
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:59
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:41
-#: dist/admin/assets/index-3953ee77.js:14359
-#: dist/admin/assets/index-3953ee77.js:17065
+#: src/Domain/Services/EarnRules.php:100
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:58
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:40
+#: dist/admin/assets/index-a49fe9e0.js:15166
+#: dist/admin/assets/index-a49fe9e0.js:17872
 msgid "Title"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:114
+#: src/Domain/Services/EarnRules.php:104
 msgid "This is not displayed to the user and is only used for internal reference."
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:118
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:49
+#: src/Domain/Services/EarnRules.php:108
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:48
 msgid "Type"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:123
-#: dist/admin/assets/index-3953ee77.js:15203
+#: src/Domain/Services/EarnRules.php:113
+#: dist/admin/assets/index-a49fe9e0.js:16010
 msgid "Like on Facebook"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:124
-#: dist/admin/assets/index-3953ee77.js:15207
+#: src/Domain/Services/EarnRules.php:114
+#: dist/admin/assets/index-a49fe9e0.js:16014
 msgid "Follow on TikTok"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:125
-#: dist/admin/assets/index-3953ee77.js:15211
+#: src/Domain/Services/EarnRules.php:115
+#: dist/admin/assets/index-a49fe9e0.js:16018
 msgid "Follow on Instagram"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:126
-#: dist/admin/assets/index-3953ee77.js:15215
+#: src/Domain/Services/EarnRules.php:116
+#: dist/admin/assets/index-a49fe9e0.js:16022
 msgid "Place an order"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:128
-#: dist/admin/assets/index-3953ee77.js:15220
+#: src/Domain/Services/EarnRules.php:118
+#: dist/admin/assets/index-a49fe9e0.js:16027
 msgid "Create an account"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:130
+#: src/Domain/Services/EarnRules.php:120
 msgid "The type of earn rule."
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:135
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:63
+#: src/Domain/Services/EarnRules.php:125
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:62
 msgid "Starts at"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:139
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:67
+#: src/Domain/Services/EarnRules.php:129
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:66
 msgid "Optional date for when the rule should start."
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:143
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:71
+#: src/Domain/Services/EarnRules.php:133
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:70
 msgid "Expires at"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:147
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:75
+#: src/Domain/Services/EarnRules.php:137
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:74
 msgid "Optional date for when the rule should expire."
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:152
+#: src/Domain/Services/EarnRules.php:142
 msgid "Minimum order amount"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:156
+#: src/Domain/Services/EarnRules.php:146
 msgid "The minimum order amount required to satisfy the rule"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:164
-#: src/Settings.php:55
+#: src/Domain/Services/EarnRules.php:154
+#: src/Settings.php:54
 msgid "Credits"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:168
+#: src/Domain/Services/EarnRules.php:158
 msgid "The number of credits awarded for completing this action."
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:188
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:39
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:152
+#: src/Domain/Services/EarnRules.php:178
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:38
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:151
 msgid "Label"
 msgstr ""
 
 #. translators: %s: List of placeholders that can be used in the label text (e.g. {{ credits }}, {{ credits_currency }})
 #. translators: %s: List of available placeholders that can be used in the promotion label text
 #. translators: %s: List of available placeholders that can be used in the label text.
-#: src/Domain/Services/EarnRules.php:217
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:52
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:210
+#: src/Domain/Services/EarnRules.php:212
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:51
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:208
+#, php-format
 msgid "The text that's shown to the customer in the account and widgets. You can use the following placeholders: %s"
 msgstr ""
 
@@ -613,1457 +585,1582 @@ msgstr ""
 msgid "Create an account and earn {{ credits }} {{ credits_currency }}"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:254
+#: src/Domain/Services/EarnRules.php:259
 msgid "Facebook handle"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:256
+#: src/Domain/Services/EarnRules.php:261
 msgid "TikTok handle"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:258
+#: src/Domain/Services/EarnRules.php:263
 msgid "Instagram handle"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:260
+#: src/Domain/Services/EarnRules.php:265
 msgid "Social network handle"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:268
+#: src/Domain/Services/EarnRules.php:278
 msgid "The handle of the Facebook account (without the @) that the user must like"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:270
+#: src/Domain/Services/EarnRules.php:280
 msgid "The handle of the TikTok account (without the @) that the user must follow"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:272
+#: src/Domain/Services/EarnRules.php:282
 msgid "The handle of the Instagram account (without the @) that the user must follow"
 msgstr ""
 
-#: src/Domain/Services/EarnRules.php:274
+#: src/Domain/Services/EarnRules.php:284
 msgid "The handle of the social network account that the user must like or follow"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:219
-#: src/Domain/Services/GiftcardCouponService.php:342
+#: src/Domain/Services/GiftcardCouponService.php:225
+#: src/Domain/Services/GiftcardCouponService.php:363
 msgid "This gift card could not be applied."
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:362
+#: src/Domain/Services/GiftcardCouponService.php:385
 msgid "This gift card is invalid or has a zero balance."
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:413
-#: src/Domain/Services/GiftcardCouponService.php:1191
+#: src/Domain/Services/GiftcardCouponService.php:438
+#: src/Domain/Services/GiftcardCouponService.php:1288
+#, php-format
 msgid "✅ Gift card %s detected and applied to order."
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:656
-msgid "Gift card %s used: %s. Remaining balance: %s"
+#: src/Domain/Services/GiftcardCouponService.php:715
+#, php-format
+msgid "Gift card %1$s used: %2$s. Remaining balance: %3$s"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:672
-msgid "Gift card %s used: %s. Remaining balance: %s (calculated)"
+#: src/Domain/Services/GiftcardCouponService.php:731
+#, php-format
+msgid "Gift card %1$s used: %2$s. Remaining balance: %3$s (calculated)"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:689
-msgid "No gift card found in Leat. Deducting balance from WooCommerce coupon %s used: %s. Remaining balance: %s (calculated)"
+#: src/Domain/Services/GiftcardCouponService.php:748
+#, php-format
+msgid "No gift card found in Leat. Deducting balance from WooCommerce coupon %1$s used: %2$s. Remaining balance: %3$s (calculated)"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:908
-msgid "Gift card %s was already refunded. Current balance: %s"
+#: src/Domain/Services/GiftcardCouponService.php:1002
+#, php-format
+msgid "Gift card %1$s was already refunded. Current balance: %2$s"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:945
-msgid "Gift card %s refunded: %s. New balance: %s (Transaction reversed: %s)"
+#: src/Domain/Services/GiftcardCouponService.php:1039
+#, php-format
+msgid "Gift card %1$s refunded: %2$s. New balance: %3$s (Transaction reversed: %4$s)"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:989
-msgid "Gift card %s refunded: %s. New balance: %s (New transaction created)"
+#: src/Domain/Services/GiftcardCouponService.php:1089
+#, php-format
+msgid "Gift card %1$s refunded: %2$s. New balance: %3$s (New transaction created)"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1021
+#: src/Domain/Services/GiftcardCouponService.php:1123
 msgid "Leat - Gift Card Information"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1041
+#: src/Domain/Services/GiftcardCouponService.php:1142
 msgid "This is not a gift card coupon, so the balance cannot be checked."
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1060
+#: src/Domain/Services/GiftcardCouponService.php:1161
 msgid "View card in Leat"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1066
+#: src/Domain/Services/GiftcardCouponService.php:1167
 msgid "Gift Card code"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1073
+#: src/Domain/Services/GiftcardCouponService.php:1174
 msgid "Initial Balance"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1080
+#: src/Domain/Services/GiftcardCouponService.php:1181
 msgid "Current Balance"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1134
+#: src/Domain/Services/GiftcardCouponService.php:1233
 msgid "Leat - Gift Card"
 msgstr ""
 
-#: src/Domain/Services/GiftcardCouponService.php:1373
-#: src/Domain/Services/GiftcardCouponService.php:1416
-#: src/Utils/GiftcardDisplay.php:44
-#: src/Utils/GiftcardDisplay.php:55
-#: src/Utils/GiftcardDisplay.php:62
+#: src/Domain/Services/GiftcardCouponService.php:1476
+#: src/Domain/Services/GiftcardCouponService.php:1518
+#: src/Utils/GiftcardDisplay.php:42
+#: src/Utils/GiftcardDisplay.php:53
+#: src/Utils/GiftcardDisplay.php:60
 msgid "N/A"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:183
+#: src/Domain/Services/GiftcardProductService.php:215
 msgid "Gift card recipient email is disabled in settings. No email will be sent."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:185
+#: src/Domain/Services/GiftcardProductService.php:217
 msgid "No gift card recipient email was found. This could mean that something went wrong with the checkout process."
 msgstr ""
 
 #. translators: 1: quantity of gift cards, 2: product name.
-#: src/Domain/Services/GiftcardProductService.php:216
+#: src/Domain/Services/GiftcardProductService.php:248
+#, php-format
 msgid "Starting to create %1$d gift card(s) for %2$s."
 msgstr ""
 
 #. translators: 1: product name.
-#: src/Domain/Services/GiftcardProductService.php:229
+#: src/Domain/Services/GiftcardProductService.php:261
+#, php-format
 msgid "Invalid amount (0 or negative) for gift card for %1$s."
 msgstr ""
 
 #. translators: 1: product name.
-#: src/Domain/Services/GiftcardProductService.php:242
+#: src/Domain/Services/GiftcardProductService.php:274
+#, php-format
 msgid "Failed to create gift card for %1$s."
 msgstr ""
 
 #. translators: 1: gift card code.
-#: src/Domain/Services/GiftcardProductService.php:256
+#: src/Domain/Services/GiftcardProductService.php:288
+#, php-format
 msgid "Gift Card Code: %s"
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: amount.
-#: src/Domain/Services/GiftcardProductService.php:268
+#: src/Domain/Services/GiftcardProductService.php:300
+#, php-format
 msgid "Gift card %1$s created with amount %2$s successfully."
 msgstr ""
 
 #. translators: 1: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:284
+#: src/Domain/Services/GiftcardProductService.php:316
+#, php-format
 msgid "Gift card %1$s created. Gift Card input field is disabled in settings, so no email will be sent."
 msgstr ""
 
 #. translators: 1: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:293
+#: src/Domain/Services/GiftcardProductService.php:325
+#, php-format
 msgid "Gift card %1$s created but no recipient email was found to send it to."
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: recipient email.
-#: src/Domain/Services/GiftcardProductService.php:305
+#: src/Domain/Services/GiftcardProductService.php:337
+#, php-format
 msgid "Gift card %1$s email sent to %2$s."
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: recipient email.
-#: src/Domain/Services/GiftcardProductService.php:315
+#: src/Domain/Services/GiftcardProductService.php:347
+#, php-format
 msgid "Failed to send gift card %1$s email to %2$s."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:327
+#: src/Domain/Services/GiftcardProductService.php:359
 msgid "Gift card processing completed."
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:515
+#: src/Domain/Services/GiftcardProductService.php:552
+#, php-format
 msgid "Gift card %s has been withdrawn due to refund."
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:522
-#: src/Domain/Services/GiftcardProductService.php:611
+#: src/Domain/Services/GiftcardProductService.php:559
+#: src/Domain/Services/GiftcardProductService.php:646
+#, php-format
 msgid "Failed to withdraw gift card %s."
 msgstr ""
 
 #. translators: 1: gift card UUID, 2: error message
-#: src/Domain/Services/GiftcardProductService.php:530
-#: src/Domain/Services/GiftcardProductService.php:619
+#: src/Domain/Services/GiftcardProductService.php:567
+#: src/Domain/Services/GiftcardProductService.php:654
+#, php-format
 msgid "Error withdrawing gift card %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: gift card UUID
-#: src/Domain/Services/GiftcardProductService.php:604
+#: src/Domain/Services/GiftcardProductService.php:639
+#, php-format
 msgid "Gift card %s has been withdrawn due to order status change."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:652
+#: src/Domain/Services/GiftcardProductService.php:685
 msgid "Please enter a recipient email address for the gift card."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:654
+#: src/Domain/Services/GiftcardProductService.php:687
 msgid "Please enter a valid recipient email address for the gift card."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:667
+#: src/Domain/Services/GiftcardProductService.php:699
 msgid "Leat: Giftcard Settings"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:693
+#: src/Domain/Services/GiftcardProductService.php:724
 msgid "Select a program"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:703
+#: src/Domain/Services/GiftcardProductService.php:734
 msgid "Giftcard Program"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:704
+#: src/Domain/Services/GiftcardProductService.php:735
 msgid "Select the giftcard program this product is connected to"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:774
+#: src/Domain/Services/GiftcardProductService.php:802
 msgid "Gift Card Recipient Email"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:775
+#: src/Domain/Services/GiftcardProductService.php:803
 msgid "Enter recipient email address"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:789
+#: src/Domain/Services/GiftcardProductService.php:817
 msgid "Gift Card Message"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:790
+#: src/Domain/Services/GiftcardProductService.php:818
 msgid "Add a personal message (optional)"
 msgstr ""
 
 #. translators: %d: number of gift cards
-#: src/Domain/Services/GiftcardProductService.php:802
+#: src/Domain/Services/GiftcardProductService.php:830
+#, php-format
 msgid "Important: You are purchasing %d gift cards. All gift cards will be sent to the same recipient email address entered above. If you want to send gift cards to different recipients, please place separate orders."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:922
+#: src/Domain/Services/GiftcardProductService.php:947
 msgid "Note:"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:922
+#: src/Domain/Services/GiftcardProductService.php:947
 msgid "This order contains gift cards. Refunding will withdraw the gift card balance if possible."
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:105
+#: src/Domain/Services/PrepaidProductService.php:109
 msgid "Could not process prepaid top-up: Billing email is missing from the order."
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:116
+#: src/Domain/Services/PrepaidProductService.php:127
+#, php-format
 msgid "Could not process prepaid top-up: Error communicating with Leat API for email %s."
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:124
+#: src/Domain/Services/PrepaidProductService.php:135
 msgid "Could not process prepaid top-up: Buyer is not linked to a Leat contact."
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:130
+#: src/Domain/Services/PrepaidProductService.php:141
 msgid "Could not process prepaid top-up: Shop is not configured correctly in Leat settings."
 msgstr ""
 
 #. translators: 1: quantity, 2: product name.
-#: src/Domain/Services/PrepaidProductService.php:160
+#: src/Domain/Services/PrepaidProductService.php:173
+#, php-format
 msgid "Starting to process %1$d prepaid top-up(s) for %2$s."
 msgstr ""
 
 #. translators: 1: product name.
-#: src/Domain/Services/PrepaidProductService.php:173
+#: src/Domain/Services/PrepaidProductService.php:186
+#, php-format
 msgid "Invalid amount (0 or negative) for prepaid top-up for %1$s."
 msgstr ""
 
 #. translators: 1: amount, 2: Transaction UUID
-#: src/Domain/Services/PrepaidProductService.php:189
+#: src/Domain/Services/PrepaidProductService.php:202
+#, php-format
 msgid "Successfully processed prepaid top-up of %1$s. Transaction ID: %2$s"
 msgstr ""
 
 #. translators: 1: product name.
-#: src/Domain/Services/PrepaidProductService.php:199
+#: src/Domain/Services/PrepaidProductService.php:212
+#, php-format
 msgid "Failed to create prepaid transaction via API for %1$s."
 msgstr ""
 
 #. translators: 1: Original Transaction UUID, 2: Reversal Transaction UUID
-#: src/Domain/Services/PrepaidProductService.php:424
+#: src/Domain/Services/PrepaidProductService.php:517
+#, php-format
 msgid "Prepaid transaction %1$s reversed due to order status change/refund. Reversal Transaction ID: %2$s"
 msgstr ""
 
 #. translators: %s: Original Transaction UUID
-#: src/Domain/Services/PrepaidProductService.php:434
+#: src/Domain/Services/PrepaidProductService.php:527
+#, php-format
 msgid "Failed to reverse prepaid transaction %s via API."
 msgstr ""
 
 #. translators: 1: Original Transaction UUID, 2: Error message
-#: src/Domain/Services/PrepaidProductService.php:445
+#: src/Domain/Services/PrepaidProductService.php:544
+#, php-format
 msgid "Error reversing prepaid transaction %1$s: %2$s"
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:475
+#: src/Domain/Services/PrepaidProductService.php:573
 msgid "Leat: Prepaid Top-up?"
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:476
+#: src/Domain/Services/PrepaidProductService.php:574
 msgid "Enable this to make purchasing this variation add value to the customer's Leat prepaid balance."
 msgstr ""
 
 #. translators: %s: The promotion rule name
-#: src/Domain/Syncing/SyncVouchers.php:427
+#: src/Domain/Syncing/SyncVouchers.php:454
+#, php-format
 msgid "Leat Promotion Voucher: %s"
 msgstr ""
 
-#: src/Infrastructure/Blocks/GiftcardCouponIntegration.php:169
+#: src/Infrastructure/Blocks/GiftcardCouponIntegration.php:163
 msgid "Not a valid gift card or error checking balance."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:35
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:34
 msgid "Set the status of the rule. Inactive promotion rules will not be displayed to users."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:63
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:45
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:62
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:44
 msgid "This is not displayed to the user and is only used for internal reference. You can manage this in the Leat dashboard."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:67
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:66
 msgid "Leat Promotion UUID"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:71
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:70
 msgid "The UUID of the corresponding Leat promotion."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:75
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:96
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:74
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:95
 msgid "Image"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:79
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:78
 msgid "The image that is displayed for the promotion rule."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:83
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:160
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:82
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:159
 msgid "Selected products"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:88
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:87
 msgid "The products that are selected for the promotion rule."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:92
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:168
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:91
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:167
 msgid "Discount value"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:96
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:172
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:95
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:171
 msgid "The value of the discount."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:100
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:176
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:99
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:175
 msgid "Discount type"
+msgstr ""
+
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:104
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:180
+msgid "Percentage"
 msgstr ""
 
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:105
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:181
-msgid "Percentage"
-msgstr ""
-
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:106
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:182
 msgid "Fixed amount"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:108
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:184
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:107
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:183
 msgid "The type of discount."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:112
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:188
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:111
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:187
 msgid "Minimum purchase amount"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:116
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:115
 msgid "The minimum purchase amount required to redeem the promotion."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:120
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:119
 msgid "Voucher limit"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:124
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:123
 msgid "The maximum number of vouchers that can be issued for this promotion. 0 means unlimited."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:128
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:127
 msgid "Individual Use"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:132
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:131
 msgid "Check this box if the coupon cannot be used in conjunction with other coupons."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:136
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:135
 msgid "Limit Per Contact"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:140
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:139
 msgid "The maximum number of times a single contact can use this promotion. 0 means unlimited."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:144
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:143
 msgid "Expiration Duration"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:148
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:147
 msgid "The number of days after which the promotion expires. 0 means no expiration."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:152
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:151
 msgid "Redemptions Per Voucher"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:37
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:36
 msgid "Set the status of the rule. Inactive spend rules will not be displayed to users."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:54
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:53
 msgid "Free / Discounted Product"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:55
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:54
 msgid "Order Discount"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:56
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:55
 msgid "Free Shipping"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:57
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:56
 msgid "Category Discount"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:59
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:58
 msgid "The type of spend rule."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:80
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:79
 msgid "Credit cost"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:84
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:83
 msgid "The amount of credits it will cost to redeem the reward. This is managed in the Leat dashboard."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:88
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:87
 msgid "Selected reward"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:92
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:91
 msgid "The reward that is selected for the spend rule."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:100
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:99
 msgid "The image that is displayed for the spend rule."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:104
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:103
 msgid "Description"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:112
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:111
 msgid "Instructions"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:120
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:119
 msgid "Fulfillment description"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:128
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:127
 msgid "Leat Reward UUID"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:132
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:131
 msgid "The UUID of the corresponding Leat reward."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:136
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:135
 msgid "Selected category"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:140
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:139
 msgid "The category that the user can spent their credits in."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:144
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:143
 msgid "Limit usage to X items"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:148
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:147
 msgid "Limit the discount to a specific number of items. Set to 0 for unlimited. If you set it to 0 be aware that this will allow the customer to use the discount on all items in the cart."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:164
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:163
 msgid "The products that are selected for the spend rule. If you select a variable product, the discount will be applied to all variations of that product, however if you select variations, the discount will only be applied to the selected variations."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:192
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:191
 msgid "The minimum purchase amount required to redeem the reward."
 msgstr ""
 
 #. translators: %s: List of available placeholders that can be used in the description text.
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:237
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:233
+#, php-format
 msgid "Add a description of the reward. Available placeholders: %s"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:247
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:242
 msgid "Add instructions on how to redeem the reward"
 msgstr ""
 
 #. translators: %s: List of available placeholders that can be used in the fulfillment text.
-#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:261
+#: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:255
+#, php-format
 msgid "Add instructions on how fulfillment will be handled. Available placeholders: %s"
 msgstr ""
 
-#: src/Infrastructure/Repositories/WPGiftcardCouponRepository.php:125
-msgid "Gift Card %s - Initial Balance: %s"
+#: src/Infrastructure/Repositories/WPGiftcardCouponRepository.php:128
+#, php-format
+msgid "Gift Card %1$s - Initial Balance: %2$s"
 msgstr ""
 
 #. translators: %1$s table name, %2$s database user, %3$s database name.
-#: src/Installer.php:146
+#: src/Installer.php:141
+#, php-format
 msgid "Leat %1$s table creation failed. Does the %2$s user have CREATE privileges on the %3$s database?"
 msgstr ""
 
-#: src/Integrations/IntegrationRegistry.php:38
+#: src/Integrations/IntegrationRegistry.php:37
 msgid "Integration registry requires an identifier."
 msgstr ""
 
 #. translators: %s: Integration name.
-#: src/Integrations/IntegrationRegistry.php:72
+#: src/Integrations/IntegrationRegistry.php:69
+#, php-format
 msgid "\"%s\" is already registered."
 msgstr ""
 
 #. translators: %s: Integration name.
-#: src/Integrations/IntegrationRegistry.php:105
+#: src/Integrations/IntegrationRegistry.php:100
+#, php-format
 msgid "Integration \"%s\" is not registered."
 msgstr ""
 
-#: src/PostTypeController.php:43
+#: src/PostTypeController.php:40
 msgctxt "Post type general name"
 msgid "Earn Rules"
 msgstr ""
 
-#: src/PostTypeController.php:44
+#: src/PostTypeController.php:41
 msgctxt "Post type singular name"
 msgid "Earn Rule"
 msgstr ""
 
-#: src/PostTypeController.php:45
+#: src/PostTypeController.php:42
 msgctxt "Admin Menu text"
 msgid "Earn Rules"
 msgstr ""
 
-#: src/PostTypeController.php:46
+#: src/PostTypeController.php:43
 msgctxt "Add New on Toolbar"
 msgid "Earn Rule"
 msgstr ""
 
-#: src/PostTypeController.php:47
-#: src/PostTypeController.php:94
-#: src/PostTypeController.php:141
+#: src/PostTypeController.php:44
+#: src/PostTypeController.php:90
+#: src/PostTypeController.php:136
 msgid "Add New"
 msgstr ""
 
-#: src/PostTypeController.php:48
+#: src/PostTypeController.php:45
 msgid "Add New Earn Rule"
 msgstr ""
 
-#: src/PostTypeController.php:49
+#: src/PostTypeController.php:46
 msgid "New Earn Rule"
 msgstr ""
 
-#: src/PostTypeController.php:50
+#: src/PostTypeController.php:47
 msgid "Edit Earn Rule"
 msgstr ""
 
-#: src/PostTypeController.php:51
+#: src/PostTypeController.php:48
 msgid "View Earn Rule"
 msgstr ""
 
-#: src/PostTypeController.php:52
+#: src/PostTypeController.php:49
 msgid "All Earn Rules"
 msgstr ""
 
-#: src/PostTypeController.php:53
+#: src/PostTypeController.php:50
 msgid "Search Earn Rules"
 msgstr ""
 
-#: src/PostTypeController.php:54
+#: src/PostTypeController.php:51
 msgid "Parent Earn Rules:"
 msgstr ""
 
-#: src/PostTypeController.php:55
+#: src/PostTypeController.php:52
 msgid "No earn rules found."
 msgstr ""
 
-#: src/PostTypeController.php:56
+#: src/PostTypeController.php:53
 msgid "No earn rules found in Trash."
 msgstr ""
 
-#: src/PostTypeController.php:57
+#: src/PostTypeController.php:54
 msgctxt "Overrides the \"Featured Image\" phrase for this post type. Added in 4.3"
 msgid "Earn Rule Cover Image"
 msgstr ""
 
-#: src/PostTypeController.php:58
-#: src/PostTypeController.php:105
-#: src/PostTypeController.php:152
+#: src/PostTypeController.php:55
+#: src/PostTypeController.php:101
+#: src/PostTypeController.php:147
 msgctxt "Overrides the \"Set featured image\" phrase for this post type. Added in 4.3"
 msgid "Set cover image"
 msgstr ""
 
-#: src/PostTypeController.php:59
-#: src/PostTypeController.php:106
-#: src/PostTypeController.php:153
+#: src/PostTypeController.php:56
+#: src/PostTypeController.php:102
+#: src/PostTypeController.php:148
 msgctxt "Overrides the \"Remove featured image\" phrase for this post type. Added in 4.3"
 msgid "Remove cover image"
 msgstr ""
 
-#: src/PostTypeController.php:60
-#: src/PostTypeController.php:107
-#: src/PostTypeController.php:154
+#: src/PostTypeController.php:57
+#: src/PostTypeController.php:103
+#: src/PostTypeController.php:149
 msgctxt "Overrides the \"Use as featured image\" phrase for this post type. Added in 4.3"
 msgid "Use as cover image"
 msgstr ""
 
-#: src/PostTypeController.php:61
+#: src/PostTypeController.php:58
 msgctxt "The post type archive label used in nav menus. Default \"Post Archives\". Added in 4.4"
 msgid "Earn Rule archives"
 msgstr ""
 
-#: src/PostTypeController.php:62
+#: src/PostTypeController.php:59
 msgctxt "Overrides the \"Insert into post\"/\"Insert into page\" phrase (used when inserting media into a post). Added in 4.4"
 msgid "Insert into earn rule"
 msgstr ""
 
-#: src/PostTypeController.php:63
+#: src/PostTypeController.php:60
 msgctxt "Overrides the \"Uploaded to this post/page\" phrase (used when viewing media attached to a post). Added in 4.4"
 msgid "Uploaded to this earn rule"
 msgstr ""
 
-#: src/PostTypeController.php:64
+#: src/PostTypeController.php:61
 msgctxt "Screen reader text for the filter links heading on the post type listing screen. Default \"Filter posts list\"/\"Filter pages list\". Added in 4.4"
 msgid "Filter earn rules list"
 msgstr ""
 
-#: src/PostTypeController.php:65
+#: src/PostTypeController.php:62
 msgctxt "Screen reader text for the pagination heading on the post type listing screen. Default \"Posts list navigation\"/\"Pages list navigation\". Added in 4.4"
 msgid "Earn rules list navigation"
 msgstr ""
 
-#: src/PostTypeController.php:66
+#: src/PostTypeController.php:63
 msgctxt "Screen reader text for the items list heading on the post type listing screen. Default \"Posts list\"/\"Pages list\". Added in 4.4"
 msgid "Earn rules list"
 msgstr ""
 
-#: src/PostTypeController.php:90
+#: src/PostTypeController.php:86
 msgctxt "Post type general name"
 msgid "Spend Rules"
 msgstr ""
 
-#: src/PostTypeController.php:91
+#: src/PostTypeController.php:87
 msgctxt "Post type singular name"
 msgid "Spend Rule"
 msgstr ""
 
-#: src/PostTypeController.php:92
+#: src/PostTypeController.php:88
 msgctxt "Admin Menu text"
 msgid "Spend Rules"
 msgstr ""
 
-#: src/PostTypeController.php:93
+#: src/PostTypeController.php:89
 msgctxt "Add New on Toolbar"
 msgid "Spend Rule"
 msgstr ""
 
-#: src/PostTypeController.php:95
+#: src/PostTypeController.php:91
 msgid "Add New Spend Rule"
 msgstr ""
 
-#: src/PostTypeController.php:96
+#: src/PostTypeController.php:92
 msgid "New Spend Rule"
 msgstr ""
 
-#: src/PostTypeController.php:97
+#: src/PostTypeController.php:93
 msgid "Edit Spend Rule"
 msgstr ""
 
-#: src/PostTypeController.php:98
+#: src/PostTypeController.php:94
 msgid "View Spend Rule"
 msgstr ""
 
-#: src/PostTypeController.php:99
+#: src/PostTypeController.php:95
 msgid "All Spend Rules"
 msgstr ""
 
-#: src/PostTypeController.php:100
+#: src/PostTypeController.php:96
 msgid "Search Spend Rules"
 msgstr ""
 
-#: src/PostTypeController.php:101
+#: src/PostTypeController.php:97
 msgid "Parent Spend Rules:"
 msgstr ""
 
-#: src/PostTypeController.php:102
+#: src/PostTypeController.php:98
 msgid "No spend rules found."
 msgstr ""
 
-#: src/PostTypeController.php:103
+#: src/PostTypeController.php:99
 msgid "No spend rules found in Trash."
 msgstr ""
 
-#: src/PostTypeController.php:104
+#: src/PostTypeController.php:100
 msgctxt "Overrides the \"Featured Image\" phrase for this post type. Added in 4.3"
 msgid "Spend Rule Cover Image"
 msgstr ""
 
-#: src/PostTypeController.php:108
+#: src/PostTypeController.php:104
 msgctxt "The post type archive label used in nav menus. Default \"Post Archives\". Added in 4.4"
 msgid "Spend Rule archives"
 msgstr ""
 
-#: src/PostTypeController.php:109
+#: src/PostTypeController.php:105
 msgctxt "Overrides the \"Insert into post\"/\"Insert into page\" phrase (used when inserting media into a post). Added in 4.4"
 msgid "Insert into spend rule"
 msgstr ""
 
-#: src/PostTypeController.php:110
+#: src/PostTypeController.php:106
 msgctxt "Overrides the \"Uploaded to this post/page\" phrase (used when viewing media attached to a post). Added in 4.4"
 msgid "Uploaded to this spend rule"
 msgstr ""
 
-#: src/PostTypeController.php:111
+#: src/PostTypeController.php:107
 msgctxt "Screen reader text for the filter links heading on the post type listing screen. Default \"Filter posts list\"/\"Filter pages list\". Added in 4.4"
 msgid "Filter spend rules list"
 msgstr ""
 
-#: src/PostTypeController.php:112
+#: src/PostTypeController.php:108
 msgctxt "Screen reader text for the pagination heading on the post type listing screen. Default \"Posts list navigation\"/\"Pages list navigation\". Added in 4.4"
 msgid "Spend rules list navigation"
 msgstr ""
 
-#: src/PostTypeController.php:113
+#: src/PostTypeController.php:109
 msgctxt "Screen reader text for the items list heading on the post type listing screen. Default \"Posts list\"/\"Pages list\". Added in 4.4"
 msgid "Spend rules list"
 msgstr ""
 
-#: src/PostTypeController.php:137
+#: src/PostTypeController.php:132
 msgctxt "Post type general name"
 msgid "Promotions"
 msgstr ""
 
-#: src/PostTypeController.php:138
+#: src/PostTypeController.php:133
 msgctxt "Post type singular name"
 msgid "Promotion"
 msgstr ""
 
-#: src/PostTypeController.php:139
+#: src/PostTypeController.php:134
 msgctxt "Admin Menu text"
 msgid "Promotions"
 msgstr ""
 
-#: src/PostTypeController.php:140
+#: src/PostTypeController.php:135
 msgctxt "Add New on Toolbar"
 msgid "Promotion"
 msgstr ""
 
-#: src/PostTypeController.php:142
+#: src/PostTypeController.php:137
 msgid "Add New Promotion"
 msgstr ""
 
-#: src/PostTypeController.php:143
+#: src/PostTypeController.php:138
 msgid "New Promotion"
 msgstr ""
 
-#: src/PostTypeController.php:144
+#: src/PostTypeController.php:139
 msgid "Edit Promotion"
 msgstr ""
 
-#: src/PostTypeController.php:145
+#: src/PostTypeController.php:140
 msgid "View Promotion"
 msgstr ""
 
-#: src/PostTypeController.php:146
+#: src/PostTypeController.php:141
 msgid "All Promotions"
 msgstr ""
 
-#: src/PostTypeController.php:147
+#: src/PostTypeController.php:142
 msgid "Search Promotions"
 msgstr ""
 
-#: src/PostTypeController.php:148
+#: src/PostTypeController.php:143
 msgid "Parent Promotions:"
 msgstr ""
 
-#: src/PostTypeController.php:149
+#: src/PostTypeController.php:144
 msgid "No promotions found."
 msgstr ""
 
-#: src/PostTypeController.php:150
+#: src/PostTypeController.php:145
 msgid "No promotions found in Trash."
 msgstr ""
 
-#: src/PostTypeController.php:151
+#: src/PostTypeController.php:146
 msgctxt "Overrides the \"Featured Image\" phrase for this post type. Added in 4.3"
 msgid "Promotion Cover Image"
 msgstr ""
 
-#: src/PostTypeController.php:155
+#: src/PostTypeController.php:150
 msgctxt "The post type archive label used in nav menus. Default \"Post Archives\". Added in 4.4"
 msgid "Promotion archives"
 msgstr ""
 
-#: src/PostTypeController.php:156
+#: src/PostTypeController.php:151
 msgctxt "Overrides the \"Insert into post\"/\"Insert into page\" phrase (used when inserting media into a post). Added in 4.4"
 msgid "Insert into promotion"
 msgstr ""
 
-#: src/PostTypeController.php:157
+#: src/PostTypeController.php:152
 msgctxt "Overrides the \"Uploaded to this post/page\" phrase (used when viewing media attached to a post). Added in 4.4"
 msgid "Uploaded to this promotion"
 msgstr ""
 
-#: src/PostTypeController.php:158
+#: src/PostTypeController.php:153
 msgctxt "Screen reader text for the filter links heading on the post type listing screen. Default \"Filter posts list\"/\"Filter pages list\". Added in 4.4"
 msgid "Filter promotions list"
 msgstr ""
 
-#: src/PostTypeController.php:159
+#: src/PostTypeController.php:154
 msgctxt "Screen reader text for the pagination heading on the post type listing screen. Default \"Posts list navigation\"/\"Pages list navigation\". Added in 4.4"
 msgid "Promotions list navigation"
 msgstr ""
 
-#: src/PostTypeController.php:160
+#: src/PostTypeController.php:155
 msgctxt "Screen reader text for the items list heading on the post type listing screen. Default \"Posts list\"/\"Pages list\". Added in 4.4"
 msgid "Promotions list"
 msgstr ""
 
-#: src/Settings.php:18
+#: src/Settings.php:17
 msgid "Quick actions"
 msgstr ""
 
-#: src/Settings.php:22
+#: src/Settings.php:21
 msgid "Enable plugin"
 msgstr ""
 
-#: src/Settings.php:23
+#: src/Settings.php:22
 msgid "If you disable this, the plugin will stop working on the front-end of your website. This is useful if you temporarily want to disable plugin functionality without deactivating the entire plugin."
 msgstr ""
 
-#: src/Settings.php:29
+#: src/Settings.php:28
 msgid "Delete plugin settings upon deactivation"
 msgstr ""
 
-#: src/Settings.php:30
+#: src/Settings.php:29
 msgid "This will delete all plugins settings upon deactivation. Use with caution!"
 msgstr ""
 
-#: src/Settings.php:36
+#: src/Settings.php:35
 msgid "API Key"
 msgstr ""
 
-#: src/Settings.php:37
+#: src/Settings.php:36
 msgid "Enter your API key here."
 msgstr ""
 
 #. translators: %1$s: opening link tag, %2$s: closing link tag
-#: src/Settings.php:40
+#: src/Settings.php:39
+#, php-format
 msgid "You can generate an API key in your %1$sLeat Business Dashboard%2$s."
 msgstr ""
 
-#: src/Settings.php:49
+#: src/Settings.php:48
 msgid "Shop ID"
 msgstr ""
 
-#: src/Settings.php:50
+#: src/Settings.php:49
 msgid "Select the shop you want to connect to."
 msgstr ""
 
-#: src/Settings.php:58
+#: src/Settings.php:57
 msgid "Credits name"
 msgstr ""
 
-#: src/Settings.php:59
+#: src/Settings.php:58
 msgid "The name of the credits in your shop."
 msgstr ""
 
-#: src/Settings.php:65
+#: src/Settings.php:64
 msgid "You have {{ credits }} {{ credits_currency }} out of {{ credits_required }}"
 msgstr ""
 
-#: src/Settings.php:68
+#: src/Settings.php:67
 msgid "Credits balance"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:70
+#: src/Settings.php:69
+#, php-format
 msgid "The format of the credits balance message that will be displayed to the user. The following placeholders can be used: %s"
 msgstr ""
 
-#: src/Settings.php:76
+#: src/Settings.php:75
 msgid "Include guests"
 msgstr ""
 
-#: src/Settings.php:77
+#: src/Settings.php:76
 msgid "Include customers without an account (guests) in your loyalty program."
 msgstr ""
 
-#: src/Settings.php:82
+#: src/Settings.php:81
 msgid "Reward order status"
 msgstr ""
 
-#: src/Settings.php:83
+#: src/Settings.php:82
 msgid "Select which order status will trigger a credit reward for customers"
 msgstr ""
 
-#: src/Settings.php:90
+#: src/Settings.php:89
 msgid "Withdraw credits order statuses"
 msgstr ""
 
-#: src/Settings.php:91
+#: src/Settings.php:90
 msgid "Select which order statuses will trigger a credit refund to the customer. Credits will be refunded only once, when the order first reaches any of the selected statuses. For example, if both \"Refunded\" and \"Cancelled\" are selected, credits will be returned to the customer when the order is either refunded or cancelled, whichever happens first. Note that partial refunds are only supported for refunded orders."
 msgstr ""
 
-#: src/Settings.php:98
+#: src/Settings.php:97
 msgid "Reward order parts"
 msgstr ""
 
-#: src/Settings.php:99
+#: src/Settings.php:98
 msgid "Reward customers for the following parts of an order"
 msgstr ""
 
-#: src/Settings.php:103
+#: src/Settings.php:102
 msgid "Subtotal"
 msgstr ""
 
-#: src/Settings.php:104
+#: src/Settings.php:103
 msgid "The total amount of the order before taxes and shipping."
 msgstr ""
 
-#: src/Settings.php:107
+#: src/Settings.php:106
 msgid "Shipping"
 msgstr ""
 
-#: src/Settings.php:108
+#: src/Settings.php:107
 msgid "The cost of shipping the order."
 msgstr ""
 
-#: src/Settings.php:111
+#: src/Settings.php:110
 msgid "Tax"
 msgstr ""
 
-#: src/Settings.php:112
+#: src/Settings.php:111
 msgid "The amount of tax on the order."
 msgstr ""
 
-#: src/Settings.php:115
+#: src/Settings.php:114
 msgid "Discount"
 msgstr ""
 
-#: src/Settings.php:116
+#: src/Settings.php:115
 msgid "The amount of discount on the order."
 msgstr ""
 
-#: src/Settings.php:124
+#: src/Settings.php:123
 msgid "Marketing consent subscription"
 msgstr ""
 
-#: src/Settings.php:125
+#: src/Settings.php:124
 msgid "Opt-in users to receive marketing emails."
 msgstr ""
 
-#: src/Settings.php:131
+#: src/Settings.php:130
 msgid "You have {{ credits }} {{ credits_currency }}"
 msgstr ""
 
-#: src/Settings.php:134
+#: src/Settings.php:133
 msgid "Title (Logged in)"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:136
+#: src/Settings.php:135
+#, php-format
 msgid "The title that will be displayed on the dashboard when the user is logged in. You can use the following placeholders: %s"
 msgstr ""
 
-#: src/Settings.php:141
+#: src/Settings.php:140
 msgid "Join our Loyalty Program and get rewarded when you shop with us. Get your first {{ credits }} {{ credits_currency }} when you sign up now"
 msgstr ""
 
-#: src/Settings.php:144
+#: src/Settings.php:143
 msgid "Title (Logged out)"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:146
+#: src/Settings.php:145
+#, php-format
 msgid "The title that will be displayed on the dashboard when the user is logged out. You can use the following placeholders: %s"
 msgstr ""
 
-#: src/Settings.php:151
+#: src/Settings.php:150
 msgid "Join now"
+msgstr ""
+
+#: src/Settings.php:153
+#: src/Settings.php:170
+msgid "Join program button"
 msgstr ""
 
 #: src/Settings.php:154
 #: src/Settings.php:171
-msgid "Join program button"
-msgstr ""
-
-#: src/Settings.php:155
-#: src/Settings.php:172
 msgid "The text that will be displayed on the button that allows users to join the loyalty program."
 msgstr ""
 
-#: src/Settings.php:160
+#: src/Settings.php:159
 msgid "Join our Loyalty Program and get rewarded when you shop with us."
 msgstr ""
 
-#: src/Settings.php:163
+#: src/Settings.php:162
 msgid "Title (Join program)"
 msgstr ""
 
-#: src/Settings.php:168
+#: src/Settings.php:167
 msgid "Join program"
 msgstr ""
 
-#: src/Settings.php:178
+#: src/Settings.php:177
 msgid "Show join program CTA"
 msgstr ""
 
 #. translators: %1$s: opening link tag, %2$s: closing link tag
-#: src/Settings.php:181
+#: src/Settings.php:180
+#, php-format
 msgid "Show the join program CTA on the dashboard. You must enable customer registration in %1$sWooCommerce Account Settings%2$s to use this feature."
 msgstr ""
 
-#: src/Settings.php:190
+#: src/Settings.php:189
 msgid "Show tiers"
 msgstr ""
 
-#: src/Settings.php:191
+#: src/Settings.php:190
 msgid "Show the tiers on the dashboard."
 msgstr ""
 
 #: src/Settings.php:196
-#: dist/admin/assets/index-3953ee77.js:37243
+msgid "Show referrals"
+msgstr ""
+
+#: src/Settings.php:197
+msgid "Show the referrals on the dashboard."
+msgstr ""
+
+#: src/Settings.php:202
+#: dist/admin/assets/index-a49fe9e0.js:38060
 msgid "Loyalty Program"
 msgstr ""
 
-#: src/Settings.php:199
+#: src/Settings.php:205
 msgid "Loyalty Program title"
 msgstr ""
 
-#: src/Settings.php:200
+#: src/Settings.php:206
 msgid "The title for the WooCommerce My Account page that displays the loyalty program."
 msgstr ""
 
-#: src/Settings.php:205
+#: src/Settings.php:211
 msgid "Log in"
 msgstr ""
 
-#: src/Settings.php:208
+#: src/Settings.php:214
 msgid "Log in button"
 msgstr ""
 
-#: src/Settings.php:209
+#: src/Settings.php:215
 msgid "The text that will be displayed on the button that allows users to log in."
 msgstr ""
 
-#: src/Settings.php:214
+#: src/Settings.php:220
 msgid "Your coupons"
 msgstr ""
 
-#: src/Settings.php:217
+#: src/Settings.php:223
 msgid "Coupons navigation item"
 msgstr ""
 
-#: src/Settings.php:222
+#: src/Settings.php:228
 msgid "You don't have any coupons yet."
 msgstr ""
 
-#: src/Settings.php:225
+#: src/Settings.php:231
 msgid "Coupons empty state"
 msgstr ""
 
-#: src/Settings.php:230
+#: src/Settings.php:236
 msgid "Tiers"
 msgstr ""
 
-#: src/Settings.php:233
+#: src/Settings.php:239
 msgid "Tiers navigation item"
 msgstr ""
 
-#: src/Settings.php:238
+#: src/Settings.php:244
 msgid "Loading your coupons..."
 msgstr ""
 
-#: src/Settings.php:241
+#: src/Settings.php:247
 msgid "Coupons loading state"
 msgstr ""
 
-#: src/Settings.php:246
+#: src/Settings.php:252
 msgid "Earn {{ credits_currency }}"
 msgstr ""
 
-#: src/Settings.php:249
+#: src/Settings.php:255
 msgid "Earn navigation item"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:251
+#: src/Settings.php:257
+#, php-format
 msgid "The text that will be displayed on the navigation item that allows users to earn credits. You can use the following placeholders: %s"
 msgstr ""
 
-#: src/Settings.php:256
+#: src/Settings.php:262
 msgid "Rewards"
 msgstr ""
 
-#: src/Settings.php:259
+#: src/Settings.php:265
 msgid "Rewards navigation item"
 msgstr ""
 
-#: src/Settings.php:264
+#: src/Settings.php:270
 msgid "Your activity"
 msgstr ""
 
-#: src/Settings.php:267
+#: src/Settings.php:273
 msgid "Activity navigation item"
 msgstr ""
 
-#: src/Settings.php:272
-msgid "Claim reward"
-msgstr ""
-
-#: src/Settings.php:275
-msgid "Claim reward button"
-msgstr ""
-
-#: src/Settings.php:276
-msgid "The text that will be displayed on the button that allows users to claim their reward."
+#: src/Settings.php:278
+msgid "Referrals"
 msgstr ""
 
 #: src/Settings.php:281
-msgid "Use coupon"
+msgid "Referrals navigation item"
 msgstr ""
 
-#: src/Settings.php:284
-msgid "Use coupon button"
+#: src/Settings.php:286
+msgid "Share your referral link with friends and earn rewards when they sign up!"
 msgstr ""
 
-#: src/Settings.php:285
-msgid "The text that will be displayed on the button that allows users to use a coupon."
-msgstr ""
-
-#: src/Settings.php:290
-msgid "Unlock"
-msgstr ""
-
-#: src/Settings.php:293
-msgid "Spend credits button"
+#: src/Settings.php:289
+msgid "Referrals description"
 msgstr ""
 
 #: src/Settings.php:294
-msgid "The text that will be displayed on the button that allows users to spend their credits."
+msgid "Your Referral Link"
 msgstr ""
 
-#: src/Settings.php:299
-msgid "Gift Card Order Status"
+#: src/Settings.php:297
+msgid "Referral link title"
 msgstr ""
 
-#: src/Settings.php:300
-msgid "When should gift cards be created and sent to customers?"
+#: src/Settings.php:302
+msgid "Share Link"
 msgstr ""
 
-#: src/Settings.php:307
-msgid "Cancel gift cards on these order statuses"
+#: src/Settings.php:305
+msgid "Share link button"
 msgstr ""
 
-#: src/Settings.php:308
-msgid "Select which order statuses will invalidate previously issued gift cards. When an order containing a gift card purchase changes to any of these statuses, the gift card will be canceled. This happens only once, when the order first reaches any selected status."
+#: src/Settings.php:310
+msgid "Join me and start earning rewards!"
 msgstr ""
 
-#: src/Settings.php:316
-msgid "Update gift card balance on these order statuses"
+#: src/Settings.php:313
+msgid "Share text"
 msgstr ""
 
-#: src/Settings.php:317
-msgid "Select which order statuses will update a purchased gift card's balance in the system. For example, if both \"Processing\" and \"Completed\" are selected, the gift card balance will be updated when the order reaches either status. The system prevents duplicate processing."
+#: src/Settings.php:318
+msgid "Referral Link"
 msgstr ""
 
-#: src/Settings.php:325
-msgid "Accept Gift Cards"
+#: src/Settings.php:321
+msgid "Share title"
 msgstr ""
 
 #: src/Settings.php:326
-msgid "If enabled, customers will be able to redeem Leat gift cards."
+msgid "People Referred"
 msgstr ""
 
-#: src/Settings.php:333
-msgid "Disable Gift Card Recipient Email"
+#: src/Settings.php:329
+msgid "People referred title"
 msgstr ""
 
 #: src/Settings.php:334
-msgid "If enabled, customers will not be asked for a recipient email during checkout when purchasing gift cards. The gift card will be sent to the customer's own email address."
+msgid "Successful Referrals"
 msgstr ""
 
-#: src/Settings.php:341
-msgid "Disable Gift Card Recipient Message"
+#: src/Settings.php:337
+msgid "Successful referrals title"
 msgstr ""
 
 #: src/Settings.php:342
-msgid "If enabled, customers will not be asked for an optional custom message to be added to the gift card when purchasing a gift card."
+msgid "Copied!"
 msgstr ""
 
-#: src/Settings.php:349
-msgid "Checking Balance Text"
+#: src/Settings.php:345
+msgid "Copied message"
 msgstr ""
 
 #: src/Settings.php:350
-msgid "The text shown while checking a gift card balance."
+msgid "Claim reward"
 msgstr ""
 
-#: src/Settings.php:352
-msgid "Checking gift card balance..."
+#: src/Settings.php:353
+msgid "Claim reward button"
+msgstr ""
+
+#: src/Settings.php:354
+msgid "The text that will be displayed on the button that allows users to claim their reward."
 msgstr ""
 
 #: src/Settings.php:359
+msgid "Use coupon"
+msgstr ""
+
+#: src/Settings.php:362
+msgid "Use coupon button"
+msgstr ""
+
+#: src/Settings.php:363
+msgid "The text that will be displayed on the button that allows users to use a coupon."
+msgstr ""
+
+#: src/Settings.php:368
+msgid "Unlock"
+msgstr ""
+
+#: src/Settings.php:371
+msgid "Spend credits button"
+msgstr ""
+
+#: src/Settings.php:372
+msgid "The text that will be displayed on the button that allows users to spend their credits."
+msgstr ""
+
+#: src/Settings.php:377
+msgid "Gift Card Order Status"
+msgstr ""
+
+#: src/Settings.php:378
+msgid "When should gift cards be created and sent to customers?"
+msgstr ""
+
+#: src/Settings.php:385
+msgid "Cancel gift cards on these order statuses"
+msgstr ""
+
+#: src/Settings.php:386
+msgid "Select which order statuses will invalidate previously issued gift cards. When an order containing a gift card purchase changes to any of these statuses, the gift card will be canceled. This happens only once, when the order first reaches any selected status."
+msgstr ""
+
+#: src/Settings.php:394
+msgid "Update gift card balance on these order statuses"
+msgstr ""
+
+#: src/Settings.php:395
+msgid "Select which order statuses will update a purchased gift card's balance in the system. For example, if both \"Processing\" and \"Completed\" are selected, the gift card balance will be updated when the order reaches either status. The system prevents duplicate processing."
+msgstr ""
+
+#: src/Settings.php:406
+msgid "Accept Gift Cards"
+msgstr ""
+
+#: src/Settings.php:407
+msgid "If enabled, customers will be able to redeem Leat gift cards."
+msgstr ""
+
+#: src/Settings.php:414
+msgid "Disable Gift Card Recipient Email"
+msgstr ""
+
+#: src/Settings.php:415
+msgid "If enabled, customers will not be asked for a recipient email during checkout when purchasing gift cards. The gift card will be sent to the customer's own email address."
+msgstr ""
+
+#: src/Settings.php:422
+msgid "Disable Gift Card Recipient Message"
+msgstr ""
+
+#: src/Settings.php:423
+msgid "If enabled, customers will not be asked for an optional custom message to be added to the gift card when purchasing a gift card."
+msgstr ""
+
+#: src/Settings.php:430
+msgid "Checking Balance Text"
+msgstr ""
+
+#: src/Settings.php:431
+msgid "The text shown while checking a gift card balance."
+msgstr ""
+
+#: src/Settings.php:433
+msgid "Checking gift card balance..."
+msgstr ""
+
+#: src/Settings.php:440
 msgid "Gift Card Applied Success Message"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:361
+#: src/Settings.php:442
+#, php-format
 msgid "The success message shown when a gift card is applied. Use placeholders: %s"
 msgstr ""
 
 #. translators: %1$s: gift card code, %2$s: gift card balance
-#: src/Settings.php:364
+#: src/Settings.php:445
 msgid "Gift card {{ code }} applied. Balance: {{ balance }}"
 msgstr ""
 
-#: src/Settings.php:371
+#: src/Settings.php:452
 msgid "Only Reward Known Contacts"
 msgstr ""
 
-#: src/Settings.php:372
+#: src/Settings.php:453
 msgid "If enabled, credits will only be attributed to contacts that already exist in Leat. New contacts will not be created automatically."
 msgstr ""
 
-#: src/Settings.php:380
+#: src/Settings.php:461
 msgid "Prepaid Top-up Order Status"
 msgstr ""
 
-#: src/Settings.php:381
+#: src/Settings.php:462
 msgid "Select the order status that triggers adding value to the customer's prepaid balance."
 msgstr ""
 
-#: src/Settings.php:388
+#: src/Settings.php:469
 msgid "Reverse Prepaid Top-up Statuses"
 msgstr ""
 
-#: src/Settings.php:389
+#: src/Settings.php:470
 msgid "Select order statuses that should reverse a previously completed prepaid top-up transaction."
 msgstr ""
 
-#: src/Shortcodes/AbstractShortcode.php:57
+#: src/Shortcodes/AbstractShortcode.php:58
 msgid "Shortcode name is required."
 msgstr ""
 
 #. translators: %1$s: gift card code, %2$s: gift card balance
-#: src/Utils/GiftcardDisplay.php:43
+#: src/Utils/GiftcardDisplay.php:41
+#, php-format
 msgid "✅ Gift card %1$s applied. Balance: %2$s"
 msgstr ""
 
 #. translators: %1$s: gift card code, %2$s: gift card balance
-#: src/Utils/GiftcardDisplay.php:52
+#: src/Utils/GiftcardDisplay.php:50
 msgid "✅ Gift card {{ code }} applied. Balance: {{ balance }}"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:614
+#: dist/admin/assets/index-a49fe9e0.js:614
 msgid "Save settings"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:632
+#: dist/admin/assets/index-a49fe9e0.js:632
 msgid "Go to Leat dashboard"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:2904
+#: dist/admin/assets/index-a49fe9e0.js:2904
 msgid "Select a language"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:2932
+#: dist/admin/assets/index-a49fe9e0.js:2932
 msgid "Languages"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:6173
-#: dist/admin/assets/index-3953ee77.js:38054
+#: dist/admin/assets/index-a49fe9e0.js:5641
+#: dist/admin/assets/index-a49fe9e0.js:38871
 msgid "Learn how to display the dashboard"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:8310
-#: dist/admin/assets/index-3953ee77.js:8633
+#: dist/admin/assets/index-a49fe9e0.js:9117
+#: dist/admin/assets/index-a49fe9e0.js:9440
 msgid "Rule settings"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:8333
+#: dist/admin/assets/index-a49fe9e0.js:9140
 msgid "The amount of credits customers will earn will be calculated based on the rules you have set up in the Leat Dashboard."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:8893
+#: dist/admin/assets/index-a49fe9e0.js:9700
 msgid "Select an option"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:10181
-#: dist/admin/assets/index-3953ee77.js:11006
-#: dist/admin/assets/index-3953ee77.js:30402
-#: dist/admin/assets/index-3953ee77.js:31604
-#: dist/admin/assets/index-3953ee77.js:33623
-#: dist/admin/assets/index-3953ee77.js:34416
+#: dist/admin/assets/index-a49fe9e0.js:10988
+#: dist/admin/assets/index-a49fe9e0.js:11813
+#: dist/admin/assets/index-a49fe9e0.js:31219
+#: dist/admin/assets/index-a49fe9e0.js:32421
+#: dist/admin/assets/index-a49fe9e0.js:34440
+#: dist/admin/assets/index-a49fe9e0.js:35233
 msgid "Save rule"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:10199
-#: dist/admin/assets/index-3953ee77.js:30420
-#: dist/admin/assets/index-3953ee77.js:37238
+#: dist/admin/assets/index-a49fe9e0.js:11006
+#: dist/admin/assets/index-a49fe9e0.js:31237
+#: dist/admin/assets/index-a49fe9e0.js:38055
 msgid "General"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:10261
+#: dist/admin/assets/index-a49fe9e0.js:11068
 msgid "Credit Calculation"
 msgstr ""
 
 #. translators: %s: Link to the Leat Dashboard
-#: dist/admin/assets/index-3953ee77.js:10293
+#: dist/admin/assets/index-a49fe9e0.js:11100
+#, js-format
 msgid "These settings control the appearance on your WordPress site. The actual credit calculation is configured in the <a href=\"%s\" class=\"underline\" target=\"_blank\" rel=\"noopener noreferrer\">Leat Dashboard</a>."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:10740
-#: dist/admin/assets/index-3953ee77.js:31338
+#: dist/admin/assets/index-a49fe9e0.js:11547
+#: dist/admin/assets/index-a49fe9e0.js:32155
 msgid "Details"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:11135
-#: dist/admin/assets/index-3953ee77.js:31745
+#: dist/admin/assets/index-a49fe9e0.js:11942
+#: dist/admin/assets/index-a49fe9e0.js:32562
 msgid "New rule"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:14377
-#: dist/admin/assets/index-3953ee77.js:17083
+#: dist/admin/assets/index-a49fe9e0.js:15184
+#: dist/admin/assets/index-a49fe9e0.js:17890
 msgid "Created at"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:15131
+#: dist/admin/assets/index-a49fe9e0.js:15938
 msgid "Create rules that reward customers with credits when they perform certain actions. For example, you can reward customers with credits when they create an account or place an order."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:19727
+#: dist/admin/assets/index-a49fe9e0.js:20534
 msgid "Existing Leat user?"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:19728
+#: dist/admin/assets/index-a49fe9e0.js:20535
 msgid "Connect your account to get started."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:19738
+#: dist/admin/assets/index-a49fe9e0.js:20545
 msgid "New to Leat?"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:19739
+#: dist/admin/assets/index-a49fe9e0.js:20546
 msgid "Create a new account to get started."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:21853
+#: dist/admin/assets/index-a49fe9e0.js:22660
 msgid "Show"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:21870
+#: dist/admin/assets/index-a49fe9e0.js:22677
 msgid "Hide"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:21977
+#: dist/admin/assets/index-a49fe9e0.js:22784
 msgid "Save API Key"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:21986
+#: dist/admin/assets/index-a49fe9e0.js:22793
 msgid "Save your API key to connect to a shop"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:22214
+#: dist/admin/assets/index-a49fe9e0.js:23021
 msgid "There was an error loading your shops. Please try again later."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:22256
+#: dist/admin/assets/index-a49fe9e0.js:23063
 msgid "Loading your shops..."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:22497
+#: dist/admin/assets/index-a49fe9e0.js:23304
 msgid "API key must be exactly 53 characters long"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:22631
+#: dist/admin/assets/index-a49fe9e0.js:23438
 msgid "Learn how to get your API key"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:22669
+#: dist/admin/assets/index-a49fe9e0.js:23476
 msgid "Connect to Leat"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:24599
+#: dist/admin/assets/index-a49fe9e0.js:25416
 msgid "Only customers who have an account on your store will be included in the loyalty program."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:25006
+#: dist/admin/assets/index-a49fe9e0.js:25823
 msgid "Back"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:25024
+#: dist/admin/assets/index-a49fe9e0.js:25841
 msgid "Save and continue"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:32013
+#: dist/admin/assets/index-a49fe9e0.js:32830
 msgid "Allowing customers to enter a gift card recipient email during checkout is not supported for the WooCommerce Checkout Block, because dynamic fields are not supported in the WooCommerce Checkout Block yet."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:32065
+#: dist/admin/assets/index-a49fe9e0.js:32882
 msgid "You are allowing customers to enter a custom message when sending a gift card by email. Make sure to include the {{ custom.message }} merge tag in your gift card email template in the Leat dashboard."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:32382
+#: dist/admin/assets/index-a49fe9e0.js:33199
 msgid "Learn how to sell gift cards"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:36218
+#: dist/admin/assets/index-a49fe9e0.js:37035
 msgid "Redeeming prepaid is not yet available."
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:37253
+#: dist/admin/assets/index-a49fe9e0.js:38070
 msgid "Giftcards"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:37258
+#: dist/admin/assets/index-a49fe9e0.js:38075
 msgid "Prepaid"
 msgstr ""
 
-#: dist/admin/assets/index-3953ee77.js:37263
+#: dist/admin/assets/index-a49fe9e0.js:38080
 msgid "Customer Dashboard"
 msgstr ""
 
-#: dist/frontend/assets/index-7bfab39b.js:4348
+#: dist/frontend/assets/index-f0701f5f.js:4347
 msgid "Reward image"
 msgstr ""
 
-#: dist/frontend/assets/index-7bfab39b.js:5323
+#: dist/frontend/assets/index-f0701f5f.js:5321
 msgid "Tier image"
 msgstr ""

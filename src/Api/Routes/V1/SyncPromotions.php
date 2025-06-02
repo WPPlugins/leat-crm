@@ -12,8 +12,8 @@ use Leat\Api\Routes\V1\Middleware;
  *
  * @internal
  */
-class SyncPromotions extends AbstractRoute
-{
+class SyncPromotions extends AbstractRoute {
+
 	/**
 	 * The route identifier.
 	 *
@@ -33,8 +33,7 @@ class SyncPromotions extends AbstractRoute
 	 *
 	 * @return string
 	 */
-	public function get_path()
-	{
+	public function get_path() {
 		return '/sync-promotions';
 	}
 
@@ -43,21 +42,20 @@ class SyncPromotions extends AbstractRoute
 	 *
 	 * @return array An array of endpoints.
 	 */
-	public function get_args()
-	{
+	public function get_args() {
 		return [
 			[
 				'methods'             => \WP_REST_Server::READABLE,
-				'callback'            => [$this, 'get_response'],
-				'permission_callback' => [Middleware::class, 'is_authorized'],
+				'callback'            => [ $this, 'get_response' ],
+				'permission_callback' => [ Middleware::class, 'is_authorized' ],
 			],
 			[
 				'methods'             => \WP_REST_Server::CREATABLE,
-				'callback'            => [$this, 'get_response'],
-				'permission_callback' => [Middleware::class, 'is_authorized'],
+				'callback'            => [ $this, 'get_response' ],
+				'permission_callback' => [ Middleware::class, 'is_authorized' ],
 			],
-			'schema'      => [$this->schema, 'get_public_item_schema'],
-			'allow_batch' => ['v1' => true],
+			'schema'      => [ $this->schema, 'get_public_item_schema' ],
+			'allow_batch' => [ 'v1' => true ],
 		];
 	}
 
@@ -68,26 +66,24 @@ class SyncPromotions extends AbstractRoute
 	 *
 	 * @return \WP_REST_Response
 	 */
-	protected function get_route_response(\WP_REST_Request $request)
-	{
+	protected function get_route_response( \WP_REST_Request $request ) {
 		$process_status = $this->sync_promotions->get_sync_status();
 
-		return rest_ensure_response($process_status);
+		return rest_ensure_response( $process_status );
 	}
 
 	/**
 	 * Syncs promotion rules with Leat promotions
 	 *
-	 * @param  \WP_REST_Request $request Request object.
+	 * @param \WP_REST_Request $request Request object.
 	 *
 	 * @return bool|string|\WP_Error|\WP_REST_Response
 	 */
-	protected function get_route_post_response(\WP_REST_Request $request)
-	{
+	protected function get_route_post_response( \WP_REST_Request $request ) {
 		$has_started = $this->sync_promotions->start_sync();
 
-		if (!$has_started) {
-			throw new RouteException('sync-promotions', 'Sync process is already running. Skipping new sync request.', 400);
+		if ( ! $has_started ) {
+			throw new RouteException( 'sync-promotions', 'Sync process is already running. Skipping new sync request.', 400 );
 		}
 
 		return rest_ensure_response(

@@ -12,6 +12,7 @@ use Leat\Domain\Services\EarnRules as EarnRulesService;
  * @internal
  */
 class EarnRewardSchema extends AbstractSchema {
+
 	/**
 	 * The Earn Reward service.
 	 *
@@ -60,7 +61,7 @@ class EarnRewardSchema extends AbstractSchema {
 	/**
 	 * Convert a Earn Rule post into an object suitable for the response.
 	 *
-	 * @param array $data The customer id and earn rule id.
+	 * @param  array $data The customer id and earn rule id.
 	 * @return array
 	 * @throws RouteException If the earn rule is not found.
 	 */

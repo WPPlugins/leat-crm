@@ -5,6 +5,7 @@ namespace Leat\Api\Exceptions;
  * RouteException class.
  */
 class RouteException extends \Exception {
+
 	/**
 	 * Sanitized error code.
 	 *

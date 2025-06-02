@@ -10,6 +10,7 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  * @internal
  */
 class JoinProgramSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *
@@ -42,7 +43,7 @@ class JoinProgramSchema extends AbstractSchema {
 	/**
 	 * Convert a join program result into an object suitable for the response.
 	 *
-	 * @param array $result Join program result.
+	 * @param  array $result Join program result.
 	 * @return array
 	 */
 	public function get_item_response( $result ) {

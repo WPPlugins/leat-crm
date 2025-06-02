@@ -9,8 +9,8 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  *
  * @internal
  */
-class TiersSchema extends AbstractSchema
-{
+class TiersSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *
@@ -30,13 +30,12 @@ class TiersSchema extends AbstractSchema
 	 *
 	 * @return array
 	 */
-	public function get_properties()
-	{
+	public function get_properties() {
 		return [
-			'id'          => [
+			'id'       => [
 				'type' => 'string',
 			],
-			'name'         => [
+			'name'     => [
 				'type' => 'string',
 			],
 			'position' => [

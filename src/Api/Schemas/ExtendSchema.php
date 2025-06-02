@@ -7,6 +7,7 @@ use Leat\Api\Formatters;
  * Provides utility functions to extend Leat API schemas.
  */
 final class ExtendSchema {
+
 	/**
 	 * List of Leat API schema that is allowed to be extended by extensions.
 	 *
@@ -55,13 +56,13 @@ final class ExtendSchema {
 	 * Register endpoint data under a specified namespace
 	 *
 	 * @param array $args {
-	 *     An array of elements that make up a post to update or insert.
+	 *                    An array of elements that make up a post to update or insert.
 	 *
-	 *     @type string   $endpoint Required. The endpoint to extend.
-	 *     @type string   $namespace Required. Plugin namespace.
-	 *     @type callable $schema_callback Callback executed to add schema data.
-	 *     @type callable $data_callback Callback executed to add endpoint data.
-	 *     @type string   $schema_type The type of data, object or array.
+	 * @type string   $endpoint Required. The endpoint to extend.
+	 * @type string   $namespace Required. Plugin namespace.
+	 * @type callable $schema_callback Callback executed to add schema data.
+	 * @type callable $data_callback Callback executed to add endpoint data.
+	 * @type string   $schema_type The type of data, object or array.
 	 * }
 	 *
 	 * @throws \Exception On failure to register.
@@ -113,10 +114,10 @@ final class ExtendSchema {
 	 * Add callback functions that can be executed by the cart/extensions endpoint.
 	 *
 	 * @param array $args {
-	 *     An array of elements that make up the callback configuration.
+	 *                    An array of elements that make up the callback configuration.
 	 *
-	 *     @type string   $namespace Required. Plugin namespace.
-	 *     @type callable $callback Required. The function/callable to execute.
+	 * @type string   $namespace Required. Plugin namespace.
+	 * @type callable $callback Required. The function/callable to execute.
 	 * }
 	 *
 	 * @throws \Exception On failure to register.
@@ -145,9 +146,9 @@ final class ExtendSchema {
 	 * Registers and validates payment requirements callbacks.
 	 *
 	 * @param array $args {
-	 *     Array of registration data.
+	 *                    Array of registration data.
 	 *
-	 *     @type callable $data_callback Required. Callback executed to add payment requirements data.
+	 * @type callable $data_callback Required. Callback executed to add payment requirements data.
 	 * }
 	 *
 	 * @throws \Exception On failure to register.
@@ -162,7 +163,7 @@ final class ExtendSchema {
 	/**
 	 * Returns a formatter instance.
 	 *
-	 * @param string $name Formatter name.
+	 * @param  string $name Formatter name.
 	 * @return FormatterInterface
 	 */
 	public function get_formatter( $name ) {
@@ -185,19 +186,19 @@ final class ExtendSchema {
 		if ( ! array_key_exists( $namespace, $this->callback_methods ) ) {
 			throw new \Exception(
 				sprintf(
-				'There is no such namespace registered: %1$s.',
-				esc_html( $namespace )
-			)
-				);
+					'There is no such namespace registered: %1$s.',
+					esc_html( $namespace )
+				)
+			);
 		}
 
 		if ( ! array_key_exists( 'callback', $this->callback_methods[ $namespace ] ) || ! is_callable( $this->callback_methods[ $namespace ]['callback'] ) ) {
 			throw new \Exception(
 				sprintf(
-				'There is no valid callback registered for: %1$s.',
-				esc_html( $namespace )
-			)
-				);
+					'There is no valid callback registered for: %1$s.',
+					esc_html( $namespace )
+				)
+			);
 		}
 
 		return $this->callback_methods[ $namespace ]['callback'];
@@ -206,8 +207,8 @@ final class ExtendSchema {
 	/**
 	 * Returns the registered endpoint data
 	 *
-	 * @param string $endpoint    A valid identifier.
-	 * @param array  $passed_args Passed arguments from the Schema class.
+	 * @param  string $endpoint    A valid identifier.
+	 * @param  array  $passed_args Passed arguments from the Schema class.
 	 * @return object Returns an casted object with registered endpoint data.
 	 * @throws \Exception If a registered callback throws an error, or silently logs it.
 	 */
@@ -240,8 +241,8 @@ final class ExtendSchema {
 	/**
 	 * Returns the registered endpoint schema
 	 *
-	 * @param string $endpoint    A valid identifier.
-	 * @param array  $passed_args Passed arguments from the Schema class.
+	 * @param  string $endpoint    A valid identifier.
+	 * @param  array  $passed_args Passed arguments from the Schema class.
 	 * @return object Returns an array with registered schema data.
 	 * @throws \Exception If a registered callback throws an error, or silently logs it.
 	 */
@@ -275,7 +276,7 @@ final class ExtendSchema {
 	 * Returns the additional payment requirements for the cart which are required to make payments. Values listed here
 	 * are compared against each Payment Gateways "supports" flag.
 	 *
-	 * @param array $requirements list of requirements that should be added to the collected requirements.
+	 * @param  array $requirements list of requirements that should be added to the collected requirements.
 	 * @return array Returns a list of payment requirements.
 	 * @throws \Exception If a registered callback throws an error, or silently logs it.
 	 */
@@ -301,7 +302,7 @@ final class ExtendSchema {
 	/**
 	 * Throws error and/or silently logs it.
 	 *
-	 * @param string|\Throwable $exception_or_error Error message or \Exception.
+	 * @param  string|\Throwable $exception_or_error Error message or \Exception.
 	 * @throws \Exception An error to throw if we have debug enabled and user is admin.
 	 */
 	private function throw_exception( $exception_or_error ) {
@@ -317,9 +318,9 @@ final class ExtendSchema {
 	/**
 	 * Format schema for an extension.
 	 *
-	 * @param string $namespace Error message or \Exception.
-	 * @param array  $schema An error to throw if we have debug enabled and user is admin.
-	 * @param string $schema_type How should data be shaped.
+	 * @param  string $namespace   Error message or \Exception.
+	 * @param  array  $schema      An error to throw if we have debug enabled and user is admin.
+	 * @param  string $schema_type How should data be shaped.
 	 * @return array Formatted schema.
 	 */
 	private function format_extensions_properties( $namespace, $schema, $schema_type ) {

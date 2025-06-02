@@ -10,6 +10,7 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  * @internal
  */
 class ContactSchema extends AbstractSchema {
+
 	/**
 	 * The schema item name.
 	 *

@@ -3,6 +3,7 @@
 namespace Leat\Utils;
 
 class OrderNotes {
+
 	private const PREFIX = 'Leat: ';
 
 	public static function add( $order, $message, $type = 'info' ) {

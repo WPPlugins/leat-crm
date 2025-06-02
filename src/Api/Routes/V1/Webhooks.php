@@ -11,8 +11,8 @@ use Leat\Api\Routes\V1\AbstractRoute;
  *
  * @internal
  */
-class Webhooks extends AbstractRoute
-{
+class Webhooks extends AbstractRoute {
+
 	/**
 	 * The route identifier.
 	 *
@@ -33,8 +33,7 @@ class Webhooks extends AbstractRoute
 	 *
 	 * @return string
 	 */
-	public function get_path()
-	{
+	public function get_path() {
 		return '/webhooks';
 	}
 
@@ -43,47 +42,44 @@ class Webhooks extends AbstractRoute
 	 *
 	 * @return array An array of endpoints.
 	 */
-	public function get_args()
-	{
+	public function get_args() {
 		return [
 			[
 				'methods'             => \WP_REST_Server::CREATABLE,
-				'callback'            => [$this, 'get_response'],
-				'permission_callback' => [$this, 'verify_webhook_signature'],
+				'callback'            => [ $this, 'get_response' ],
+				'permission_callback' => [ $this, 'verify_webhook_signature' ],
 			],
-			'schema'      => [$this->schema, 'get_public_item_schema'],
-			'allow_batch' => ['v1' => true],
+			'schema'      => [ $this->schema, 'get_public_item_schema' ],
+			'allow_batch' => [ 'v1' => true ],
 		];
 	}
 
 	/**
 	 * Verify webhook signature from Piggy
 	 *
-	 * @param \WP_REST_Request $request Request object.
+	 * @param  \WP_REST_Request $request Request object.
 	 * @return bool
 	 */
-	public function verify_webhook_signature(\WP_REST_Request $request)
-	{
-		$signature = $request->get_header('signature');
+	public function verify_webhook_signature( \WP_REST_Request $request ) {
+		$signature = $request->get_header( 'signature' );
 
-		if (! $signature) {
-			$this->logger->error('No webhook signature provided');
+		if ( ! $signature ) {
+			$this->logger->error( 'No webhook signature provided' );
 
 			return false;
 		}
 
 		$payload = $request->get_body();
-		$secret  = get_option('leat_webhook_secret');
+		$secret  = get_option( 'leat_webhook_secret' );
 
-		if (! $secret) {
-			$this->logger->error('Webhook secret not found');
+		if ( ! $secret ) {
+			$this->logger->error( 'Webhook secret not found' );
 
 			return false;
 		}
 
-		$calculated_signature = hash_hmac('sha256', $payload, $secret);
-		$is_valid = hash_equals($signature, $calculated_signature);
-
+		$calculated_signature = hash_hmac( 'sha256', $payload, $secret );
+		$is_valid             = hash_equals( $signature, $calculated_signature );
 
 		return $is_valid;
 	}
@@ -91,23 +87,22 @@ class Webhooks extends AbstractRoute
 	/**
 	 * Handle incoming webhook
 	 *
-	 * @param \WP_REST_Request $request Request object.
+	 * @param  \WP_REST_Request $request Request object.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
-	protected function get_route_post_response(\WP_REST_Request $request)
-	{
-		$payload = $request->get_json_params();;
+	protected function get_route_post_response( \WP_REST_Request $request ) {
+		$payload = $request->get_json_params();
 
 		// Extract event type from payload
 		$event_type = $payload['type'] ?? null;
 
-		if (!$event_type) {
-			throw new RouteException('webhook-event', 'Missing event type in webhook payload', 400);
+		if ( ! $event_type ) {
+			throw new RouteException( 'webhook-event', 'Missing event type in webhook payload', 400 );
 		}
 
 		// Pass the event type and data to the webhook handler
-		$this->webhook_manager->handle_webhook($event_type, $payload['data'] ?? []);
+		$this->webhook_manager->handle_webhook( $event_type, $payload['data'] ?? [] );
 
-		return rest_ensure_response(new \WP_REST_Response(['status' => 'success'], 200));
+		return rest_ensure_response( new \WP_REST_Response( [ 'status' => 'success' ], 200 ) );
 	}
 }

@@ -5,47 +5,44 @@ namespace Leat\Domain\Services;
 use Leat\Domain\Interfaces\LeatTierRepositoryInterface;
 use Leat\Infrastructure\Formatters\TierFormatter;
 
-class TierService
-{
-    /**
-     * LeatTierRepositoryInterface instance.
-     *
-     * @var LeatTierRepositoryInterface
-     */
-    protected $repository;
+class TierService {
 
-    /**
-     * TierFormatter instance.
-     *
-     * @var TierFormatter
-     */
-    protected $formatter;
+	/**
+	 * LeatTierRepositoryInterface instance.
+	 *
+	 * @var LeatTierRepositoryInterface
+	 */
+	protected $repository;
 
-    public function __construct(LeatTierRepositoryInterface $repository)
-    {
-        $this->repository = $repository;
-        $this->formatter = new TierFormatter();
-    }
+	/**
+	 * TierFormatter instance.
+	 *
+	 * @var TierFormatter
+	 */
+	protected $formatter;
 
-    public function get_tiers()
-    {
-        $tiers = $this->repository->list();
+	public function __construct( LeatTierRepositoryInterface $repository ) {
+		$this->repository = $repository;
+		$this->formatter  = new TierFormatter();
+	}
 
-        if (!$tiers) {
-            return [];
-        }
+	public function get_tiers() {
+		$tiers = $this->repository->list();
 
-        return array_map([$this->formatter, 'format'], $tiers);
-    }
+		if ( ! $tiers ) {
+			return [];
+		}
 
-    public function get_tier_by_contact_uuid($contact_uuid)
-    {
-        $tier = $this->repository->get_by_contact_uuid($contact_uuid);
+		return array_map( [ $this->formatter, 'format' ], $tiers );
+	}
 
-        if (!$tier) {
-            return null;
-        }
+	public function get_tier_by_contact_uuid( $contact_uuid ) {
+		$tier = $this->repository->get_by_contact_uuid( $contact_uuid );
 
-        return $this->formatter->format($tier);
-    }
+		if ( ! $tier ) {
+			return null;
+		}
+
+		return $this->formatter->format( $tier );
+	}
 }
