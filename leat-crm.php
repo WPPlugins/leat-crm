@@ -10,12 +10,12 @@
  * Text Domain: leat-crm
  * Requires at least: 5.9
  * Domain Path: /languages
- * Stable tag: 1.6.1
+ * Stable tag: 1.6.2
  * Requires PHP: 8.0
  * Requires PHP Architecture: 64 bits
  * Requires Plugins: woocommerce
  * WC requires at least: 7.9.0
- * WC tested up to: 9.7.0
+ * WC tested up to: 9.8.5
  * License: GPL v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -33,7 +33,7 @@ if ( ! defined( 'LEAT_URL' ) ) {
 }
 
 if ( ! defined( 'LEAT_VERSION' ) ) {
-	define( 'LEAT_VERSION', '1.6.1' );
+	define( 'LEAT_VERSION', '1.6.2' );
 }
 
 /**
