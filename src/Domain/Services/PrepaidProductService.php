@@ -70,9 +70,13 @@ class PrepaidProductService {
 			}
 		}
 
-		// Add prepaid product setting checkbox to variations.
+		// Variations.
 		add_action( 'woocommerce_variation_options_pricing', [ $this, 'add_variation_prepaid_settings' ], 10, 3 );
 		add_action( 'woocommerce_save_product_variation', [ $this, 'save_variation_prepaid_settings' ], 10, 2 );
+
+		// Simple products.
+		add_action( 'woocommerce_product_options_general_product_data', [ $this, 'add_simple_product_prepaid_settings' ], 10 );
+		add_action( 'woocommerce_process_product_meta', [ $this, 'save_simple_product_prepaid_settings' ], 10, 1 );
 	}
 
 	/**
@@ -200,7 +204,7 @@ class PrepaidProductService {
 						sprintf(
 							// translators: 1: amount, 2: Transaction UUID
 							__( 'Successfully processed prepaid top-up of %1$s. Transaction ID: %2$s', 'leat-crm' ),
-							wc_price( $amount_in_cents / 100 ),
+							\wc_price( $amount_in_cents / 100 ),
 							$tx_uuid
 						)
 					);
@@ -309,7 +313,7 @@ class PrepaidProductService {
 			true
 		);
 		$order  = $this->wp_prepaid_repository->get_order( $order_id );
-		$refund = wc_get_order( $refund_id ); // Refunds are post types, use wc_get_order
+		$refund = \wc_get_order( $refund_id ); // Refunds are post types, use wc_get_order
 
 		if ( ! $order || ! $refund ) {
 			$this->logger->error(
@@ -337,12 +341,8 @@ class PrepaidProductService {
 		}
 
 		foreach ( $refund_items as $refund_item_id => $refund_item ) {
-			/**
- * @var WC_Order_Item_Product $refund_item
-*/
-
 			// Get the ID of the item in the original order that this refund item corresponds to
-			$original_item_id = wc_get_order_item_meta( $refund_item_id, '_refunded_item_id', true );
+			$original_item_id = \wc_get_order_item_meta( $refund_item_id, '_refunded_item_id', true );
 
 			if ( ! $original_item_id ) {
 				$this->logger->warning(
@@ -475,9 +475,6 @@ class PrepaidProductService {
 		}
 
 		foreach ( $items as $item ) {
-			/**
- * @var WC_Order_Item_Product $item
-*/
 			$product_id           = $item->get_product_id();
 			$variation_id         = $item->get_variation_id();
 			$effective_product_id = $variation_id ?: $product_id;
@@ -567,10 +564,10 @@ class PrepaidProductService {
 		$variation_id = $variation->ID;
 		$is_prepaid   = $this->wp_prepaid_repository->is_prepaid_product( $variation_id );
 
-		woocommerce_wp_checkbox(
+		\woocommerce_wp_checkbox(
 			[
 				'id'          => WCOrders::IS_PREPAID_PRODUCT . '[' . $loop . ']', // Name format required by WC for variations
-				'label'       => __( 'Leat: Prepaid Top-up?', 'leat-crm' ),
+				'label'       => __( 'Leat: Prepaid Top-up', 'leat-crm' ),
 				'description' => __( 'Enable this to make purchasing this variation add value to the customer\'s Leat prepaid balance.', 'leat-crm' ),
 				'desc_tip'    => true,
 				'value'       => $is_prepaid ? 'yes' : 'no', // 'yes' or 'no'
@@ -596,5 +593,34 @@ class PrepaidProductService {
 
 		$is_prepaid = isset( $_POST[ WCOrders::IS_PREPAID_PRODUCT ][ $i ] );
 		$this->wp_prepaid_repository->save_is_prepaid_product( $variation_id, $is_prepaid );
+	}
+
+	/**
+	 * Add prepaid product setting checkbox to simple products.
+	 *
+	 * @return void
+	 */
+	public function add_simple_product_prepaid_settings(): void {
+		\woocommerce_wp_checkbox(
+			[
+				'id'          => WCOrders::IS_PREPAID_PRODUCT,
+				'label'       => __( 'Leat: Prepaid Top-up?', 'leat-crm' ),
+				'description' => __( 'Enable this to make purchasing this product add value to the customer\'s Leat prepaid balance.', 'leat-crm' ),
+				'desc_tip'    => true,
+				'value'       => $this->wp_prepaid_repository->is_prepaid_product( get_the_ID() ) ? 'yes' : 'no',
+				'cbvalue'     => 'yes',
+			]
+		);
+	}
+
+	/**
+	 * Save prepaid product settings for a simple product.
+	 *
+	 * @param  int $product_id The product ID.
+	 * @return void
+	 */
+	public function save_simple_product_prepaid_settings( int $product_id ): void {
+		$is_prepaid = isset( $_POST[ WCOrders::IS_PREPAID_PRODUCT ] );
+		$this->wp_prepaid_repository->save_is_prepaid_product( $product_id, $is_prepaid );
 	}
 }

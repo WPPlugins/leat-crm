@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,3 +242,7 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 
 * Feature: Customers can now refer friends and family to your loyalty program
 * Bug fix: Fixed an issue where API requests would throw when tiers were requested
+
+= 1.6.5 =
+
+* Bug fix: Prepaid label missing for single products
