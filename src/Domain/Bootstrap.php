@@ -19,6 +19,7 @@ use Leat\WooCommerceAccountTab;
 use Leat\Domain\Services\ApiService;
 use Leat\Domain\Services\ContactService;
 use Leat\Domain\Services\Customer\CustomerAttributeSync;
+use Leat\Domain\Services\Customer\CustomerLanguageSync;
 use Leat\Domain\Services\Customer\NewCustomerService;
 use Leat\Domain\Services\EarnRules;
 use Leat\Domain\Services\GiftcardProductService;
@@ -150,6 +151,7 @@ class Bootstrap {
 		$this->container->get( LoyaltyManager::class );
 		$this->container->get( NewCustomerService::class )->init();
 		$this->container->get( CustomerAttributeSync::class )->init();
+		$this->container->get( CustomerLanguageSync::class )->init();
 		$this->container->get( ReferralTrackingService::class )->init();
 
 		// Domain
@@ -405,6 +407,14 @@ class Bootstrap {
 			CustomerAttributeSync::class,
 			function ( Container $container ) {
 				return new CustomerAttributeSync(
+					$container->get( LeatContactRepository::class )
+				);
+			}
+		);
+		$this->container->register(
+			CustomerLanguageSync::class,
+			function ( Container $container ) {
+				return new CustomerLanguageSync(
 					$container->get( LeatContactRepository::class )
 				);
 			}

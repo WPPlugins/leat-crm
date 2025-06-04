@@ -168,6 +168,7 @@ return array(
     'Leat\\Domain\\Services\\ApiService' => $baseDir . '/src/Domain/Services/ApiService.php',
     'Leat\\Domain\\Services\\ContactService' => $baseDir . '/src/Domain/Services/ContactService.php',
     'Leat\\Domain\\Services\\Customer\\CustomerAttributeSync' => $baseDir . '/src/Domain/Services/Customer/CustomerAttributeSync.php',
+    'Leat\\Domain\\Services\\Customer\\CustomerLanguageSync' => $baseDir . '/src/Domain/Services/Customer/CustomerLanguageSync.php',
     'Leat\\Domain\\Services\\Customer\\NewCustomerService' => $baseDir . '/src/Domain/Services/Customer/NewCustomerService.php',
     'Leat\\Domain\\Services\\EarnRules' => $baseDir . '/src/Domain/Services/EarnRules.php',
     'Leat\\Domain\\Services\\GiftcardCouponService' => $baseDir . '/src/Domain/Services/GiftcardCouponService.php',

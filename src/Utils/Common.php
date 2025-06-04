@@ -46,7 +46,8 @@ class Common {
 			}
 		} elseif ( function_exists( 'pll_languages_list' ) ) {
 			// Polylang.
-			$pll_languages = pll_languages_list( array( 'fields' => 'locale' ) );
+			/** @phpstan-ignore-next-line */
+			$pll_languages = call_user_func( 'pll_languages_list', array( 'fields' => 'locale' ) );
 			if ( ! empty( $pll_languages ) ) {
 				$languages = $pll_languages;
 			}
@@ -55,7 +56,7 @@ class Common {
 			$languages[] = get_locale();
 		}
 
-		return $languages;
+		return apply_filters( 'leat_languages', $languages );
 	}
 
 	/**
@@ -77,7 +78,8 @@ class Common {
 			}
 		} elseif ( function_exists( 'pll_current_language' ) ) {
 			// Polylang.
-			$current_language = pll_current_language( 'locale' );
+			/** @phpstan-ignore-next-line */
+			$current_language = call_user_func( 'pll_current_language', 'locale' );
 		}
 
 		if ( ! $current_language ) {
@@ -85,7 +87,7 @@ class Common {
 			$current_language = get_locale();
 		}
 
-		return $current_language;
+		return apply_filters( 'leat_current_language', $current_language );
 	}
 
 	/**

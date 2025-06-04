@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 1.6.5
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -246,3 +246,13 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 = 1.6.5 =
 
 * Bug fix: Prepaid label missing for single products
+
+= 1.7.0 =
+
+* Feature: Added automatic customer language tracking and synchronization
+  - Tracks current language preference for each contact
+  - Syncs language data with Leat for personalized communications
+  - Works with WPML, Polylang, and standard WordPress locales
+* Enhancement: Improved multilingual site support with better language detection
+* Enhancement: Added filters for customizing language detection (`leat_languages` and `leat_current_language`)
+* Enhancement: Simplified default dashboard title for logged-out users

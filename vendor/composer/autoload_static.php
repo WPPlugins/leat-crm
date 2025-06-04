@@ -235,6 +235,7 @@ class ComposerStaticInitLeatWP
         'Leat\\Domain\\Services\\ApiService' => __DIR__ . '/../..' . '/src/Domain/Services/ApiService.php',
         'Leat\\Domain\\Services\\ContactService' => __DIR__ . '/../..' . '/src/Domain/Services/ContactService.php',
         'Leat\\Domain\\Services\\Customer\\CustomerAttributeSync' => __DIR__ . '/../..' . '/src/Domain/Services/Customer/CustomerAttributeSync.php',
+        'Leat\\Domain\\Services\\Customer\\CustomerLanguageSync' => __DIR__ . '/../..' . '/src/Domain/Services/Customer/CustomerLanguageSync.php',
         'Leat\\Domain\\Services\\Customer\\NewCustomerService' => __DIR__ . '/../..' . '/src/Domain/Services/Customer/NewCustomerService.php',
         'Leat\\Domain\\Services\\EarnRules' => __DIR__ . '/../..' . '/src/Domain/Services/EarnRules.php',
         'Leat\\Domain\\Services\\GiftcardCouponService' => __DIR__ . '/../..' . '/src/Domain/Services/GiftcardCouponService.php',

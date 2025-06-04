@@ -137,7 +137,7 @@ class Settings {
 		$settings[] = array(
 			'id'          => 'dashboard_title_logged_out',
 			'default'     => array(
-				'default' => __( 'Join our Loyalty Program and get rewarded when you shop with us. Get your first {{ credits }} {{ credits_currency }} when you sign up now', 'leat-crm' ),
+				'default' => __( 'Join our Loyalty Program and get rewarded when you shop with us. ', 'leat-crm' ),
 			),
 			'type'        => 'translatable_text',
 			'label'       => __( 'Title (Logged out)', 'leat-crm' ),
