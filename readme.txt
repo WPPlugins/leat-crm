@@ -1,9 +1,9 @@
-=== Leat CRM ===
+=== Leat ===
 Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 1.7.0
+Stable tag: 1.6.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -256,3 +256,7 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 * Enhancement: Improved multilingual site support with better language detection
 * Enhancement: Added filters for customizing language detection (`leat_languages` and `leat_current_language`)
 * Enhancement: Simplified default dashboard title for logged-out users
+
+= 1.7.1 =
+
+* Docs: Update plugin description

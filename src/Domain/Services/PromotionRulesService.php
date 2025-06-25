@@ -12,7 +12,7 @@ use Leat\Utils\Post;
  * Handles promotion rules management and operations.
  *
  * This class manages promotion rules including CRUD operations, formatting,
- * and coupon-related functionality for the Leat CRM system.
+ * and coupon-related functionality for the Leat system.
  */
 class PromotionRulesService {
 
