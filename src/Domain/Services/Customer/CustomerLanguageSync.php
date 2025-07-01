@@ -37,27 +37,11 @@ class CustomerLanguageSync {
 	 * Initialize the service and register hooks.
 	 */
 	public function init(): void {
-		// Hook into language switching for logged-in users
-		add_action( 'init', [ $this, 'sync_language_on_init' ], 20 );
-
 		// WPML language switch hook
 		add_action( 'wpml_language_has_switched', [ $this, 'sync_language_on_wpml_switch' ] );
 
 		// Polylang language switch hook
 		add_action( 'pll_language_defined', [ $this, 'sync_language_on_polylang_switch' ] );
-	}
-
-	/**
-	 * Sync language on init for logged-in users.
-	 * This captures language changes between page loads.
-	 */
-	public function sync_language_on_init(): void {
-		if ( ! is_user_logged_in() ) {
-			return;
-		}
-
-		$user_id = get_current_user_id();
-		$this->sync_user_language( $user_id );
 	}
 
 	/**

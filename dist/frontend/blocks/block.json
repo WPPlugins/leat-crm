@@ -1,0 +1,58 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "leat/referral",
+    "version": "1.0.0",
+    "title": "Referral",
+    "category": "leat",
+    "icon": "share-alt2",
+    "description": "Display referral information and sharing options for logged-in users.",
+    "keywords": [
+        "referral",
+        "share",
+        "leat"
+    ],
+    "supports": {
+        "html": false,
+        "align": [
+            "wide",
+            "full"
+        ],
+        "className": true
+    },
+    "attributes": {
+        "showStats": {
+            "type": "boolean",
+            "default": false
+        },
+        "showShareButton": {
+            "type": "boolean",
+            "default": false
+        },
+        "customClass": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonColor": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonTextColor": {
+            "type": "string",
+            "default": ""
+        },
+        "padding": {
+            "type": "object",
+            "default": {
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": ""
+            }
+        }
+    },
+    "textdomain": "leat-crm",
+    "editorScript": "file:./referral-block-editor.js",
+    "style": "file:./referral-styles.css",
+    "viewScript": "file:./referral-block-view.js"
+}

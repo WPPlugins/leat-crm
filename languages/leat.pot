@@ -2,21 +2,21 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leat CRM 1.5.0\n"
+"Project-Id-Version: Leat 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/leat-crm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-06-02T13:58:12+00:00\n"
+"POT-Creation-Date: 2025-07-01T14:44:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: leat-crm\n"
 
 #. Plugin Name of the plugin
 #: leat-crm.php
-msgid "Leat CRM"
+msgid "Leat"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -237,7 +237,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:44
 #: src/Api/Schemas/V1/SpendRulesSchema.php:44
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:36
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:38
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:36
 msgid "Unique identifier for the rule"
 msgstr ""
 
@@ -247,7 +247,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:48
 #: src/Api/Schemas/V1/SpendRulesSchema.php:48
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:40
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:42
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:40
 msgid "Status of the rule"
 msgstr ""
 
@@ -257,7 +257,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:52
 #: src/Api/Schemas/V1/SpendRulesSchema.php:52
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:44
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:46
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:44
 msgid "Title of the rule"
 msgstr ""
 
@@ -267,7 +267,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:56
 #: src/Api/Schemas/V1/SpendRulesSchema.php:56
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:48
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:50
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:48
 msgid "Date rule was created."
 msgstr ""
 
@@ -277,7 +277,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:60
 #: src/Api/Schemas/V1/SpendRulesSchema.php:60
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:52
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:54
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:52
 msgid "Date rule was last updated."
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:64
 #: src/Api/Schemas/V1/SpendRulesSchema.php:64
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:56
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:58
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:56
 msgid "Description of the rule"
 msgstr ""
 
@@ -297,7 +297,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:68
 #: src/Api/Schemas/V1/SpendRulesSchema.php:68
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:60
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:62
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:60
 msgid "Type of the rule"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:72
 #: src/Api/Schemas/V1/SpendRulesSchema.php:72
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:64
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:66
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:64
 msgid "Date rule starts."
 msgstr ""
 
@@ -317,7 +317,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:76
 #: src/Api/Schemas/V1/SpendRulesSchema.php:76
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:68
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:70
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:68
 msgid "Date rule expires."
 msgstr ""
 
@@ -327,7 +327,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:80
 #: src/Api/Schemas/V1/SpendRulesSchema.php:80
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:72
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:74
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:72
 msgid "Whether rule has been completed."
 msgstr ""
 
@@ -336,7 +336,7 @@ msgstr ""
 #: src/Api/Schemas/V1/SpendRulesClaimSchema.php:84
 #: src/Api/Schemas/V1/SpendRulesSchema.php:84
 #: src/Api/Schemas/V1/SyncPromotionsSchema.php:76
-#: src/Api/Schemas/V1/SyncVouchersSchema.php:78
+#: src/Api/Schemas/V1/SyncVouchersSchema.php:76
 msgid "Credit cost to redeem the reward"
 msgstr ""
 
@@ -425,13 +425,13 @@ msgid "Webhook signature for verification"
 msgstr ""
 
 #. translators: %s: Required WooCommerce version
-#: src/Domain/Bootstrap.php:205
+#: src/Domain/Bootstrap.php:207
 #, php-format
 msgid "The Leat plugin requires at least version %s of WooCommerce and has been deactivated. Please update WooCommerce."
 msgstr ""
 
 #. translators: %1$s is the install command, %2$s is the build command, %3$s is the watch command.
-#: src/Domain/Bootstrap.php:265
+#: src/Domain/Bootstrap.php:267
 #, php-format
 msgid "Leat requires files to be built—it looks like the dist folder is empty. From the plugin directory, run %1$s to install dependencies, %2$s to build the files or %3$s to build the files and watch for changes."
 msgstr ""
@@ -439,22 +439,22 @@ msgstr ""
 #: src/Domain/Services/EarnRules.php:88
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:26
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:28
-#: dist/admin/assets/index-a49fe9e0.js:15202
-#: dist/admin/assets/index-a49fe9e0.js:17908
+#: dist/admin/assets/index-c4c1d6fc.js:15202
+#: dist/admin/assets/index-c4c1d6fc.js:17908
 msgid "Status"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:92
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:30
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:32
-#: dist/admin/assets/index-a49fe9e0.js:10488
+#: dist/admin/assets/index-c4c1d6fc.js:10488
 msgid "Active"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:93
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:31
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:33
-#: dist/admin/assets/index-a49fe9e0.js:10490
+#: dist/admin/assets/index-c4c1d6fc.js:10490
 msgid "Inactive"
 msgstr ""
 
@@ -465,8 +465,8 @@ msgstr ""
 #: src/Domain/Services/EarnRules.php:100
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:58
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:40
-#: dist/admin/assets/index-a49fe9e0.js:15166
-#: dist/admin/assets/index-a49fe9e0.js:17872
+#: dist/admin/assets/index-c4c1d6fc.js:15166
+#: dist/admin/assets/index-c4c1d6fc.js:17872
 msgid "Title"
 msgstr ""
 
@@ -480,27 +480,27 @@ msgid "Type"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:113
-#: dist/admin/assets/index-a49fe9e0.js:16010
+#: dist/admin/assets/index-c4c1d6fc.js:16010
 msgid "Like on Facebook"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:114
-#: dist/admin/assets/index-a49fe9e0.js:16014
+#: dist/admin/assets/index-c4c1d6fc.js:16014
 msgid "Follow on TikTok"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:115
-#: dist/admin/assets/index-a49fe9e0.js:16018
+#: dist/admin/assets/index-c4c1d6fc.js:16018
 msgid "Follow on Instagram"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:116
-#: dist/admin/assets/index-a49fe9e0.js:16022
+#: dist/admin/assets/index-c4c1d6fc.js:16022
 msgid "Place an order"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:118
-#: dist/admin/assets/index-a49fe9e0.js:16027
+#: dist/admin/assets/index-c4c1d6fc.js:16027
 msgid "Create an account"
 msgstr ""
 
@@ -844,71 +844,79 @@ msgstr ""
 msgid "This order contains gift cards. Refunding will withdraw the gift card balance if possible."
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:109
+#: src/Domain/Services/PrepaidProductService.php:113
 msgid "Could not process prepaid top-up: Billing email is missing from the order."
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:127
+#: src/Domain/Services/PrepaidProductService.php:131
 #, php-format
 msgid "Could not process prepaid top-up: Error communicating with Leat API for email %s."
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:135
+#: src/Domain/Services/PrepaidProductService.php:139
 msgid "Could not process prepaid top-up: Buyer is not linked to a Leat contact."
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:141
+#: src/Domain/Services/PrepaidProductService.php:145
 msgid "Could not process prepaid top-up: Shop is not configured correctly in Leat settings."
 msgstr ""
 
 #. translators: 1: quantity, 2: product name.
-#: src/Domain/Services/PrepaidProductService.php:173
+#: src/Domain/Services/PrepaidProductService.php:177
 #, php-format
 msgid "Starting to process %1$d prepaid top-up(s) for %2$s."
 msgstr ""
 
 #. translators: 1: product name.
-#: src/Domain/Services/PrepaidProductService.php:186
+#: src/Domain/Services/PrepaidProductService.php:190
 #, php-format
 msgid "Invalid amount (0 or negative) for prepaid top-up for %1$s."
 msgstr ""
 
 #. translators: 1: amount, 2: Transaction UUID
-#: src/Domain/Services/PrepaidProductService.php:202
+#: src/Domain/Services/PrepaidProductService.php:206
 #, php-format
 msgid "Successfully processed prepaid top-up of %1$s. Transaction ID: %2$s"
 msgstr ""
 
 #. translators: 1: product name.
-#: src/Domain/Services/PrepaidProductService.php:212
+#: src/Domain/Services/PrepaidProductService.php:216
 #, php-format
 msgid "Failed to create prepaid transaction via API for %1$s."
 msgstr ""
 
 #. translators: 1: Original Transaction UUID, 2: Reversal Transaction UUID
-#: src/Domain/Services/PrepaidProductService.php:517
+#: src/Domain/Services/PrepaidProductService.php:514
 #, php-format
 msgid "Prepaid transaction %1$s reversed due to order status change/refund. Reversal Transaction ID: %2$s"
 msgstr ""
 
 #. translators: %s: Original Transaction UUID
-#: src/Domain/Services/PrepaidProductService.php:527
+#: src/Domain/Services/PrepaidProductService.php:524
 #, php-format
 msgid "Failed to reverse prepaid transaction %s via API."
 msgstr ""
 
 #. translators: 1: Original Transaction UUID, 2: Error message
-#: src/Domain/Services/PrepaidProductService.php:544
+#: src/Domain/Services/PrepaidProductService.php:541
 #, php-format
 msgid "Error reversing prepaid transaction %1$s: %2$s"
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:573
+#: src/Domain/Services/PrepaidProductService.php:570
+msgid "Leat: Prepaid Top-up"
+msgstr ""
+
+#: src/Domain/Services/PrepaidProductService.php:571
+msgid "Enable this to make purchasing this variation add value to the customer's Leat prepaid balance."
+msgstr ""
+
+#: src/Domain/Services/PrepaidProductService.php:607
 msgid "Leat: Prepaid Top-up?"
 msgstr ""
 
-#: src/Domain/Services/PrepaidProductService.php:574
-msgid "Enable this to make purchasing this variation add value to the customer's Leat prepaid balance."
+#: src/Domain/Services/PrepaidProductService.php:608
+msgid "Enable this to make purchasing this product add value to the customer's Leat prepaid balance."
 msgstr ""
 
 #. translators: %s: The promotion rule name
@@ -917,8 +925,17 @@ msgstr ""
 msgid "Leat Promotion Voucher: %s"
 msgstr ""
 
+#: src/Infrastructure/Blocks/BlocksManager.php:40
+msgid "Leat CRM"
+msgstr ""
+
 #: src/Infrastructure/Blocks/GiftcardCouponIntegration.php:163
 msgid "Not a valid gift card or error checking balance."
+msgstr ""
+
+#: src/Infrastructure/Blocks/ReferralBlock.php:232
+#: src/Shortcodes/ReferralShortcode.php:233
+msgid "Please log in to view your referral information."
 msgstr ""
 
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:34
@@ -981,53 +998,57 @@ msgstr ""
 msgid "Fixed amount"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:107
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:106
+msgid "Free shipping"
+msgstr ""
+
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:108
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:183
 msgid "The type of discount."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:111
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:112
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:187
 msgid "Minimum purchase amount"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:115
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:116
 msgid "The minimum purchase amount required to redeem the promotion."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:119
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:120
 msgid "Voucher limit"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:123
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:124
 msgid "The maximum number of vouchers that can be issued for this promotion. 0 means unlimited."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:127
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:128
 msgid "Individual Use"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:131
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:132
 msgid "Check this box if the coupon cannot be used in conjunction with other coupons."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:135
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:136
 msgid "Limit Per Contact"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:139
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:140
 msgid "The maximum number of times a single contact can use this promotion. 0 means unlimited."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:143
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:144
 msgid "Expiration Duration"
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:147
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:148
 msgid "The number of days after which the promotion expires. 0 means no expiration."
 msgstr ""
 
-#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:151
+#: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:152
 msgid "Redemptions Per Voucher"
 msgstr ""
 
@@ -1044,6 +1065,7 @@ msgid "Order Discount"
 msgstr ""
 
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:55
+#: dist/frontend/assets/index-78840086.js:333
 msgid "Free Shipping"
 msgstr ""
 
@@ -1613,7 +1635,7 @@ msgid "The title that will be displayed on the dashboard when the user is logged
 msgstr ""
 
 #: src/Settings.php:140
-msgid "Join our Loyalty Program and get rewarded when you shop with us. Get your first {{ credits }} {{ credits_currency }} when you sign up now"
+msgid "Join our Loyalty Program and get rewarded when you shop with us. "
 msgstr ""
 
 #: src/Settings.php:143
@@ -1679,7 +1701,7 @@ msgid "Show the referrals on the dashboard."
 msgstr ""
 
 #: src/Settings.php:202
-#: dist/admin/assets/index-a49fe9e0.js:38060
+#: dist/admin/assets/index-c4c1d6fc.js:38142
 msgid "Loyalty Program"
 msgstr ""
 
@@ -1987,180 +2009,180 @@ msgstr ""
 msgid "✅ Gift card {{ code }} applied. Balance: {{ balance }}"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:614
+#: dist/admin/assets/index-c4c1d6fc.js:614
 msgid "Save settings"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:632
+#: dist/admin/assets/index-c4c1d6fc.js:632
 msgid "Go to Leat dashboard"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:2904
+#: dist/admin/assets/index-c4c1d6fc.js:2904
 msgid "Select a language"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:2932
+#: dist/admin/assets/index-c4c1d6fc.js:2932
 msgid "Languages"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:5641
-#: dist/admin/assets/index-a49fe9e0.js:38871
+#: dist/admin/assets/index-c4c1d6fc.js:5641
+#: dist/admin/assets/index-c4c1d6fc.js:38953
 msgid "Learn how to display the dashboard"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:9117
-#: dist/admin/assets/index-a49fe9e0.js:9440
+#: dist/admin/assets/index-c4c1d6fc.js:9117
+#: dist/admin/assets/index-c4c1d6fc.js:9440
 msgid "Rule settings"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:9140
+#: dist/admin/assets/index-c4c1d6fc.js:9140
 msgid "The amount of credits customers will earn will be calculated based on the rules you have set up in the Leat Dashboard."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:9700
+#: dist/admin/assets/index-c4c1d6fc.js:9700
 msgid "Select an option"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:10988
-#: dist/admin/assets/index-a49fe9e0.js:11813
-#: dist/admin/assets/index-a49fe9e0.js:31219
-#: dist/admin/assets/index-a49fe9e0.js:32421
-#: dist/admin/assets/index-a49fe9e0.js:34440
-#: dist/admin/assets/index-a49fe9e0.js:35233
+#: dist/admin/assets/index-c4c1d6fc.js:10988
+#: dist/admin/assets/index-c4c1d6fc.js:11813
+#: dist/admin/assets/index-c4c1d6fc.js:31219
+#: dist/admin/assets/index-c4c1d6fc.js:32421
+#: dist/admin/assets/index-c4c1d6fc.js:34522
+#: dist/admin/assets/index-c4c1d6fc.js:35315
 msgid "Save rule"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:11006
-#: dist/admin/assets/index-a49fe9e0.js:31237
-#: dist/admin/assets/index-a49fe9e0.js:38055
+#: dist/admin/assets/index-c4c1d6fc.js:11006
+#: dist/admin/assets/index-c4c1d6fc.js:31237
+#: dist/admin/assets/index-c4c1d6fc.js:38137
 msgid "General"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:11068
+#: dist/admin/assets/index-c4c1d6fc.js:11068
 msgid "Credit Calculation"
 msgstr ""
 
 #. translators: %s: Link to the Leat Dashboard
-#: dist/admin/assets/index-a49fe9e0.js:11100
+#: dist/admin/assets/index-c4c1d6fc.js:11100
 #, js-format
 msgid "These settings control the appearance on your WordPress site. The actual credit calculation is configured in the <a href=\"%s\" class=\"underline\" target=\"_blank\" rel=\"noopener noreferrer\">Leat Dashboard</a>."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:11547
-#: dist/admin/assets/index-a49fe9e0.js:32155
+#: dist/admin/assets/index-c4c1d6fc.js:11547
+#: dist/admin/assets/index-c4c1d6fc.js:32155
 msgid "Details"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:11942
-#: dist/admin/assets/index-a49fe9e0.js:32562
+#: dist/admin/assets/index-c4c1d6fc.js:11942
+#: dist/admin/assets/index-c4c1d6fc.js:32562
 msgid "New rule"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:15184
-#: dist/admin/assets/index-a49fe9e0.js:17890
+#: dist/admin/assets/index-c4c1d6fc.js:15184
+#: dist/admin/assets/index-c4c1d6fc.js:17890
 msgid "Created at"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:15938
+#: dist/admin/assets/index-c4c1d6fc.js:15938
 msgid "Create rules that reward customers with credits when they perform certain actions. For example, you can reward customers with credits when they create an account or place an order."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:20534
+#: dist/admin/assets/index-c4c1d6fc.js:20534
 msgid "Existing Leat user?"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:20535
+#: dist/admin/assets/index-c4c1d6fc.js:20535
 msgid "Connect your account to get started."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:20545
+#: dist/admin/assets/index-c4c1d6fc.js:20545
 msgid "New to Leat?"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:20546
+#: dist/admin/assets/index-c4c1d6fc.js:20546
 msgid "Create a new account to get started."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:22660
+#: dist/admin/assets/index-c4c1d6fc.js:22660
 msgid "Show"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:22677
+#: dist/admin/assets/index-c4c1d6fc.js:22677
 msgid "Hide"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:22784
+#: dist/admin/assets/index-c4c1d6fc.js:22784
 msgid "Save API Key"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:22793
+#: dist/admin/assets/index-c4c1d6fc.js:22793
 msgid "Save your API key to connect to a shop"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:23021
+#: dist/admin/assets/index-c4c1d6fc.js:23021
 msgid "There was an error loading your shops. Please try again later."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:23063
+#: dist/admin/assets/index-c4c1d6fc.js:23063
 msgid "Loading your shops..."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:23304
+#: dist/admin/assets/index-c4c1d6fc.js:23304
 msgid "API key must be exactly 53 characters long"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:23438
+#: dist/admin/assets/index-c4c1d6fc.js:23438
 msgid "Learn how to get your API key"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:23476
+#: dist/admin/assets/index-c4c1d6fc.js:23476
 msgid "Connect to Leat"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:25416
+#: dist/admin/assets/index-c4c1d6fc.js:25416
 msgid "Only customers who have an account on your store will be included in the loyalty program."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:25823
+#: dist/admin/assets/index-c4c1d6fc.js:25823
 msgid "Back"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:25841
+#: dist/admin/assets/index-c4c1d6fc.js:25841
 msgid "Save and continue"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:32830
+#: dist/admin/assets/index-c4c1d6fc.js:32830
 msgid "Allowing customers to enter a gift card recipient email during checkout is not supported for the WooCommerce Checkout Block, because dynamic fields are not supported in the WooCommerce Checkout Block yet."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:32882
+#: dist/admin/assets/index-c4c1d6fc.js:32882
 msgid "You are allowing customers to enter a custom message when sending a gift card by email. Make sure to include the {{ custom.message }} merge tag in your gift card email template in the Leat dashboard."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:33199
+#: dist/admin/assets/index-c4c1d6fc.js:33199
 msgid "Learn how to sell gift cards"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:37035
+#: dist/admin/assets/index-c4c1d6fc.js:37117
 msgid "Redeeming prepaid is not yet available."
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:38070
+#: dist/admin/assets/index-c4c1d6fc.js:38152
 msgid "Giftcards"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:38075
+#: dist/admin/assets/index-c4c1d6fc.js:38157
 msgid "Prepaid"
 msgstr ""
 
-#: dist/admin/assets/index-a49fe9e0.js:38080
+#: dist/admin/assets/index-c4c1d6fc.js:38162
 msgid "Customer Dashboard"
 msgstr ""
 
-#: dist/frontend/assets/index-f0701f5f.js:4347
+#: dist/frontend/assets/index-78840086.js:4349
 msgid "Reward image"
 msgstr ""
 
-#: dist/frontend/assets/index-f0701f5f.js:5321
+#: dist/frontend/assets/index-78840086.js:5323
 msgid "Tier image"
 msgstr ""

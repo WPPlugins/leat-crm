@@ -32,7 +32,9 @@ use Leat\Domain\Services\SpendRulesService;
 use Leat\Domain\Services\TierService;
 use Leat\Domain\Services\ReferralTrackingService;
 
+use Leat\Infrastructure\Blocks\BlocksManager;
 use Leat\Infrastructure\Blocks\GiftcardCouponIntegration;
+use Leat\Infrastructure\Blocks\ReferralBlock;
 use Leat\Infrastructure\Repositories\WPGiftcardRepository;
 use Leat\Infrastructure\Repositories\WPGiftcardCouponRepository;
 use Leat\Infrastructure\Repositories\WPPromotionRuleRepository;
@@ -41,6 +43,7 @@ use Leat\Infrastructure\Repositories\LeatTierRepository;
 use Leat\Infrastructure\Repositories\LeatContactRepository;
 
 use Leat\Shortcodes\CustomerDashboardShortcode;
+use Leat\Shortcodes\ReferralShortcode;
 use Leat\Shortcodes\RewardPointsShortcode;
 
 use Leat\Domain\Syncing\SyncPromotions;
@@ -91,22 +94,14 @@ class Bootstrap {
 		$this->migration = $container->get( Migration::class );
 
 		if ( $this->has_core_dependencies() ) {
+			$this->init();
 			/**
-			 * Leat depends on the WooCommerce plugin (also included in WooCommerce core as of 6.4).
+			 * Fires after the Leat plugin has loaded.
+			 *
+			 * This hook is intended to be used as a safe event hook for when the plugin has been loaded, and all
+			 * dependency requirements have been met.
 			 */
-			add_action(
-				'woocommerce_blocks_loaded',
-				function () {
-					$this->init();
-					/**
-					 * Fires after the Leat plugin has loaded.
-					 *
-					 * This hook is intended to be used as a safe event hook for when the plugin has been loaded, and all
-					 * dependency requirements have been met.
-					 */
-					do_action( 'leat_loaded' );
-				}
-			);
+			do_action( 'leat_loaded' );
 
 			add_action( 'init', [ $this, 'create_leat_support_role' ] );
 			add_action( 'admin_menu', [ $this, 'hide_reports_for_leat_support' ], 999 );
@@ -145,7 +140,12 @@ class Bootstrap {
 		}
 
 		$this->container->get( CustomerDashboardShortcode::class )->init();
+		$this->container->get( ReferralShortcode::class )->init();
 		$this->container->get( RewardPointsShortcode::class )->init();
+
+		// Initialize blocks
+		$this->container->get( BlocksManager::class )->init();
+		$this->container->get( ReferralBlock::class )->init();
 
 		// Services
 		$this->container->get( LoyaltyManager::class );
@@ -474,8 +474,16 @@ class Bootstrap {
 		$this->container->register(
 			CustomerDashboardShortcode::class,
 			function ( Container $container ) {
-
 				return new CustomerDashboardShortcode( $container->get( AssetApi::class ) );
+			}
+		);
+		$this->container->register(
+			ReferralShortcode::class,
+			function ( Container $container ) {
+				return new ReferralShortcode(
+					$container->get( AssetApi::class ),
+					$container->get( LeatContactRepository::class )
+				);
 			}
 		);
 		$this->container->register(
@@ -611,6 +619,24 @@ class Bootstrap {
 				return new ReferralTrackingService(
 					$container->get( Logger::class )
 				);
+			}
+		);
+
+		$this->container->register(
+			ReferralBlock::class,
+			function ( Container $container ) {
+				return new ReferralBlock(
+					$container->get( Package::class ),
+					$container->get( Settings::class ),
+					$container->get( LeatContactRepository::class )
+				);
+			}
+		);
+
+		$this->container->register(
+			BlocksManager::class,
+			function () {
+				return new BlocksManager();
 			}
 		);
 	}

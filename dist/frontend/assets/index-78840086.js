@@ -329,6 +329,8 @@ function getSpendRuleLabel(text2, credits, creditsName2, discount, discountType)
     } else if (discountType === "fixed") {
       const currency = window.leatWcSettings.currency.symbol;
       return `${currency}${discount}`;
+    } else if (discountType === "free_shipping") {
+      return wp.i18n.__("Free Shipping", "leat-crm");
     }
     return `${discount}`;
   };
@@ -2161,7 +2163,7 @@ function create_if_block$8(ctx) {
     c() {
       div = element("div");
       if_block.c();
-      attr(div, "class", "leat-dashboard-earn-card__action svelte-1sfbbch");
+      attr(div, "class", "leat-dashboard-earn-card__action svelte-1ghma4t");
     },
     m(target, anchor) {
       insert(target, div, anchor);
@@ -2424,9 +2426,9 @@ function create_fragment$a(ctx) {
       t1 = space();
       if (if_block1)
         if_block1.c();
-      attr(div0, "class", "leat-dashboard-earn-card__icon svelte-1sfbbch");
-      attr(h4, "class", "leat-dashboard-earn-card__header svelte-1sfbbch");
-      attr(div2, "class", "leat-dashboard-earn-card svelte-1sfbbch");
+      attr(div0, "class", "leat-dashboard-earn-card__icon svelte-1ghma4t");
+      attr(h4, "class", "leat-dashboard-earn-card__header svelte-1ghma4t");
+      attr(div2, "class", "leat-dashboard-earn-card svelte-1ghma4t");
     },
     m(target, anchor) {
       insert(target, div2, anchor);

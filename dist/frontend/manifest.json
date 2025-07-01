@@ -3,14 +3,14 @@
     "file": "assets/vendor-d10cda1d.js"
   },
   "ts/frontend/index.css": {
-    "file": "assets/index-06f19cd7.css",
+    "file": "assets/index-7669b67a.css",
     "src": "ts/frontend/index.css"
   },
   "ts/frontend/index.ts": {
     "css": [
-      "assets/index-06f19cd7.css"
+      "assets/index-7669b67a.css"
     ],
-    "file": "assets/index-f0701f5f.js",
+    "file": "assets/index-78840086.js",
     "imports": [
       "_vendor-d10cda1d.js"
     ],

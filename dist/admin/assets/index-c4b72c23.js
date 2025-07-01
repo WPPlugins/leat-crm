@@ -211,7 +211,7 @@ function create_if_block_1$k(ctx) {
     }
   };
 }
-function create_if_block$w(ctx) {
+function create_if_block$x(ctx) {
   let pulse;
   let current;
   pulse = new Pulse({ props: { class: "ml-2" } });
@@ -261,7 +261,7 @@ function create_default_slot$P(ctx) {
   );
   let if_block1 = (
     /*loading*/
-    ctx[4] && create_if_block$w()
+    ctx[4] && create_if_block$x()
   );
   return {
     c() {
@@ -346,7 +346,7 @@ function create_default_slot$P(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$w();
+          if_block1 = create_if_block$x();
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
@@ -1052,7 +1052,7 @@ function create_default_slot$M(ctx) {
     }
   };
 }
-function create_if_block$v(ctx) {
+function create_if_block$w(ctx) {
   let p;
   return {
     c() {
@@ -1088,7 +1088,7 @@ function create_fragment$1m(ctx) {
   );
   let if_block1 = (
     /*description*/
-    ctx[3] && create_if_block$v(ctx)
+    ctx[3] && create_if_block$w(ctx)
   );
   return {
     c() {
@@ -1144,7 +1144,7 @@ function create_fragment$1m(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block$v(ctx2);
+          if_block1 = create_if_block$w(ctx2);
           if_block1.c();
           if_block1.m(div, null);
         }
@@ -1372,7 +1372,7 @@ class Switch extends SvelteComponent {
     init(this, options, instance$1j, create_fragment$1l, safe_not_equal, { class: 1, checked: 0 });
   }
 }
-function create_if_block$u(ctx) {
+function create_if_block$v(ctx) {
   return { c: noop, m: noop, d: noop };
 }
 function create_fragment$1k(ctx) {
@@ -1426,7 +1426,7 @@ function create_fragment$1k(ctx) {
   });
   let if_block = (
     /*showErrors*/
-    ctx[3] && create_if_block$u()
+    ctx[3] && create_if_block$v()
   );
   return {
     c() {
@@ -1504,7 +1504,7 @@ function create_fragment$1k(ctx) {
         if (if_block)
           ;
         else {
-          if_block = create_if_block$u();
+          if_block = create_if_block$v();
           if_block.c();
           if_block.m(div2, null);
         }
@@ -3753,7 +3753,7 @@ function create_if_block_3$9(ctx) {
     }
   };
 }
-function create_if_block$t(ctx) {
+function create_if_block$u(ctx) {
   let div;
   let current;
   const actions_slot_template = (
@@ -4015,7 +4015,7 @@ function create_fragment$1c(ctx) {
   let if_block1 = (
     /*onSaved*/
     (ctx[2] ?? /*$$slots*/
-    ctx[7].actions) && create_if_block$t(ctx)
+    ctx[7].actions) && create_if_block$u(ctx)
   );
   return {
     c() {
@@ -4112,7 +4112,7 @@ function create_fragment$1c(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$t(ctx2);
+          if_block1 = create_if_block$u(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div2, null);
@@ -4841,7 +4841,7 @@ function create_else_block$e(ctx) {
     }
   };
 }
-function create_if_block$s(ctx) {
+function create_if_block$t(ctx) {
   let t;
   return {
     c() {
@@ -4920,7 +4920,7 @@ function create_fragment$1b(ctx) {
     /*title*/
     ctx[2] && create_if_block_1$h(ctx)
   );
-  const if_block_creators_1 = [create_if_block$s, create_else_block$e];
+  const if_block_creators_1 = [create_if_block$t, create_else_block$e];
   const if_blocks_1 = [];
   function select_block_type_1(ctx2, dirty) {
     if (
@@ -5345,7 +5345,7 @@ function create_if_block_1$g(ctx) {
     }
   };
 }
-function create_if_block$r(ctx) {
+function create_if_block$s(ctx) {
   let p;
   return {
     c() {
@@ -6996,7 +6996,7 @@ function create_fragment$1a(ctx) {
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$r, create_if_block_1$g, create_if_block_2$c];
+  const if_block_creators = [create_if_block$s, create_if_block_1$g, create_if_block_2$c];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -7530,7 +7530,7 @@ function create_if_block_1$f(ctx) {
     }
   };
 }
-function create_if_block$q(ctx) {
+function create_if_block$r(ctx) {
   let check;
   let current;
   check = new Check({ props: { class: "h-3.5 w-3.5" } });
@@ -7562,7 +7562,7 @@ function create_default_slot_1$m(ctx) {
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$q, create_if_block_1$f];
+  const if_block_creators = [create_if_block$r, create_if_block_1$f];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -7871,7 +7871,7 @@ function create_if_block_1$e(ctx) {
     }
   };
 }
-function create_if_block$p(ctx) {
+function create_if_block$q(ctx) {
   let input;
   let updating_el;
   let updating_value;
@@ -8083,7 +8083,7 @@ function create_fragment$17(ctx) {
   });
   let if_block1 = (
     /*show*/
-    ctx[8] && create_if_block$p(ctx)
+    ctx[8] && create_if_block$q(ctx)
   );
   const default_slot_template = (
     /*#slots*/
@@ -8196,7 +8196,7 @@ function create_fragment$17(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$p(ctx2);
+          if_block1 = create_if_block$q(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(div1, t2);
@@ -9714,7 +9714,7 @@ function create_else_block$d(ctx) {
     }
   };
 }
-function create_if_block$o(ctx) {
+function create_if_block$p(ctx) {
   let t_value = (
     /*selected*/
     ctx[4].name + ""
@@ -9747,7 +9747,7 @@ function create_default_slot_4$d(ctx) {
       /*selected*/
       ctx2[4]
     )
-      return create_if_block$o;
+      return create_if_block$p;
     return create_else_block$d;
   }
   let current_block_type = select_block_type(ctx);
@@ -10491,7 +10491,7 @@ function getStatusText(status) {
   }
   return status;
 }
-function create_if_block$n(ctx) {
+function create_if_block$o(ctx) {
   let div6;
   let div1;
   let button0;
@@ -11834,7 +11834,7 @@ function create_fragment$Z(ctx) {
     /*$rule*/
     ctx[0] && /*$query*/
     ctx[1].isSuccess && /*$query*/
-    ctx[1].data && create_if_block$n(ctx)
+    ctx[1].data && create_if_block$o(ctx)
   );
   return {
     c() {
@@ -11862,7 +11862,7 @@ function create_fragment$Z(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$n(ctx2);
+          if_block = create_if_block$o(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -15089,7 +15089,7 @@ function create_else_block$c(ctx) {
     }
   };
 }
-function create_if_block$m(ctx) {
+function create_if_block$n(ctx) {
   let card_content;
   let current;
   card_content = new Card_content({
@@ -15824,7 +15824,7 @@ function create_default_slot$v(ctx) {
       $$scope: { ctx }
     }
   });
-  const if_block_creators = [create_if_block$m, create_else_block$c];
+  const if_block_creators = [create_if_block$n, create_else_block$c];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a;
@@ -16391,7 +16391,7 @@ function create_default_slot_4$a(ctx) {
     }
   };
 }
-function create_if_block$l(ctx) {
+function create_if_block$m(ctx) {
   let div;
   let current_block_type_index;
   let if_block;
@@ -17382,7 +17382,7 @@ function create_default_slot_1$f(ctx) {
   let if_block1 = (
     /*$querySyncInformation*/
     ctx[3].isSuccess && /*$querySyncInformation*/
-    ctx[3].data && create_if_block$l(ctx)
+    ctx[3].data && create_if_block$m(ctx)
   );
   return {
     c() {
@@ -17438,7 +17438,7 @@ function create_default_slot_1$f(ctx) {
             transition_in(if_block1, 1);
           }
         } else {
-          if_block1 = create_if_block$l(ctx2);
+          if_block1 = create_if_block$m(ctx2);
           if_block1.c();
           transition_in(if_block1, 1);
           if_block1.m(if_block1_anchor.parentNode, if_block1_anchor);
@@ -17828,7 +17828,7 @@ function create_else_block$a(ctx) {
     }
   };
 }
-function create_if_block$k(ctx) {
+function create_if_block$l(ctx) {
   let card_content;
   let current;
   card_content = new Card_content({
@@ -18530,7 +18530,7 @@ function create_default_slot$s(ctx) {
       $$scope: { ctx }
     }
   });
-  const if_block_creators = [create_if_block$k, create_else_block$a];
+  const if_block_creators = [create_if_block$l, create_else_block$a];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a;
@@ -18948,7 +18948,7 @@ function create_else_block$9(ctx) {
     }
   };
 }
-function create_if_block$j(ctx) {
+function create_if_block$k(ctx) {
   let card_content;
   let current;
   card_content = new Card_content({
@@ -19650,7 +19650,7 @@ function create_default_slot$r(ctx) {
       $$scope: { ctx }
     }
   });
-  const if_block_creators = [create_if_block$j, create_else_block$9];
+  const if_block_creators = [create_if_block$k, create_else_block$9];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -19900,7 +19900,7 @@ function create_if_block_1$a(ctx) {
     }
   };
 }
-function create_if_block$i(ctx) {
+function create_if_block$j(ctx) {
   let p;
   let t0;
   let t1_value = (
@@ -19939,7 +19939,7 @@ function create_fragment$E(ctx) {
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$i, create_if_block_1$a];
+  const if_block_creators = [create_if_block$j, create_if_block_1$a];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -20196,7 +20196,7 @@ function create_else_block$8(ctx) {
     }
   };
 }
-function create_if_block$h(ctx) {
+function create_if_block$i(ctx) {
   let button;
   let current;
   button = new Button({
@@ -20291,7 +20291,7 @@ function create_default_slot_1$c(ctx) {
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$h, create_else_block$8];
+  const if_block_creators = [create_if_block$i, create_else_block$8];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     var _a;
@@ -22832,7 +22832,7 @@ function create_if_block_4$2(ctx) {
     }
   };
 }
-function create_if_block$g(ctx) {
+function create_if_block$h(ctx) {
   let current_block_type_index;
   let if_block;
   let if_block_anchor;
@@ -23131,7 +23131,7 @@ function create_fragment$u(ctx) {
   );
   let if_block2 = (
     /*$apiKeyQuery*/
-    ctx[2].isSuccess && create_if_block$g(ctx)
+    ctx[2].isSuccess && create_if_block$h(ctx)
   );
   return {
     c() {
@@ -23232,7 +23232,7 @@ function create_fragment$u(ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block$g(ctx2);
+          if_block2 = create_if_block$h(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(if_block2_anchor.parentNode, if_block2_anchor);
@@ -23779,8 +23779,8 @@ var zPromotionRuleValueItem = z.object({
   discountValue: zNumber,
   individualUse: zSwitch,
   discountType: zSelect.extend({
-    default: z.literal("percentage").or(z.literal("fixed")),
-    value: z.literal("percentage").or(z.literal("fixed"))
+    default: z.literal("percentage").or(z.literal("fixed")).or(z.literal("free_shipping")),
+    value: z.literal("percentage").or(z.literal("fixed")).or(z.literal("free_shipping"))
   }),
   minimumPurchaseAmount: zNumber,
   voucherLimit: zNumber,
@@ -23921,7 +23921,7 @@ function get_each_context$7(ctx, list, i) {
   child_ctx[4] = list[i];
   return child_ctx;
 }
-function create_if_block$f(ctx) {
+function create_if_block$g(ctx) {
   let div;
   let each_value = ensure_array_like(
     /*errors*/
@@ -24017,7 +24017,7 @@ function create_fragment$s(ctx) {
   let if_block_anchor;
   let if_block = (
     /*errors*/
-    ((_b = (_a = ctx[0]) == null ? void 0 : _a._errors) == null ? void 0 : _b.length) && create_if_block$f(ctx)
+    ((_b = (_a = ctx[0]) == null ? void 0 : _a._errors) == null ? void 0 : _b.length) && create_if_block$g(ctx)
   );
   return {
     c() {
@@ -24039,7 +24039,7 @@ function create_fragment$s(ctx) {
         if (if_block) {
           if_block.p(ctx2, dirty);
         } else {
-          if_block = create_if_block$f(ctx2);
+          if_block = create_if_block$g(ctx2);
           if_block.c();
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
         }
@@ -24325,7 +24325,7 @@ function create_default_slot_3$7(ctx) {
     }
   };
 }
-function create_if_block$e(ctx) {
+function create_if_block$f(ctx) {
   let tooltip_root;
   let current;
   tooltip_root = new Root({
@@ -24537,7 +24537,7 @@ function create_each_block$6(ctx) {
   });
   let if_block = (
     /*tooltip*/
-    ctx[8] && create_if_block$e(ctx)
+    ctx[8] && create_if_block$f(ctx)
   );
   return {
     c() {
@@ -24608,7 +24608,7 @@ function create_each_block$6(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$e(ctx);
+          if_block = create_if_block$f(ctx);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div1, t2);
@@ -25387,7 +25387,7 @@ function create_if_block_1$8(ctx) {
     }
   };
 }
-function create_if_block$d(ctx) {
+function create_if_block$e(ctx) {
   let p;
   return {
     c() {
@@ -25452,7 +25452,7 @@ function create_default_slot$f(ctx) {
   let current_block_type_index;
   let if_block;
   let current;
-  const if_block_creators = [create_if_block$d, create_if_block_1$8, create_if_block_2$7];
+  const if_block_creators = [create_if_block$e, create_if_block_1$8, create_if_block_2$7];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -26069,7 +26069,7 @@ function create_if_block_1$7(ctx) {
     }
   };
 }
-function create_if_block$c(ctx) {
+function create_if_block$d(ctx) {
   let div;
   return {
     c() {
@@ -26117,7 +26117,7 @@ function create_each_block$5(ctx) {
   current_block_type_index = select_block_type(ctx);
   if_block0 = if_blocks[current_block_type_index] = if_block_creators[current_block_type_index](ctx);
   let if_block1 = !/*isLastSteps*/
-  ctx[4] && create_if_block$c();
+  ctx[4] && create_if_block$d();
   return {
     c() {
       li = element("li");
@@ -26180,7 +26180,7 @@ function create_each_block$5(ctx) {
         if (if_block1)
           ;
         else {
-          if_block1 = create_if_block$c();
+          if_block1 = create_if_block$d();
           if_block1.c();
           if_block1.m(li, t3);
         }
@@ -26332,7 +26332,7 @@ function get_each_context$4(ctx, list, i) {
   child_ctx[15] = list[i].initialising;
   return child_ctx;
 }
-function create_if_block$b(ctx) {
+function create_if_block$c(ctx) {
   let current_block_type_index;
   let if_block0;
   let t;
@@ -26600,7 +26600,7 @@ function create_each_block$4(key_1, ctx) {
   let current;
   let if_block = (
     /*status*/
-    ctx[13] === "current" && create_if_block$b(ctx)
+    ctx[13] === "current" && create_if_block$c(ctx)
   );
   return {
     key: key_1,
@@ -26632,7 +26632,7 @@ function create_each_block$4(key_1, ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$b(ctx);
+          if_block = create_if_block$c(ctx);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -28024,7 +28024,7 @@ function create_default_slot_7$4(ctx) {
     }
   };
 }
-function create_if_block$a(ctx) {
+function create_if_block$b(ctx) {
   let each_blocks_1 = [];
   let each0_lookup = new Map_1();
   let t;
@@ -28710,7 +28710,7 @@ function create_default_slot_3$6(ctx) {
   let current;
   let if_block = (
     /*displayedProducts*/
-    ctx[5].length > 0 && create_if_block$a(ctx)
+    ctx[5].length > 0 && create_if_block$b(ctx)
   );
   return {
     c() {
@@ -28736,7 +28736,7 @@ function create_default_slot_3$6(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$a(ctx2);
+          if_block = create_if_block$b(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -29868,7 +29868,7 @@ function create_default_slot_5$3(ctx) {
     }
   };
 }
-function create_if_block$9(ctx) {
+function create_if_block$a(ctx) {
   let each_blocks = [];
   let each_1_lookup = /* @__PURE__ */ new Map();
   let each_1_anchor;
@@ -30107,7 +30107,7 @@ function create_default_slot_3$5(ctx) {
   let current;
   let if_block = (
     /*displayedCategories*/
-    ctx[5].length > 0 && create_if_block$9(ctx)
+    ctx[5].length > 0 && create_if_block$a(ctx)
   );
   return {
     c() {
@@ -30133,7 +30133,7 @@ function create_default_slot_3$5(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block$9(ctx2);
+          if_block = create_if_block$a(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(if_block_anchor.parentNode, if_block_anchor);
@@ -31057,7 +31057,7 @@ function create_if_block_1$4(ctx) {
     }
   };
 }
-function create_if_block$8(ctx) {
+function create_if_block$9(ctx) {
   let p;
   return {
     c() {
@@ -32440,7 +32440,7 @@ function create_fragment$e(ctx) {
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$8, create_if_block_1$4, create_if_block_2$4, create_else_block$3];
+  const if_block_creators = [create_if_block$9, create_if_block_1$4, create_if_block_2$4, create_else_block$3];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -32806,7 +32806,7 @@ function create_if_block_1$3(ctx) {
     }
   };
 }
-function create_if_block$7(ctx) {
+function create_if_block$8(ctx) {
   let p;
   return {
     c() {
@@ -33401,7 +33401,7 @@ function create_fragment$d(ctx) {
   let if_block;
   let if_block_anchor;
   let current;
-  const if_block_creators = [create_if_block$7, create_if_block_1$3, create_if_block_2$3];
+  const if_block_creators = [create_if_block$8, create_if_block_1$3, create_if_block_2$3];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -33762,6 +33762,93 @@ class Promotion_rule_product_select extends SvelteComponent {
     init(this, options, instance$b, create_fragment$b, safe_not_equal, { selectedProducts: 0 });
   }
 }
+function create_if_block$7(ctx) {
+  let settingsinput;
+  let updating_value;
+  let current;
+  const settingsinput_spread_levels = [
+    /*discountValue*/
+    ctx[0],
+    { type: "number" },
+    {
+      attributes: (
+        /*discountType*/
+        ctx[1].value === "percentage" ? { min: 0, max: 100 } : { min: 0 }
+      )
+    }
+  ];
+  function settingsinput_value_binding(value) {
+    ctx[4](value);
+  }
+  let settingsinput_props = {
+    $$slots: { default: [create_default_slot$8] },
+    $$scope: { ctx }
+  };
+  for (let i = 0; i < settingsinput_spread_levels.length; i += 1) {
+    settingsinput_props = assign(settingsinput_props, settingsinput_spread_levels[i]);
+  }
+  if (
+    /*discountValue*/
+    ctx[0].value !== void 0
+  ) {
+    settingsinput_props.value = /*discountValue*/
+    ctx[0].value;
+  }
+  settingsinput = new Settings_input({ props: settingsinput_props });
+  binding_callbacks.push(() => bind(settingsinput, "value", settingsinput_value_binding));
+  return {
+    c() {
+      create_component(settingsinput.$$.fragment);
+    },
+    m(target, anchor) {
+      mount_component(settingsinput, target, anchor);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const settingsinput_changes = dirty & /*discountValue, discountType*/
+      3 ? get_spread_update(settingsinput_spread_levels, [
+        dirty & /*discountValue*/
+        1 && get_spread_object(
+          /*discountValue*/
+          ctx2[0]
+        ),
+        settingsinput_spread_levels[1],
+        dirty & /*discountType*/
+        2 && {
+          attributes: (
+            /*discountType*/
+            ctx2[1].value === "percentage" ? { min: 0, max: 100 } : { min: 0 }
+          )
+        }
+      ]) : {};
+      if (dirty & /*$$scope, discountType*/
+      34) {
+        settingsinput_changes.$$scope = { dirty, ctx: ctx2 };
+      }
+      if (!updating_value && dirty & /*discountValue*/
+      1) {
+        updating_value = true;
+        settingsinput_changes.value = /*discountValue*/
+        ctx2[0].value;
+        add_flush_callback(() => updating_value = false);
+      }
+      settingsinput.$set(settingsinput_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(settingsinput.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(settingsinput.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      destroy_component(settingsinput, detaching);
+    }
+  };
+}
 function create_default_slot$8(ctx) {
   let div;
   let span;
@@ -33801,8 +33888,6 @@ function create_fragment$a(ctx) {
   let settingsselect;
   let updating_value;
   let t;
-  let settingsinput;
-  let updating_value_1;
   let current;
   const settingsselect_spread_levels = [
     /*discountType*/
@@ -33834,49 +33919,25 @@ function create_fragment$a(ctx) {
   }
   settingsselect = new Settings_select({ props: settingsselect_props });
   binding_callbacks.push(() => bind(settingsselect, "value", settingsselect_value_binding));
-  const settingsinput_spread_levels = [
-    /*discountValue*/
-    ctx[0],
-    { type: "number" },
-    {
-      attributes: (
-        /*discountType*/
-        ctx[1].value === "percentage" ? { min: 0, max: 100 } : { min: 0 }
-      )
-    }
-  ];
-  function settingsinput_value_binding(value) {
-    ctx[4](value);
-  }
-  let settingsinput_props = {
-    $$slots: { default: [create_default_slot$8] },
-    $$scope: { ctx }
-  };
-  for (let i = 0; i < settingsinput_spread_levels.length; i += 1) {
-    settingsinput_props = assign(settingsinput_props, settingsinput_spread_levels[i]);
-  }
-  if (
-    /*discountValue*/
-    ctx[0].value !== void 0
-  ) {
-    settingsinput_props.value = /*discountValue*/
-    ctx[0].value;
-  }
-  settingsinput = new Settings_input({ props: settingsinput_props });
-  binding_callbacks.push(() => bind(settingsinput, "value", settingsinput_value_binding));
+  let if_block = (
+    /*discountType*/
+    ctx[1].value !== "free_shipping" && create_if_block$7(ctx)
+  );
   return {
     c() {
       div = element("div");
       create_component(settingsselect.$$.fragment);
       t = space();
-      create_component(settingsinput.$$.fragment);
+      if (if_block)
+        if_block.c();
       attr(div, "class", "grid grid-cols-2 gap-4");
     },
     m(target, anchor) {
       insert(target, div, anchor);
       mount_component(settingsselect, div, null);
       append(div, t);
-      mount_component(settingsinput, div, null);
+      if (if_block)
+        if_block.m(div, null);
       current = true;
     },
     p(ctx2, [dirty]) {
@@ -33908,45 +33969,40 @@ function create_fragment$a(ctx) {
         add_flush_callback(() => updating_value = false);
       }
       settingsselect.$set(settingsselect_changes);
-      const settingsinput_changes = dirty & /*discountValue, discountType*/
-      3 ? get_spread_update(settingsinput_spread_levels, [
-        dirty & /*discountValue*/
-        1 && get_spread_object(
-          /*discountValue*/
-          ctx2[0]
-        ),
-        settingsinput_spread_levels[1],
-        dirty & /*discountType*/
-        2 && {
-          attributes: (
-            /*discountType*/
-            ctx2[1].value === "percentage" ? { min: 0, max: 100 } : { min: 0 }
-          )
+      if (
+        /*discountType*/
+        ctx2[1].value !== "free_shipping"
+      ) {
+        if (if_block) {
+          if_block.p(ctx2, dirty);
+          if (dirty & /*discountType*/
+          2) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block$7(ctx2);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(div, null);
         }
-      ]) : {};
-      if (dirty & /*$$scope, discountType*/
-      34) {
-        settingsinput_changes.$$scope = { dirty, ctx: ctx2 };
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
+        check_outros();
       }
-      if (!updating_value_1 && dirty & /*discountValue*/
-      1) {
-        updating_value_1 = true;
-        settingsinput_changes.value = /*discountValue*/
-        ctx2[0].value;
-        add_flush_callback(() => updating_value_1 = false);
-      }
-      settingsinput.$set(settingsinput_changes);
     },
     i(local) {
       if (current)
         return;
       transition_in(settingsselect.$$.fragment, local);
-      transition_in(settingsinput.$$.fragment, local);
+      transition_in(if_block);
       current = true;
     },
     o(local) {
       transition_out(settingsselect.$$.fragment, local);
-      transition_out(settingsinput.$$.fragment, local);
+      transition_out(if_block);
       current = false;
     },
     d(detaching) {
@@ -33954,7 +34010,8 @@ function create_fragment$a(ctx) {
         detach(div);
       }
       destroy_component(settingsselect);
-      destroy_component(settingsinput);
+      if (if_block)
+        if_block.d();
     }
   };
 }

@@ -101,8 +101,9 @@ class WPPromotionRuleFormatter {
 				'value'       => Post::get_post_meta_data( $post->ID, WPPromotionRuleMetaKeys::DISCOUNT_TYPE, 'percentage' ),
 				'type'        => 'select',
 				'options'     => [
-					'percentage' => [ 'label' => __( 'Percentage', 'leat-crm' ) ],
-					'fixed'      => [ 'label' => __( 'Fixed amount', 'leat-crm' ) ],
+					'percentage'    => [ 'label' => __( 'Percentage', 'leat-crm' ) ],
+					'fixed'         => [ 'label' => __( 'Fixed amount', 'leat-crm' ) ],
+					'free_shipping' => [ 'label' => __( 'Free shipping', 'leat-crm' ) ],
 				],
 				'description' => __( 'The type of discount.', 'leat-crm' ),
 			],

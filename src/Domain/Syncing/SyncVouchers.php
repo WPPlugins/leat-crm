@@ -485,14 +485,23 @@ class SyncVouchers extends BackgroundProcess {
 				$coupon->set_date_expires( $expiration_date->getTimestamp() );
 			}
 
-			$discount_type = $this->promotion_rules_service->get_discount_type( $formatted_rule['discountType']['value'] );
-			if ( $discount_type ) {
-				$coupon->set_discount_type( $discount_type );
-			}
+			// Handle discount type and free shipping
+			if ( $formatted_rule['discountType']['value'] === 'free_shipping' ) {
+				// For free shipping coupons, we don't set a discount type
+				// Just enable free shipping
+				$coupon->set_free_shipping( true );
+			} else {
+				// For percentage and fixed discounts, set the discount type
+				$discount_type = $this->promotion_rules_service->get_discount_type( $formatted_rule['discountType']['value'] );
+				if ( $discount_type ) {
+					$coupon->set_discount_type( $discount_type );
+				}
 
-			$discount_value = $formatted_rule['discountValue']['value'];
-			if ( $discount_value ) {
-				$coupon->set_amount( $discount_value );
+				// Set the discount amount
+				$discount_value = $formatted_rule['discountValue']['value'];
+				if ( $discount_value ) {
+					$coupon->set_amount( $discount_value );
+				}
 			}
 
 			/**

@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 1.7.3
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -260,3 +260,10 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 = 1.7.1 =
 
 * Docs: Update plugin description
+
+= 1.8.0 =
+
+* Feature: Added Free Shipping voucher
+* Feature: Added [leat_referral] shortcode. Accepts these attributes:
+  - show_share_button: "yes" or "no" (default: "yes") – Show share button
+  - custom_class: Add custom CSS classes

@@ -155,7 +155,7 @@ class PromotionRulesService {
 	/**
 	 * Converts internal discount type to WooCommerce discount type.
 	 *
-	 * @param  string $value The internal discount type ('percentage' or 'fixed').
+	 * @param  string $value The internal discount type ('percentage', 'fixed').
 	 * @return string|null The WooCommerce discount type or null if invalid.
 	 */
 	public function get_discount_type( $value ): ?string {
@@ -164,6 +164,7 @@ class PromotionRulesService {
 		} elseif ( 'fixed' === $value ) {
 			return 'fixed_product';
 		}
+
 
 		return null;
 	}

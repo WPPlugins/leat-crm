@@ -11,8 +11,6 @@ use Leat\Api\Schemas\V1\AbstractSchema;
  */
 class SyncVouchersSchema extends AbstractSchema {
 
-
-
 	/**
 	 * The schema item name.
 	 *
