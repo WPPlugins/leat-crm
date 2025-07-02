@@ -5,6 +5,7 @@ namespace Leat\Shortcodes;
 use Leat\Shortcodes\AbstractShortcode;
 use Leat\Assets\Api as AssetApi;
 use Leat\Infrastructure\Repositories\LeatContactRepository;
+use Leat\Domain\Package;
 
 class ReferralShortcode extends AbstractShortcode {
 
@@ -23,14 +24,23 @@ class ReferralShortcode extends AbstractShortcode {
 	private $leat_contact_repository;
 
 	/**
+	 * The package instance.
+	 *
+	 * @var Package
+	 */
+	private $package;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param AssetApi $asset_api Instance of the asset API.
 	 * @param LeatContactRepository $leat_contact_repository The contact repository instance.
+	 * @param Package $package The package instance.
 	 */
-	public function __construct( AssetApi $asset_api, LeatContactRepository $leat_contact_repository ) {
+	public function __construct( AssetApi $asset_api, LeatContactRepository $leat_contact_repository, Package $package ) {
 		parent::__construct( $asset_api );
 		$this->leat_contact_repository = $leat_contact_repository;
+		$this->package = $package;
 	}
 
 	/**
@@ -69,23 +79,16 @@ class ReferralShortcode extends AbstractShortcode {
 	 * Enqueue referral component assets.
 	 */
 	protected function enqueue_referral_assets() {
-		$plugin_path = dirname( dirname( __FILE__ ) );
-
-		$js_files = glob( $plugin_path . '/dist/frontend/blocks/referral-component.*.js' );
-		$js_file = ! empty( $js_files ) ? basename( end( $js_files ) ) : 'referral-component.js';
-
-		$css_files = glob( $plugin_path . '/dist/frontend/blocks/referral-styles.*.css' );
-		$css_file = ! empty( $css_files ) ? basename( end( $css_files ) ) : 'referral-styles.css';
-
-		$asset_file_path = $plugin_path . '/dist/frontend/blocks/referral-component.asset.php';
+		// Load asset file
+		$asset_file_path = $this->package->get_path( 'dist/frontend/blocks/referral-component.asset.php' );
 		$asset_file = file_exists( $asset_file_path ) ? include( $asset_file_path ) : null;
 
 		$dependencies = $asset_file ? $asset_file['dependencies'] : [ 'wp-element', 'wp-i18n', 'react', 'react-dom' ];
-		$version = $asset_file ? $asset_file['version'] : '1.0.0';
+		$version = $asset_file ? $asset_file['version'] : $this->package->get_version();
 
 		wp_register_script(
 			'leat-referral-component',
-			plugins_url( 'dist/frontend/blocks/' . $js_file, $plugin_path . '/leat-crm.php' ),
+			$this->package->get_url( 'dist/frontend/blocks/referral-component.js' ),
 			$dependencies,
 			$version,
 			true
@@ -94,7 +97,7 @@ class ReferralShortcode extends AbstractShortcode {
 
 		wp_register_style(
 			'leat-referral-component-styles',
-			plugins_url( 'dist/frontend/blocks/' . $css_file, $plugin_path . '/leat-crm.php' ),
+			$this->package->get_url( 'dist/frontend/blocks/referral-component.css' ),
 			[],
 			$version
 		);

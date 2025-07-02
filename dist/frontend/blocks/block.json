@@ -21,13 +21,9 @@
         "className": true
     },
     "attributes": {
-        "showStats": {
-            "type": "boolean",
-            "default": false
-        },
         "showShareButton": {
             "type": "boolean",
-            "default": false
+            "default": true
         },
         "customClass": {
             "type": "string",
@@ -53,6 +49,7 @@
     },
     "textdomain": "leat-crm",
     "editorScript": "file:./referral-block-editor.js",
-    "style": "file:./referral-styles.css",
+    "editorStyle": "file:./referral-block-editor.css",
+    "style": "file:./referral-block-view.css",
     "viewScript": "file:./referral-block-view.js"
 }

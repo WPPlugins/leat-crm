@@ -45,25 +45,69 @@ class ReferralBlock {
 		$this->leat_contact_repository = $leat_contact_repository;
 	}
 
-	/**
+		/**
 	 * Initialize the block.
 	 */
 	public function init() {
-		add_action( 'init', [ $this, 'register_scripts' ], 5 );
-		add_action( 'init', [ $this, 'register_block' ], 10 );
+		$this->register_block();
+
+		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_editor_assets' ] );
 	}
 
 	/**
 	 * Register the block.
 	 */
 	public function register_block() {
+		// First register the scripts manually
+		$editor_asset_path = $this->package->get_path( 'dist/frontend/blocks/referral-block-editor.asset.php' );
+		$editor_asset = file_exists( $editor_asset_path ) ? include( $editor_asset_path ) : [
+			'dependencies' => [ 'wp-blocks', 'wp-element', 'wp-editor' ],
+			'version' => $this->package->get_version(),
+		];
+
+		wp_register_script(
+			'leat-referral-block-editor',
+			$this->package->get_url( 'dist/frontend/blocks/referral-block-editor.js' ),
+			$editor_asset['dependencies'],
+			$editor_asset['version']
+		);
+
+		wp_register_style(
+			'leat-referral-block-editor',
+			$this->package->get_url( 'dist/frontend/blocks/referral-block-editor.css' ),
+			[ 'wp-edit-blocks' ],
+			$this->package->get_version()
+		);
+
+		// Register view script
+		$view_asset_path = $this->package->get_path( 'dist/frontend/blocks/referral-block-view.asset.php' );
+		$view_asset = file_exists( $view_asset_path ) ? include( $view_asset_path ) : [
+			'dependencies' => [],
+			'version' => $this->package->get_version(),
+		];
+
+		wp_register_script(
+			'leat-referral-block-view',
+			$this->package->get_url( 'dist/frontend/blocks/referral-block-view.js' ),
+			$view_asset['dependencies'],
+			$view_asset['version']
+		);
+
+		wp_register_style(
+			'leat-referral-block-view',
+			$this->package->get_url( 'dist/frontend/blocks/referral-block-view.css' ),
+			[],
+			$this->package->get_version()
+		);
+
+		// Now register the block
 		$result = register_block_type(
 			'leat/referral',
 			[
 				'editor_script'   => 'leat-referral-block-editor',
-				'editor_style'    => 'leat-referral-block-editor-styles',
-				'style'           => 'leat-referral-block-view-styles',
-				'view_script'     => 'leat-referral-block-view', // Changed from 'script' to 'view_script'
+				'editor_style'    => 'leat-referral-block-editor',
+				'script'          => 'leat-referral-block-view',
+				'style'           => 'leat-referral-block-view',
 				'render_callback' => [ $this, 'render_block' ],
 				'attributes'      => [
 					'showShareButton' => [
@@ -90,44 +134,18 @@ class ReferralBlock {
 							'bottom' => '',
 							'left'   => '',
 						],
-					]
+					],
 				],
 			]
 		);
 
-		// Log for debugging
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-			if ( $result ) {
-				error_log( 'Leat Referral Block registered successfully' );
-			} else {
-				error_log( 'Failed to register Leat Referral Block' );
-			}
-		}
+
 	}
 
 	/**
-	 * Register scripts for the block.
+	 * Enqueue assets for the block editor.
 	 */
-	public function register_scripts() {
-		// Register editor script
-		$editor_asset_file_path = $this->package->get_path( 'dist/frontend/blocks/referral-block-editor.asset.php' );
-		$editor_asset_file = file_exists( $editor_asset_file_path ) ? include( $editor_asset_file_path ) : [
-			'dependencies' => [],
-			'version'      => '1.0.0',
-		];
-
-		// Find the JS file with contenthash
-		$editor_js_files = glob( $this->package->get_path( 'dist/frontend/blocks/referral-block-editor.*.js' ) );
-		$editor_js_file = ! empty( $editor_js_files ) ? basename( end( $editor_js_files ) ) : 'referral-block-editor.js';
-
-		wp_register_script(
-			'leat-referral-block-editor',
-			$this->package->get_url( 'dist/frontend/blocks/' . $editor_js_file ),
-			$editor_asset_file['dependencies'],
-			$editor_asset_file['version'],
-			true
-		);
-
+	public function enqueue_editor_assets() {
 		// Add inline script for leatConfig
 		$settings = $this->settings->get_all_settings_with_values( false );
 		if ( $settings ) {
@@ -141,7 +159,7 @@ class ReferralBlock {
 			);
 
 			wp_add_inline_script(
-				'leat-referral-block-editor',
+				'wp-blocks',
 				sprintf(
 					'window.leatConfig = %s;',
 					wp_json_encode( $plugin_settings )
@@ -149,68 +167,6 @@ class ReferralBlock {
 				'before'
 			);
 		}
-
-		// Register view script
-		$view_asset_file_path = $this->package->get_path( 'dist/frontend/blocks/referral-block-view.asset.php' );
-		$view_asset_file = file_exists( $view_asset_file_path ) ? include( $view_asset_file_path ) : [
-			'dependencies' => [],
-			'version'      => '1.0.0',
-		];
-
-		// Find the JS file with contenthash
-		$view_js_files = glob( $this->package->get_path( 'dist/frontend/blocks/referral-block-view.*.js' ) );
-		$view_js_file = ! empty( $view_js_files ) ? basename( end( $view_js_files ) ) : 'referral-block-view.js';
-
-		// Ensure WordPress script dependencies are properly mapped
-		$dependencies = $view_asset_file['dependencies'];
-		// The webpack dependency extraction plugin outputs 'react' but WordPress uses 'react-dom' for the actual React library on frontend
-		if ( in_array( 'react', $dependencies, true ) ) {
-			$dependencies[] = 'react-dom';
-		}
-
-		wp_register_script(
-			'leat-referral-block-view',
-			$this->package->get_url( 'dist/frontend/blocks/' . $view_js_file ),
-			$dependencies,
-			$view_asset_file['version'],
-			true
-		);
-
-
-				// Register view styles (includes Tailwind CSS)
-		$view_css_files = glob( $this->package->get_path( 'dist/frontend/blocks/referral-block-view.*.css' ) );
-		$view_css_file = ! empty( $view_css_files ) ? basename( end( $view_css_files ) ) : 'referral-block-view.css';
-
-		// Register editor styles (includes Tailwind CSS)
-		$editor_css_files = glob( $this->package->get_path( 'dist/frontend/blocks/referral-block-editor.*.css' ) );
-		$editor_css_file = ! empty( $editor_css_files ) ? basename( end( $editor_css_files ) ) : null;
-
-		// If editor-specific CSS exists, use it; otherwise fall back to view CSS
-		$editor_style_url = $editor_css_file
-			? $this->package->get_url( 'dist/frontend/blocks/' . $editor_css_file )
-			: $this->package->get_url( 'dist/frontend/blocks/' . $view_css_file );
-
-		wp_register_style(
-			'leat-referral-block-editor-styles',
-			$editor_style_url,
-			[ 'dashicons' ], // Include dashicons for the copy button
-			$this->package->get_version()
-		);
-
-		wp_register_style(
-			'leat-referral-block-view-styles',
-			$this->package->get_url( 'dist/frontend/blocks/' . $view_css_file ),
-			[],
-			$this->package->get_version()
-		);
-
-		// Register shared styles for both editor and frontend
-		wp_register_style(
-			'leat-referral-block-styles',
-			$this->package->get_url( 'dist/frontend/blocks/' . $view_css_file ),
-			[],
-			$this->package->get_version()
-		);
 	}
 
 	/**
@@ -268,9 +224,7 @@ class ReferralBlock {
 		}
 
 		$data_attrs = '';
-		if ( isset( $attributes['showStats'] ) && ! $attributes['showStats'] ) {
-			$data_attrs .= ' data-show-stats="false"';
-		}
+
 		if ( isset( $attributes['showShareButton'] ) && ! $attributes['showShareButton'] ) {
 			$data_attrs .= ' data-show-share-button="false"';
 		}
@@ -366,9 +320,7 @@ class ReferralBlock {
 		}
 
 		$data_attrs = '';
-		if ( isset( $attributes['showStats'] ) && ! $attributes['showStats'] ) {
-			$data_attrs .= ' data-show-stats="false"';
-		}
+
 		if ( isset( $attributes['showShareButton'] ) && ! $attributes['showShareButton'] ) {
 			$data_attrs .= ' data-show-share-button="false"';
 		}

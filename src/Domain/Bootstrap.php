@@ -482,7 +482,8 @@ class Bootstrap {
 			function ( Container $container ) {
 				return new ReferralShortcode(
 					$container->get( AssetApi::class ),
-					$container->get( LeatContactRepository::class )
+					$container->get( LeatContactRepository::class ),
+					$container->get( Package::class )
 				);
 			}
 		);
