@@ -109,6 +109,11 @@ class ReferralBlock {
 				'script'          => 'leat-referral-block-view',
 				'style'           => 'leat-referral-block-view',
 				'render_callback' => [ $this, 'render_block' ],
+				'provides_context' => [
+					'leat/referralCode' => 'referralCode',
+					'leat/referredContacts' => 'referredContacts',
+					'leat/completedReferrals' => 'completedReferrals',
+				],
 				'attributes'      => [
 					'showShareButton' => [
 						'type'    => 'boolean',
@@ -189,30 +194,16 @@ class ReferralBlock {
 				   '</div>';
 		}
 
-		$this->enqueue_frontend_assets();
-
 		$user_id = get_current_user_id();
+
+		// Get the referral data
 		$contact = $this->leat_contact_repository->get_by_wp_id( $user_id );
 		$referral_code = isset( $contact['attributes']['referral_code'] ) ? $contact['attributes']['referral_code'] : '';
 		$referred_contacts = isset( $contact['attributes']['number_of_referred_contacts'] ) ? (int) $contact['attributes']['number_of_referred_contacts'] : 0;
 		$completed_referrals = isset( $contact['attributes']['number_of_completed_referrals'] ) ? (int) $contact['attributes']['number_of_completed_referrals'] : 0;
 
-		wp_add_inline_script(
-			'leat-referral-block-view',
-			sprintf(
-				'window.leatReferralConfig = %s;',
-				wp_json_encode( [
-					'referralCode' => $referral_code,
-					'referredContacts' => $referred_contacts,
-					'completedReferrals' => $completed_referrals,
-					'homeUrl' => home_url(),
-					'isLoggedIn' => true,
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'nonce' => wp_create_nonce( 'leat_referral_nonce' ),
-				] )
-			),
-			'before'
-		);
+		// Enqueue assets
+		$this->enqueue_frontend_assets();
 
 		// Build attributes for the container
 		$classes = 'wp-block-leat-referral';
@@ -223,41 +214,38 @@ class ReferralBlock {
 			$classes .= ' ' . esc_attr( $attributes['className'] );
 		}
 
-		$data_attrs = '';
-
-		if ( isset( $attributes['showShareButton'] ) && ! $attributes['showShareButton'] ) {
-			$data_attrs .= ' data-show-share-button="false"';
-		}
-		if ( ! empty( $attributes['buttonColor'] ) ) {
-			$data_attrs .= ' data-button-color="' . esc_attr( $attributes['buttonColor'] ) . '"';
-		}
-		if ( ! empty( $attributes['buttonTextColor'] ) ) {
-			$data_attrs .= ' data-button-text-color="' . esc_attr( $attributes['buttonTextColor'] ) . '"';
-		}
-
-		// Handle padding
-		$style_attrs = '';
+		// Handle padding styles
+		$style = '';
 		if ( ! empty( $attributes['padding'] ) ) {
 			$padding_values = [];
 			foreach ( ['top', 'right', 'bottom', 'left'] as $side ) {
 				if ( ! empty( $attributes['padding'][$side] ) ) {
-						$padding_values[] = ! empty( $attributes['padding'][$side] )
-						? $attributes['padding'][$side] . (is_numeric($attributes['padding'][$side]) ? 'px' : '')
-						: '0';
+					$padding_values[] = $attributes['padding'][$side] . (is_numeric($attributes['padding'][$side]) ? 'px' : '');
 				} else {
 					$padding_values[] = '0';
 				}
 			}
 			if ( count( array_filter( $padding_values, function($v) { return $v !== '0'; } ) ) > 0 ) {
-				$style_attrs = ' style="padding: ' . esc_attr( implode( ' ', $padding_values ) ) . ';"';
+				$style = 'padding: ' . implode( ' ', $padding_values ) . ';';
 			}
 		}
 
+		// Build wrapper attributes
+		$wrapper_attributes = get_block_wrapper_attributes( [
+			'class' => $classes,
+			'style' => $style,
+			'data-referral-code' => esc_attr( $referral_code ),
+			'data-referred-contacts' => esc_attr( $referred_contacts ),
+			'data-completed-referrals' => esc_attr( $completed_referrals ),
+			'data-show-share-button' => isset( $attributes['showShareButton'] ) && ! $attributes['showShareButton'] ? 'false' : 'true',
+			'data-button-color' => ! empty( $attributes['buttonColor'] ) ? esc_attr( $attributes['buttonColor'] ) : '',
+			'data-button-text-color' => ! empty( $attributes['buttonTextColor'] ) ? esc_attr( $attributes['buttonTextColor'] ) : '',
+			'data-home-url' => esc_url( home_url() ),
+		] );
+
 		return sprintf(
-			'<div class="%s"%s%s></div>',
-			$classes,
-			$data_attrs,
-			$style_attrs
+			'<div %s></div>',
+			$wrapper_attributes
 		);
 	}
 
@@ -267,7 +255,8 @@ class ReferralBlock {
 	 * @param array $attributes The block attributes.
 	 * @return string The rendered preview.
 	 */
-	protected function render_editor_preview( $attributes ) {
+		protected function render_editor_preview( $attributes ) {
+		// Enqueue assets
 		$this->enqueue_frontend_assets();
 
 		// Add leatConfig for the editor
@@ -292,24 +281,6 @@ class ReferralBlock {
 			);
 		}
 
-		// Provide demo data for the editor
-		wp_add_inline_script(
-			'leat-referral-block-view',
-			sprintf(
-				'window.leatReferralConfig = %s;',
-				wp_json_encode( [
-					'referralCode' => 'DEMO123',
-					'referredContacts' => 5,
-					'completedReferrals' => 3,
-					'homeUrl' => home_url(),
-					'isLoggedIn' => true,
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'nonce' => wp_create_nonce( 'leat_referral_nonce' ),
-				] )
-			),
-			'before'
-		);
-
 		// Build attributes for the container
 		$classes = 'wp-block-leat-referral leat-referral-editor-preview';
 		if ( ! empty( $attributes['customClass'] ) ) {
@@ -319,41 +290,39 @@ class ReferralBlock {
 			$classes .= ' ' . esc_attr( $attributes['className'] );
 		}
 
-		$data_attrs = '';
-
-		if ( isset( $attributes['showShareButton'] ) && ! $attributes['showShareButton'] ) {
-			$data_attrs .= ' data-show-share-button="false"';
-		}
-		if ( ! empty( $attributes['buttonColor'] ) ) {
-			$data_attrs .= ' data-button-color="' . esc_attr( $attributes['buttonColor'] ) . '"';
-		}
-		if ( ! empty( $attributes['buttonTextColor'] ) ) {
-			$data_attrs .= ' data-button-text-color="' . esc_attr( $attributes['buttonTextColor'] ) . '"';
-		}
-
-		// Handle padding
-		$style_attrs = '';
+		// Handle padding styles
+		$style = '';
 		if ( ! empty( $attributes['padding'] ) ) {
 			$padding_values = [];
 			foreach ( ['top', 'right', 'bottom', 'left'] as $side ) {
 				if ( ! empty( $attributes['padding'][$side] ) ) {
-						$padding_values[] = ! empty( $attributes['padding'][$side] )
-						? $attributes['padding'][$side] . (is_numeric($attributes['padding'][$side]) ? 'px' : '')
-						: '0';
+					$padding_values[] = $attributes['padding'][$side] . (is_numeric($attributes['padding'][$side]) ? 'px' : '');
 				} else {
 					$padding_values[] = '0';
 				}
 			}
 			if ( count( array_filter( $padding_values, function($v) { return $v !== '0'; } ) ) > 0 ) {
-				$style_attrs = ' style="padding: ' . esc_attr( implode( ' ', $padding_values ) ) . ';"';
+				$style = 'padding: ' . implode( ' ', $padding_values ) . ';';
 			}
 		}
 
+		// Build wrapper attributes with demo data
+		$wrapper_attributes = get_block_wrapper_attributes( [
+			'class' => $classes,
+			'style' => $style,
+			'data-referral-code' => 'DEMO123',
+			'data-referred-contacts' => '5',
+			'data-completed-referrals' => '3',
+			'data-show-share-button' => isset( $attributes['showShareButton'] ) && ! $attributes['showShareButton'] ? 'false' : 'true',
+			'data-button-color' => ! empty( $attributes['buttonColor'] ) ? esc_attr( $attributes['buttonColor'] ) : '',
+			'data-button-text-color' => ! empty( $attributes['buttonTextColor'] ) ? esc_attr( $attributes['buttonTextColor'] ) : '',
+			'data-is-preview' => 'true',
+			'data-home-url' => esc_url( home_url() ),
+		] );
+
 		return sprintf(
-			'<div class="%s"%s%s></div>',
-			$classes,
-			$data_attrs,
-			$style_attrs
+			'<div %s></div>',
+			$wrapper_attributes
 		);
 	}
 
@@ -367,8 +336,7 @@ class ReferralBlock {
 
 		// Enqueue the scripts and styles
 		wp_enqueue_script( 'leat-referral-block-view' );
-		wp_enqueue_style( 'leat-referral-block-styles' );
-		wp_enqueue_style( 'leat-referral-block-view-styles' );
+		wp_enqueue_style( 'leat-referral-block-view' );
 		wp_enqueue_style( 'dashicons' );
 
 		// Add leatConfig if not already added

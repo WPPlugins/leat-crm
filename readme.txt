@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -270,4 +270,8 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 
 = 1.8.1 =
 
-* Bug fix: Assets not being enqueued correctly.
+* Bug fix: Assets not being enqueued correctly
+
+= 1.8.2 =
+
+* Bug fix: Fix how data is passed to Gutenberg components for server sdie rendering
