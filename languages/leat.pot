@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Leat 1.8.0\n"
+"Project-Id-Version: Leat 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/leat-crm\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-07-01T14:44:37+00:00\n"
+"POT-Creation-Date: 2025-07-09T14:02:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: leat-crm\n"
@@ -425,13 +425,13 @@ msgid "Webhook signature for verification"
 msgstr ""
 
 #. translators: %s: Required WooCommerce version
-#: src/Domain/Bootstrap.php:207
+#: src/Domain/Bootstrap.php:223
 #, php-format
 msgid "The Leat plugin requires at least version %s of WooCommerce and has been deactivated. Please update WooCommerce."
 msgstr ""
 
 #. translators: %1$s is the install command, %2$s is the build command, %3$s is the watch command.
-#: src/Domain/Bootstrap.php:267
+#: src/Domain/Bootstrap.php:283
 #, php-format
 msgid "Leat requires files to be built—it looks like the dist folder is empty. From the plugin directory, run %1$s to install dependencies, %2$s to build the files or %3$s to build the files and watch for changes."
 msgstr ""
@@ -439,22 +439,18 @@ msgstr ""
 #: src/Domain/Services/EarnRules.php:88
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:26
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:28
-#: dist/admin/assets/index-c4c1d6fc.js:15202
-#: dist/admin/assets/index-c4c1d6fc.js:17908
 msgid "Status"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:92
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:30
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:32
-#: dist/admin/assets/index-c4c1d6fc.js:10488
 msgid "Active"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:93
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:31
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:33
-#: dist/admin/assets/index-c4c1d6fc.js:10490
 msgid "Inactive"
 msgstr ""
 
@@ -465,8 +461,6 @@ msgstr ""
 #: src/Domain/Services/EarnRules.php:100
 #: src/Infrastructure/Formatters/WPPromotionRuleFormatter.php:58
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:40
-#: dist/admin/assets/index-c4c1d6fc.js:15166
-#: dist/admin/assets/index-c4c1d6fc.js:17872
 msgid "Title"
 msgstr ""
 
@@ -480,27 +474,22 @@ msgid "Type"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:113
-#: dist/admin/assets/index-c4c1d6fc.js:16010
 msgid "Like on Facebook"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:114
-#: dist/admin/assets/index-c4c1d6fc.js:16014
 msgid "Follow on TikTok"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:115
-#: dist/admin/assets/index-c4c1d6fc.js:16018
 msgid "Follow on Instagram"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:116
-#: dist/admin/assets/index-c4c1d6fc.js:16022
 msgid "Place an order"
 msgstr ""
 
 #: src/Domain/Services/EarnRules.php:118
-#: dist/admin/assets/index-c4c1d6fc.js:16027
 msgid "Create an account"
 msgstr ""
 
@@ -836,11 +825,11 @@ msgstr ""
 msgid "Important: You are purchasing %d gift cards. All gift cards will be sent to the same recipient email address entered above. If you want to send gift cards to different recipients, please place separate orders."
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:947
+#: src/Domain/Services/GiftcardProductService.php:942
 msgid "Note:"
 msgstr ""
 
-#: src/Domain/Services/GiftcardProductService.php:947
+#: src/Domain/Services/GiftcardProductService.php:942
 msgid "This order contains gift cards. Refunding will withdraw the gift card balance if possible."
 msgstr ""
 
@@ -933,8 +922,8 @@ msgstr ""
 msgid "Not a valid gift card or error checking balance."
 msgstr ""
 
-#: src/Infrastructure/Blocks/ReferralBlock.php:232
-#: src/Shortcodes/ReferralShortcode.php:233
+#: src/Infrastructure/Blocks/ReferralBlock.php:193
+#: src/Shortcodes/ReferralShortcode.php:236
 msgid "Please log in to view your referral information."
 msgstr ""
 
@@ -1065,7 +1054,6 @@ msgid "Order Discount"
 msgstr ""
 
 #: src/Infrastructure/Formatters/WPSpendRuleFormatter.php:55
-#: dist/frontend/assets/index-78840086.js:333
 msgid "Free Shipping"
 msgstr ""
 
@@ -1549,448 +1537,455 @@ msgid "The format of the credits balance message that will be displayed to the u
 msgstr ""
 
 #: src/Settings.php:75
-msgid "Include guests"
+msgid "Enable order processing"
 msgstr ""
 
 #: src/Settings.php:76
-msgid "Include customers without an account (guests) in your loyalty program."
-msgstr ""
-
-#: src/Settings.php:81
-msgid "Reward order status"
+msgid "Enable order processing for customers without an account (guests)."
 msgstr ""
 
 #: src/Settings.php:82
-msgid "Select which order status will trigger a credit reward for customers"
+msgid "Include guests"
+msgstr ""
+
+#: src/Settings.php:83
+msgid "Add orders to Leat for customers without an account (guests)."
+msgstr ""
+
+#: src/Settings.php:88
+msgid "Reward order status"
 msgstr ""
 
 #: src/Settings.php:89
+msgid "Select which order status will trigger a credit reward for customers"
+msgstr ""
+
+#: src/Settings.php:96
 msgid "Withdraw credits order statuses"
 msgstr ""
 
-#: src/Settings.php:90
+#: src/Settings.php:97
 msgid "Select which order statuses will trigger a credit refund to the customer. Credits will be refunded only once, when the order first reaches any of the selected statuses. For example, if both \"Refunded\" and \"Cancelled\" are selected, credits will be returned to the customer when the order is either refunded or cancelled, whichever happens first. Note that partial refunds are only supported for refunded orders."
 msgstr ""
 
-#: src/Settings.php:97
+#: src/Settings.php:104
 msgid "Reward order parts"
 msgstr ""
 
-#: src/Settings.php:98
+#: src/Settings.php:105
 msgid "Reward customers for the following parts of an order"
 msgstr ""
 
-#: src/Settings.php:102
+#: src/Settings.php:109
 msgid "Subtotal"
 msgstr ""
 
-#: src/Settings.php:103
+#: src/Settings.php:110
 msgid "The total amount of the order before taxes and shipping."
 msgstr ""
 
-#: src/Settings.php:106
+#: src/Settings.php:113
 msgid "Shipping"
 msgstr ""
 
-#: src/Settings.php:107
+#: src/Settings.php:114
 msgid "The cost of shipping the order."
 msgstr ""
 
-#: src/Settings.php:110
+#: src/Settings.php:117
 msgid "Tax"
 msgstr ""
 
-#: src/Settings.php:111
+#: src/Settings.php:118
 msgid "The amount of tax on the order."
 msgstr ""
 
-#: src/Settings.php:114
+#: src/Settings.php:121
 msgid "Discount"
 msgstr ""
 
-#: src/Settings.php:115
+#: src/Settings.php:122
 msgid "The amount of discount on the order."
 msgstr ""
 
-#: src/Settings.php:123
+#: src/Settings.php:130
 msgid "Marketing consent subscription"
 msgstr ""
 
-#: src/Settings.php:124
+#: src/Settings.php:131
 msgid "Opt-in users to receive marketing emails."
 msgstr ""
 
-#: src/Settings.php:130
+#: src/Settings.php:137
 msgid "You have {{ credits }} {{ credits_currency }}"
 msgstr ""
 
-#: src/Settings.php:133
+#: src/Settings.php:140
 msgid "Title (Logged in)"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:135
+#: src/Settings.php:142
 #, php-format
 msgid "The title that will be displayed on the dashboard when the user is logged in. You can use the following placeholders: %s"
 msgstr ""
 
-#: src/Settings.php:140
+#: src/Settings.php:147
 msgid "Join our Loyalty Program and get rewarded when you shop with us. "
 msgstr ""
 
-#: src/Settings.php:143
+#: src/Settings.php:150
 msgid "Title (Logged out)"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:145
+#: src/Settings.php:152
 #, php-format
 msgid "The title that will be displayed on the dashboard when the user is logged out. You can use the following placeholders: %s"
 msgstr ""
 
-#: src/Settings.php:150
+#: src/Settings.php:157
 msgid "Join now"
 msgstr ""
 
-#: src/Settings.php:153
-#: src/Settings.php:170
+#: src/Settings.php:160
+#: src/Settings.php:177
 msgid "Join program button"
 msgstr ""
 
-#: src/Settings.php:154
-#: src/Settings.php:171
+#: src/Settings.php:161
+#: src/Settings.php:178
 msgid "The text that will be displayed on the button that allows users to join the loyalty program."
 msgstr ""
 
-#: src/Settings.php:159
+#: src/Settings.php:166
 msgid "Join our Loyalty Program and get rewarded when you shop with us."
 msgstr ""
 
-#: src/Settings.php:162
+#: src/Settings.php:169
 msgid "Title (Join program)"
 msgstr ""
 
-#: src/Settings.php:167
+#: src/Settings.php:174
 msgid "Join program"
 msgstr ""
 
-#: src/Settings.php:177
+#: src/Settings.php:184
 msgid "Show join program CTA"
 msgstr ""
 
 #. translators: %1$s: opening link tag, %2$s: closing link tag
-#: src/Settings.php:180
+#: src/Settings.php:187
 #, php-format
 msgid "Show the join program CTA on the dashboard. You must enable customer registration in %1$sWooCommerce Account Settings%2$s to use this feature."
 msgstr ""
 
-#: src/Settings.php:189
+#: src/Settings.php:196
 msgid "Show tiers"
 msgstr ""
 
-#: src/Settings.php:190
+#: src/Settings.php:197
 msgid "Show the tiers on the dashboard."
 msgstr ""
 
-#: src/Settings.php:196
+#: src/Settings.php:203
 msgid "Show referrals"
 msgstr ""
 
-#: src/Settings.php:197
+#: src/Settings.php:204
 msgid "Show the referrals on the dashboard."
 msgstr ""
 
-#: src/Settings.php:202
-#: dist/admin/assets/index-c4c1d6fc.js:38142
+#: src/Settings.php:209
 msgid "Loyalty Program"
 msgstr ""
 
-#: src/Settings.php:205
+#: src/Settings.php:212
 msgid "Loyalty Program title"
 msgstr ""
 
-#: src/Settings.php:206
+#: src/Settings.php:213
 msgid "The title for the WooCommerce My Account page that displays the loyalty program."
 msgstr ""
 
-#: src/Settings.php:211
+#: src/Settings.php:218
 msgid "Log in"
 msgstr ""
 
-#: src/Settings.php:214
+#: src/Settings.php:221
 msgid "Log in button"
 msgstr ""
 
-#: src/Settings.php:215
+#: src/Settings.php:222
 msgid "The text that will be displayed on the button that allows users to log in."
 msgstr ""
 
-#: src/Settings.php:220
+#: src/Settings.php:227
 msgid "Your coupons"
 msgstr ""
 
-#: src/Settings.php:223
+#: src/Settings.php:230
 msgid "Coupons navigation item"
 msgstr ""
 
-#: src/Settings.php:228
+#: src/Settings.php:235
 msgid "You don't have any coupons yet."
 msgstr ""
 
-#: src/Settings.php:231
+#: src/Settings.php:238
 msgid "Coupons empty state"
 msgstr ""
 
-#: src/Settings.php:236
+#: src/Settings.php:243
 msgid "Tiers"
 msgstr ""
 
-#: src/Settings.php:239
+#: src/Settings.php:246
 msgid "Tiers navigation item"
 msgstr ""
 
-#: src/Settings.php:244
+#: src/Settings.php:251
 msgid "Loading your coupons..."
 msgstr ""
 
-#: src/Settings.php:247
+#: src/Settings.php:254
 msgid "Coupons loading state"
 msgstr ""
 
-#: src/Settings.php:252
+#: src/Settings.php:259
 msgid "Earn {{ credits_currency }}"
 msgstr ""
 
-#: src/Settings.php:255
+#: src/Settings.php:262
 msgid "Earn navigation item"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:257
+#: src/Settings.php:264
 #, php-format
 msgid "The text that will be displayed on the navigation item that allows users to earn credits. You can use the following placeholders: %s"
 msgstr ""
 
-#: src/Settings.php:262
+#: src/Settings.php:269
 msgid "Rewards"
 msgstr ""
 
-#: src/Settings.php:265
+#: src/Settings.php:272
 msgid "Rewards navigation item"
 msgstr ""
 
-#: src/Settings.php:270
+#: src/Settings.php:277
 msgid "Your activity"
 msgstr ""
 
-#: src/Settings.php:273
+#: src/Settings.php:280
 msgid "Activity navigation item"
 msgstr ""
 
-#: src/Settings.php:278
+#: src/Settings.php:285
 msgid "Referrals"
 msgstr ""
 
-#: src/Settings.php:281
+#: src/Settings.php:288
 msgid "Referrals navigation item"
 msgstr ""
 
-#: src/Settings.php:286
+#: src/Settings.php:293
 msgid "Share your referral link with friends and earn rewards when they sign up!"
 msgstr ""
 
-#: src/Settings.php:289
+#: src/Settings.php:296
 msgid "Referrals description"
 msgstr ""
 
-#: src/Settings.php:294
+#: src/Settings.php:301
 msgid "Your Referral Link"
 msgstr ""
 
-#: src/Settings.php:297
+#: src/Settings.php:304
 msgid "Referral link title"
 msgstr ""
 
-#: src/Settings.php:302
+#: src/Settings.php:309
 msgid "Share Link"
 msgstr ""
 
-#: src/Settings.php:305
+#: src/Settings.php:312
 msgid "Share link button"
 msgstr ""
 
-#: src/Settings.php:310
+#: src/Settings.php:317
 msgid "Join me and start earning rewards!"
 msgstr ""
 
-#: src/Settings.php:313
+#: src/Settings.php:320
 msgid "Share text"
 msgstr ""
 
-#: src/Settings.php:318
+#: src/Settings.php:325
 msgid "Referral Link"
 msgstr ""
 
-#: src/Settings.php:321
+#: src/Settings.php:328
 msgid "Share title"
 msgstr ""
 
-#: src/Settings.php:326
+#: src/Settings.php:333
 msgid "People Referred"
 msgstr ""
 
-#: src/Settings.php:329
+#: src/Settings.php:336
 msgid "People referred title"
 msgstr ""
 
-#: src/Settings.php:334
+#: src/Settings.php:341
 msgid "Successful Referrals"
 msgstr ""
 
-#: src/Settings.php:337
+#: src/Settings.php:344
 msgid "Successful referrals title"
 msgstr ""
 
-#: src/Settings.php:342
+#: src/Settings.php:349
 msgid "Copied!"
 msgstr ""
 
-#: src/Settings.php:345
+#: src/Settings.php:352
 msgid "Copied message"
 msgstr ""
 
-#: src/Settings.php:350
+#: src/Settings.php:357
 msgid "Claim reward"
 msgstr ""
 
-#: src/Settings.php:353
+#: src/Settings.php:360
 msgid "Claim reward button"
 msgstr ""
 
-#: src/Settings.php:354
+#: src/Settings.php:361
 msgid "The text that will be displayed on the button that allows users to claim their reward."
 msgstr ""
 
-#: src/Settings.php:359
+#: src/Settings.php:366
 msgid "Use coupon"
 msgstr ""
 
-#: src/Settings.php:362
+#: src/Settings.php:369
 msgid "Use coupon button"
 msgstr ""
 
-#: src/Settings.php:363
+#: src/Settings.php:370
 msgid "The text that will be displayed on the button that allows users to use a coupon."
 msgstr ""
 
-#: src/Settings.php:368
+#: src/Settings.php:375
 msgid "Unlock"
 msgstr ""
 
-#: src/Settings.php:371
+#: src/Settings.php:378
 msgid "Spend credits button"
 msgstr ""
 
-#: src/Settings.php:372
+#: src/Settings.php:379
 msgid "The text that will be displayed on the button that allows users to spend their credits."
 msgstr ""
 
-#: src/Settings.php:377
+#: src/Settings.php:384
 msgid "Gift Card Order Status"
 msgstr ""
 
-#: src/Settings.php:378
+#: src/Settings.php:385
 msgid "When should gift cards be created and sent to customers?"
 msgstr ""
 
-#: src/Settings.php:385
+#: src/Settings.php:392
 msgid "Cancel gift cards on these order statuses"
 msgstr ""
 
-#: src/Settings.php:386
+#: src/Settings.php:393
 msgid "Select which order statuses will invalidate previously issued gift cards. When an order containing a gift card purchase changes to any of these statuses, the gift card will be canceled. This happens only once, when the order first reaches any selected status."
 msgstr ""
 
-#: src/Settings.php:394
+#: src/Settings.php:401
 msgid "Update gift card balance on these order statuses"
 msgstr ""
 
-#: src/Settings.php:395
+#: src/Settings.php:402
 msgid "Select which order statuses will update a purchased gift card's balance in the system. For example, if both \"Processing\" and \"Completed\" are selected, the gift card balance will be updated when the order reaches either status. The system prevents duplicate processing."
 msgstr ""
 
-#: src/Settings.php:406
+#: src/Settings.php:413
 msgid "Accept Gift Cards"
 msgstr ""
 
-#: src/Settings.php:407
+#: src/Settings.php:414
 msgid "If enabled, customers will be able to redeem Leat gift cards."
 msgstr ""
 
-#: src/Settings.php:414
+#: src/Settings.php:421
 msgid "Disable Gift Card Recipient Email"
 msgstr ""
 
-#: src/Settings.php:415
+#: src/Settings.php:422
 msgid "If enabled, customers will not be asked for a recipient email during checkout when purchasing gift cards. The gift card will be sent to the customer's own email address."
 msgstr ""
 
-#: src/Settings.php:422
+#: src/Settings.php:429
 msgid "Disable Gift Card Recipient Message"
 msgstr ""
 
-#: src/Settings.php:423
+#: src/Settings.php:430
 msgid "If enabled, customers will not be asked for an optional custom message to be added to the gift card when purchasing a gift card."
 msgstr ""
 
-#: src/Settings.php:430
+#: src/Settings.php:437
 msgid "Checking Balance Text"
 msgstr ""
 
-#: src/Settings.php:431
+#: src/Settings.php:438
 msgid "The text shown while checking a gift card balance."
 msgstr ""
 
-#: src/Settings.php:433
+#: src/Settings.php:440
 msgid "Checking gift card balance..."
 msgstr ""
 
-#: src/Settings.php:440
+#: src/Settings.php:447
 msgid "Gift Card Applied Success Message"
 msgstr ""
 
 #. translators: %s: a list of placeholders
-#: src/Settings.php:442
+#: src/Settings.php:449
 #, php-format
 msgid "The success message shown when a gift card is applied. Use placeholders: %s"
 msgstr ""
 
 #. translators: %1$s: gift card code, %2$s: gift card balance
-#: src/Settings.php:445
+#: src/Settings.php:452
 msgid "Gift card {{ code }} applied. Balance: {{ balance }}"
 msgstr ""
 
-#: src/Settings.php:452
+#: src/Settings.php:459
 msgid "Only Reward Known Contacts"
 msgstr ""
 
-#: src/Settings.php:453
+#: src/Settings.php:460
 msgid "If enabled, credits will only be attributed to contacts that already exist in Leat. New contacts will not be created automatically."
 msgstr ""
 
-#: src/Settings.php:461
+#: src/Settings.php:468
 msgid "Prepaid Top-up Order Status"
 msgstr ""
 
-#: src/Settings.php:462
+#: src/Settings.php:469
 msgid "Select the order status that triggers adding value to the customer's prepaid balance."
 msgstr ""
 
-#: src/Settings.php:469
+#: src/Settings.php:476
 msgid "Reverse Prepaid Top-up Statuses"
 msgstr ""
 
-#: src/Settings.php:470
+#: src/Settings.php:477
 msgid "Select order statuses that should reverse a previously completed prepaid top-up transaction."
 msgstr ""
 
@@ -2007,182 +2002,4 @@ msgstr ""
 #. translators: %1$s: gift card code, %2$s: gift card balance
 #: src/Utils/GiftcardDisplay.php:50
 msgid "✅ Gift card {{ code }} applied. Balance: {{ balance }}"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:614
-msgid "Save settings"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:632
-msgid "Go to Leat dashboard"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:2904
-msgid "Select a language"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:2932
-msgid "Languages"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:5641
-#: dist/admin/assets/index-c4c1d6fc.js:38953
-msgid "Learn how to display the dashboard"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:9117
-#: dist/admin/assets/index-c4c1d6fc.js:9440
-msgid "Rule settings"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:9140
-msgid "The amount of credits customers will earn will be calculated based on the rules you have set up in the Leat Dashboard."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:9700
-msgid "Select an option"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:10988
-#: dist/admin/assets/index-c4c1d6fc.js:11813
-#: dist/admin/assets/index-c4c1d6fc.js:31219
-#: dist/admin/assets/index-c4c1d6fc.js:32421
-#: dist/admin/assets/index-c4c1d6fc.js:34522
-#: dist/admin/assets/index-c4c1d6fc.js:35315
-msgid "Save rule"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:11006
-#: dist/admin/assets/index-c4c1d6fc.js:31237
-#: dist/admin/assets/index-c4c1d6fc.js:38137
-msgid "General"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:11068
-msgid "Credit Calculation"
-msgstr ""
-
-#. translators: %s: Link to the Leat Dashboard
-#: dist/admin/assets/index-c4c1d6fc.js:11100
-#, js-format
-msgid "These settings control the appearance on your WordPress site. The actual credit calculation is configured in the <a href=\"%s\" class=\"underline\" target=\"_blank\" rel=\"noopener noreferrer\">Leat Dashboard</a>."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:11547
-#: dist/admin/assets/index-c4c1d6fc.js:32155
-msgid "Details"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:11942
-#: dist/admin/assets/index-c4c1d6fc.js:32562
-msgid "New rule"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:15184
-#: dist/admin/assets/index-c4c1d6fc.js:17890
-msgid "Created at"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:15938
-msgid "Create rules that reward customers with credits when they perform certain actions. For example, you can reward customers with credits when they create an account or place an order."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:20534
-msgid "Existing Leat user?"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:20535
-msgid "Connect your account to get started."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:20545
-msgid "New to Leat?"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:20546
-msgid "Create a new account to get started."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:22660
-msgid "Show"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:22677
-msgid "Hide"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:22784
-msgid "Save API Key"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:22793
-msgid "Save your API key to connect to a shop"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:23021
-msgid "There was an error loading your shops. Please try again later."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:23063
-msgid "Loading your shops..."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:23304
-msgid "API key must be exactly 53 characters long"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:23438
-msgid "Learn how to get your API key"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:23476
-msgid "Connect to Leat"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:25416
-msgid "Only customers who have an account on your store will be included in the loyalty program."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:25823
-msgid "Back"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:25841
-msgid "Save and continue"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:32830
-msgid "Allowing customers to enter a gift card recipient email during checkout is not supported for the WooCommerce Checkout Block, because dynamic fields are not supported in the WooCommerce Checkout Block yet."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:32882
-msgid "You are allowing customers to enter a custom message when sending a gift card by email. Make sure to include the {{ custom.message }} merge tag in your gift card email template in the Leat dashboard."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:33199
-msgid "Learn how to sell gift cards"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:37117
-msgid "Redeeming prepaid is not yet available."
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:38152
-msgid "Giftcards"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:38157
-msgid "Prepaid"
-msgstr ""
-
-#: dist/admin/assets/index-c4c1d6fc.js:38162
-msgid "Customer Dashboard"
-msgstr ""
-
-#: dist/frontend/assets/index-78840086.js:4349
-msgid "Reward image"
-msgstr ""
-
-#: dist/frontend/assets/index-78840086.js:5323
-msgid "Tier image"
 msgstr ""

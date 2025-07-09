@@ -43,12 +43,15 @@ class ApiService {
 	/**
 	 * Log API errors.
 	 *
-	 * @param \Throwable $e       The throwable to log.
+	 * @param \Throwable|PiggyRequestException $e       The throwable to log.
 	 * @param string     $context Additional context for the error.
 	 */
-	public function log_exception( \Throwable $e, string $context = '' ) {
+	public function log_exception( \Throwable|PiggyRequestException $e, string $context = '' ) {
+		$this->logger->info( 'API Error: ' . $e->getMessage(), [], true );
+
 		if ( $e instanceof PiggyRequestException ) {
 			$error_bag = $e->getErrorBag();
+
 			$this->logger->error(
 				'API Error Details: ' .
 					wp_json_encode(

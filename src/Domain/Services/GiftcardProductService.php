@@ -844,11 +844,6 @@ class GiftcardProductService {
 	public function save_giftcard_recipient_email( $order_id ): void {
 		$this->logger->info( "Attempting to save gift card recipient email for order: {$order_id}" );
 
-		// Log the POST data to see what's being received
-		$this->logger->info( 'POST data for gift card recipient: ' . json_encode( $_POST ) );
-
-		// During checkout, the nonce might not be present or might be invalid
-		// Let's be more lenient with the nonce verification
 		$nonce_valid = true;
 		if ( isset( $_POST['leat_giftcard_recipient_nonce'] ) ) {
 			$nonce_valid = wp_verify_nonce(
@@ -864,7 +859,7 @@ class GiftcardProductService {
 		}
 
 		// Log whether the email field exists in POST data
-		$this->logger->info( 'Checking if giftcard_recipient_email exists in POST data: ' . ( isset( $_POST['giftcard_recipient_email'] ) ? 'yes' : 'no' ) );
+		$this->logger->info( 'Checking if giftcard_recipient_email exists in POST data: ' . ( isset( $_POST['giftcard_recipient_email'] ) ? 'yes' : 'no' ), [], true );
 
 		if ( ! empty( $_POST['giftcard_recipient_email'] ) ) {
 			$email = sanitize_email( wp_unslash( $_POST['giftcard_recipient_email'] ) );

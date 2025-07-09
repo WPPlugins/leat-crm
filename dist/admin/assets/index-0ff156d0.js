@@ -4634,7 +4634,7 @@ function create_if_block_5$4(ctx) {
     }
   };
 }
-function create_if_block_4$5(ctx) {
+function create_if_block_4$6(ctx) {
   let circlehelp;
   let current;
   circlehelp = new CircleHelp({
@@ -4888,7 +4888,7 @@ function create_fragment$1b(ctx) {
   let div2_class_value;
   let div5_class_value;
   let current;
-  const if_block_creators = [create_if_block_2$d, create_if_block_3$8, create_if_block_4$5, create_if_block_5$4];
+  const if_block_creators = [create_if_block_2$d, create_if_block_3$8, create_if_block_4$6, create_if_block_5$4];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -11060,7 +11060,7 @@ function create_default_slot_8$7(ctx) {
     }
   };
 }
-function create_if_block_4$4(ctx) {
+function create_if_block_4$5(ctx) {
   let alert;
   let current;
   alert = new Alert({
@@ -11199,7 +11199,7 @@ function create_default_slot_6$b(ctx) {
   let current;
   let if_block0 = (
     /*$rule*/
-    ctx[0].type.value === "PLACE_ORDER" && create_if_block_4$4(ctx)
+    ctx[0].type.value === "PLACE_ORDER" && create_if_block_4$5(ctx)
   );
   const settingsinput_spread_levels = [
     /*$rule*/
@@ -11286,7 +11286,7 @@ function create_default_slot_6$b(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_4$4(ctx2);
+          if_block0 = create_if_block_4$5(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div1, t0);
@@ -16758,7 +16758,7 @@ function create_if_block_3$6(ctx) {
   let if_block2 = (
     /*$querySyncInformation*/
     ctx[3].data.type === "sync" && /*$querySyncInformation*/
-    ((_a = ctx[3].data.last_sync) == null ? void 0 : _a.error) && create_if_block_4$3(ctx)
+    ((_a = ctx[3].data.last_sync) == null ? void 0 : _a.error) && create_if_block_4$4(ctx)
   );
   return {
     c() {
@@ -16832,7 +16832,7 @@ function create_if_block_3$6(ctx) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_4$3(ctx2);
+          if_block2 = create_if_block_4$4(ctx2);
           if_block2.c();
           if_block2.m(div2, null);
         }
@@ -17244,7 +17244,7 @@ function create_if_block_6$2(ctx) {
     }
   };
 }
-function create_if_block_4$3(ctx) {
+function create_if_block_4$4(ctx) {
   let div;
   let span0;
   let t1;
@@ -22776,7 +22776,7 @@ function create_if_block_5$1(ctx) {
     }
   };
 }
-function create_if_block_4$2(ctx) {
+function create_if_block_4$3(ctx) {
   let div;
   let p;
   let t1;
@@ -23127,7 +23127,7 @@ function create_fragment$u(ctx) {
   );
   let if_block1 = (
     /*showSavePrompt*/
-    ctx[3] && create_if_block_4$2(ctx)
+    ctx[3] && create_if_block_4$3(ctx)
   );
   let if_block2 = (
     /*$apiKeyQuery*/
@@ -23213,7 +23213,7 @@ function create_fragment$u(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_4$2(ctx2);
+          if_block1 = create_if_block_4$3(ctx2);
           if_block1.c();
           if_block1.m(t2.parentNode, t2);
         }
@@ -23820,6 +23820,7 @@ var zBasePluginOptions = z.object({
   credits_name: zTranslatableText,
   credits_spend_rule_progress: zTranslatableText,
   include_guests: zSwitch,
+  enable_order_processing: zSwitch,
   dashboard_show_join_program_cta: zSwitch,
   reward_order_statuses: zSelect,
   withdraw_order_statuses: zCheckboxes,
@@ -24877,7 +24878,6 @@ function create_if_block_2$7(ctx) {
   let settingstranslateableinput1;
   let updating_value_1;
   let t2;
-  let div1;
   let settingsswitch0;
   let updating_value_2;
   let t3;
@@ -24885,14 +24885,14 @@ function create_if_block_2$7(ctx) {
   let settingsswitch1;
   let updating_value_3;
   let t5;
-  let div2;
+  let div1;
   let settingsselect0;
   let updating_value_4;
   let t6;
   let settingscheckboxes0;
   let updating_value_5;
   let t7;
-  let div3;
+  let div2;
   let settingsselect1;
   let updating_value_6;
   let t8;
@@ -24943,8 +24943,9 @@ function create_if_block_2$7(ctx) {
   settingstranslateableinput1 = new Settings_translateable_input({ props: settingstranslateableinput1_props });
   binding_callbacks.push(() => bind(settingstranslateableinput1, "value", settingstranslateableinput1_value_binding));
   const settingsswitch0_spread_levels = [
+    { class: "py-4" },
     /*$settingsState*/
-    ctx[1].include_guests
+    ctx[1].enable_order_processing
   ];
   function settingsswitch0_value_binding(value) {
     ctx[5](value);
@@ -24955,16 +24956,16 @@ function create_if_block_2$7(ctx) {
   }
   if (
     /*$settingsState*/
-    ctx[1].include_guests.value !== void 0
+    ctx[1].enable_order_processing.value !== void 0
   ) {
     settingsswitch0_props.value = /*$settingsState*/
-    ctx[1].include_guests.value;
+    ctx[1].enable_order_processing.value;
   }
   settingsswitch0 = new Settings_switch({ props: settingsswitch0_props });
   binding_callbacks.push(() => bind(settingsswitch0, "value", settingsswitch0_value_binding));
   let if_block = (
     /*$settingsState*/
-    ctx[1].include_guests.value === "off" && create_if_block_3$4()
+    ctx[1].enable_order_processing.value === "on" && create_if_block_3$4(ctx)
   );
   const settingsswitch1_spread_levels = [
     { class: "py-4" },
@@ -24972,7 +24973,7 @@ function create_if_block_2$7(ctx) {
     ctx[1].only_reward_known_contacts
   ];
   function settingsswitch1_value_binding(value) {
-    ctx[6](value);
+    ctx[7](value);
   }
   let settingsswitch1_props = {};
   for (let i = 0; i < settingsswitch1_spread_levels.length; i += 1) {
@@ -24999,7 +25000,7 @@ function create_if_block_2$7(ctx) {
     }
   ];
   function settingsselect0_value_binding(value) {
-    ctx[7](value);
+    ctx[8](value);
   }
   let settingsselect0_props = {};
   for (let i = 0; i < settingsselect0_spread_levels.length; i += 1) {
@@ -25019,7 +25020,7 @@ function create_if_block_2$7(ctx) {
     ctx[1].withdraw_order_statuses
   ];
   function settingscheckboxes0_value_binding(value) {
-    ctx[8](value);
+    ctx[9](value);
   }
   let settingscheckboxes0_props = {};
   for (let i = 0; i < settingscheckboxes0_spread_levels.length; i += 1) {
@@ -25046,7 +25047,7 @@ function create_if_block_2$7(ctx) {
     }
   ];
   function settingsselect1_value_binding(value) {
-    ctx[9](value);
+    ctx[10](value);
   }
   let settingsselect1_props = {};
   for (let i = 0; i < settingsselect1_spread_levels.length; i += 1) {
@@ -25066,7 +25067,7 @@ function create_if_block_2$7(ctx) {
     ctx[1].giftcard_withdraw_order_statuses
   ];
   function settingscheckboxes1_value_binding(value) {
-    ctx[10](value);
+    ctx[11](value);
   }
   let settingscheckboxes1_props = {};
   for (let i = 0; i < settingscheckboxes1_spread_levels.length; i += 1) {
@@ -25090,7 +25091,6 @@ function create_if_block_2$7(ctx) {
       t1 = space();
       create_component(settingstranslateableinput1.$$.fragment);
       t2 = space();
-      div1 = element("div");
       create_component(settingsswitch0.$$.fragment);
       t3 = space();
       if (if_block)
@@ -25098,19 +25098,18 @@ function create_if_block_2$7(ctx) {
       t4 = space();
       create_component(settingsswitch1.$$.fragment);
       t5 = space();
-      div2 = element("div");
+      div1 = element("div");
       create_component(settingsselect0.$$.fragment);
       t6 = space();
       create_component(settingscheckboxes0.$$.fragment);
       t7 = space();
-      div3 = element("div");
+      div2 = element("div");
       create_component(settingsselect1.$$.fragment);
       t8 = space();
       create_component(settingscheckboxes1.$$.fragment);
       attr(div0, "class", "grid grid-cols-1 gap-y-2 pb-4");
       attr(div1, "class", "py-4");
       attr(div2, "class", "py-4");
-      attr(div3, "class", "py-4");
     },
     m(target, anchor) {
       insert(target, div0, anchor);
@@ -25120,23 +25119,22 @@ function create_if_block_2$7(ctx) {
       insert(target, t1, anchor);
       mount_component(settingstranslateableinput1, target, anchor);
       insert(target, t2, anchor);
-      insert(target, div1, anchor);
-      mount_component(settingsswitch0, div1, null);
-      append(div1, t3);
+      mount_component(settingsswitch0, target, anchor);
+      insert(target, t3, anchor);
       if (if_block)
-        if_block.m(div1, null);
+        if_block.m(target, anchor);
       insert(target, t4, anchor);
       mount_component(settingsswitch1, target, anchor);
       insert(target, t5, anchor);
-      insert(target, div2, anchor);
-      mount_component(settingsselect0, div2, null);
-      append(div2, t6);
-      mount_component(settingscheckboxes0, div2, null);
+      insert(target, div1, anchor);
+      mount_component(settingsselect0, div1, null);
+      append(div1, t6);
+      mount_component(settingscheckboxes0, div1, null);
       insert(target, t7, anchor);
-      insert(target, div3, anchor);
-      mount_component(settingsselect1, div3, null);
-      append(div3, t8);
-      mount_component(settingscheckboxes1, div3, null);
+      insert(target, div2, anchor);
+      mount_component(settingsselect1, div2, null);
+      append(div2, t8);
+      mount_component(settingscheckboxes1, div2, null);
       current = true;
     },
     p(ctx2, dirty) {
@@ -25173,32 +25171,36 @@ function create_if_block_2$7(ctx) {
       }
       settingstranslateableinput1.$set(settingstranslateableinput1_changes);
       const settingsswitch0_changes = dirty & /*$settingsState*/
-      2 ? get_spread_update(settingsswitch0_spread_levels, [get_spread_object(
-        /*$settingsState*/
-        ctx2[1].include_guests
-      )]) : {};
+      2 ? get_spread_update(settingsswitch0_spread_levels, [
+        settingsswitch0_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].enable_order_processing
+        )
+      ]) : {};
       if (!updating_value_2 && dirty & /*$settingsState*/
       2) {
         updating_value_2 = true;
         settingsswitch0_changes.value = /*$settingsState*/
-        ctx2[1].include_guests.value;
+        ctx2[1].enable_order_processing.value;
         add_flush_callback(() => updating_value_2 = false);
       }
       settingsswitch0.$set(settingsswitch0_changes);
       if (
         /*$settingsState*/
-        ctx2[1].include_guests.value === "off"
+        ctx2[1].enable_order_processing.value === "on"
       ) {
         if (if_block) {
+          if_block.p(ctx2, dirty);
           if (dirty & /*$settingsState*/
           2) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_3$4();
+          if_block = create_if_block_3$4(ctx2);
           if_block.c();
           transition_in(if_block, 1);
-          if_block.m(div1, null);
+          if_block.m(t4.parentNode, t4);
         }
       } else if (if_block) {
         group_outros();
@@ -25332,19 +25334,19 @@ function create_if_block_2$7(ctx) {
         detach(t0);
         detach(t1);
         detach(t2);
-        detach(div1);
+        detach(t3);
         detach(t4);
         detach(t5);
-        detach(div2);
+        detach(div1);
         detach(t7);
-        detach(div3);
+        detach(div2);
       }
       destroy_component(settingsapikey);
       destroy_component(settingstranslateableinput0, detaching);
       destroy_component(settingstranslateableinput1, detaching);
-      destroy_component(settingsswitch0);
+      destroy_component(settingsswitch0, detaching);
       if (if_block)
-        if_block.d();
+        if_block.d(detaching);
       destroy_component(settingsswitch1, detaching);
       destroy_component(settingsselect0);
       destroy_component(settingscheckboxes0);
@@ -25408,6 +25410,112 @@ function create_if_block$e(ctx) {
   };
 }
 function create_if_block_3$4(ctx) {
+  let div;
+  let settingsswitch;
+  let updating_value;
+  let t;
+  let current;
+  const settingsswitch_spread_levels = [
+    /*$settingsState*/
+    ctx[1].include_guests
+  ];
+  function settingsswitch_value_binding(value) {
+    ctx[6](value);
+  }
+  let settingsswitch_props = {};
+  for (let i = 0; i < settingsswitch_spread_levels.length; i += 1) {
+    settingsswitch_props = assign(settingsswitch_props, settingsswitch_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].include_guests.value !== void 0
+  ) {
+    settingsswitch_props.value = /*$settingsState*/
+    ctx[1].include_guests.value;
+  }
+  settingsswitch = new Settings_switch({ props: settingsswitch_props });
+  binding_callbacks.push(() => bind(settingsswitch, "value", settingsswitch_value_binding));
+  let if_block = (
+    /*$settingsState*/
+    ctx[1].include_guests.value === "off" && create_if_block_4$2()
+  );
+  return {
+    c() {
+      div = element("div");
+      create_component(settingsswitch.$$.fragment);
+      t = space();
+      if (if_block)
+        if_block.c();
+      attr(div, "class", "py-4");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      mount_component(settingsswitch, div, null);
+      append(div, t);
+      if (if_block)
+        if_block.m(div, null);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const settingsswitch_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingsswitch_spread_levels, [get_spread_object(
+        /*$settingsState*/
+        ctx2[1].include_guests
+      )]) : {};
+      if (!updating_value && dirty & /*$settingsState*/
+      2) {
+        updating_value = true;
+        settingsswitch_changes.value = /*$settingsState*/
+        ctx2[1].include_guests.value;
+        add_flush_callback(() => updating_value = false);
+      }
+      settingsswitch.$set(settingsswitch_changes);
+      if (
+        /*$settingsState*/
+        ctx2[1].include_guests.value === "off"
+      ) {
+        if (if_block) {
+          if (dirty & /*$settingsState*/
+          2) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block_4$2();
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(div, null);
+        }
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
+        check_outros();
+      }
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(settingsswitch.$$.fragment, local);
+      transition_in(if_block);
+      current = true;
+    },
+    o(local) {
+      transition_out(settingsswitch.$$.fragment, local);
+      transition_out(if_block);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_component(settingsswitch);
+      if (if_block)
+        if_block.d();
+    }
+  };
+}
+function create_if_block_4$2(ctx) {
   let div;
   let alert;
   let current;
@@ -25561,7 +25669,7 @@ function create_fragment$p(ctx) {
     p(ctx2, [dirty]) {
       const settingssection_changes = {};
       if (dirty & /*$$scope, $query, $settingsState*/
-      4099) {
+      8195) {
         settingssection_changes.$$scope = { dirty, ctx: ctx2 };
       }
       settingssection.$set(settingssection_changes);
@@ -25612,6 +25720,12 @@ function instance$o($$self, $$props, $$invalidate) {
     }
   }
   function settingsswitch0_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.enable_order_processing.value, value)) {
+      $settingsState.enable_order_processing.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingsswitch_value_binding(value) {
     if ($$self.$$.not_equal($settingsState.include_guests.value, value)) {
       $settingsState.include_guests.value = value;
       settingsState.set($settingsState);
@@ -25662,6 +25776,7 @@ function instance$o($$self, $$props, $$invalidate) {
     settingstranslateableinput0_value_binding,
     settingstranslateableinput1_value_binding,
     settingsswitch0_value_binding,
+    settingsswitch_value_binding,
     settingsswitch1_value_binding,
     settingsselect0_value_binding,
     settingscheckboxes0_value_binding,

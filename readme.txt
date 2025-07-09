@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 1.8.2
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,27 @@ Your customer data and loyalty program settings are safely stored in your Leat a
    - hide_zero: Set to "yes" to hide when points are zero
    - wrapper_class: Add custom CSS classes
    - user_id: (Admin only) Show points for a specific user
+
+== Upgrade Notice ==
+
+= 2.0.0 =
+**IMPORTANT**: This is a major version update with significant changes to order processing (V3 Order API). Please test thoroughly on a staging environment before updating your live site. Always backup your site before updating.
+
+= General Upgrade Guidelines =
+Before updating any version of this plugin, especially major versions (x.0.0), we strongly recommend:
+1. Create a full backup of your website and database
+2. Test the update on a staging environment first
+3. Thoroughly test the complete purchase flow including:
+   - Order placement and completion
+   - Account creation
+   - Point earning and redemption
+   - Coupon/voucher functionality
+   - Gift card processing
+   - Customer dashboard functionality
+   - Email notifications and automation
+4. Verify all loyalty program functionality works as expected
+5. Check that your existing rewards, vouchers, and customer data remain intact
+6. Test during low-traffic periods if possible to minimize impact on sales
 
 == Changelog ==
 
@@ -275,3 +296,8 @@ Your customer data and loyalty program settings are safely stored in your Leat a
 = 1.8.2 =
 
 * Bug fix: Fix how data is passed to Gutenberg components for server sdie rendering
+
+= 2.0.0 =
+
+* Feature: Major order processing overhaul with the new V3 Order API
+* Bug fix: In some occasions there could be a fatal error on account creation for sites that are using WPML

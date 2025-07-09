@@ -93,7 +93,6 @@ class Giftcards extends AbstractRoute {
 		} catch ( RouteException $e ) {
 			throw $e;
 		} catch ( \Throwable $th ) {
-			error_log( 'Error checking gift card balance: ' . $th->getMessage() );
 			throw new RouteException( 'error_checking_giftcard_balance', 'Error checking gift card balance', 500 );
 		}
 	}

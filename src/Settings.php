@@ -69,11 +69,18 @@ class Settings {
 			'description' => sprintf( __( 'The format of the credits balance message that will be displayed to the user. The following placeholders can be used: %s', 'leat-crm' ), '{{ credits }}, {{ credits_currency }} and {{ credits_required }}' ),
 		);
 		$settings[] = array(
+			'id'          => 'enable_order_processing',
+			'default'     => 'on',
+			'type'        => 'switch',
+			'label'       => __( 'Enable order processing', 'leat-crm' ),
+			'description' => __( 'Enable order processing for customers without an account (guests).', 'leat-crm' ),
+		);
+		$settings[] = array(
 			'id'          => 'include_guests',
 			'default'     => 'off',
 			'type'        => 'switch',
 			'label'       => __( 'Include guests', 'leat-crm' ),
-			'description' => __( 'Include customers without an account (guests) in your loyalty program.', 'leat-crm' ),
+			'description' => __( 'Add orders to Leat for customers without an account (guests).', 'leat-crm' ),
 		);
 		$settings[] = array(
 			'id'          => 'reward_order_statuses',

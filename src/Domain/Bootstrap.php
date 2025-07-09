@@ -19,18 +19,20 @@ use Leat\WooCommerceAccountTab;
 use Leat\Domain\Services\ApiService;
 use Leat\Domain\Services\ContactService;
 use Leat\Domain\Services\Customer\CustomerAttributeSync;
-use Leat\Domain\Services\Customer\CustomerLanguageSync;
 use Leat\Domain\Services\Customer\NewCustomerService;
 use Leat\Domain\Services\EarnRules;
 use Leat\Domain\Services\GiftcardProductService;
 use Leat\Domain\Services\GiftcardCouponService;
-use Leat\Domain\Services\LoyaltyManager;
-use Leat\Domain\Services\Order\OrderCreditHandler;
-use Leat\Domain\Services\Order\OrderProcessor;
+use Leat\Domain\Services\OrderProcessor;
+use Leat\Domain\Services\ReturnHandler;
+use Leat\Domain\Services\OrderService;
+use Leat\Domain\Services\OrderReturnService;
 use Leat\Domain\Services\PromotionRulesService;
 use Leat\Domain\Services\SpendRulesService;
 use Leat\Domain\Services\TierService;
 use Leat\Domain\Services\ReferralTrackingService;
+use Leat\Domain\Services\ProductService;
+use Leat\Domain\Services\CategoryService;
 
 use Leat\Infrastructure\Blocks\BlocksManager;
 use Leat\Infrastructure\Blocks\GiftcardCouponIntegration;
@@ -53,8 +55,19 @@ use Leat\Infrastructure\Repositories\LeatGiftcardRepository;
 use Leat\Infrastructure\Repositories\LeatPrepaidRepository;
 use Leat\Infrastructure\Repositories\WPPrepaidRepository;
 use Leat\Domain\Interfaces\LeatPrepaidRepositoryInterface;
+use Leat\Domain\Interfaces\LeatOrderRepositoryInterface;
+use Leat\Domain\Interfaces\LeatOrderReturnRepositoryInterface;
+use Leat\Domain\Interfaces\LeatProductRepositoryInterface;
 use Leat\Domain\Services\PrepaidProductService;
 use Leat\Infrastructure\Repositories\WPContactRepository;
+use Leat\Infrastructure\Repositories\LeatOrderRepository;
+use Leat\Infrastructure\Repositories\LeatOrderReturnRepository;
+use Leat\Infrastructure\Repositories\LeatProductRepository;
+use Leat\Infrastructure\Repositories\LeatCategoryRepository;
+use Leat\Infrastructure\Formatters\OrderResultFormatter;
+use Leat\Infrastructure\Formatters\ReturnFormatter;
+use Leat\Domain\Interfaces\LeatCategoryRepositoryInterface;
+use Leat\Cli\CliRegistry;
 
 /**
  * Takes care of bootstrapping the plugin.
@@ -126,7 +139,7 @@ class Bootstrap {
 			}
 		}
 
-		$is_rest = wc()->is_rest_api_request();
+		$is_rest = \wc()->is_rest_api_request();
 
 		// Load and init assets.
 		$this->container->get( Api::class )->init();
@@ -148,11 +161,11 @@ class Bootstrap {
 		$this->container->get( ReferralBlock::class )->init();
 
 		// Services
-		$this->container->get( LoyaltyManager::class );
+		$this->container->get( OrderProcessor::class )->init();
 		$this->container->get( NewCustomerService::class )->init();
 		$this->container->get( CustomerAttributeSync::class )->init();
-		$this->container->get( CustomerLanguageSync::class )->init();
 		$this->container->get( ReferralTrackingService::class )->init();
+		$this->container->get( ReturnHandler::class )->init();
 
 		// Domain
 		$this->container->get( SyncVouchers::class )->init();
@@ -170,6 +183,9 @@ class Bootstrap {
 		}
 
 		$this->register_blocks_integration();
+
+		// Initialize CLI commands if WP_CLI is available.
+		CliRegistry::init();
 
 		/**
 		 * Action triggered after Leat initialization finishes.
@@ -412,14 +428,6 @@ class Bootstrap {
 			}
 		);
 		$this->container->register(
-			CustomerLanguageSync::class,
-			function ( Container $container ) {
-				return new CustomerLanguageSync(
-					$container->get( LeatContactRepository::class )
-				);
-			}
-		);
-		$this->container->register(
 			NewCustomerService::class,
 			function ( Container $container ) {
 				return new NewCustomerService(
@@ -431,32 +439,15 @@ class Bootstrap {
 			OrderProcessor::class,
 			function ( Container $container ) {
 				return new OrderProcessor(
-					$container->get( Connection::class ),
 					$container->get( LeatContactRepository::class ),
 					$container->get( WPContactRepository::class ),
-					$container->get( EarnRules::class ),
-					$container->get( Settings::class )
-				);
-			}
-		);
-		$this->container->register(
-			OrderCreditHandler::class,
-			function ( Container $container ) {
-				return new OrderCreditHandler(
-					$container->get( Connection::class )
-				);
-			}
-		);
-		$this->container->register(
-			LoyaltyManager::class,
-			function ( Container $container ) {
-				return new LoyaltyManager(
 					$container->get( Settings::class ),
-					$container->get( OrderProcessor::class ),
-					$container->get( OrderCreditHandler::class )
+					$container->get( OrderService::class ),
+					$container->get( OrderReturnService::class )
 				);
 			}
 		);
+
 		$this->container->register(
 			Installer::class,
 			function ( Container $container ) {
@@ -544,6 +535,65 @@ class Bootstrap {
 		);
 
 		$this->container->register(
+			LeatOrderRepositoryInterface::class,
+			function ( Container $container ) {
+				return new LeatOrderRepository( $container->get( ApiService::class ) );
+			}
+		);
+
+		$this->container->register(
+			LeatOrderReturnRepositoryInterface::class,
+			function ( Container $container ) {
+				return new LeatOrderReturnRepository( $container->get( ApiService::class ) );
+			}
+		);
+
+		$this->container->register(
+			OrderResultFormatter::class,
+			function () {
+				return new OrderResultFormatter();
+			}
+		);
+
+		$this->container->register(
+			ReturnFormatter::class,
+			function () {
+				return new ReturnFormatter();
+			}
+		);
+
+		$this->container->register(
+			OrderService::class,
+			function ( Container $container ) {
+				return new OrderService(
+					$container->get( LeatOrderRepositoryInterface::class ),
+					$container->get( OrderResultFormatter::class ),
+					$container->get( ProductService::class )
+				);
+			}
+		);
+
+		$this->container->register(
+			OrderReturnService::class,
+			function ( Container $container ) {
+				return new OrderReturnService(
+					$container->get( LeatOrderReturnRepositoryInterface::class ),
+					$container->get( ReturnFormatter::class )
+				);
+			}
+		);
+
+		$this->container->register(
+			ReturnHandler::class,
+			function ( Container $container ) {
+				return new ReturnHandler(
+					$container->get( OrderReturnService::class ),
+					$container->get( Settings::class )
+				);
+			}
+		);
+
+		$this->container->register(
 			GiftcardCouponService::class,
 			function ( Container $container ) {
 				return new GiftcardCouponService(
@@ -624,6 +674,35 @@ class Bootstrap {
 		);
 
 		$this->container->register(
+			LeatProductRepositoryInterface::class,
+			function ( Container $container ) {
+				return new LeatProductRepository( $container->get( ApiService::class ) );
+			}
+		);
+
+		$this->container->register(
+			LeatCategoryRepositoryInterface::class,
+			function ( Container $container ) {
+				return new LeatCategoryRepository( $container->get( ApiService::class ) );
+			}
+		);
+
+		$this->container->register(
+			CategoryService::class,
+			function ( Container $container ) {
+				return new CategoryService(
+					$container->get( LeatCategoryRepositoryInterface::class )
+				);
+			}
+		);
+
+		$this->container->register(
+			BlocksManager::class,
+			function () {
+				return new BlocksManager();
+			}
+		);
+		$this->container->register(
 			ReferralBlock::class,
 			function ( Container $container ) {
 				return new ReferralBlock(
@@ -635,9 +714,12 @@ class Bootstrap {
 		);
 
 		$this->container->register(
-			BlocksManager::class,
-			function () {
-				return new BlocksManager();
+			ProductService::class,
+			function ( Container $container ) {
+				return new ProductService(
+					$container->get( LeatProductRepositoryInterface::class ),
+					$container->get( CategoryService::class )
+				);
 			}
 		);
 	}

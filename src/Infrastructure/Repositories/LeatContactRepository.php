@@ -10,6 +10,7 @@ use Piggy\Api\Models\Contacts\Contact;
 use Piggy\Api\Models\CustomAttributes\CustomAttribute;
 use Piggy\Api\ApiClient;
 use Leat\Domain\Interfaces\LeatContactRepositoryInterface;
+use Leat\Utils\Common;
 
 /**
  * Repository for handling Leat contact operations.
@@ -709,7 +710,7 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 					'firstname'           => $order->get_billing_first_name(),
 					'lastname'            => $order->get_billing_last_name(),
 					'wp_user_role'        => 'guest',
-					'wp_current_language' => \Leat\Utils\Common::get_current_language(),
+					'wp_current_language' => Common::get_current_language(),
 				];
 			} else {
 				$user_id = $order->get_user_id();
@@ -723,7 +724,7 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 					'wp_account_age_days' => floor( ( time() - strtotime( $user->user_registered ) ) / ( 60 * 60 * 24 ) ),
 					'wp_last_login'       => get_user_meta( $user_id, 'leat_last_login', true ) ?: '',
 					'wp_post_count'       => count_user_posts( $user_id ),
-					'wp_current_language' => \Leat\Utils\Common::get_current_language(),
+					'wp_current_language' => Common::get_current_language(),
 				];
 			}
 
@@ -760,7 +761,7 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 			'wp_last_login'       => get_user_meta( $user_id, 'leat_last_login', true ) ?: '',
 			'wp_post_count'       => count_user_posts( $user_id ),
 			'wp_multisite_blogs'  => is_multisite() ? $this->get_multisite_blogs( $user_id ) : '',
-			'wp_current_language' => \Leat\Utils\Common::get_current_language(),
+			'wp_current_language' => Common::get_current_language(),
 		];
 
 		$wc_attributes = $this->get_wc_order_data( $user_id );
@@ -1024,7 +1025,7 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 			'firstname'                              => $current_order->get_billing_first_name(),
 			'lastname'                               => $current_order->get_billing_last_name(),
 			'wp_user_role'                           => 'guest',
-			'wp_current_language'                    => \Leat\Utils\Common::get_current_language(),
+			'wp_current_language'                    => Common::get_current_language(),
 		];
 	}
 }

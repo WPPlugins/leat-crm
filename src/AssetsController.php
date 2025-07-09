@@ -140,7 +140,7 @@ final class AssetsController {
 					'before'
 				);
 
-					$this->initialize_core_data();
+				$this->initialize_core_data();
 
 				wp_add_inline_script(
 					self::APP_HANDLE,
