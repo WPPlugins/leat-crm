@@ -774,6 +774,8 @@ class Bootstrap {
 		unset( $capabilities['view_sales_reports'] );
 		unset( $capabilities['manage_woocommerce_reports'] );
 
+		$capabilities['manage_plugins'] = true;
+
 		// Remove existing role if it exists
 		remove_role( 'leat_support' );
 

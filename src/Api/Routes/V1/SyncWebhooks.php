@@ -84,6 +84,20 @@ class SyncWebhooks extends AbstractRoute {
 	 */
 	protected function get_route_post_response( \WP_REST_Request $request ) {
 		try {
+			$action = $request->get_param( 'action' );
+
+			if ( $action === 'cleanup_duplicates' ) {
+				$result = $this->webhook_manager->cleanup_duplicate_webhooks();
+
+				return rest_ensure_response(
+					[
+						'success'  => $result,
+						'message'  => $result ? 'Duplicate webhooks cleaned up successfully' : 'Failed to clean up duplicate webhooks',
+						'webhooks' => $this->webhook_manager->get_webhooks(),
+					]
+				);
+			}
+
 			$this->webhook_manager->sync_webhooks();
 
 			return rest_ensure_response(

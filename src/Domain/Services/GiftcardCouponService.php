@@ -49,14 +49,14 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 	 *
 	 * @var LeatGiftcardRepositoryInterface
 	 */
-	private $leatGiftcardRepository;
+	private $leat_giftcard_repository;
 
 	/**
 	 * Giftcard display utility instance.
 	 *
 	 * @var GiftcardDisplay
 	 */
-	private $giftcardDisplay;
+	private $giftcard_display;
 
 	/**
 	 * Balance check cache time in seconds (2 minutes).
@@ -69,17 +69,17 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 	 * Constructor.
 	 *
 	 * @param WPGiftcardCouponRepositoryInterface $repository             Gift card coupon repository instance.
-	 * @param LeatGiftcardRepositoryInterface     $leatGiftcardRepository Leat giftcard repository instance.
+	 * @param LeatGiftcardRepositoryInterface     $leat_giftcard_repository Leat giftcard repository instance.
 	 */
 	public function __construct(
 		Settings $settings,
 		WPGiftcardCouponRepositoryInterface $repository,
-		LeatGiftcardRepositoryInterface $leatGiftcardRepository,
+		LeatGiftcardRepositoryInterface $leat_giftcard_repository,
 	) {
 		$this->settings               = $settings;
 		$this->repository             = $repository;
-		$this->leatGiftcardRepository = $leatGiftcardRepository;
-		$this->giftcardDisplay        = new GiftcardDisplay( $settings );
+		$this->leat_giftcard_repository = $leat_giftcard_repository;
+		$this->giftcard_display        = new GiftcardDisplay( $settings );
 
 		$this->logger = new Logger( 'giftcard-coupon-service' );
 	}
@@ -138,6 +138,9 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 		// Add filter for gift card coupons in admin
 		add_action( 'restrict_manage_posts', [ $this, 'add_giftcard_filter_to_coupon_list' ] );
 		add_filter( 'parse_query', [ $this, 'filter_coupon_list_by_giftcard' ] );
+
+		// Handle webhook for gift card transaction created
+		add_action( 'leat_webhook_giftcard_transaction_created', [ $this, 'handle_giftcard_transaction_created_webhook' ] );
 	}
 
 	private function is_giftcard_coupon( string $coupon_code ): bool {
@@ -160,7 +163,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 			}
 
 			try {
-				$giftcard = $this->leatGiftcardRepository->find_by_hash( $coupon_code );
+				$giftcard = $this->leat_giftcard_repository->find_by_hash( $coupon_code );
 
 				if ( $giftcard ) {
 
@@ -204,7 +207,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 		}
 
 		try {
-			$giftcard = $this->leatGiftcardRepository->find_by_hash( $coupon_code );
+			$giftcard = $this->leat_giftcard_repository->find_by_hash( $coupon_code );
 
 			if ( $giftcard ) {
 
@@ -346,7 +349,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 					return $response;
 				}
 
-				$giftcard = $this->leatGiftcardRepository->find_by_hash( $coupon_code );
+				$giftcard = $this->leat_giftcard_repository->find_by_hash( $coupon_code );
 
 				if ( $giftcard ) {
 
@@ -515,7 +518,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 
 				$hash = $coupon->get_code();
 
-				$giftcard = $this->leatGiftcardRepository->find_by_hash( $hash );
+				$giftcard = $this->leat_giftcard_repository->find_by_hash( $hash );
 
 				if ( ! $giftcard ) {
 					$this->logger->error(
@@ -648,7 +651,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 				// If the coupon doesn't exist or isn't a gift card, check if it's a gift card in Leat
 				if ( ! $coupon || ! $this->repository->is_giftcard( $coupon ) ) {
 					// Check if this is a gift card in Leat by its code (hash)
-					$giftcard = $this->leatGiftcardRepository->find_by_hash( $coupon_code );
+					$giftcard = $this->leat_giftcard_repository->find_by_hash( $coupon_code );
 
 					if ( ! $giftcard ) {
 						// Not a gift card, skip
@@ -685,7 +688,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 				$discount_amount_cents = (int) ( $actual_discount_used * 100 );
 
 				// Create a transaction for the actual amount used
-				$transaction = $this->leatGiftcardRepository->create_transaction( $uuid, -$discount_amount_cents );
+				$transaction = $this->leat_giftcard_repository->create_transaction( $uuid, -$discount_amount_cents );
 
 				if ( ! $transaction ) {
 					$this->logger->error(
@@ -701,7 +704,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 
 				// Get the latest balance from Leat to ensure we're in sync
 				$hash     = $coupon->get_meta( WCCoupons::GIFTCARD_HASH );
-				$giftcard = $this->leatGiftcardRepository->find_by_hash( $hash );
+				$giftcard = $this->leat_giftcard_repository->find_by_hash( $hash );
 
 				if ( $giftcard ) {
 					$new_balance = $this->check_giftcard_balance( $giftcard );
@@ -988,7 +991,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 
 				// Get the current balance from the gift card
 				$hash     = $coupon->get_meta( WCCoupons::GIFTCARD_HASH );
-				$giftcard = $this->leatGiftcardRepository->find_by_hash( $hash );
+				$giftcard = $this->leat_giftcard_repository->find_by_hash( $hash );
 
 				if ( $giftcard ) {
 					$new_balance = $this->check_giftcard_balance( $giftcard );
@@ -1021,7 +1024,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 
 			// Try to reverse the transaction
 			try {
-				$transaction = $this->leatGiftcardRepository->reverse_transaction( $transaction_id );
+				$transaction = $this->leat_giftcard_repository->reverse_transaction( $transaction_id );
 
 				if ( ! $transaction ) {
 					throw new \Exception( 'Failed to reverse transaction' );
@@ -1062,7 +1065,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 				);
 
 				// If reversing fails, try to create a new positive transaction instead
-				$transaction = $this->leatGiftcardRepository->create_transaction( $uuid, $refund_amount_cents );
+				$transaction = $this->leat_giftcard_repository->create_transaction( $uuid, $refund_amount_cents );
 
 				if ( ! $transaction ) {
 					$this->logger->error(
@@ -1379,7 +1382,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 
 		try {
 			// Check if this is a gift card in Leat
-			$giftcard = $this->leatGiftcardRepository->find_by_hash( $coupon_code );
+			$giftcard = $this->leat_giftcard_repository->find_by_hash( $coupon_code );
 
 			if ( ! $giftcard ) {
 				// Not a gift card, return the original data
@@ -1467,7 +1470,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 			return;
 		}
 
-		$giftcard = $this->leatGiftcardRepository->find_by_hash( $coupon_code );
+		$giftcard = $this->leat_giftcard_repository->find_by_hash( $coupon_code );
 
 		if ( $giftcard ) {
 			global $woocommerce;
@@ -1476,7 +1479,7 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 			$formatted_balance = ( $balance_in_cents !== null ) ? wc_price( $balance_in_cents / 100 ) : __( 'N/A', 'leat-crm' );
 
 			// Use GiftcardDisplay to get the formatted message
-			$message = $this->giftcardDisplay->get_formatted_success_message( $coupon_code, $formatted_balance );
+			$message = $this->giftcard_display->get_formatted_success_message( $coupon_code, $formatted_balance );
 
 			// Add the message with high priority if it's not null
 			if ( $message ) {
@@ -1511,14 +1514,14 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 				continue;
 			}
 
-			$giftcard = $this->leatGiftcardRepository->find_by_hash( $coupon_code );
+			$giftcard = $this->leat_giftcard_repository->find_by_hash( $coupon_code );
 			if ( $giftcard ) {
 				// Get the current balance
 				$balance_in_cents  = $this->check_giftcard_balance( $giftcard );
 				$formatted_balance = ( $balance_in_cents !== null ) ? wc_price( $balance_in_cents / 100 ) : __( 'N/A', 'leat-crm' );
 
 				// Use GiftcardDisplay to get the formatted message
-				$message = $this->giftcardDisplay->get_formatted_success_message( $coupon_code, $formatted_balance );
+				$message = $this->giftcard_display->get_formatted_success_message( $coupon_code, $formatted_balance );
 
 				// Add the message with high priority if it's not null
 				if ( $message ) {
@@ -1534,6 +1537,152 @@ class GiftcardCouponService implements GiftcardCouponServiceInterface {
 					}
 				}
 			}
+		}
+	}
+
+	/**
+	 * Handle gift card transaction created webhook.
+	 *
+	 * @param  array $giftcard_transaction The gift card transaction data from the webhook.
+	 * @return void
+	 */
+	public function handle_giftcard_transaction_created_webhook( array $giftcard_transaction ): void {
+		try {
+			$this->logger->info(
+				'Processing gift card transaction created webhook',
+				[
+					'giftcard_transaction' => $giftcard_transaction,
+				],
+				true
+			);
+
+			$giftcard_id = $giftcard_transaction['giftcard_id'] ?? null;
+			$amount_in_cents = $giftcard_transaction['amount_in_cents'] ?? null;
+
+			if ( ! $giftcard_id || $amount_in_cents === null ) {
+				$this->logger->error(
+					'Missing required fields in gift card transaction webhook',
+					[
+						'giftcard_transaction' => $giftcard_transaction,
+					]
+				);
+				return;
+			}
+
+			// Find the existing coupon by the Leat gift card ID stored in the coupon meta
+			$coupon = $this->find_coupon_by_leat_giftcard_id( $giftcard_id );
+
+			if ( ! $coupon ) {
+				$this->logger->info(
+					'Gift card coupon not found for Leat gift card ID, cannot update balance from webhook',
+					[
+						'giftcard_id' => $giftcard_id,
+					],
+					true
+				);
+				return;
+			}
+
+			// Get the gift card hash from the coupon
+			$hash = $coupon->get_meta( WCCoupons::GIFTCARD_HASH );
+
+			if ( ! $hash ) {
+				$this->logger->error(
+					'Gift card coupon found but has no hash stored',
+					[
+						'giftcard_id' => $giftcard_id,
+						'coupon_id' => $coupon->get_id(),
+					]
+				);
+				return;
+			}
+
+			// Find the gift card by hash to get the latest balance
+			$giftcard = $this->leat_giftcard_repository->find_by_hash( $hash );
+
+			if ( ! $giftcard ) {
+				$this->logger->error(
+					'Gift card not found in Leat by hash',
+					[
+						'giftcard_id' => $giftcard_id,
+						'hash' => $hash,
+					]
+				);
+				return;
+			}
+
+			// Update the coupon balance with the latest from the gift card
+			$new_balance = $this->check_giftcard_balance( $giftcard );
+
+			if ( $new_balance !== null ) {
+				$this->repository->update_balance( $coupon, $new_balance );
+
+				$this->logger->info(
+					'Updated gift card coupon balance from webhook',
+					[
+						'giftcard_id' => $giftcard_id,
+						'hash' => $hash,
+						'coupon_id' => $coupon->get_id(),
+						'new_balance' => $new_balance,
+						'transaction_amount' => $amount_in_cents,
+					],
+					true
+				);
+			} else {
+				$this->logger->error(
+					'Failed to get gift card balance from webhook',
+					[
+						'giftcard_id' => $giftcard_id,
+						'hash' => $hash,
+					]
+				);
+			}
+		} catch ( \Exception $e ) {
+			$this->logger->error(
+				'Error processing gift card transaction created webhook',
+				[
+					'giftcard_transaction' => $giftcard_transaction,
+					'error' => $e->getMessage(),
+				]
+			);
+		}
+	}
+
+	/**
+	 * Find a gift card coupon by the Leat gift card ID.
+	 *
+	 * @param  int $leat_giftcard_id The Leat gift card ID.
+	 * @return \WC_Coupon|null The coupon object or null if not found.
+	 */
+	private function find_coupon_by_leat_giftcard_id( int $leat_giftcard_id ): ?\WC_Coupon {
+		global $wpdb;
+
+		$coupon_id = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT post_id FROM {$wpdb->postmeta}
+				WHERE meta_key = %s AND meta_value = %s
+				LIMIT 1",
+				WCCoupons::GIFTCARD_COUPON_ID,
+				$leat_giftcard_id
+			)
+		);
+
+		if ( ! $coupon_id ) {
+			return null;
+		}
+
+		try {
+			return new \WC_Coupon( $coupon_id );
+		} catch ( \Exception $e ) {
+			$this->logger->error(
+				'Error creating coupon object from ID',
+				[
+					'coupon_id' => $coupon_id,
+					'leat_giftcard_id' => $leat_giftcard_id,
+					'error' => $e->getMessage(),
+				]
+			);
+			return null;
 		}
 	}
 }

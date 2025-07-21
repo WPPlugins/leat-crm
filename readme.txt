@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -301,3 +301,9 @@ Before updating any version of this plugin, especially major versions (x.0.0), w
 
 * Feature: Major order processing overhaul with the new V3 Order API
 * Bug fix: In some occasions there could be a fatal error on account creation for sites that are using WPML
+
+= 2.0.1 =
+
+* Enhancement: Several improvements to the new Orders API
+* Enhancement: Integrate giftcards with webhook transactions for better real-time feedback
+* Bug fix: Webhoooks would sometimes be registered twice

@@ -40,6 +40,7 @@ class WebhooksSchema extends AbstractSchema {
 					'voucher_updated',
 					'voucher_redeemed',
 					'promotion_updated',
+					'giftcard_transaction_created',
 				],
 			],
 			'data'       => [

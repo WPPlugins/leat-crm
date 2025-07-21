@@ -11,6 +11,8 @@ class WebhookManager {
 	private const WEBHOOK_PREFIX   = 'WordPress: ';
 	private const LAST_SYNC_OPTION = 'leat_webhooks_last_sync';
 	private const SYNC_INTERVAL    = 24 * 60 * 60;
+	private const SYNC_LOCK_OPTION = 'leat_webhooks_sync_lock';
+	private const SYNC_LOCK_TIMEOUT = 300; // 5 minutes
 
 	/**
 	 * @var Connection
@@ -39,6 +41,10 @@ class WebhookManager {
 			'name'       => 'WordPress: Contact Updated',
 			'event_type' => 'contact_updated',
 			'attributes' => [ 'email', 'firstname', 'lastname' ],
+		],
+		'giftcard_transaction_created' => [
+			'name'       => 'WordPress: Giftcard Transaction Created',
+			'event_type' => 'giftcard_transaction_created',
 		],
 	];
 
@@ -87,6 +93,12 @@ class WebhookManager {
 	 * Sync webhooks with Leat API
 	 */
 	public function sync_webhooks(): void {
+		// Prevent concurrent sync operations
+		if ( ! $this->acquire_sync_lock() ) {
+			$this->logger->debug( 'Webhook sync already in progress, skipping' );
+			return;
+		}
+
 		try {
 			$current_site_url = defined( 'WP_DEBUG' ) && defined( 'LEAT_WEBHOOK_URL' )
 			? LEAT_WEBHOOK_URL
@@ -135,6 +147,8 @@ class WebhookManager {
 			}
 		} catch ( \Exception $e ) {
 			$this->logger->error( 'Leat webhook sync failed: ' . $e->getMessage() );
+		} finally {
+			$this->release_sync_lock();
 		}
 	}
 
@@ -147,6 +161,33 @@ class WebhookManager {
 
 		// Clean up options
 		delete_option( self::LAST_SYNC_OPTION );
+		delete_option( self::SYNC_LOCK_OPTION );
+	}
+
+	/**
+	 * Acquire a sync lock to prevent concurrent webhook sync operations
+	 *
+	 * @return bool True if lock was acquired, false if another sync is in progress
+	 */
+	private function acquire_sync_lock(): bool {
+		$lock_time = get_option( self::SYNC_LOCK_OPTION, 0 );
+		$current_time = time();
+
+		// Check if lock exists and is still valid
+		if ( $lock_time && ( $current_time - $lock_time ) < self::SYNC_LOCK_TIMEOUT ) {
+			return false;
+		}
+
+		// Acquire the lock
+		update_option( self::SYNC_LOCK_OPTION, $current_time );
+		return true;
+	}
+
+	/**
+	 * Release the sync lock
+	 */
+	private function release_sync_lock(): void {
+		delete_option( self::SYNC_LOCK_OPTION );
 	}
 
 	public function ensure_webhooks_installed() {
@@ -175,54 +216,117 @@ class WebhookManager {
 		}
 
 		try {
-			$this->logger->debug( 'Attempting to list existing webhooks' );
+			$this->logger->debug( 'Attempting to list existing webhooks', [], true );
 
 			$existing_webhooks = WebhookSubscription::list();
+			$webhooks_deleted = false;
 
-			// Cleans up any webhooks that are not in our required list
+						// First, clean up duplicates and unwanted webhooks
+			$webhook_groups = [];
+			$webhooks_to_delete = [];
+
+			// Group webhooks by event type
 			foreach ( $existing_webhooks as $existing_webhook ) {
 				if ( strpos( $existing_webhook->getName(), self::WEBHOOK_PREFIX ) === 0 ) {
-					$event_type  = $existing_webhook->getEventType();
-					$is_required = false;
-					foreach ( self::REQUIRED_WEBHOOKS as $webhook_config ) {
-						if ( $webhook_config['event_type'] === $event_type ) {
-								$is_required = true;
-								break;
-						}
+					$event_type = $existing_webhook->getEventType();
+
+					if ( ! isset( $webhook_groups[ $event_type ] ) ) {
+						$webhook_groups[ $event_type ] = [];
 					}
-					if ( ! $is_required ) {
-						WebhookSubscription::delete( $existing_webhook->getUuid() );
+
+					$webhook_groups[ $event_type ][] = $existing_webhook;
+				}
+			}
+
+			// Process each webhook type
+			foreach ( $webhook_groups as $event_type => $webhooks ) {
+				$is_required = false;
+				$required_config = null;
+
+				// Check if this webhook type is required
+				foreach ( self::REQUIRED_WEBHOOKS as $webhook_config ) {
+					if ( $webhook_config['event_type'] === $event_type ) {
+						$is_required = true;
+						$required_config = $webhook_config;
+						break;
+					}
+				}
+
+				if ( ! $is_required ) {
+					// Delete all webhooks of this type as they're not required
+					foreach ( $webhooks as $webhook ) {
+						$webhooks_to_delete[] = $webhook;
+					}
+				} else {
+					// Keep only one webhook of this type, delete the rest
+					$kept_webhook = null;
+
+					foreach ( $webhooks as $webhook ) {
+						if ( $kept_webhook === null ) {
+							// Keep the first one, but check if it needs updating
+							$kept_webhook = $webhook;
+
+							// Check if it needs updating
+							$needs_update = false;
+							$update_data = [
+								'url'    => $webhook_url,
+								'status' => 'ACTIVE',
+								'secret' => $webhook_secret,
+							];
+
+							if ( $webhook->getUrl() !== $webhook_url ) {
+								$needs_update = true;
+							}
+
+							if ( isset( $required_config['attributes'] ) ) {
+								$update_data['attributes'] = $required_config['attributes'];
+								$needs_update = true; // Always update attributes to ensure they're correct
+							}
+
+							if ( $needs_update ) {
+								try {
+									WebhookSubscription::update( $webhook->getUuid(), $update_data );
+									$this->logger->debug( 'Updated webhook ' . $event_type . ' with correct configuration', [], true );
+								} catch ( \Exception $e ) {
+									$this->logger->error( 'Failed to update webhook ' . $event_type . ': ' . $e->getMessage() );
+								}
+							}
+						} else {
+							// Delete duplicate
+							$webhooks_to_delete[] = $webhook;
+						}
 					}
 				}
 			}
 
-			// Adds any missing webhooks
+			// Delete all webhooks marked for deletion
+			foreach ( $webhooks_to_delete as $webhook ) {
+				try {
+					WebhookSubscription::delete( $webhook->getUuid() );
+					$this->logger->debug( 'Deleted webhook: ' . $webhook->getName() . ' (UUID: ' . $webhook->getUuid() . ')', [], true );
+					$webhooks_deleted = true;
+				} catch ( \Exception $e ) {
+					$this->logger->error( 'Failed to delete webhook ' . $webhook->getName() . ': ' . $e->getMessage() );
+				}
+			}
+
+			// If we deleted any webhooks, refresh the list to get current state
+			if ( $webhooks_deleted ) {
+				$this->logger->debug( 'Refreshing webhook list after cleanup', [], true );
+				$existing_webhooks = WebhookSubscription::list();
+			}
+
+			// Now create any missing webhooks
 			foreach ( self::REQUIRED_WEBHOOKS as $key => $webhook_config ) {
 				try {
 					$exists = false;
+
+					// Check if this webhook type exists
 					foreach ( $existing_webhooks as $existing_webhook ) {
 						if ( $existing_webhook->getEventType() === $webhook_config['event_type']
 							&& strpos( $existing_webhook->getName(), self::WEBHOOK_PREFIX ) === 0
 						) {
 							$exists = true;
-							// Update webhook if the URL is wrong.
-							if ( $existing_webhook->getUrl() !== $webhook_url ) {
-								$update_data = [
-									'url'    => $webhook_url,
-									'status' => 'ACTIVE',
-									'secret' => $webhook_secret,
-								];
-
-								// Add attributes if they exist in the config
-								if ( isset( $webhook_config['attributes'] ) ) {
-										$update_data['attributes'] = $webhook_config['attributes'];
-								}
-
-								WebhookSubscription::update(
-									$existing_webhook->getUuid(),
-									$update_data
-								);
-							}
 							break;
 						}
 					}
@@ -242,7 +346,7 @@ class WebhookManager {
 
 						WebhookSubscription::create( $webhook_data );
 
-						$this->logger->debug( 'Created webhook ' . $webhook_config['event_type'] . ' with URL ' . $webhook_url );
+						$this->logger->debug( 'Created webhook ' . $webhook_config['event_type'] . ' with URL ' . $webhook_url, [], true );
 					}
 				} catch ( \Exception $e ) {
 					$this->logger->error( 'Failed to process webhook ' . $webhook_config['event_type'] . ': ' . $e->getMessage() );
@@ -292,6 +396,9 @@ class WebhookManager {
 				break;
 			case 'voucher_redeemed':
 				$this->handle_voucher_redeemed( $data );
+				break;
+			case 'giftcard_transaction_created':
+				$this->handle_giftcard_transaction_created( $data );
 				break;
 		}
 	}
@@ -405,6 +512,92 @@ class WebhookManager {
 				'voucher' => $voucher,
 			]
 		);
+	}
+
+	private function handle_giftcard_transaction_created( $data ) {
+		if ( empty( $data['giftcard_transaction'] ) ) {
+			$this->logger->error(
+				'Giftcard transaction data missing from webhook payload',
+				[
+					'data' => $data,
+				]
+			);
+			return;
+		}
+
+		$giftcard_transaction = $data['giftcard_transaction'];
+
+		do_action( 'leat_webhook_giftcard_transaction_created', $giftcard_transaction );
+
+		$this->logger->debug(
+			'Giftcard transaction created webhook processed',
+			[
+				'giftcard_transaction' => $giftcard_transaction,
+			]
+		);
+	}
+
+	/**
+	 * Clean up duplicate webhooks immediately
+	 * This method can be called to fix existing duplicates
+	 */
+	public function cleanup_duplicate_webhooks(): bool {
+		try {
+			$client = $this->connection->init_client();
+			if ( ! $client ) {
+				return false;
+			}
+
+			$existing_webhooks = WebhookSubscription::list();
+			$webhook_groups = [];
+			$webhooks_to_delete = [];
+
+			// Group webhooks by event type
+			foreach ( $existing_webhooks as $existing_webhook ) {
+				if ( strpos( $existing_webhook->getName(), self::WEBHOOK_PREFIX ) === 0 ) {
+					$event_type = $existing_webhook->getEventType();
+
+					if ( ! isset( $webhook_groups[ $event_type ] ) ) {
+						$webhook_groups[ $event_type ] = [];
+					}
+
+					$webhook_groups[ $event_type ][] = $existing_webhook;
+				}
+			}
+
+			// Find duplicates and mark for deletion
+			foreach ( $webhook_groups as $event_type => $webhooks ) {
+				if ( count( $webhooks ) > 1 ) {
+					$this->logger->debug( 'Found ' . count( $webhooks ) . ' duplicate webhooks for event type: ' . $event_type, [], true );
+
+					// Keep the first one, delete the rest
+					for ( $i = 1; $i < count( $webhooks ); $i++ ) {
+						$webhooks_to_delete[] = $webhooks[ $i ];
+					}
+				}
+			}
+
+			// Delete duplicates
+			$deleted_count = 0;
+			foreach ( $webhooks_to_delete as $webhook ) {
+				try {
+					WebhookSubscription::delete( $webhook->getUuid() );
+					$this->logger->debug( 'Deleted duplicate webhook: ' . $webhook->getName() . ' (UUID: ' . $webhook->getUuid() . ')', [], true );
+					$deleted_count++;
+				} catch ( \Exception $e ) {
+					$this->logger->error( 'Failed to delete duplicate webhook ' . $webhook->getName() . ': ' . $e->getMessage() );
+				}
+			}
+
+			if ( $deleted_count > 0 ) {
+				$this->logger->debug( 'Cleaned up ' . $deleted_count . ' duplicate webhooks', [], true );
+			}
+
+			return true;
+		} catch ( \Exception $e ) {
+			$this->logger->error( 'Failed to cleanup duplicate webhooks: ' . $e->getMessage() );
+			return false;
+		}
 	}
 
 	/**
