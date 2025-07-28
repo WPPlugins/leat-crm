@@ -352,7 +352,7 @@ class OrderService {
 		foreach ( $order->get_fees() as $fee_id => $fee ) {
 			$charges[] = [
 				'external_identifier' => 'WC_FEE_' . $order->get_id() . '_' . $fee_id,
-				'type'                => 'FEE',
+				'type'                => 'CUSTOM',
 				'name'                => $fee->get_name(),
 				'amount'              => (int) round( $fee->get_total() * 100 ),
 				'discount_amount'     => 0,
@@ -364,7 +364,7 @@ class OrderService {
 		if ( $order->get_total_tax() > 0 ) {
 			$charges[] = [
 				'external_identifier' => 'WC_TAX_' . $order->get_id(),
-				'type'                => 'TAX',
+				'type'                => 'CUSTOM',
 				'name'                => 'Tax',
 				'amount'              => (int) round( $order->get_total_tax() * 100 ),
 				'discount_amount'     => 0,

@@ -307,3 +307,7 @@ Before updating any version of this plugin, especially major versions (x.0.0), w
 * Enhancement: Several improvements to the new Orders API
 * Enhancement: Integrate giftcards with webhook transactions for better real-time feedback
 * Bug fix: Webhoooks would sometimes be registered twice
+
+= 2.0.2 =
+
+* Bug fix: Fix an issue where charges sent to the Orders API were not recognized
