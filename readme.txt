@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 2.0.1
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -311,3 +311,7 @@ Before updating any version of this plugin, especially major versions (x.0.0), w
 = 2.0.2 =
 
 * Bug fix: Fix an issue where charges sent to the Orders API were not recognized
+
+= 2.0.3 =
+
+* Developer: Fix build
