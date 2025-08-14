@@ -496,7 +496,7 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 	 * @return array
 	 */
 	private function get_required_attributes( string $currency ): array {
-		return [
+		$core_attributes = [
 			[
 				'entity' => 'contact',
 				'name'   => 'wp_user_id',
@@ -609,6 +609,17 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 				'type'   => 'text',
 			],
 		];
+
+		/**
+		 * Add custom attribute definitions to be registered in Leat.
+		 * These attributes will be created in Leat if they don't already exist.
+		 *
+		 * @param array  $custom_definitions Array of custom attribute definitions.
+		 * @param string $currency           Current WooCommerce currency code.
+		 */
+		$custom_attribute_definitions = apply_filters( 'leat_custom_attribute_definitions', [], $currency );
+
+		return array_merge( $core_attributes, $custom_attribute_definitions );
 	}
 
 	/**
@@ -764,8 +775,27 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 			'wp_current_language' => Common::get_current_language(),
 		];
 
+		/**
+		 * Filter core contact attributes before they are sent to Leat.
+		 *
+		 * @param array    $attributes Core attributes array.
+		 * @param int      $user_id    WordPress user ID.
+		 * @param \WP_User $user       WordPress user object.
+		 */
+		$attributes = apply_filters( 'leat_contact_core_attributes', $attributes, $user_id, $user );
+
+		/**
+		 * Add custom contact attributes to be synced to Leat.
+		 *
+		 * @param array    $custom_attributes Empty array to add custom attributes to.
+		 * @param int      $user_id           WordPress user ID.
+		 * @param \WP_User $user              WordPress user object.
+		 */
+		$custom_attributes = apply_filters( 'leat_contact_custom_attributes', [], $user_id, $user );
+
 		$wc_attributes = $this->get_wc_order_data( $user_id );
-		return array_merge( $attributes, $wc_attributes );
+		
+		return array_merge( $attributes, $wc_attributes, $custom_attributes );
 	}
 
 	/**
@@ -1011,7 +1041,7 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 
 		$average_order_value = $orders_count > 0 ? $total_spent / $orders_count : 0;
 
-		return [
+		$attributes = [
 			'wp_wc_total_spent_' . $currency         => (float) $total_spent,
 			'wp_wc_orders_count'                     => (int) $orders_count,
 			'wp_wc_last_order_amount_' . $currency   => (float) $last_order_amount,
@@ -1027,5 +1057,17 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 			'wp_user_role'                           => 'guest',
 			'wp_current_language'                    => Common::get_current_language(),
 		];
+
+		/**
+		 * Add custom contact attributes for guest customers.
+		 *
+		 * @param array      $custom_attributes Empty array to add custom attributes to.
+		 * @param string     $email             Guest email address.
+		 * @param \WC_Order  $current_order     Current order object.
+		 * @param array      $attributes        Core guest attributes.
+		 */
+		$custom_attributes = apply_filters( 'leat_contact_guest_custom_attributes', [], $email, $current_order, $attributes );
+
+		return array_merge( $attributes, $custom_attributes );
 	}
 }

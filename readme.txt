@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 2.0.3
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -315,3 +315,11 @@ Before updating any version of this plugin, especially major versions (x.0.0), w
 = 2.0.3 =
 
 * Developer: Fix build
+
+= 2.1.0 =
+
+* Feature: Added WordPress filter-based custom field sync capability
+  - New filter `leat_custom_attribute_definitions` to register custom attributes in Leat
+  - New filter `leat_contact_custom_attributes` to sync custom field values for registered users
+  - New filter `leat_contact_guest_custom_attributes` to sync custom fields for guest customers
+  - New filter `leat_contact_core_attributes` to modify core attributes before syncing
