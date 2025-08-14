@@ -4,17 +4,17 @@
  * Plugin Name: Leat
  * Plugin URI: https://github.com/woocommerce/woocommerce-gutenberg-products-block
  * Description: Customer loyalty & Email marketing that works in-store and online.
- * Version: 2.1.0
+ * Version: 2.1.1
  * Author: rensleat, chrisjayden
  * Author URI: https://leat.com
  * Text Domain: leat-crm
  * Requires at least: 5.9
  * Domain Path: /languages
- * Stable tag: 2.1.0
+ * Stable tag: 2.1.1
  * Requires PHP: 8.0
  * Requires PHP Architecture: 64 bits
  * Requires Plugins: woocommerce
- * WC requires at least: 7.9.0
+ * WC requires at least: 9.5.0
  * WC tested up to: 9.9.5
  * License: GPL v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -33,7 +33,7 @@ if ( ! defined( 'LEAT_URL' ) ) {
 }
 
 if ( ! defined( 'LEAT_VERSION' ) ) {
-	define( 'LEAT_VERSION', '2.1.0' );
+	define( 'LEAT_VERSION', '2.1.1' );
 }
 
 /**
