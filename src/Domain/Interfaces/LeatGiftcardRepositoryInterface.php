@@ -18,9 +18,9 @@ interface LeatGiftcardRepositoryInterface {
 	 * Find a gift card by its hash.
 	 *
 	 * @param  string $hash The gift card hash.
-	 * @return Giftcard|null The gift card object or null if not found.
+	 * @return array The gift card object or null if not found.
 	 */
-	public function find_by_hash( string $hash ): ?Giftcard;
+	public function find_by_hash( string $hash ): ?array;
 
 	/**
 	 * Get the transactions for a gift card.
@@ -43,7 +43,7 @@ interface LeatGiftcardRepositoryInterface {
 	 * Reverse a gift card transaction.
 	 *
 	 * @param  string $tx_uuid The gift card transaction UUID.
-	 * @return GiftcardTransaction The reversed transaction or null on failure.
+	 * @return GiftcardTransaction The  d transaction or null on failure.
 	 */
 	public function reverse_transaction( string $tx_uuid ): ?GiftcardTransaction;
 }

@@ -106,12 +106,12 @@ class ProductService {
 				[
 					'product_id'   => $product->get_id(),
 					'product_data' => [
-                        'external_identifier' => 'WC_' . $product->get_id(),
-                        'name' => $product->get_name(),
-                        'categories' => $this->category_service->sync_product_categories( $product ),
-                    ]
-                    ],
-                    true
+						'external_identifier' => 'WC_' . $product->get_id(),
+						'name'                => $product->get_name(),
+						'categories'          => $this->category_service->sync_product_categories( $product ),
+					],
+				],
+				true
 			);
 
 			$result = $this->product_repository->create( $product_data );

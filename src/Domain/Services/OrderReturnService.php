@@ -5,6 +5,7 @@ namespace Leat\Domain\Services;
 use Leat\Domain\Interfaces\LeatOrderReturnRepositoryInterface;
 use Leat\Infrastructure\Formatters\ReturnFormatter;
 use Leat\Utils\Logger;
+use Piggy\Api\Exceptions\PiggyRequestException;
 
 /**
  * Class OrderReturnService
@@ -68,10 +69,8 @@ class OrderReturnService {
 				return null;
 			}
 
-			// Transform the return data.
 			$return_data = $this->transform_full_return( $order, $order_uuid, $refund_data );
 
-			// Send to API.
 			$response = $this->return_repository->create_and_process( $return_data );
 
 			if ( ! $response || ! isset( $response['return'] ) ) {
@@ -89,8 +88,8 @@ class OrderReturnService {
 			$this->logger->info(
 				'Successfully processed order return',
 				[
-					'order_id' => $order->get_id(),
-					'return_uuid' => $response['return']['uuid'] ?? null,
+					'order_id'        => $order->get_id(),
+					'return_uuid'     => $response['return']['uuid'] ?? null,
 					'points_refunded' => $response['result']['points'] ?? 0,
 				]
 			);
@@ -98,11 +97,27 @@ class OrderReturnService {
 			// Format the response - pass the response directly since it's not wrapped in 'data'.
 			return $this->return_formatter->format_create_and_process_response( $response );
 		} catch ( \Exception $e ) {
+
+			// No previous order action run found.
+			if ( $e instanceof PiggyRequestException ) {
+				$message = $e->getMessage();
+				if ( $message === 'No previous order action run found.' ) {
+					$this->logger->info(
+						'No previous order action run found, skipping order return',
+						[
+							'order_id' => $order->get_id(),
+						]
+					);
+
+					return null;
+				}
+			}
+
 			$this->logger->error(
 				'Exception while processing order return: ' . $e->getMessage(),
 				[
 					'order_id' => $order->get_id(),
-					'trace' => $e->getTraceAsString(),
+					'trace'    => $e->getTraceAsString(),
 				]
 			);
 			return null;
@@ -185,8 +200,8 @@ class OrderReturnService {
 				$this->logger->warning(
 					'Line item UUID not found for return',
 					[
-						'order_id' => $order->get_id(),
-						'item_id' => $item_id,
+						'order_id'  => $order->get_id(),
+						'item_id'   => $item_id,
 						'item_name' => $item->get_name(),
 					]
 				);
@@ -199,7 +214,7 @@ class OrderReturnService {
 			$this->logger->warning(
 				'No line item UUIDs found for return - creating return without line items',
 				[
-					'order_id' => $order->get_id(),
+					'order_id'   => $order->get_id(),
 					'order_uuid' => $order_uuid,
 				]
 			);
@@ -209,7 +224,7 @@ class OrderReturnService {
 		$external_identifier = 'WC_RETURN_' . $order->get_id() . '_' . time();
 
 		$return_data = [
-			'order' => [
+			'order'               => [
 				'uuid' => $order_uuid,
 			],
 			'external_identifier' => $external_identifier,
@@ -250,7 +265,7 @@ class OrderReturnService {
 		$external_identifier = 'WC_RETURN_' . $order->get_id() . '_' . time();
 
 		return [
-			'order' => [
+			'order'               => [
 				'uuid' => $order_uuid,
 			],
 			'external_identifier' => $external_identifier,
@@ -283,7 +298,7 @@ class OrderReturnService {
 				$this->logger->warning(
 					'API line item missing required fields',
 					[
-						'order_id' => $order->get_id(),
+						'order_id'      => $order->get_id(),
 						'api_line_item' => $api_line_item,
 					]
 				);
@@ -293,15 +308,15 @@ class OrderReturnService {
 			// Extract the item ID from the external identifier (format: WC_LI_{order_id}_{item_id}).
 			$parts = explode( '_', $api_line_item['external_identifier'] );
 			if ( count( $parts ) === 4 && $parts[0] === 'WC' && $parts[1] === 'LI' ) {
-				$item_id                       = $parts[3];
-				$line_item_uuids[ $item_id ]   = $api_line_item['uuid'];
+				$item_id                     = $parts[3];
+				$line_item_uuids[ $item_id ] = $api_line_item['uuid'];
 			} else {
 				$this->logger->warning(
 					'Invalid external identifier format',
 					[
-						'order_id' => $order->get_id(),
+						'order_id'            => $order->get_id(),
 						'external_identifier' => $api_line_item['external_identifier'],
-						'expected_format' => 'WC_LI_{order_id}_{item_id}',
+						'expected_format'     => 'WC_LI_{order_id}_{item_id}',
 					]
 				);
 			}
@@ -315,7 +330,7 @@ class OrderReturnService {
 				'Successfully stored line item UUIDs',
 				[
 					'order_id' => $order->get_id(),
-					'count' => count( $line_item_uuids ),
+					'count'    => count( $line_item_uuids ),
 				]
 			);
 		} else {

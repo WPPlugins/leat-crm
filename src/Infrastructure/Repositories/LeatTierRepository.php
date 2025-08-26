@@ -7,9 +7,9 @@ use Leat\Domain\Interfaces\LeatTierRepositoryInterface;
 use Piggy\Api\Models\Tiers\Tier;
 
 /**
- * Class LeatGiftcardRepository
+ * Class LeatTierRepository
  *
- * Leat-specific implementation for gift card data access.
+ * Leat-specific implementation for tier data access.
  *
  * @package Leat\Infrastructure\Repositories
  */

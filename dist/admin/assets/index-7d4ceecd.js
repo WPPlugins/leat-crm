@@ -4634,7 +4634,7 @@ function create_if_block_5$4(ctx) {
     }
   };
 }
-function create_if_block_4$6(ctx) {
+function create_if_block_4$7(ctx) {
   let circlehelp;
   let current;
   circlehelp = new CircleHelp({
@@ -4888,7 +4888,7 @@ function create_fragment$1b(ctx) {
   let div2_class_value;
   let div5_class_value;
   let current;
-  const if_block_creators = [create_if_block_2$d, create_if_block_3$8, create_if_block_4$6, create_if_block_5$4];
+  const if_block_creators = [create_if_block_2$d, create_if_block_3$8, create_if_block_4$7, create_if_block_5$4];
   const if_blocks = [];
   function select_block_type(ctx2, dirty) {
     if (
@@ -11060,7 +11060,7 @@ function create_default_slot_8$7(ctx) {
     }
   };
 }
-function create_if_block_4$5(ctx) {
+function create_if_block_4$6(ctx) {
   let alert;
   let current;
   alert = new Alert({
@@ -11199,7 +11199,7 @@ function create_default_slot_6$b(ctx) {
   let current;
   let if_block0 = (
     /*$rule*/
-    ctx[0].type.value === "PLACE_ORDER" && create_if_block_4$5(ctx)
+    ctx[0].type.value === "PLACE_ORDER" && create_if_block_4$6(ctx)
   );
   const settingsinput_spread_levels = [
     /*$rule*/
@@ -11286,7 +11286,7 @@ function create_default_slot_6$b(ctx) {
             transition_in(if_block0, 1);
           }
         } else {
-          if_block0 = create_if_block_4$5(ctx2);
+          if_block0 = create_if_block_4$6(ctx2);
           if_block0.c();
           transition_in(if_block0, 1);
           if_block0.m(div1, t0);
@@ -16758,7 +16758,7 @@ function create_if_block_3$6(ctx) {
   let if_block2 = (
     /*$querySyncInformation*/
     ctx[3].data.type === "sync" && /*$querySyncInformation*/
-    ((_a = ctx[3].data.last_sync) == null ? void 0 : _a.error) && create_if_block_4$4(ctx)
+    ((_a = ctx[3].data.last_sync) == null ? void 0 : _a.error) && create_if_block_4$5(ctx)
   );
   return {
     c() {
@@ -16832,7 +16832,7 @@ function create_if_block_3$6(ctx) {
         if (if_block2) {
           if_block2.p(ctx2, dirty);
         } else {
-          if_block2 = create_if_block_4$4(ctx2);
+          if_block2 = create_if_block_4$5(ctx2);
           if_block2.c();
           if_block2.m(div2, null);
         }
@@ -17244,7 +17244,7 @@ function create_if_block_6$2(ctx) {
     }
   };
 }
-function create_if_block_4$4(ctx) {
+function create_if_block_4$5(ctx) {
   let div;
   let span0;
   let t1;
@@ -22776,7 +22776,7 @@ function create_if_block_5$1(ctx) {
     }
   };
 }
-function create_if_block_4$3(ctx) {
+function create_if_block_4$4(ctx) {
   let div;
   let p;
   let t1;
@@ -23127,7 +23127,7 @@ function create_fragment$u(ctx) {
   );
   let if_block1 = (
     /*showSavePrompt*/
-    ctx[3] && create_if_block_4$3(ctx)
+    ctx[3] && create_if_block_4$4(ctx)
   );
   let if_block2 = (
     /*$apiKeyQuery*/
@@ -23213,7 +23213,7 @@ function create_fragment$u(ctx) {
         if (if_block1) {
           if_block1.p(ctx2, dirty);
         } else {
-          if_block1 = create_if_block_4$3(ctx2);
+          if_block1 = create_if_block_4$4(ctx2);
           if_block1.c();
           if_block1.m(t2.parentNode, t2);
         }
@@ -23862,7 +23862,21 @@ var zBasePluginOptions = z.object({
   giftcard_disable_recipient_message: zSwitch,
   giftcard_coupon_allow_acceptance: zSwitch,
   only_reward_known_contacts: zSwitch,
-  giftcard_applied_success_message: zTranslatableText,
+  giftcard_success_message: zTranslatableText,
+  giftcard_form_title: zTranslatableText,
+  giftcard_input_placeholder: zTranslatableText,
+  giftcard_apply_button_text: zTranslatableText,
+  giftcard_applied_section_title: zTranslatableText,
+  giftcard_balance_text: zTranslatableText,
+  giftcard_invalid_code_message: zTranslatableText,
+  giftcard_no_balance_message: zTranslatableText,
+  giftcard_check_error_message: zTranslatableText,
+  giftcard_already_applied_message: zTranslatableText,
+  giftcard_exceeds_total_message: zTranslatableText,
+  giftcard_generic_error_message: zTranslatableText,
+  giftcard_invalid_data_message: zTranslatableText,
+  giftcard_unable_to_apply_message: zTranslatableText,
+  giftcard_removed_message: zTranslatableText,
   // Prepaid
   prepaid_order_status: zSelect,
   prepaid_withdraw_order_statuses: zCheckboxes
@@ -25437,7 +25451,7 @@ function create_if_block_3$4(ctx) {
   binding_callbacks.push(() => bind(settingsswitch, "value", settingsswitch_value_binding));
   let if_block = (
     /*$settingsState*/
-    ctx[1].include_guests.value === "off" && create_if_block_4$2()
+    ctx[1].include_guests.value === "off" && create_if_block_4$3()
   );
   return {
     c() {
@@ -25480,7 +25494,7 @@ function create_if_block_3$4(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_4$2();
+          if_block = create_if_block_4$3();
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div, null);
@@ -25515,7 +25529,7 @@ function create_if_block_3$4(ctx) {
     }
   };
 }
-function create_if_block_4$2(ctx) {
+function create_if_block_4$3(ctx) {
   let div;
   let alert;
   let current;
@@ -31546,7 +31560,7 @@ function create_if_block_5(ctx) {
     }
   };
 }
-function create_if_block_4$1(ctx) {
+function create_if_block_4$2(ctx) {
   let spendrulefreeproductfields;
   let current;
   spendrulefreeproductfields = new Spend_rule_free_product_fields({
@@ -31875,7 +31889,7 @@ function create_default_slot_6$2(ctx) {
   let if_block2 = (
     /*$rule*/
     ((_n = (_m = ctx[0]) == null ? void 0 : _m.type) == null ? void 0 : _n.value) === "FREE_PRODUCT" && /*$rule*/
-    ((_p = (_o = ctx[0]) == null ? void 0 : _o.selectedProducts) == null ? void 0 : _p.value) && create_if_block_4$1(ctx)
+    ((_p = (_o = ctx[0]) == null ? void 0 : _o.selectedProducts) == null ? void 0 : _p.value) && create_if_block_4$2(ctx)
   );
   let if_block3 = (
     /*$rule*/
@@ -32113,7 +32127,7 @@ function create_default_slot_6$2(ctx) {
             transition_in(if_block2, 1);
           }
         } else {
-          if_block2 = create_if_block_4$1(ctx2);
+          if_block2 = create_if_block_4$2(ctx2);
           if_block2.c();
           transition_in(if_block2, 1);
           if_block2.m(div, t9);
@@ -32855,13 +32869,13 @@ function create_if_block_2$3(ctx) {
     p(ctx2, dirty) {
       const settingssection0_changes = {};
       if (dirty & /*$$scope, $settingsState*/
-      2050) {
+      33554434) {
         settingssection0_changes.$$scope = { dirty, ctx: ctx2 };
       }
       settingssection0.$set(settingssection0_changes);
       const settingssection1_changes = {};
       if (dirty & /*$$scope, $settingsState*/
-      2050) {
+      33554434) {
         settingssection1_changes.$$scope = { dirty, ctx: ctx2 };
       }
       settingssection1.$set(settingssection1_changes);
@@ -32959,7 +32973,7 @@ function create_default_slot_3$3(ctx) {
     }
   };
 }
-function create_if_block_3$1(ctx) {
+function create_if_block_4$1(ctx) {
   let alert;
   let current;
   alert = new Alert({
@@ -33109,7 +33123,7 @@ function create_default_slot_1$5(ctx) {
   binding_callbacks.push(() => bind(settingsswitch0, "value", settingsswitch0_value_binding));
   let if_block = (
     /*$settingsState*/
-    ctx[1].giftcard_disable_recipient_message.value === "off" && create_if_block_3$1(ctx)
+    ctx[1].giftcard_disable_recipient_message.value === "off" && create_if_block_4$1(ctx)
   );
   const settingsswitch1_spread_levels = [
     /*$settingsState*/
@@ -33172,7 +33186,7 @@ function create_default_slot_1$5(ctx) {
     p(ctx2, dirty) {
       const alert_changes = {};
       if (dirty & /*$$scope*/
-      2048) {
+      33554432) {
         alert_changes.$$scope = { dirty, ctx: ctx2 };
       }
       alert.$set(alert_changes);
@@ -33241,7 +33255,7 @@ function create_default_slot_1$5(ctx) {
             transition_in(if_block, 1);
           }
         } else {
-          if_block = create_if_block_3$1(ctx2);
+          if_block = create_if_block_4$1(ctx2);
           if_block.c();
           transition_in(if_block, 1);
           if_block.m(div1, t4);
@@ -33344,16 +33358,800 @@ function create_description_slot(ctx) {
     }
   };
 }
+function create_if_block_3$1(ctx) {
+  let div;
+  let settingscheckboxes;
+  let updating_value;
+  let t0;
+  let settingstranslateableinput0;
+  let updating_value_1;
+  let t1;
+  let settingstranslateableinput1;
+  let updating_value_2;
+  let t2;
+  let settingstranslateableinput2;
+  let updating_value_3;
+  let t3;
+  let settingstranslateableinput3;
+  let updating_value_4;
+  let t4;
+  let settingstranslateableinput4;
+  let updating_value_5;
+  let t5;
+  let settingstranslateableinput5;
+  let updating_value_6;
+  let t6;
+  let settingstranslateableinput6;
+  let updating_value_7;
+  let t7;
+  let settingstranslateableinput7;
+  let updating_value_8;
+  let t8;
+  let settingstranslateableinput8;
+  let updating_value_9;
+  let t9;
+  let settingstranslateableinput9;
+  let updating_value_10;
+  let t10;
+  let settingstranslateableinput10;
+  let updating_value_11;
+  let t11;
+  let settingstranslateableinput11;
+  let updating_value_12;
+  let t12;
+  let settingstranslateableinput12;
+  let updating_value_13;
+  let t13;
+  let settingstranslateableinput13;
+  let updating_value_14;
+  let t14;
+  let settingstranslateableinput14;
+  let updating_value_15;
+  let current;
+  const settingscheckboxes_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_coupon_balance_update_order_statuses
+  ];
+  function settingscheckboxes_value_binding_1(value) {
+    ctx[8](value);
+  }
+  let settingscheckboxes_props = {};
+  for (let i = 0; i < settingscheckboxes_spread_levels.length; i += 1) {
+    settingscheckboxes_props = assign(settingscheckboxes_props, settingscheckboxes_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_coupon_balance_update_order_statuses.value !== void 0
+  ) {
+    settingscheckboxes_props.value = /*$settingsState*/
+    ctx[1].giftcard_coupon_balance_update_order_statuses.value;
+  }
+  settingscheckboxes = new Settings_checkboxes({ props: settingscheckboxes_props });
+  binding_callbacks.push(() => bind(settingscheckboxes, "value", settingscheckboxes_value_binding_1));
+  const settingstranslateableinput0_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_success_message
+  ];
+  function settingstranslateableinput0_value_binding(value) {
+    ctx[9](value);
+  }
+  let settingstranslateableinput0_props = {};
+  for (let i = 0; i < settingstranslateableinput0_spread_levels.length; i += 1) {
+    settingstranslateableinput0_props = assign(settingstranslateableinput0_props, settingstranslateableinput0_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_success_message.value !== void 0
+  ) {
+    settingstranslateableinput0_props.value = /*$settingsState*/
+    ctx[1].giftcard_success_message.value;
+  }
+  settingstranslateableinput0 = new Settings_translateable_input({ props: settingstranslateableinput0_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput0, "value", settingstranslateableinput0_value_binding));
+  const settingstranslateableinput1_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_form_title
+  ];
+  function settingstranslateableinput1_value_binding(value) {
+    ctx[10](value);
+  }
+  let settingstranslateableinput1_props = {};
+  for (let i = 0; i < settingstranslateableinput1_spread_levels.length; i += 1) {
+    settingstranslateableinput1_props = assign(settingstranslateableinput1_props, settingstranslateableinput1_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_form_title.value !== void 0
+  ) {
+    settingstranslateableinput1_props.value = /*$settingsState*/
+    ctx[1].giftcard_form_title.value;
+  }
+  settingstranslateableinput1 = new Settings_translateable_input({ props: settingstranslateableinput1_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput1, "value", settingstranslateableinput1_value_binding));
+  const settingstranslateableinput2_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_input_placeholder
+  ];
+  function settingstranslateableinput2_value_binding(value) {
+    ctx[11](value);
+  }
+  let settingstranslateableinput2_props = {};
+  for (let i = 0; i < settingstranslateableinput2_spread_levels.length; i += 1) {
+    settingstranslateableinput2_props = assign(settingstranslateableinput2_props, settingstranslateableinput2_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_input_placeholder.value !== void 0
+  ) {
+    settingstranslateableinput2_props.value = /*$settingsState*/
+    ctx[1].giftcard_input_placeholder.value;
+  }
+  settingstranslateableinput2 = new Settings_translateable_input({ props: settingstranslateableinput2_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput2, "value", settingstranslateableinput2_value_binding));
+  const settingstranslateableinput3_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_apply_button_text
+  ];
+  function settingstranslateableinput3_value_binding(value) {
+    ctx[12](value);
+  }
+  let settingstranslateableinput3_props = {};
+  for (let i = 0; i < settingstranslateableinput3_spread_levels.length; i += 1) {
+    settingstranslateableinput3_props = assign(settingstranslateableinput3_props, settingstranslateableinput3_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_apply_button_text.value !== void 0
+  ) {
+    settingstranslateableinput3_props.value = /*$settingsState*/
+    ctx[1].giftcard_apply_button_text.value;
+  }
+  settingstranslateableinput3 = new Settings_translateable_input({ props: settingstranslateableinput3_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput3, "value", settingstranslateableinput3_value_binding));
+  const settingstranslateableinput4_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_applied_section_title
+  ];
+  function settingstranslateableinput4_value_binding(value) {
+    ctx[13](value);
+  }
+  let settingstranslateableinput4_props = {};
+  for (let i = 0; i < settingstranslateableinput4_spread_levels.length; i += 1) {
+    settingstranslateableinput4_props = assign(settingstranslateableinput4_props, settingstranslateableinput4_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_applied_section_title.value !== void 0
+  ) {
+    settingstranslateableinput4_props.value = /*$settingsState*/
+    ctx[1].giftcard_applied_section_title.value;
+  }
+  settingstranslateableinput4 = new Settings_translateable_input({ props: settingstranslateableinput4_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput4, "value", settingstranslateableinput4_value_binding));
+  const settingstranslateableinput5_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_balance_text
+  ];
+  function settingstranslateableinput5_value_binding(value) {
+    ctx[14](value);
+  }
+  let settingstranslateableinput5_props = {};
+  for (let i = 0; i < settingstranslateableinput5_spread_levels.length; i += 1) {
+    settingstranslateableinput5_props = assign(settingstranslateableinput5_props, settingstranslateableinput5_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_balance_text.value !== void 0
+  ) {
+    settingstranslateableinput5_props.value = /*$settingsState*/
+    ctx[1].giftcard_balance_text.value;
+  }
+  settingstranslateableinput5 = new Settings_translateable_input({ props: settingstranslateableinput5_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput5, "value", settingstranslateableinput5_value_binding));
+  const settingstranslateableinput6_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_invalid_code_message
+  ];
+  function settingstranslateableinput6_value_binding(value) {
+    ctx[15](value);
+  }
+  let settingstranslateableinput6_props = {};
+  for (let i = 0; i < settingstranslateableinput6_spread_levels.length; i += 1) {
+    settingstranslateableinput6_props = assign(settingstranslateableinput6_props, settingstranslateableinput6_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_invalid_code_message.value !== void 0
+  ) {
+    settingstranslateableinput6_props.value = /*$settingsState*/
+    ctx[1].giftcard_invalid_code_message.value;
+  }
+  settingstranslateableinput6 = new Settings_translateable_input({ props: settingstranslateableinput6_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput6, "value", settingstranslateableinput6_value_binding));
+  const settingstranslateableinput7_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_no_balance_message
+  ];
+  function settingstranslateableinput7_value_binding(value) {
+    ctx[16](value);
+  }
+  let settingstranslateableinput7_props = {};
+  for (let i = 0; i < settingstranslateableinput7_spread_levels.length; i += 1) {
+    settingstranslateableinput7_props = assign(settingstranslateableinput7_props, settingstranslateableinput7_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_no_balance_message.value !== void 0
+  ) {
+    settingstranslateableinput7_props.value = /*$settingsState*/
+    ctx[1].giftcard_no_balance_message.value;
+  }
+  settingstranslateableinput7 = new Settings_translateable_input({ props: settingstranslateableinput7_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput7, "value", settingstranslateableinput7_value_binding));
+  const settingstranslateableinput8_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_check_error_message
+  ];
+  function settingstranslateableinput8_value_binding(value) {
+    ctx[17](value);
+  }
+  let settingstranslateableinput8_props = {};
+  for (let i = 0; i < settingstranslateableinput8_spread_levels.length; i += 1) {
+    settingstranslateableinput8_props = assign(settingstranslateableinput8_props, settingstranslateableinput8_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_check_error_message.value !== void 0
+  ) {
+    settingstranslateableinput8_props.value = /*$settingsState*/
+    ctx[1].giftcard_check_error_message.value;
+  }
+  settingstranslateableinput8 = new Settings_translateable_input({ props: settingstranslateableinput8_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput8, "value", settingstranslateableinput8_value_binding));
+  const settingstranslateableinput9_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_already_applied_message
+  ];
+  function settingstranslateableinput9_value_binding(value) {
+    ctx[18](value);
+  }
+  let settingstranslateableinput9_props = {};
+  for (let i = 0; i < settingstranslateableinput9_spread_levels.length; i += 1) {
+    settingstranslateableinput9_props = assign(settingstranslateableinput9_props, settingstranslateableinput9_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_already_applied_message.value !== void 0
+  ) {
+    settingstranslateableinput9_props.value = /*$settingsState*/
+    ctx[1].giftcard_already_applied_message.value;
+  }
+  settingstranslateableinput9 = new Settings_translateable_input({ props: settingstranslateableinput9_props });
+  binding_callbacks.push(() => bind(settingstranslateableinput9, "value", settingstranslateableinput9_value_binding));
+  const settingstranslateableinput10_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_exceeds_total_message
+  ];
+  function settingstranslateableinput10_value_binding(value) {
+    ctx[19](value);
+  }
+  let settingstranslateableinput10_props = {};
+  for (let i = 0; i < settingstranslateableinput10_spread_levels.length; i += 1) {
+    settingstranslateableinput10_props = assign(settingstranslateableinput10_props, settingstranslateableinput10_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_exceeds_total_message.value !== void 0
+  ) {
+    settingstranslateableinput10_props.value = /*$settingsState*/
+    ctx[1].giftcard_exceeds_total_message.value;
+  }
+  settingstranslateableinput10 = new Settings_translateable_input({
+    props: settingstranslateableinput10_props
+  });
+  binding_callbacks.push(() => bind(settingstranslateableinput10, "value", settingstranslateableinput10_value_binding));
+  const settingstranslateableinput11_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_generic_error_message
+  ];
+  function settingstranslateableinput11_value_binding(value) {
+    ctx[20](value);
+  }
+  let settingstranslateableinput11_props = {};
+  for (let i = 0; i < settingstranslateableinput11_spread_levels.length; i += 1) {
+    settingstranslateableinput11_props = assign(settingstranslateableinput11_props, settingstranslateableinput11_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_generic_error_message.value !== void 0
+  ) {
+    settingstranslateableinput11_props.value = /*$settingsState*/
+    ctx[1].giftcard_generic_error_message.value;
+  }
+  settingstranslateableinput11 = new Settings_translateable_input({
+    props: settingstranslateableinput11_props
+  });
+  binding_callbacks.push(() => bind(settingstranslateableinput11, "value", settingstranslateableinput11_value_binding));
+  const settingstranslateableinput12_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_invalid_data_message
+  ];
+  function settingstranslateableinput12_value_binding(value) {
+    ctx[21](value);
+  }
+  let settingstranslateableinput12_props = {};
+  for (let i = 0; i < settingstranslateableinput12_spread_levels.length; i += 1) {
+    settingstranslateableinput12_props = assign(settingstranslateableinput12_props, settingstranslateableinput12_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_invalid_data_message.value !== void 0
+  ) {
+    settingstranslateableinput12_props.value = /*$settingsState*/
+    ctx[1].giftcard_invalid_data_message.value;
+  }
+  settingstranslateableinput12 = new Settings_translateable_input({
+    props: settingstranslateableinput12_props
+  });
+  binding_callbacks.push(() => bind(settingstranslateableinput12, "value", settingstranslateableinput12_value_binding));
+  const settingstranslateableinput13_spread_levels = [
+    { class: "py-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_unable_to_apply_message
+  ];
+  function settingstranslateableinput13_value_binding(value) {
+    ctx[22](value);
+  }
+  let settingstranslateableinput13_props = {};
+  for (let i = 0; i < settingstranslateableinput13_spread_levels.length; i += 1) {
+    settingstranslateableinput13_props = assign(settingstranslateableinput13_props, settingstranslateableinput13_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_unable_to_apply_message.value !== void 0
+  ) {
+    settingstranslateableinput13_props.value = /*$settingsState*/
+    ctx[1].giftcard_unable_to_apply_message.value;
+  }
+  settingstranslateableinput13 = new Settings_translateable_input({
+    props: settingstranslateableinput13_props
+  });
+  binding_callbacks.push(() => bind(settingstranslateableinput13, "value", settingstranslateableinput13_value_binding));
+  const settingstranslateableinput14_spread_levels = [
+    { class: "pt-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_removed_message
+  ];
+  function settingstranslateableinput14_value_binding(value) {
+    ctx[23](value);
+  }
+  let settingstranslateableinput14_props = {};
+  for (let i = 0; i < settingstranslateableinput14_spread_levels.length; i += 1) {
+    settingstranslateableinput14_props = assign(settingstranslateableinput14_props, settingstranslateableinput14_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_removed_message.value !== void 0
+  ) {
+    settingstranslateableinput14_props.value = /*$settingsState*/
+    ctx[1].giftcard_removed_message.value;
+  }
+  settingstranslateableinput14 = new Settings_translateable_input({
+    props: settingstranslateableinput14_props
+  });
+  binding_callbacks.push(() => bind(settingstranslateableinput14, "value", settingstranslateableinput14_value_binding));
+  return {
+    c() {
+      div = element("div");
+      create_component(settingscheckboxes.$$.fragment);
+      t0 = space();
+      create_component(settingstranslateableinput0.$$.fragment);
+      t1 = space();
+      create_component(settingstranslateableinput1.$$.fragment);
+      t2 = space();
+      create_component(settingstranslateableinput2.$$.fragment);
+      t3 = space();
+      create_component(settingstranslateableinput3.$$.fragment);
+      t4 = space();
+      create_component(settingstranslateableinput4.$$.fragment);
+      t5 = space();
+      create_component(settingstranslateableinput5.$$.fragment);
+      t6 = space();
+      create_component(settingstranslateableinput6.$$.fragment);
+      t7 = space();
+      create_component(settingstranslateableinput7.$$.fragment);
+      t8 = space();
+      create_component(settingstranslateableinput8.$$.fragment);
+      t9 = space();
+      create_component(settingstranslateableinput9.$$.fragment);
+      t10 = space();
+      create_component(settingstranslateableinput10.$$.fragment);
+      t11 = space();
+      create_component(settingstranslateableinput11.$$.fragment);
+      t12 = space();
+      create_component(settingstranslateableinput12.$$.fragment);
+      t13 = space();
+      create_component(settingstranslateableinput13.$$.fragment);
+      t14 = space();
+      create_component(settingstranslateableinput14.$$.fragment);
+      attr(div, "class", "divide-border w-full divide-y");
+    },
+    m(target, anchor) {
+      insert(target, div, anchor);
+      mount_component(settingscheckboxes, div, null);
+      append(div, t0);
+      mount_component(settingstranslateableinput0, div, null);
+      append(div, t1);
+      mount_component(settingstranslateableinput1, div, null);
+      append(div, t2);
+      mount_component(settingstranslateableinput2, div, null);
+      append(div, t3);
+      mount_component(settingstranslateableinput3, div, null);
+      append(div, t4);
+      mount_component(settingstranslateableinput4, div, null);
+      append(div, t5);
+      mount_component(settingstranslateableinput5, div, null);
+      append(div, t6);
+      mount_component(settingstranslateableinput6, div, null);
+      append(div, t7);
+      mount_component(settingstranslateableinput7, div, null);
+      append(div, t8);
+      mount_component(settingstranslateableinput8, div, null);
+      append(div, t9);
+      mount_component(settingstranslateableinput9, div, null);
+      append(div, t10);
+      mount_component(settingstranslateableinput10, div, null);
+      append(div, t11);
+      mount_component(settingstranslateableinput11, div, null);
+      append(div, t12);
+      mount_component(settingstranslateableinput12, div, null);
+      append(div, t13);
+      mount_component(settingstranslateableinput13, div, null);
+      append(div, t14);
+      mount_component(settingstranslateableinput14, div, null);
+      current = true;
+    },
+    p(ctx2, dirty) {
+      const settingscheckboxes_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingscheckboxes_spread_levels, [
+        settingscheckboxes_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_coupon_balance_update_order_statuses
+        )
+      ]) : {};
+      if (!updating_value && dirty & /*$settingsState*/
+      2) {
+        updating_value = true;
+        settingscheckboxes_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_coupon_balance_update_order_statuses.value;
+        add_flush_callback(() => updating_value = false);
+      }
+      settingscheckboxes.$set(settingscheckboxes_changes);
+      const settingstranslateableinput0_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput0_spread_levels, [
+        settingstranslateableinput0_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_success_message
+        )
+      ]) : {};
+      if (!updating_value_1 && dirty & /*$settingsState*/
+      2) {
+        updating_value_1 = true;
+        settingstranslateableinput0_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_success_message.value;
+        add_flush_callback(() => updating_value_1 = false);
+      }
+      settingstranslateableinput0.$set(settingstranslateableinput0_changes);
+      const settingstranslateableinput1_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput1_spread_levels, [
+        settingstranslateableinput1_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_form_title
+        )
+      ]) : {};
+      if (!updating_value_2 && dirty & /*$settingsState*/
+      2) {
+        updating_value_2 = true;
+        settingstranslateableinput1_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_form_title.value;
+        add_flush_callback(() => updating_value_2 = false);
+      }
+      settingstranslateableinput1.$set(settingstranslateableinput1_changes);
+      const settingstranslateableinput2_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput2_spread_levels, [
+        settingstranslateableinput2_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_input_placeholder
+        )
+      ]) : {};
+      if (!updating_value_3 && dirty & /*$settingsState*/
+      2) {
+        updating_value_3 = true;
+        settingstranslateableinput2_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_input_placeholder.value;
+        add_flush_callback(() => updating_value_3 = false);
+      }
+      settingstranslateableinput2.$set(settingstranslateableinput2_changes);
+      const settingstranslateableinput3_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput3_spread_levels, [
+        settingstranslateableinput3_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_apply_button_text
+        )
+      ]) : {};
+      if (!updating_value_4 && dirty & /*$settingsState*/
+      2) {
+        updating_value_4 = true;
+        settingstranslateableinput3_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_apply_button_text.value;
+        add_flush_callback(() => updating_value_4 = false);
+      }
+      settingstranslateableinput3.$set(settingstranslateableinput3_changes);
+      const settingstranslateableinput4_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput4_spread_levels, [
+        settingstranslateableinput4_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_applied_section_title
+        )
+      ]) : {};
+      if (!updating_value_5 && dirty & /*$settingsState*/
+      2) {
+        updating_value_5 = true;
+        settingstranslateableinput4_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_applied_section_title.value;
+        add_flush_callback(() => updating_value_5 = false);
+      }
+      settingstranslateableinput4.$set(settingstranslateableinput4_changes);
+      const settingstranslateableinput5_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput5_spread_levels, [
+        settingstranslateableinput5_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_balance_text
+        )
+      ]) : {};
+      if (!updating_value_6 && dirty & /*$settingsState*/
+      2) {
+        updating_value_6 = true;
+        settingstranslateableinput5_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_balance_text.value;
+        add_flush_callback(() => updating_value_6 = false);
+      }
+      settingstranslateableinput5.$set(settingstranslateableinput5_changes);
+      const settingstranslateableinput6_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput6_spread_levels, [
+        settingstranslateableinput6_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_invalid_code_message
+        )
+      ]) : {};
+      if (!updating_value_7 && dirty & /*$settingsState*/
+      2) {
+        updating_value_7 = true;
+        settingstranslateableinput6_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_invalid_code_message.value;
+        add_flush_callback(() => updating_value_7 = false);
+      }
+      settingstranslateableinput6.$set(settingstranslateableinput6_changes);
+      const settingstranslateableinput7_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput7_spread_levels, [
+        settingstranslateableinput7_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_no_balance_message
+        )
+      ]) : {};
+      if (!updating_value_8 && dirty & /*$settingsState*/
+      2) {
+        updating_value_8 = true;
+        settingstranslateableinput7_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_no_balance_message.value;
+        add_flush_callback(() => updating_value_8 = false);
+      }
+      settingstranslateableinput7.$set(settingstranslateableinput7_changes);
+      const settingstranslateableinput8_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput8_spread_levels, [
+        settingstranslateableinput8_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_check_error_message
+        )
+      ]) : {};
+      if (!updating_value_9 && dirty & /*$settingsState*/
+      2) {
+        updating_value_9 = true;
+        settingstranslateableinput8_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_check_error_message.value;
+        add_flush_callback(() => updating_value_9 = false);
+      }
+      settingstranslateableinput8.$set(settingstranslateableinput8_changes);
+      const settingstranslateableinput9_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput9_spread_levels, [
+        settingstranslateableinput9_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_already_applied_message
+        )
+      ]) : {};
+      if (!updating_value_10 && dirty & /*$settingsState*/
+      2) {
+        updating_value_10 = true;
+        settingstranslateableinput9_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_already_applied_message.value;
+        add_flush_callback(() => updating_value_10 = false);
+      }
+      settingstranslateableinput9.$set(settingstranslateableinput9_changes);
+      const settingstranslateableinput10_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput10_spread_levels, [
+        settingstranslateableinput10_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_exceeds_total_message
+        )
+      ]) : {};
+      if (!updating_value_11 && dirty & /*$settingsState*/
+      2) {
+        updating_value_11 = true;
+        settingstranslateableinput10_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_exceeds_total_message.value;
+        add_flush_callback(() => updating_value_11 = false);
+      }
+      settingstranslateableinput10.$set(settingstranslateableinput10_changes);
+      const settingstranslateableinput11_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput11_spread_levels, [
+        settingstranslateableinput11_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_generic_error_message
+        )
+      ]) : {};
+      if (!updating_value_12 && dirty & /*$settingsState*/
+      2) {
+        updating_value_12 = true;
+        settingstranslateableinput11_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_generic_error_message.value;
+        add_flush_callback(() => updating_value_12 = false);
+      }
+      settingstranslateableinput11.$set(settingstranslateableinput11_changes);
+      const settingstranslateableinput12_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput12_spread_levels, [
+        settingstranslateableinput12_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_invalid_data_message
+        )
+      ]) : {};
+      if (!updating_value_13 && dirty & /*$settingsState*/
+      2) {
+        updating_value_13 = true;
+        settingstranslateableinput12_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_invalid_data_message.value;
+        add_flush_callback(() => updating_value_13 = false);
+      }
+      settingstranslateableinput12.$set(settingstranslateableinput12_changes);
+      const settingstranslateableinput13_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput13_spread_levels, [
+        settingstranslateableinput13_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_unable_to_apply_message
+        )
+      ]) : {};
+      if (!updating_value_14 && dirty & /*$settingsState*/
+      2) {
+        updating_value_14 = true;
+        settingstranslateableinput13_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_unable_to_apply_message.value;
+        add_flush_callback(() => updating_value_14 = false);
+      }
+      settingstranslateableinput13.$set(settingstranslateableinput13_changes);
+      const settingstranslateableinput14_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput14_spread_levels, [
+        settingstranslateableinput14_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_removed_message
+        )
+      ]) : {};
+      if (!updating_value_15 && dirty & /*$settingsState*/
+      2) {
+        updating_value_15 = true;
+        settingstranslateableinput14_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_removed_message.value;
+        add_flush_callback(() => updating_value_15 = false);
+      }
+      settingstranslateableinput14.$set(settingstranslateableinput14_changes);
+    },
+    i(local) {
+      if (current)
+        return;
+      transition_in(settingscheckboxes.$$.fragment, local);
+      transition_in(settingstranslateableinput0.$$.fragment, local);
+      transition_in(settingstranslateableinput1.$$.fragment, local);
+      transition_in(settingstranslateableinput2.$$.fragment, local);
+      transition_in(settingstranslateableinput3.$$.fragment, local);
+      transition_in(settingstranslateableinput4.$$.fragment, local);
+      transition_in(settingstranslateableinput5.$$.fragment, local);
+      transition_in(settingstranslateableinput6.$$.fragment, local);
+      transition_in(settingstranslateableinput7.$$.fragment, local);
+      transition_in(settingstranslateableinput8.$$.fragment, local);
+      transition_in(settingstranslateableinput9.$$.fragment, local);
+      transition_in(settingstranslateableinput10.$$.fragment, local);
+      transition_in(settingstranslateableinput11.$$.fragment, local);
+      transition_in(settingstranslateableinput12.$$.fragment, local);
+      transition_in(settingstranslateableinput13.$$.fragment, local);
+      transition_in(settingstranslateableinput14.$$.fragment, local);
+      current = true;
+    },
+    o(local) {
+      transition_out(settingscheckboxes.$$.fragment, local);
+      transition_out(settingstranslateableinput0.$$.fragment, local);
+      transition_out(settingstranslateableinput1.$$.fragment, local);
+      transition_out(settingstranslateableinput2.$$.fragment, local);
+      transition_out(settingstranslateableinput3.$$.fragment, local);
+      transition_out(settingstranslateableinput4.$$.fragment, local);
+      transition_out(settingstranslateableinput5.$$.fragment, local);
+      transition_out(settingstranslateableinput6.$$.fragment, local);
+      transition_out(settingstranslateableinput7.$$.fragment, local);
+      transition_out(settingstranslateableinput8.$$.fragment, local);
+      transition_out(settingstranslateableinput9.$$.fragment, local);
+      transition_out(settingstranslateableinput10.$$.fragment, local);
+      transition_out(settingstranslateableinput11.$$.fragment, local);
+      transition_out(settingstranslateableinput12.$$.fragment, local);
+      transition_out(settingstranslateableinput13.$$.fragment, local);
+      transition_out(settingstranslateableinput14.$$.fragment, local);
+      current = false;
+    },
+    d(detaching) {
+      if (detaching) {
+        detach(div);
+      }
+      destroy_component(settingscheckboxes);
+      destroy_component(settingstranslateableinput0);
+      destroy_component(settingstranslateableinput1);
+      destroy_component(settingstranslateableinput2);
+      destroy_component(settingstranslateableinput3);
+      destroy_component(settingstranslateableinput4);
+      destroy_component(settingstranslateableinput5);
+      destroy_component(settingstranslateableinput6);
+      destroy_component(settingstranslateableinput7);
+      destroy_component(settingstranslateableinput8);
+      destroy_component(settingstranslateableinput9);
+      destroy_component(settingstranslateableinput10);
+      destroy_component(settingstranslateableinput11);
+      destroy_component(settingstranslateableinput12);
+      destroy_component(settingstranslateableinput13);
+      destroy_component(settingstranslateableinput14);
+    }
+  };
+}
 function create_default_slot$9(ctx) {
   let div;
   let settingsswitch;
   let updating_value;
-  let t0;
-  let settingscheckboxes;
-  let updating_value_1;
-  let t1;
-  let settingstranslateableinput;
-  let updating_value_2;
+  let t;
+  let if_block_anchor;
   let current;
   const settingsswitch_spread_levels = [
     { class: "pb-4" },
@@ -33376,65 +34174,27 @@ function create_default_slot$9(ctx) {
   }
   settingsswitch = new Settings_switch({ props: settingsswitch_props });
   binding_callbacks.push(() => bind(settingsswitch, "value", settingsswitch_value_binding));
-  const settingscheckboxes_spread_levels = [
-    { class: "py-4" },
+  let if_block = (
     /*$settingsState*/
-    ctx[1].giftcard_coupon_balance_update_order_statuses
-  ];
-  function settingscheckboxes_value_binding_1(value) {
-    ctx[8](value);
-  }
-  let settingscheckboxes_props = {};
-  for (let i = 0; i < settingscheckboxes_spread_levels.length; i += 1) {
-    settingscheckboxes_props = assign(settingscheckboxes_props, settingscheckboxes_spread_levels[i]);
-  }
-  if (
-    /*$settingsState*/
-    ctx[1].giftcard_coupon_balance_update_order_statuses.value !== void 0
-  ) {
-    settingscheckboxes_props.value = /*$settingsState*/
-    ctx[1].giftcard_coupon_balance_update_order_statuses.value;
-  }
-  settingscheckboxes = new Settings_checkboxes({ props: settingscheckboxes_props });
-  binding_callbacks.push(() => bind(settingscheckboxes, "value", settingscheckboxes_value_binding_1));
-  const settingstranslateableinput_spread_levels = [
-    { class: "pt-4" },
-    /*$settingsState*/
-    ctx[1].giftcard_applied_success_message
-  ];
-  function settingstranslateableinput_value_binding(value) {
-    ctx[9](value);
-  }
-  let settingstranslateableinput_props = {};
-  for (let i = 0; i < settingstranslateableinput_spread_levels.length; i += 1) {
-    settingstranslateableinput_props = assign(settingstranslateableinput_props, settingstranslateableinput_spread_levels[i]);
-  }
-  if (
-    /*$settingsState*/
-    ctx[1].giftcard_applied_success_message.value !== void 0
-  ) {
-    settingstranslateableinput_props.value = /*$settingsState*/
-    ctx[1].giftcard_applied_success_message.value;
-  }
-  settingstranslateableinput = new Settings_translateable_input({ props: settingstranslateableinput_props });
-  binding_callbacks.push(() => bind(settingstranslateableinput, "value", settingstranslateableinput_value_binding));
+    ctx[1].giftcard_coupon_allow_acceptance.value === "on" && create_if_block_3$1(ctx)
+  );
   return {
     c() {
       div = element("div");
       create_component(settingsswitch.$$.fragment);
-      t0 = space();
-      create_component(settingscheckboxes.$$.fragment);
-      t1 = space();
-      create_component(settingstranslateableinput.$$.fragment);
+      t = space();
+      if (if_block)
+        if_block.c();
+      if_block_anchor = empty();
       attr(div, "class", "divide-border w-full divide-y");
     },
     m(target, anchor) {
       insert(target, div, anchor);
       mount_component(settingsswitch, div, null);
-      append(div, t0);
-      mount_component(settingscheckboxes, div, null);
-      append(div, t1);
-      mount_component(settingstranslateableinput, div, null);
+      insert(target, t, anchor);
+      if (if_block)
+        if_block.m(target, anchor);
+      insert(target, if_block_anchor, anchor);
       current = true;
     },
     p(ctx2, dirty) {
@@ -33454,60 +34214,51 @@ function create_default_slot$9(ctx) {
         add_flush_callback(() => updating_value = false);
       }
       settingsswitch.$set(settingsswitch_changes);
-      const settingscheckboxes_changes = dirty & /*$settingsState*/
-      2 ? get_spread_update(settingscheckboxes_spread_levels, [
-        settingscheckboxes_spread_levels[0],
-        get_spread_object(
-          /*$settingsState*/
-          ctx2[1].giftcard_coupon_balance_update_order_statuses
-        )
-      ]) : {};
-      if (!updating_value_1 && dirty & /*$settingsState*/
-      2) {
-        updating_value_1 = true;
-        settingscheckboxes_changes.value = /*$settingsState*/
-        ctx2[1].giftcard_coupon_balance_update_order_statuses.value;
-        add_flush_callback(() => updating_value_1 = false);
+      if (
+        /*$settingsState*/
+        ctx2[1].giftcard_coupon_allow_acceptance.value === "on"
+      ) {
+        if (if_block) {
+          if_block.p(ctx2, dirty);
+          if (dirty & /*$settingsState*/
+          2) {
+            transition_in(if_block, 1);
+          }
+        } else {
+          if_block = create_if_block_3$1(ctx2);
+          if_block.c();
+          transition_in(if_block, 1);
+          if_block.m(if_block_anchor.parentNode, if_block_anchor);
+        }
+      } else if (if_block) {
+        group_outros();
+        transition_out(if_block, 1, 1, () => {
+          if_block = null;
+        });
+        check_outros();
       }
-      settingscheckboxes.$set(settingscheckboxes_changes);
-      const settingstranslateableinput_changes = dirty & /*$settingsState*/
-      2 ? get_spread_update(settingstranslateableinput_spread_levels, [
-        settingstranslateableinput_spread_levels[0],
-        get_spread_object(
-          /*$settingsState*/
-          ctx2[1].giftcard_applied_success_message
-        )
-      ]) : {};
-      if (!updating_value_2 && dirty & /*$settingsState*/
-      2) {
-        updating_value_2 = true;
-        settingstranslateableinput_changes.value = /*$settingsState*/
-        ctx2[1].giftcard_applied_success_message.value;
-        add_flush_callback(() => updating_value_2 = false);
-      }
-      settingstranslateableinput.$set(settingstranslateableinput_changes);
     },
     i(local) {
       if (current)
         return;
       transition_in(settingsswitch.$$.fragment, local);
-      transition_in(settingscheckboxes.$$.fragment, local);
-      transition_in(settingstranslateableinput.$$.fragment, local);
+      transition_in(if_block);
       current = true;
     },
     o(local) {
       transition_out(settingsswitch.$$.fragment, local);
-      transition_out(settingscheckboxes.$$.fragment, local);
-      transition_out(settingstranslateableinput.$$.fragment, local);
+      transition_out(if_block);
       current = false;
     },
     d(detaching) {
       if (detaching) {
         detach(div);
+        detach(t);
+        detach(if_block_anchor);
       }
       destroy_component(settingsswitch);
-      destroy_component(settingscheckboxes);
-      destroy_component(settingstranslateableinput);
+      if (if_block)
+        if_block.d(detaching);
     }
   };
 }
@@ -33654,9 +34405,93 @@ function instance$d($$self, $$props, $$invalidate) {
       settingsState.set($settingsState);
     }
   }
-  function settingstranslateableinput_value_binding(value) {
-    if ($$self.$$.not_equal($settingsState.giftcard_applied_success_message.value, value)) {
-      $settingsState.giftcard_applied_success_message.value = value;
+  function settingstranslateableinput0_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_success_message.value, value)) {
+      $settingsState.giftcard_success_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput1_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_form_title.value, value)) {
+      $settingsState.giftcard_form_title.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput2_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_input_placeholder.value, value)) {
+      $settingsState.giftcard_input_placeholder.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput3_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_apply_button_text.value, value)) {
+      $settingsState.giftcard_apply_button_text.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput4_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_applied_section_title.value, value)) {
+      $settingsState.giftcard_applied_section_title.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput5_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_balance_text.value, value)) {
+      $settingsState.giftcard_balance_text.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput6_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_invalid_code_message.value, value)) {
+      $settingsState.giftcard_invalid_code_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput7_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_no_balance_message.value, value)) {
+      $settingsState.giftcard_no_balance_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput8_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_check_error_message.value, value)) {
+      $settingsState.giftcard_check_error_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput9_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_already_applied_message.value, value)) {
+      $settingsState.giftcard_already_applied_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput10_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_exceeds_total_message.value, value)) {
+      $settingsState.giftcard_exceeds_total_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput11_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_generic_error_message.value, value)) {
+      $settingsState.giftcard_generic_error_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput12_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_invalid_data_message.value, value)) {
+      $settingsState.giftcard_invalid_data_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput13_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_unable_to_apply_message.value, value)) {
+      $settingsState.giftcard_unable_to_apply_message.value = value;
+      settingsState.set($settingsState);
+    }
+  }
+  function settingstranslateableinput14_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_removed_message.value, value)) {
+      $settingsState.giftcard_removed_message.value = value;
       settingsState.set($settingsState);
     }
   }
@@ -33678,7 +34513,21 @@ function instance$d($$self, $$props, $$invalidate) {
     settingsswitch1_value_binding,
     settingsswitch_value_binding,
     settingscheckboxes_value_binding_1,
-    settingstranslateableinput_value_binding
+    settingstranslateableinput0_value_binding,
+    settingstranslateableinput1_value_binding,
+    settingstranslateableinput2_value_binding,
+    settingstranslateableinput3_value_binding,
+    settingstranslateableinput4_value_binding,
+    settingstranslateableinput5_value_binding,
+    settingstranslateableinput6_value_binding,
+    settingstranslateableinput7_value_binding,
+    settingstranslateableinput8_value_binding,
+    settingstranslateableinput9_value_binding,
+    settingstranslateableinput10_value_binding,
+    settingstranslateableinput11_value_binding,
+    settingstranslateableinput12_value_binding,
+    settingstranslateableinput13_value_binding,
+    settingstranslateableinput14_value_binding
   ];
 }
 class Settings_section_giftcard extends SvelteComponent {

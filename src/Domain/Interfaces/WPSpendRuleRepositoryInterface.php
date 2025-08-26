@@ -38,7 +38,7 @@ interface WPSpendRuleRepositoryInterface {
 	 * Retrieves spend rules filtered by type and status.
 	 *
 	 * @param string|null $type Optional. The type of spend rule to filter by.
-	 * @param array $status Optional. Array of post statuses to include. Default ['publish'].
+	 * @param array       $status Optional. Array of post statuses to include. Default ['publish'].
 	 * @return array|null Array of formatted spend rules or null if none found.
 	 */
 	public function get_rules_by_type( $type, array $status = [ 'publish' ] ): ?array;
@@ -53,7 +53,7 @@ interface WPSpendRuleRepositoryInterface {
 	/**
 	 * Creates or updates a spend rule in WordPress.
 	 *
-	 * @param array $spend_rule The spend rule data to create or update.
+	 * @param array    $spend_rule The spend rule data to create or update.
 	 * @param int|null $existing_post_id Optional. Existing post ID to update. If null, creates new post.
 	 * @return void
 	 */
@@ -62,7 +62,7 @@ interface WPSpendRuleRepositoryInterface {
 	/**
 	 * Creates or updates a spend rule based on a Leat reward.
 	 *
-	 * @param array $reward The Leat reward data to convert to a spend rule.
+	 * @param array    $reward The Leat reward data to convert to a spend rule.
 	 * @param int|null $existing_post_id Optional. Existing post ID to update. If null, creates new post.
 	 * @return void
 	 */

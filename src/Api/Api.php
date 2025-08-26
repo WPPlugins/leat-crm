@@ -16,7 +16,7 @@ use Leat\WebhookManager;
 use Leat\Domain\Syncing\SyncRewards;
 use Leat\Infrastructure\Repositories\LeatContactRepository;
 use Leat\Infrastructure\Repositories\WPContactRepository;
-use Leat\Infrastructure\Repositories\WPGiftcardCouponRepository;
+use Leat\Infrastructure\Repositories\LeatGiftcardRepository;
 use Leat\Settings;
 use Leat\Utils\Logger;
 
@@ -76,9 +76,9 @@ final class Api {
 	private $webhook_manager;
 
 	/**
-	 * @var WPGiftcardCouponRepository
+	 * @var LeatGiftcardRepository
 	 */
-	private $wp_giftcard_coupon_repository;
+	private $leat_giftcard_repository;
 
 	/**
 	 * @var TierService
@@ -110,21 +110,21 @@ final class Api {
 		SyncPromotions $sync_promotions,
 		SyncRewards $sync_rewards,
 		WebhookManager $webhook_manager,
-		WPGiftcardCouponRepository $wp_giftcard_coupon_repository,
+		LeatGiftcardRepository $leat_giftcard_repository,
 		TierService $tier_service
 	) {
-		$this->connection                    = $connection;
-		$this->settings                      = $settings;
-		$this->wp_contact_repository         = $wp_contact_repository;
-		$this->leat_contact_repository       = $leat_contact_repository;
-		$this->promotion_rules_service       = $promotion_rules_service;
-		$this->spend_rules_service           = $spend_rules_service;
-		$this->sync_vouchers                 = $sync_vouchers;
-		$this->sync_promotions               = $sync_promotions;
-		$this->sync_rewards                  = $sync_rewards;
-		$this->webhook_manager               = $webhook_manager;
-		$this->wp_giftcard_coupon_repository = $wp_giftcard_coupon_repository;
-		$this->tier_service                  = $tier_service;
+		$this->connection               = $connection;
+		$this->settings                 = $settings;
+		$this->wp_contact_repository    = $wp_contact_repository;
+		$this->leat_contact_repository  = $leat_contact_repository;
+		$this->promotion_rules_service  = $promotion_rules_service;
+		$this->spend_rules_service      = $spend_rules_service;
+		$this->sync_vouchers            = $sync_vouchers;
+		$this->sync_promotions          = $sync_promotions;
+		$this->sync_rewards             = $sync_rewards;
+		$this->webhook_manager          = $webhook_manager;
+		$this->leat_giftcard_repository = $leat_giftcard_repository;
+		$this->tier_service             = $tier_service;
 	}
 
 	/**
@@ -145,7 +145,7 @@ final class Api {
 					$this->sync_promotions,
 					$this->sync_rewards,
 					$this->webhook_manager,
-					$this->wp_giftcard_coupon_repository,
+					$this->leat_giftcard_repository,
 					$this->tier_service
 				)
 				->get( RoutesController::class )
@@ -157,16 +157,17 @@ final class Api {
 	/**
 	 * Loads the DI container for Leat API.
 	 *
-	 * @param  Connection            $connection              The Connection instance.
-	 * @param  Settings              $settings                The Settings instance.
-	 * @param  PromotionRulesService $promotion_rules_service The PromotionRulesService instance.
-	 * @param  SpendRulesService     $spend_rules_service     The SpendRulesService instance.
-	 * @param  SyncVouchers          $sync_vouchers           The SyncVouchers instance.
-	 * @param  SyncPromotions        $sync_promotions         The SyncPromotions instance.
-	 * @param  SyncRewards           $sync_rewards            The SyncRewards instance.
-	 * @param  WebhookManager        $webhook_manager         The WebhookManager instance.
-	 * @param  TierService           $tier_service            The TierService instance.
-	 * @param  boolean               $reset                   Used to reset the container to a fresh instance.
+	 * @param  Connection             $connection              The Connection instance.
+	 * @param  Settings               $settings                The Settings instance.
+	 * @param  PromotionRulesService  $promotion_rules_service The PromotionRulesService instance.
+	 * @param  SpendRulesService      $spend_rules_service     The SpendRulesService instance.
+	 * @param  SyncVouchers           $sync_vouchers           The SyncVouchers instance.
+	 * @param  SyncPromotions         $sync_promotions         The SyncPromotions instance.
+	 * @param  SyncRewards            $sync_rewards            The SyncRewards instance.
+	 * @param  WebhookManager         $webhook_manager         The WebhookManager instance.
+	 * @param  LeatGiftcardRepository $leat_giftcard_repository The LeatGiftcardRepository instance.
+	 * @param  TierService            $tier_service            The TierService instance.
+	 * @param  boolean                $reset                   Used to reset the container to a fresh instance.
 	 * @return Container
 	 */
 	public static function container(
@@ -180,7 +181,7 @@ final class Api {
 		SyncPromotions $sync_promotions,
 		SyncRewards $sync_rewards,
 		WebhookManager $webhook_manager,
-		WPGiftcardCouponRepository $wp_giftcard_coupon_repository,
+		LeatGiftcardRepository $leat_giftcard_repository,
 		TierService $tier_service,
 		$reset = false
 	) {
@@ -294,11 +295,11 @@ final class Api {
 			);
 		}
 
-		if ( $wp_giftcard_coupon_repository ) {
+		if ( $leat_giftcard_repository ) {
 			$container->register(
-				WPGiftcardCouponRepository::class,
-				function () use ( $wp_giftcard_coupon_repository ) {
-					return $wp_giftcard_coupon_repository;
+				LeatGiftcardRepository::class,
+				function () use ( $leat_giftcard_repository ) {
+					return $leat_giftcard_repository;
 				}
 			);
 		}
@@ -329,7 +330,7 @@ final class Api {
 					$container->get( WebhookManager::class ),
 					$container->get( PromotionRulesService::class ),
 					$container->get( SpendRulesService::class ),
-					$container->get( WPGiftcardCouponRepository::class ),
+					$container->get( LeatGiftcardRepository::class ),
 					$container->get( TierService::class ),
 				);
 			}

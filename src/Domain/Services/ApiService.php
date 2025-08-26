@@ -44,7 +44,7 @@ class ApiService {
 	 * Log API errors.
 	 *
 	 * @param \Throwable|PiggyRequestException $e       The throwable to log.
-	 * @param string     $context Additional context for the error.
+	 * @param string                           $context Additional context for the error.
 	 */
 	public function log_exception( \Throwable|PiggyRequestException $e, string $context = '' ) {
 		$this->logger->info( 'API Error: ' . $e->getMessage(), [], true );

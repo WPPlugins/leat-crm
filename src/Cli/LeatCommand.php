@@ -45,7 +45,10 @@ class LeatCommand extends WP_CLI_Command {
 		WP_CLI::log( '=== Products ===' );
 		WP_CLI::runcommand(
 			'leat product delete_uuid --all' . ( $dry_run ? ' --dry-run' : '' ),
-			array( 'return' => false, 'launch' => false )
+			array(
+				'return' => false,
+				'launch' => false,
+			)
 		);
 
 		WP_CLI::log( '' );
@@ -54,7 +57,10 @@ class LeatCommand extends WP_CLI_Command {
 		WP_CLI::log( '=== Categories ===' );
 		WP_CLI::runcommand(
 			'leat category delete_uuid --all' . ( $dry_run ? ' --dry-run' : '' ),
-			array( 'return' => false, 'launch' => false )
+			array(
+				'return' => false,
+				'launch' => false,
+			)
 		);
 
 		WP_CLI::log( '' );
@@ -127,9 +133,9 @@ class LeatCommand extends WP_CLI_Command {
 
 		foreach ( $results as $result ) {
 			if ( $result['type'] === 'product' ) {
-				$product_count++;
+				++$product_count;
 			} else {
-				$category_count++;
+				++$category_count;
 			}
 		}
 

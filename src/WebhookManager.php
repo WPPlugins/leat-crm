@@ -8,10 +8,10 @@ use Piggy\Api\Models\WebhookSubscriptions\WebhookSubscription;
 
 class WebhookManager {
 
-	private const WEBHOOK_PREFIX   = 'WordPress: ';
-	private const LAST_SYNC_OPTION = 'leat_webhooks_last_sync';
-	private const SYNC_INTERVAL    = 24 * 60 * 60;
-	private const SYNC_LOCK_OPTION = 'leat_webhooks_sync_lock';
+	private const WEBHOOK_PREFIX    = 'WordPress: ';
+	private const LAST_SYNC_OPTION  = 'leat_webhooks_last_sync';
+	private const SYNC_INTERVAL     = 24 * 60 * 60;
+	private const SYNC_LOCK_OPTION  = 'leat_webhooks_sync_lock';
 	private const SYNC_LOCK_TIMEOUT = 300; // 5 minutes
 
 	/**
@@ -25,27 +25,23 @@ class WebhookManager {
 	private $logger;
 
 	private const REQUIRED_WEBHOOKS = [
-		'voucher_updated'  => [
+		'voucher_updated'              => [
 			'name'       => 'WordPress: Voucher Updated',
 			'event_type' => 'voucher_updated',
 		],
-		'voucher_created'  => [
+		'voucher_created'              => [
 			'name'       => 'WordPress: Voucher Created',
 			'event_type' => 'voucher_created',
 		],
-		'voucher_redeemed' => [
+		'voucher_redeemed'             => [
 			'name'       => 'WordPress: Voucher Redeemed',
 			'event_type' => 'voucher_redeemed',
 		],
-		'contact_updated'  => [
+		'contact_updated'              => [
 			'name'       => 'WordPress: Contact Updated',
 			'event_type' => 'contact_updated',
 			'attributes' => [ 'email', 'firstname', 'lastname' ],
-		],
-		'giftcard_transaction_created' => [
-			'name'       => 'WordPress: Giftcard Transaction Created',
-			'event_type' => 'giftcard_transaction_created',
-		],
+		]
 	];
 
 	public function __construct( Connection $connection ) {
@@ -81,7 +77,7 @@ class WebhookManager {
 	 */
 	public function check_webhooks(): void {
 		$last_sync = get_option( self::LAST_SYNC_OPTION, 0 );
-		$now      = time();
+		$now       = time();
 
 		// Only sync if enough time has passed since last sync
 		if ( ( $now - $last_sync ) >= self::SYNC_INTERVAL ) {
@@ -170,7 +166,7 @@ class WebhookManager {
 	 * @return bool True if lock was acquired, false if another sync is in progress
 	 */
 	private function acquire_sync_lock(): bool {
-		$lock_time = get_option( self::SYNC_LOCK_OPTION, 0 );
+		$lock_time    = get_option( self::SYNC_LOCK_OPTION, 0 );
 		$current_time = time();
 
 		// Check if lock exists and is still valid
@@ -219,10 +215,10 @@ class WebhookManager {
 			$this->logger->debug( 'Attempting to list existing webhooks', [], true );
 
 			$existing_webhooks = WebhookSubscription::list();
-			$webhooks_deleted = false;
+			$webhooks_deleted  = false;
 
 						// First, clean up duplicates and unwanted webhooks
-			$webhook_groups = [];
+			$webhook_groups     = [];
 			$webhooks_to_delete = [];
 
 			// Group webhooks by event type
@@ -240,13 +236,13 @@ class WebhookManager {
 
 			// Process each webhook type
 			foreach ( $webhook_groups as $event_type => $webhooks ) {
-				$is_required = false;
+				$is_required     = false;
 				$required_config = null;
 
 				// Check if this webhook type is required
 				foreach ( self::REQUIRED_WEBHOOKS as $webhook_config ) {
 					if ( $webhook_config['event_type'] === $event_type ) {
-						$is_required = true;
+						$is_required     = true;
 						$required_config = $webhook_config;
 						break;
 					}
@@ -268,7 +264,7 @@ class WebhookManager {
 
 							// Check if it needs updating
 							$needs_update = false;
-							$update_data = [
+							$update_data  = [
 								'url'    => $webhook_url,
 								'status' => 'ACTIVE',
 								'secret' => $webhook_secret,
@@ -280,7 +276,7 @@ class WebhookManager {
 
 							if ( isset( $required_config['attributes'] ) ) {
 								$update_data['attributes'] = $required_config['attributes'];
-								$needs_update = true; // Always update attributes to ensure they're correct
+								$needs_update              = true; // Always update attributes to ensure they're correct
 							}
 
 							if ( $needs_update ) {
@@ -397,9 +393,6 @@ class WebhookManager {
 			case 'voucher_redeemed':
 				$this->handle_voucher_redeemed( $data );
 				break;
-			case 'giftcard_transaction_created':
-				$this->handle_giftcard_transaction_created( $data );
-				break;
 		}
 	}
 
@@ -514,29 +507,6 @@ class WebhookManager {
 		);
 	}
 
-	private function handle_giftcard_transaction_created( $data ) {
-		if ( empty( $data['giftcard_transaction'] ) ) {
-			$this->logger->error(
-				'Giftcard transaction data missing from webhook payload',
-				[
-					'data' => $data,
-				]
-			);
-			return;
-		}
-
-		$giftcard_transaction = $data['giftcard_transaction'];
-
-		do_action( 'leat_webhook_giftcard_transaction_created', $giftcard_transaction );
-
-		$this->logger->debug(
-			'Giftcard transaction created webhook processed',
-			[
-				'giftcard_transaction' => $giftcard_transaction,
-			]
-		);
-	}
-
 	/**
 	 * Clean up duplicate webhooks immediately
 	 * This method can be called to fix existing duplicates
@@ -548,8 +518,8 @@ class WebhookManager {
 				return false;
 			}
 
-			$existing_webhooks = WebhookSubscription::list();
-			$webhook_groups = [];
+			$existing_webhooks  = WebhookSubscription::list();
+			$webhook_groups     = [];
 			$webhooks_to_delete = [];
 
 			// Group webhooks by event type
@@ -583,7 +553,7 @@ class WebhookManager {
 				try {
 					WebhookSubscription::delete( $webhook->getUuid() );
 					$this->logger->debug( 'Deleted duplicate webhook: ' . $webhook->getName() . ' (UUID: ' . $webhook->getUuid() . ')', [], true );
-					$deleted_count++;
+					++$deleted_count;
 				} catch ( \Exception $e ) {
 					$this->logger->error( 'Failed to delete duplicate webhook ' . $webhook->getName() . ': ' . $e->getMessage() );
 				}

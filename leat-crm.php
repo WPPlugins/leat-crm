@@ -4,13 +4,13 @@
  * Plugin Name: Leat
  * Plugin URI: https://github.com/woocommerce/woocommerce-gutenberg-products-block
  * Description: Customer loyalty & Email marketing that works in-store and online.
- * Version: 2.1.1
+ * Version: 2.2.0
  * Author: rensleat, chrisjayden
  * Author URI: https://leat.com
  * Text Domain: leat-crm
  * Requires at least: 5.9
  * Domain Path: /languages
- * Stable tag: 2.1.1
+ * Stable tag: 2.2.0
  * Requires PHP: 8.0
  * Requires PHP Architecture: 64 bits
  * Requires Plugins: woocommerce
@@ -33,7 +33,7 @@ if ( ! defined( 'LEAT_URL' ) ) {
 }
 
 if ( ! defined( 'LEAT_VERSION' ) ) {
-	define( 'LEAT_VERSION', '2.1.1' );
+	define( 'LEAT_VERSION', '2.2.0' );
 }
 
 /**
@@ -91,7 +91,7 @@ if ( version_compare( $GLOBALS['wp_version'], $minimum_wp_version, '<' ) ) {
  * We want to fail gracefully if `composer install` has not been executed yet, so we are checking for the autoloader.
  * If the autoloader is not present, let's log the failure and display a nice admin notice.
  */
-$autoloader = __DIR__ . '/vendor/autoload.php';
+$autoloader = __DIR__ . '/vendor/autoload_packages.php';
 
 if ( is_readable( $autoloader ) ) {
 	require $autoloader;

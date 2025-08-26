@@ -155,7 +155,7 @@ class CategoryCommand extends WP_CLI_Command {
 						delete_term_meta( $category_id, '_leat_category_uuid' );
 					}
 
-					$deleted++;
+					++$deleted;
 					WP_CLI::debug( sprintf( 'Deleted UUID %s from category "%s" (ID: %d)', $uuid, $term->name, $category_id ) );
 				}
 

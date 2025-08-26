@@ -122,7 +122,7 @@ class ProductCommand extends WP_CLI_Command {
 
 		WP_CLI::log( sprintf( 'Found %d products with Leat UUID.', $count ) );
 
-				if ( ! $dry_run ) {
+		if ( ! $dry_run ) {
 			WP_CLI::confirm( sprintf( 'Are you sure you want to delete Leat UUID from %d products?', $count ) );
 		}
 
@@ -157,7 +157,7 @@ class ProductCommand extends WP_CLI_Command {
 						$product->save();
 					}
 
-					$deleted++;
+					++$deleted;
 					WP_CLI::debug( sprintf( 'Deleted UUID %s from product %d', $uuid, $product_id ) );
 				}
 

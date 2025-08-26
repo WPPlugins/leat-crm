@@ -155,7 +155,7 @@ class CategoryService {
 	 * @return array Array of category data with UUIDs.
 	 */
 	public function sync_product_categories( \WC_Product $product ): array {
-		$category_ids = $product->get_category_ids();
+		$category_ids      = $product->get_category_ids();
 		$synced_categories = [];
 
 		foreach ( $category_ids as $category_id ) {

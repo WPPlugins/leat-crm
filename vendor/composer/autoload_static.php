@@ -34,6 +34,10 @@ class ComposerStaticInitLeatWP
             'GuzzleHttp\\Promise\\' => 19,
             'GuzzleHttp\\' => 11,
         ),
+        'A' => 
+        array (
+            'Automattic\\Jetpack\\Autoloader\\' => 30,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
@@ -70,9 +74,18 @@ class ComposerStaticInitLeatWP
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
         ),
+        'Automattic\\Jetpack\\Autoloader\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src',
+        ),
     );
 
     public static $classMap = array (
+        'Automattic\\Jetpack\\Autoloader\\AutoloadFileWriter' => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src/AutoloadFileWriter.php',
+        'Automattic\\Jetpack\\Autoloader\\AutoloadGenerator' => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src/AutoloadGenerator.php',
+        'Automattic\\Jetpack\\Autoloader\\AutoloadProcessor' => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src/AutoloadProcessor.php',
+        'Automattic\\Jetpack\\Autoloader\\CustomAutoloaderPlugin' => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src/CustomAutoloaderPlugin.php',
+        'Automattic\\Jetpack\\Autoloader\\ManifestGenerator' => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src/ManifestGenerator.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'GuzzleHttp\\BodySummarizer' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/BodySummarizer.php',
         'GuzzleHttp\\BodySummarizerInterface' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/BodySummarizerInterface.php',
@@ -224,7 +237,6 @@ class ComposerStaticInitLeatWP
         'Leat\\Cli\\LeatCommand' => __DIR__ . '/../..' . '/src/Cli/LeatCommand.php',
         'Leat\\Cli\\ProductCommand' => __DIR__ . '/../..' . '/src/Cli/ProductCommand.php',
         'Leat\\Domain\\Bootstrap' => __DIR__ . '/../..' . '/src/Domain/Bootstrap.php',
-        'Leat\\Domain\\Interfaces\\GiftcardCouponServiceInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/GiftcardCouponServiceInterface.php',
         'Leat\\Domain\\Interfaces\\GiftcardProductServiceInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/GiftcardProductServiceInterface.php',
         'Leat\\Domain\\Interfaces\\GiftcardRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/GiftcardRepositoryInterface.php',
         'Leat\\Domain\\Interfaces\\LeatCategoryRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/LeatCategoryRepositoryInterface.php',
@@ -236,7 +248,6 @@ class ComposerStaticInitLeatWP
         'Leat\\Domain\\Interfaces\\LeatProductRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/LeatProductRepositoryInterface.php',
         'Leat\\Domain\\Interfaces\\LeatTierRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/LeatTierRepositoryInterface.php',
         'Leat\\Domain\\Interfaces\\WPContactRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/WPContactRepositoryInterface.php',
-        'Leat\\Domain\\Interfaces\\WPGiftcardCouponRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/WPGiftcardCouponRepositoryInterface.php',
         'Leat\\Domain\\Interfaces\\WPPromotionRuleRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/WPPromotionRuleRepositoryInterface.php',
         'Leat\\Domain\\Interfaces\\WPSpendRuleRepositoryInterface' => __DIR__ . '/../..' . '/src/Domain/Interfaces/WPSpendRuleRepositoryInterface.php',
         'Leat\\Domain\\Package' => __DIR__ . '/../..' . '/src/Domain/Package.php',
@@ -246,8 +257,8 @@ class ComposerStaticInitLeatWP
         'Leat\\Domain\\Services\\Customer\\CustomerAttributeSync' => __DIR__ . '/../..' . '/src/Domain/Services/Customer/CustomerAttributeSync.php',
         'Leat\\Domain\\Services\\Customer\\NewCustomerService' => __DIR__ . '/../..' . '/src/Domain/Services/Customer/NewCustomerService.php',
         'Leat\\Domain\\Services\\EarnRules' => __DIR__ . '/../..' . '/src/Domain/Services/EarnRules.php',
-        'Leat\\Domain\\Services\\GiftcardCouponService' => __DIR__ . '/../..' . '/src/Domain/Services/GiftcardCouponService.php',
         'Leat\\Domain\\Services\\GiftcardProductService' => __DIR__ . '/../..' . '/src/Domain/Services/GiftcardProductService.php',
+        'Leat\\Domain\\Services\\LeatGiftCardManager' => __DIR__ . '/../..' . '/src/Domain/Services/LeatGiftCardManager.php',
         'Leat\\Domain\\Services\\OrderProcessor' => __DIR__ . '/../..' . '/src/Domain/Services/OrderProcessor.php',
         'Leat\\Domain\\Services\\OrderReturnService' => __DIR__ . '/../..' . '/src/Domain/Services/OrderReturnService.php',
         'Leat\\Domain\\Services\\OrderService' => __DIR__ . '/../..' . '/src/Domain/Services/OrderService.php',
@@ -265,13 +276,13 @@ class ComposerStaticInitLeatWP
         'Leat\\Domain\\Syncing\\SyncRewards' => __DIR__ . '/../..' . '/src/Domain/Syncing/SyncRewards.php',
         'Leat\\Domain\\Syncing\\SyncVouchers' => __DIR__ . '/../..' . '/src/Domain/Syncing/SyncVouchers.php',
         'Leat\\Infrastructure\\Blocks\\BlocksManager' => __DIR__ . '/../..' . '/src/Infrastructure/Blocks/BlocksManager.php',
-        'Leat\\Infrastructure\\Blocks\\GiftcardCouponIntegration' => __DIR__ . '/../..' . '/src/Infrastructure/Blocks/GiftcardCouponIntegration.php',
         'Leat\\Infrastructure\\Blocks\\ReferralBlock' => __DIR__ . '/../..' . '/src/Infrastructure/Blocks/ReferralBlock.php',
         'Leat\\Infrastructure\\Constants\\WCCoupons' => __DIR__ . '/../..' . '/src/Infrastructure/Constants/WCCoupons.php',
         'Leat\\Infrastructure\\Constants\\WCOrders' => __DIR__ . '/../..' . '/src/Infrastructure/Constants/WCOrders.php',
         'Leat\\Infrastructure\\Constants\\WPPostTypes' => __DIR__ . '/../..' . '/src/Infrastructure/Constants/WPPostTypes.php',
         'Leat\\Infrastructure\\Constants\\WPPromotionRuleMetaKeys' => __DIR__ . '/../..' . '/src/Infrastructure/Constants/WPPromotionRuleMetaKeys.php',
         'Leat\\Infrastructure\\Constants\\WPSpendRuleMetaKeys' => __DIR__ . '/../..' . '/src/Infrastructure/Constants/WPSpendRuleMetaKeys.php',
+        'Leat\\Infrastructure\\Formatters\\GiftcardFormatter' => __DIR__ . '/../..' . '/src/Infrastructure/Formatters/GiftcardFormatter.php',
         'Leat\\Infrastructure\\Formatters\\OrderFormatter' => __DIR__ . '/../..' . '/src/Infrastructure/Formatters/OrderFormatter.php',
         'Leat\\Infrastructure\\Formatters\\OrderResultFormatter' => __DIR__ . '/../..' . '/src/Infrastructure/Formatters/OrderResultFormatter.php',
         'Leat\\Infrastructure\\Formatters\\ReturnFormatter' => __DIR__ . '/../..' . '/src/Infrastructure/Formatters/ReturnFormatter.php',
@@ -287,7 +298,6 @@ class ComposerStaticInitLeatWP
         'Leat\\Infrastructure\\Repositories\\LeatProductRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/LeatProductRepository.php',
         'Leat\\Infrastructure\\Repositories\\LeatTierRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/LeatTierRepository.php',
         'Leat\\Infrastructure\\Repositories\\WPContactRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/WPContactRepository.php',
-        'Leat\\Infrastructure\\Repositories\\WPGiftcardCouponRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/WPGiftcardCouponRepository.php',
         'Leat\\Infrastructure\\Repositories\\WPGiftcardRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/WPGiftcardRepository.php',
         'Leat\\Infrastructure\\Repositories\\WPPrepaidRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/WPPrepaidRepository.php',
         'Leat\\Infrastructure\\Repositories\\WPPromotionRuleRepository' => __DIR__ . '/../..' . '/src/Infrastructure/Repositories/WPPromotionRuleRepository.php',
@@ -311,7 +321,6 @@ class ComposerStaticInitLeatWP
         'Leat\\Utils\\Common' => __DIR__ . '/../..' . '/src/Utils/Common.php',
         'Leat\\Utils\\Coupons' => __DIR__ . '/../..' . '/src/Utils/Coupons.php',
         'Leat\\Utils\\CreditDisplay' => __DIR__ . '/../..' . '/src/Utils/CreditDisplay.php',
-        'Leat\\Utils\\GiftcardDisplay' => __DIR__ . '/../..' . '/src/Utils/GiftcardDisplay.php',
         'Leat\\Utils\\Logger' => __DIR__ . '/../..' . '/src/Utils/Logger.php',
         'Leat\\Utils\\OrderNotes' => __DIR__ . '/../..' . '/src/Utils/OrderNotes.php',
         'Leat\\Utils\\Post' => __DIR__ . '/../..' . '/src/Utils/Post.php',

@@ -99,9 +99,9 @@ class ReturnHandler {
 			}
 
 			$refund_data = [
-				'amount'     => abs( $refund->get_total() ),
-				'reason'     => $refund->get_reason(),
-				'refund_id'  => $refund_id,
+				'amount'    => abs( $refund->get_total() ),
+				'reason'    => $refund->get_reason(),
+				'refund_id' => $refund_id,
 			];
 
 			$result = $this->order_return_service->process_return( $order, $refund_data );
@@ -214,9 +214,9 @@ class ReturnHandler {
 
 			// Create a synthetic refund data for full order value.
 			$refund_data = [
-				'amount'     => $order->get_total(),
-				'reason'     => sprintf( 'Order status changed to %s', $order->get_status() ),
-				'refund_id'  => null, // No actual refund object for status changes
+				'amount'    => $order->get_total(),
+				'reason'    => sprintf( 'Order status changed to %s', $order->get_status() ),
+				'refund_id' => null, // No actual refund object for status changes
 			];
 
 			// Process the return through Leat API.

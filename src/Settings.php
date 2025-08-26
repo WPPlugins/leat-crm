@@ -398,7 +398,7 @@ class Settings {
 		$settings[] = array(
 			'id'          => 'giftcard_coupon_balance_update_order_statuses',
 			'type'        => 'checkboxes',
-			'label'       => __( 'Update gift card balance on these order statuses', 'leat-crm' ),
+			'label'       => __( 'Update gift card balance on these order statuses:', 'leat-crm' ),
 			'description' => __( 'Select which order statuses will update a purchased gift card\'s balance in the system. For example, if both "Processing" and "Completed" are selected, the gift card balance will be updated when the order reaches either status. The system prevents duplicate processing.', 'leat-crm' ),
 			'default'     => array(
 				'processing' => 'on',
@@ -410,7 +410,7 @@ class Settings {
 		$settings[] = array(
 			'id'          => 'giftcard_coupon_allow_acceptance',
 			'type'        => 'switch',
-			'label'       => __( 'Accept Gift Cards', 'leat-crm' ),
+			'label'       => __( 'Accept gift cards', 'leat-crm' ),
 			'description' => __( 'If enabled, customers will be able to redeem Leat gift cards.', 'leat-crm' ),
 			'default'     => 'on',
 		);
@@ -418,7 +418,7 @@ class Settings {
 		$settings[] = array(
 			'id'          => 'giftcard_disable_recipient_email',
 			'type'        => 'switch',
-			'label'       => __( 'Disable Gift Card Recipient Email', 'leat-crm' ),
+			'label'       => __( 'Disable gift card recipient email', 'leat-crm' ),
 			'description' => __( 'If enabled, customers will not be asked for a recipient email during checkout when purchasing gift cards. The gift card will be sent to the customer\'s own email address.', 'leat-crm' ),
 			'default'     => 'off',
 		);
@@ -426,7 +426,7 @@ class Settings {
 		$settings[] = array(
 			'id'          => 'giftcard_disable_recipient_message',
 			'type'        => 'switch',
-			'label'       => __( 'Disable Gift Card Recipient Message', 'leat-crm' ),
+			'label'       => __( 'Disable gift card recipient message', 'leat-crm' ),
 			'description' => __( 'If enabled, customers will not be asked for an optional custom message to be added to the gift card when purchasing a gift card.', 'leat-crm' ),
 			'default'     => 'on',
 		);
@@ -434,7 +434,7 @@ class Settings {
 		$settings[] = array(
 			'id'          => 'giftcard_checking_balance_text',
 			'type'        => 'translatable_text',
-			'label'       => __( 'Checking Balance Text', 'leat-crm' ),
+			'label'       => __( 'Checking balance text', 'leat-crm' ),
 			'description' => __( 'The text shown while checking a gift card balance.', 'leat-crm' ),
 			'default'     => array(
 				'default' => __( 'Checking gift card balance...', 'leat-crm' ),
@@ -442,14 +442,152 @@ class Settings {
 		);
 
 		$settings[] = array(
-			'id'          => 'giftcard_applied_success_message',
+			'id'          => 'giftcard_success_message',
 			'type'        => 'translatable_text',
-			'label'       => __( 'Gift Card Applied Success Message', 'leat-crm' ),
-			/* translators: %s: a list of placeholders */
-			'description' => sprintf( __( 'The success message shown when a gift card is applied. Use placeholders: %s', 'leat-crm' ), '<code>{{ code }}</code>, <code>{{ balance }}</code>' ),
+			'label'       => __( 'Gift card success message', 'leat-crm' ),
+			'description' => __( 'The success message shown when a gift card is applied successfully.', 'leat-crm' ),
 			'default'     => array(
-				/* translators: %1$s: gift card code, %2$s: gift card balance */
-				'default' => __( 'Gift card {{ code }} applied. Balance: {{ balance }}', 'leat-crm' ),
+				'default' => __( 'Gift card applied successfully!', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_form_title',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card form title', 'leat-crm' ),
+			'description' => __( 'The title displayed above the gift card input field on checkout.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Have a gift card?', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_input_placeholder',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card input placeholder', 'leat-crm' ),
+			'description' => __( 'The placeholder text shown in the gift card code input field.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Enter gift card code', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_apply_button_text',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card apply button text', 'leat-crm' ),
+			'description' => __( 'The text displayed on the button to apply a gift card.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Apply', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_applied_section_title',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Applied gift cards section title', 'leat-crm' ),
+			'description' => __( 'The title for the section that shows applied gift cards.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Applied gift cards:', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_balance_text',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card balance text', 'leat-crm' ),
+			'description' => __( 'The text shown for gift card balance. Use placeholder: {{ balance }}', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Balance: {{ balance }}', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_invalid_code_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Invalid gift card code message', 'leat-crm' ),
+			'description' => __( 'The error message shown when an invalid gift card code is entered.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Please enter a valid gift card code', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_no_balance_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card no balance message', 'leat-crm' ),
+			'description' => __( 'The error message shown when a gift card has no remaining balance.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Gift card has no balance', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_check_error_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card check error message', 'leat-crm' ),
+			'description' => __( 'The error message shown when there is an error checking a gift card balance.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Error checking gift card', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_already_applied_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card already applied message', 'leat-crm' ),
+			'description' => __( 'The error message shown when a gift card has already been applied.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'This gift card has already been applied', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_exceeds_total_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card exceeds total message', 'leat-crm' ),
+			'description' => __( 'The error message shown when a gift card amount exceeds the remaining order total.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'The gift card amount exceeds the remaining order total', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_generic_error_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Generic gift card error message', 'leat-crm' ),
+			'description' => __( 'The generic error message shown when an error occurs with gift card operations.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'An error occurred. Please try again.', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_invalid_data_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Invalid gift card data message', 'leat-crm' ),
+			'description' => __( 'The error message shown when invalid gift card data is received.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Invalid gift card data', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_unable_to_apply_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Unable to apply gift card message', 'leat-crm' ),
+			'description' => __( 'The error message shown when a gift card cannot be applied.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Unable to apply this gift card. Please try again.', 'leat-crm' ),
+			),
+		);
+
+		$settings[] = array(
+			'id'          => 'giftcard_removed_message',
+			'type'        => 'translatable_text',
+			'label'       => __( 'Gift card removed message', 'leat-crm' ),
+			'description' => __( 'The success message shown when a gift card is removed from the session.', 'leat-crm' ),
+			'default'     => array(
+				'default' => __( 'Gift card removed', 'leat-crm' ),
 			),
 		);
 

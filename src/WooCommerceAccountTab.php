@@ -98,7 +98,7 @@ class WooCommerceAccountTab {
 		}
 
 		// Check if the endpoint is in the rewrite rules
-		$rewrite_rules = get_option( 'rewrite_rules' );
+		$rewrite_rules  = get_option( 'rewrite_rules' );
 		$endpoint_found = false;
 
 		if ( is_array( $rewrite_rules ) ) {

@@ -375,7 +375,7 @@ class EarnRules {
 		global $wpdb;
 
 		$table_name = $wpdb->prefix . 'leat_reward_logs';
-		$result = (bool) $wpdb->get_var(
+		$result     = (bool) $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(*) FROM {$table_name} WHERE wp_user_id = %d AND earn_rule_id = %d",
 				$user_id,

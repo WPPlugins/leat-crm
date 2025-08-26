@@ -38,7 +38,7 @@ class PrepaidProductService {
 	) {
 		$this->leat_prepaid_repository = $leat_prepaid_repository;
 		$this->leat_contact_repository = $leat_contact_repository;
-		$this->wp_prepaid_repository            = $wp_prepaid_repository;
+		$this->wp_prepaid_repository   = $wp_prepaid_repository;
 		$this->settings                = $settings;
 		$this->api_service             = $api_service;
 		$this->logger                  = new Logger();
@@ -331,11 +331,11 @@ class PrepaidProductService {
 		if ( empty( $refund_items ) ) {
 			// This might happen for refunds not associated with specific items, log and exit.
 			// $this->logger->info(
-			// 	"No line items found in refund object {$refund_id}. Skipping prepaid withdrawal. Was this a manual refund amount without item selection?",
-			// 	[
-			// 		'order_id'  => $order_id,
-			// 		'refund_id' => $refund_id,
-			// 	]
+			// "No line items found in refund object {$refund_id}. Skipping prepaid withdrawal. Was this a manual refund amount without item selection?",
+			// [
+			// 'order_id'  => $order_id,
+			// 'refund_id' => $refund_id,
+			// ]
 			// );
 			return;
 		}

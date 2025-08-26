@@ -41,7 +41,7 @@ class LeatPrepaidRepository implements LeatPrepaidRepositoryInterface {
 	 */
 	public function __construct( ApiService $api_service ) {
 		$this->api_service = $api_service;
-		$this->logger     = new Logger();
+		$this->logger      = new Logger();
 	}
 
 	/**

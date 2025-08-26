@@ -165,7 +165,6 @@ class PromotionRulesService {
 			return 'fixed_product';
 		}
 
-
 		return null;
 	}
 }

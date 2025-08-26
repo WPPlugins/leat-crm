@@ -14,10 +14,10 @@ use Leat\Domain\Services\PromotionRulesService;
 use Leat\Domain\Services\SpendRulesService;
 use Leat\Domain\Services\TierService;
 use Leat\Domain\Syncing\SyncRewards;
-use Leat\Infrastructure\Repositories\WPGiftcardCouponRepository;
 use Leat\Infrastructure\Repositories\WPContactRepository;
 use Leat\Infrastructure\Repositories\LeatContactRepository;
 use Automattic\WooCommerce\StoreApi\Utilities\CartController;
+use Leat\Infrastructure\Repositories\LeatGiftcardRepository;
 use Leat\Settings;
 use Leat\Utils\Logger;
 use WP_Error;
@@ -133,11 +133,11 @@ abstract class AbstractRoute implements RouteInterface {
 	protected $spend_rules_service;
 
 	/**
-	 * WPGiftcardCouponRepository.
+	 * LeatGiftcardRepository.
 	 *
-	 * @var WPGiftcardCouponRepository
+	 * @var LeatGiftcardRepository
 	 */
-	protected $wp_giftcard_coupon_repository;
+	protected $leat_giftcard_repository;
 
 	/**
 	 * Tier service.
@@ -180,26 +180,26 @@ abstract class AbstractRoute implements RouteInterface {
 		WebhookManager $webhook_manager,
 		PromotionRulesService $promotion_rules_service,
 		SpendRulesService $spend_rules_service,
-		WPGiftcardCouponRepository $wp_giftcard_coupon_repository,
+		LeatGiftcardRepository $leat_giftcard_repository,
 		TierService $tier_service
 	) {
 		$this->cart_controller = new CartController();
 
-		$this->schema_controller             = $schema_controller;
-		$this->logger                        = $logger;
-		$this->schema                        = $schema;
-		$this->connection                    = $connection;
-		$this->settings                      = $settings;
-		$this->wp_contact_repository         = $wp_contact_repository;
-		$this->leat_contact_repository       = $leat_contact_repository;
-		$this->sync_vouchers                 = $sync_vouchers;
-		$this->sync_promotions               = $sync_promotions;
-		$this->sync_rewards                  = $sync_rewards;
-		$this->webhook_manager               = $webhook_manager;
-		$this->promotion_rules_service       = $promotion_rules_service;
-		$this->spend_rules_service           = $spend_rules_service;
-		$this->wp_giftcard_coupon_repository = $wp_giftcard_coupon_repository;
-		$this->tier_service                  = $tier_service;
+		$this->schema_controller        = $schema_controller;
+		$this->logger                   = $logger;
+		$this->schema                   = $schema;
+		$this->connection               = $connection;
+		$this->settings                 = $settings;
+		$this->wp_contact_repository    = $wp_contact_repository;
+		$this->leat_contact_repository  = $leat_contact_repository;
+		$this->sync_vouchers            = $sync_vouchers;
+		$this->sync_promotions          = $sync_promotions;
+		$this->sync_rewards             = $sync_rewards;
+		$this->webhook_manager          = $webhook_manager;
+		$this->promotion_rules_service  = $promotion_rules_service;
+		$this->spend_rules_service      = $spend_rules_service;
+		$this->leat_giftcard_repository = $leat_giftcard_repository;
+		$this->tier_service             = $tier_service;
 	}
 
 	/**

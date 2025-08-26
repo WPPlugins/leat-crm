@@ -13,7 +13,7 @@ use Leat\Domain\Syncing\SyncVouchers;
 use Leat\Domain\Services\TierService;
 use Leat\Infrastructure\Repositories\WPContactRepository;
 use Leat\Infrastructure\Repositories\LeatContactRepository;
-use Leat\Infrastructure\Repositories\WPGiftcardCouponRepository;
+use Leat\Infrastructure\Repositories\LeatGiftcardRepository;
 use Leat\Settings;
 use Leat\Utils\Logger;
 
@@ -109,11 +109,11 @@ class RoutesController {
 	protected $spend_rules_service;
 
 	/**
-	 * WPGiftcardCouponRepository.
-	 *
-	 * @var WPGiftcardCouponRepository
+	 * LeatGiftcardRepository.
+	/**
+	 * @var LeatGiftcardRepository
 	 */
-	protected $wp_giftcard_coupon_repository;
+	protected $leat_giftcard_repository;
 
 	/**
 	 * Tier service.
@@ -147,7 +147,7 @@ class RoutesController {
 		WebhookManager $webhook_manager,
 		PromotionRulesService $promotion_rules_service,
 		SpendRulesService $spend_rules_service,
-		WPGiftcardCouponRepository $wp_giftcard_coupon_repository,
+		LeatGiftcardRepository $leat_giftcard_repository,
 		TierService $tier_service
 	) {
 		$this->schema_controller             = $schema_controller;
@@ -162,7 +162,7 @@ class RoutesController {
 		$this->webhook_manager               = $webhook_manager;
 		$this->promotion_rules_service       = $promotion_rules_service;
 		$this->spend_rules_service           = $spend_rules_service;
-		$this->wp_giftcard_coupon_repository = $wp_giftcard_coupon_repository;
+		$this->leat_giftcard_repository      = $leat_giftcard_repository;
 		$this->tier_service                  = $tier_service;
 
 		$this->routes = [
@@ -234,7 +234,7 @@ class RoutesController {
 			$this->webhook_manager,
 			$this->promotion_rules_service,
 			$this->spend_rules_service,
-			$this->wp_giftcard_coupon_repository,
+			$this->leat_giftcard_repository,
 			$this->tier_service
 		);
 	}

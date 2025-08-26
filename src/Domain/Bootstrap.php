@@ -22,7 +22,6 @@ use Leat\Domain\Services\Customer\CustomerAttributeSync;
 use Leat\Domain\Services\Customer\NewCustomerService;
 use Leat\Domain\Services\EarnRules;
 use Leat\Domain\Services\GiftcardProductService;
-use Leat\Domain\Services\GiftcardCouponService;
 use Leat\Domain\Services\OrderProcessor;
 use Leat\Domain\Services\ReturnHandler;
 use Leat\Domain\Services\OrderService;
@@ -33,12 +32,11 @@ use Leat\Domain\Services\TierService;
 use Leat\Domain\Services\ReferralTrackingService;
 use Leat\Domain\Services\ProductService;
 use Leat\Domain\Services\CategoryService;
+use Leat\Domain\Services\LeatGiftCardManager;
 
 use Leat\Infrastructure\Blocks\BlocksManager;
-use Leat\Infrastructure\Blocks\GiftcardCouponIntegration;
 use Leat\Infrastructure\Blocks\ReferralBlock;
 use Leat\Infrastructure\Repositories\WPGiftcardRepository;
-use Leat\Infrastructure\Repositories\WPGiftcardCouponRepository;
 use Leat\Infrastructure\Repositories\WPPromotionRuleRepository;
 use Leat\Infrastructure\Repositories\WPSpendRuleRepository;
 use Leat\Infrastructure\Repositories\LeatTierRepository;
@@ -177,10 +175,8 @@ class Bootstrap {
 		$this->container->get( PrepaidProductService::class )->init();
 		$this->container->get( WooCommerceAccountTab::class )->init();
 
-		$settings = $this->container->get( Settings::class );
-		if ( $settings->get_setting_value_by_id( 'giftcard_coupon_allow_acceptance' ) === 'on' ) {
-			$this->container->get( GiftcardCouponService::class )->init();
-		}
+		// Initialize gift card manager
+		$this->container->get( LeatGiftCardManager::class )->init();
 
 		$this->register_blocks_integration();
 
@@ -508,13 +504,6 @@ class Bootstrap {
 		);
 
 		$this->container->register(
-			WPGiftcardCouponRepository::class,
-			function () {
-				return new WPGiftcardCouponRepository();
-			}
-		);
-
-		$this->container->register(
 			LeatGiftcardRepository::class,
 			function ( Container $container ) {
 				return new LeatGiftcardRepository( $container->get( ApiService::class ) );
@@ -594,12 +583,11 @@ class Bootstrap {
 		);
 
 		$this->container->register(
-			GiftcardCouponService::class,
+			LeatGiftCardManager::class,
 			function ( Container $container ) {
-				return new GiftcardCouponService(
-					$container->get( Settings::class ),
-					$container->get( WPGiftcardCouponRepository::class ),
+				return new LeatGiftCardManager(
 					$container->get( LeatGiftcardRepository::class ),
+					$container->get( Settings::class )
 				);
 			}
 		);
@@ -658,7 +646,7 @@ class Bootstrap {
 					$container->get( SyncPromotions::class ),
 					$container->get( SyncRewards::class ),
 					$container->get( WebhookManager::class ),
-					$container->get( WPGiftcardCouponRepository::class ),
+					$container->get( LeatGiftcardRepository::class ),
 					$container->get( TierService::class )
 				);
 			}
@@ -726,29 +714,13 @@ class Bootstrap {
 
 	/**
 	 * Register integration with WooCommerce Blocks
+	 *
+	 * Uses the new fee-based gift card system instead of coupon-based system
 	 */
 	public function register_blocks_integration(): void {
 		// Check if WooCommerce Blocks classes exist, using a class that should be available if Blocks is active
 		if ( ! class_exists( 'Automattic\WooCommerce\Blocks\Package' ) ) {
 			return;
-		}
-
-		$settings = $this->container->get( Settings::class );
-
-		if ( $settings->get_setting_value_by_id( 'giftcard_coupon_allow_acceptance' ) === 'on' ) {
-			add_action(
-				'woocommerce_blocks_cart_block_registration',
-				function ( $integration_registry ) {
-					$integration_registry->register( new GiftcardCouponIntegration( $this->container->get( Package::class ), $this->container->get( Settings::class ) ) );
-				}
-			);
-
-			add_action(
-				'woocommerce_blocks_checkout_block_registration',
-				function ( $integration_registry ) {
-					$integration_registry->register( new GiftcardCouponIntegration( $this->container->get( Package::class ), $this->container->get( Settings::class ) ) );
-				}
-			);
 		}
 	}
 

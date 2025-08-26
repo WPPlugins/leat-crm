@@ -69,27 +69,20 @@ class Giftcards extends AbstractRoute {
 	 * @return bool|string|\WP_Error|\WP_REST_Response
 	 */
 	protected function get_route_post_response( \WP_REST_Request $request ) {
-		$coupon_code = $request->get_param( 'couponCode' );
+		$giftcard_hash = $request->get_param( 'couponCode' );
 
-		if ( ! $coupon_code ) {
+		if ( ! $giftcard_hash ) {
 			throw new RouteException( 'missing_coupon_code', 'Missing coupon code', 400 );
 		}
 
 		try {
-			$coupon = $this->wp_giftcard_coupon_repository->find_by_hash( $coupon_code );
+			$giftcard = $this->leat_giftcard_repository->find_by_hash( $giftcard_hash );
 
-			if ( ! $coupon ) {
-				throw new RouteException( 'earn-rule-not-found', 'Earn rule not found', 404 );
+			if ( ! $giftcard ) {
+				throw new RouteException( 'giftcard_not_found', 'Giftcard not found', 404 );
 			}
 
-			if ( ! $this->wp_giftcard_coupon_repository->is_giftcard( $coupon ) ) {
-				throw new RouteException( 'invalid_coupon_code', 'Invalid coupon code', 400 );
-			}
-
-			$data     = $this->prepare_item_for_response( $coupon, $request );
-			$response = $this->prepare_response_for_collection( $data );
-
-			return $response;
+			return $giftcard;
 		} catch ( RouteException $e ) {
 			throw $e;
 		} catch ( \Throwable $th ) {

@@ -33,14 +33,14 @@ class ReferralShortcode extends AbstractShortcode {
 	/**
 	 * Constructor.
 	 *
-	 * @param AssetApi $asset_api Instance of the asset API.
+	 * @param AssetApi              $asset_api Instance of the asset API.
 	 * @param LeatContactRepository $leat_contact_repository The contact repository instance.
-	 * @param Package $package The package instance.
+	 * @param Package               $package The package instance.
 	 */
 	public function __construct( AssetApi $asset_api, LeatContactRepository $leat_contact_repository, Package $package ) {
 		parent::__construct( $asset_api );
 		$this->leat_contact_repository = $leat_contact_repository;
-		$this->package = $package;
+		$this->package                 = $package;
 	}
 
 	/**
@@ -81,10 +81,10 @@ class ReferralShortcode extends AbstractShortcode {
 	protected function enqueue_referral_assets() {
 		// Load asset file
 		$asset_file_path = $this->package->get_path( 'dist/frontend/blocks/referral-component.asset.php' );
-		$asset_file = file_exists( $asset_file_path ) ? include( $asset_file_path ) : null;
+		$asset_file      = file_exists( $asset_file_path ) ? include $asset_file_path : null;
 
 		$dependencies = $asset_file ? $asset_file['dependencies'] : [ 'wp-element', 'wp-i18n', 'react', 'react-dom' ];
-		$version = $asset_file ? $asset_file['version'] : $this->package->get_version();
+		$version      = $asset_file ? $asset_file['version'] : $this->package->get_version();
 
 		wp_register_script(
 			'leat-referral-component',
@@ -110,9 +110,9 @@ class ReferralShortcode extends AbstractShortcode {
 	 * Enqueue inline scripts with configuration data.
 	 */
 	protected function enqueue_inline_scripts() {
-		$referral_code = '';
+		$referral_code  = '';
 		$referral_stats = [
-			'referred_contacts' => 0,
+			'referred_contacts'   => 0,
 			'completed_referrals' => 0,
 		];
 
@@ -121,9 +121,9 @@ class ReferralShortcode extends AbstractShortcode {
 			$contact = $this->leat_contact_repository->get_by_wp_id( $user_id );
 
 			if ( $contact ) {
-				$referral_code = isset( $contact['attributes']['referral_code'] ) ? $contact['attributes']['referral_code'] : '';
+				$referral_code  = isset( $contact['attributes']['referral_code'] ) ? $contact['attributes']['referral_code'] : '';
 				$referral_stats = [
-					'referred_contacts' => isset( $contact['attributes']['number_of_referred_contacts'] ) ? (int) $contact['attributes']['number_of_referred_contacts'] : 0,
+					'referred_contacts'   => isset( $contact['attributes']['number_of_referred_contacts'] ) ? (int) $contact['attributes']['number_of_referred_contacts'] : 0,
 					'completed_referrals' => isset( $contact['attributes']['number_of_completed_referrals'] ) ? (int) $contact['attributes']['number_of_completed_referrals'] : 0,
 				];
 			}
@@ -131,7 +131,7 @@ class ReferralShortcode extends AbstractShortcode {
 
 		if ( ! wp_script_is( 'leat-frontend', 'enqueued' ) ) {
 			$settings_class = new \Leat\Settings();
-			$settings = $settings_class->get_all_settings_with_values( false );
+			$settings       = $settings_class->get_all_settings_with_values( false );
 
 			if ( $settings ) {
 				$plugin_settings = array_reduce(
@@ -158,15 +158,17 @@ class ReferralShortcode extends AbstractShortcode {
 			'leat-referral-component',
 			sprintf(
 				'window.leatReferralConfig = %s;',
-				wp_json_encode( [
-					'referralCode' => $referral_code,
-					'referredContacts' => $referral_stats['referred_contacts'],
-					'completedReferrals' => $referral_stats['completed_referrals'],
-					'homeUrl' => home_url(),
-					'isLoggedIn' => is_user_logged_in(),
-					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-					'nonce' => wp_create_nonce( 'leat_referral_nonce' ),
-				] )
+				wp_json_encode(
+					[
+						'referralCode'       => $referral_code,
+						'referredContacts'   => $referral_stats['referred_contacts'],
+						'completedReferrals' => $referral_stats['completed_referrals'],
+						'homeUrl'            => home_url(),
+						'isLoggedIn'         => is_user_logged_in(),
+						'ajaxUrl'            => admin_url( 'admin-ajax.php' ),
+						'nonce'              => wp_create_nonce( 'leat_referral_nonce' ),
+					]
+				)
 			),
 			'before'
 		);
@@ -199,13 +201,13 @@ class ReferralShortcode extends AbstractShortcode {
 
 		if ( $contact ) {
 			return [
-				'referred_contacts' => isset( $contact['attributes']['number_of_referred_contacts'] ) ? (int) $contact['attributes']['number_of_referred_contacts'] : 0,
+				'referred_contacts'   => isset( $contact['attributes']['number_of_referred_contacts'] ) ? (int) $contact['attributes']['number_of_referred_contacts'] : 0,
 				'completed_referrals' => isset( $contact['attributes']['number_of_completed_referrals'] ) ? (int) $contact['attributes']['number_of_completed_referrals'] : 0,
 			];
 		}
 
 		return [
-			'referred_contacts' => 0,
+			'referred_contacts'   => 0,
 			'completed_referrals' => 0,
 		];
 	}
@@ -217,9 +219,9 @@ class ReferralShortcode extends AbstractShortcode {
 	 */
 	protected function get_shortcode_type_attributes(): array {
 		return [
-			'show_stats' => 'no',
+			'show_stats'        => 'no',
 			'show_share_button' => 'yes',
-			'custom_class' => '',
+			'custom_class'      => '',
 		];
 	}
 
@@ -233,8 +235,8 @@ class ReferralShortcode extends AbstractShortcode {
 	protected function shortcode_output( $attributes, $content = '' ) {
 		if ( ! is_user_logged_in() ) {
 			return '<div class="leat-referral-login-required">' .
-				   esc_html__( 'Please log in to view your referral information.', 'leat-crm' ) .
-				   '</div>';
+					esc_html__( 'Please log in to view your referral information.', 'leat-crm' ) .
+					'</div>';
 		}
 
 		$classes = 'leat-referral-container';

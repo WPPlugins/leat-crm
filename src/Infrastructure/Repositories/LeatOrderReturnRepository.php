@@ -5,6 +5,7 @@ namespace Leat\Infrastructure\Repositories;
 use Leat\Domain\Services\ApiService;
 use Leat\Domain\Interfaces\LeatOrderReturnRepositoryInterface;
 use Piggy\Api\ApiClient;
+use Piggy\Api\Exceptions\PiggyRequestException;
 
 /**
  * Class LeatOrderReturnRepository
@@ -57,6 +58,20 @@ class LeatOrderReturnRepository implements LeatOrderReturnRepositoryInterface {
 
 			return null;
 		} catch ( \Exception $e ) {
+
+			$message = '';
+			if ( $e instanceof PiggyRequestException ) {
+				$message = $e->getMessage();
+
+				/**
+				 * In some cases there is no order run in Leat yet, and the order is refunded before the order run is created.
+				 * In this case we can just return null.
+				 */
+				if( $message === 'No previous order action run found.' ) {
+					return null;
+				}
+			}
+
 			$this->api_service->log_exception( $e, 'Error creating and processing order return' );
 
 			return null;

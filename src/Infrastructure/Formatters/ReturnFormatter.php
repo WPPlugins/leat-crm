@@ -19,11 +19,11 @@ class ReturnFormatter {
 	 */
 	public function format( array $return_data ): array {
 		return [
-			'uuid'                   => $return_data['uuid'] ?? '',
-			'status'                 => $return_data['status'] ?? '',
-			'order'                  => $this->format_order_reference( $return_data['order'] ?? [] ),
-			'line_item_returns'      => $this->format_line_item_returns( $return_data['line_item_returns'] ?? [] ),
-			'sub_line_item_returns'  => $this->format_sub_line_item_returns( $return_data['sub_line_item_returns'] ?? [] ),
+			'uuid'                  => $return_data['uuid'] ?? '',
+			'status'                => $return_data['status'] ?? '',
+			'order'                 => $this->format_order_reference( $return_data['order'] ?? [] ),
+			'line_item_returns'     => $this->format_line_item_returns( $return_data['line_item_returns'] ?? [] ),
+			'sub_line_item_returns' => $this->format_sub_line_item_returns( $return_data['sub_line_item_returns'] ?? [] ),
 		];
 	}
 

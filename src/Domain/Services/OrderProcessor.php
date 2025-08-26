@@ -87,12 +87,12 @@ class OrderProcessor {
 	/**
 	 * Constructor.
 	 *
-	 * @param LeatContactRepository      $leat_contact_repository Contact repository instance.
+	 * @param LeatContactRepository        $leat_contact_repository Contact repository instance.
 	 * @param WPContactRepositoryInterface $wp_contact_repository   WP contact repository instance.
-	 * @param EarnRules                  $earn_rules              Earn rules service instance.
-	 * @param Settings                   $settings                Settings instance.
-	 * @param OrderService               $order_service           Order service instance.
-	 * @param OrderReturnService         $order_return_service    Order return service instance.
+	 * @param EarnRules                    $earn_rules              Earn rules service instance.
+	 * @param Settings                     $settings                Settings instance.
+	 * @param OrderService                 $order_service           Order service instance.
+	 * @param OrderReturnService           $order_return_service    Order return service instance.
 	 */
 	public function __construct(
 		LeatContactRepository $leat_contact_repository,
@@ -108,9 +108,9 @@ class OrderProcessor {
 		$this->order_return_service    = $order_return_service;
 		$this->logger                  = new Logger();
 
-		$this->include_guests = $this->settings->get_setting_value_by_id( 'include_guests' ) === 'on';
+		$this->include_guests             = $this->settings->get_setting_value_by_id( 'include_guests' ) === 'on';
 		$this->only_reward_known_contacts = $this->settings->get_setting_value_by_id( 'only_reward_known_contacts' ) === 'on';
-		$this->enable_order_processing = $this->settings->get_setting_value_by_id( 'enable_order_processing' ) === 'on';
+		$this->enable_order_processing    = $this->settings->get_setting_value_by_id( 'enable_order_processing' ) === 'on';
 	}
 
 	/**

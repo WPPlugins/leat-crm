@@ -4,6 +4,7 @@ namespace Leat\Infrastructure\Repositories;
 
 use Leat\Domain\Services\ApiService;
 use Leat\Domain\Interfaces\LeatGiftcardRepositoryInterface;
+use Leat\Infrastructure\Formatters\GiftcardFormatter;
 use Leat\Utils\Logger;
 use Piggy\Api\Models\Giftcards\Giftcard;
 use Piggy\Api\Models\Giftcards\GiftcardTransaction;
@@ -32,22 +33,31 @@ class LeatGiftcardRepository implements LeatGiftcardRepositoryInterface {
 	private ApiService $api_service;
 
 	/**
+	 * Giftcard formatter instance.
+	/**
+	 *
+	 * @var GiftcardFormatter
+	 */
+	private GiftcardFormatter $giftcard_formatter;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param ApiService $api_service The Leat API service instance.
 	 */
 	public function __construct( ApiService $api_service ) {
-		$this->api_service = $api_service;
-		$this->logger     = new Logger();
+		$this->api_service        = $api_service;
+		$this->logger             = new Logger();
+		$this->giftcard_formatter = new GiftcardFormatter();
 	}
 
 	/**
 	 * Find a gift card by its hash.
 	 *
 	 * @param  string $hash The gift card hash.
-	 * @return Giftcard|null The gift card object or null if not found.
+	 * @return array The gift card object or null if not found.
 	 */
-	public function find_by_hash( string $hash ): ?Giftcard {
+	public function find_by_hash( string $hash ): ?array {
 		try {
 			$client = $this->api_service->init_client();
 
@@ -57,7 +67,8 @@ class LeatGiftcardRepository implements LeatGiftcardRepositoryInterface {
 			}
 
 			$giftcard = Giftcard::findOneBy( [ 'hash' => strtoupper( $hash ) ] );
-			return $giftcard;
+
+			return $this->giftcard_formatter->format( $giftcard );
 		} catch ( \Exception $e ) {
 			$this->api_service->log_exception( $e, "Error finding gift card by hash: {$hash}" );
 

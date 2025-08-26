@@ -794,7 +794,7 @@ class LeatContactRepository implements LeatContactRepositoryInterface {
 		$custom_attributes = apply_filters( 'leat_contact_custom_attributes', [], $user_id, $user );
 
 		$wc_attributes = $this->get_wc_order_data( $user_id );
-		
+
 		return array_merge( $attributes, $wc_attributes, $custom_attributes );
 	}
 

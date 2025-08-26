@@ -94,10 +94,10 @@ class NewCustomerService {
 			$this->logger->info(
 				'Starting contact creation/update process',
 				[
-					'user_id' => $user_id,
-					'user_email' => $user->user_email,
-					'user_login' => $user->user_login,
-					'user_registered' => $user->user_registered
+					'user_id'         => $user_id,
+					'user_email'      => $user->user_email,
+					'user_login'      => $user->user_login,
+					'user_registered' => $user->user_registered,
 				],
 				true
 			);
@@ -205,10 +205,10 @@ class NewCustomerService {
 				$this->logger->info(
 					'Contact created successfully',
 					[
-						'user_id' => $user_id,
-						'uuid'    => $contact['uuid'],
-						'meta_stored' => $meta_update_success,
-						'attributes_updated' => $update_success
+						'user_id'            => $user_id,
+						'uuid'               => $contact['uuid'],
+						'meta_stored'        => $meta_update_success,
+						'attributes_updated' => $update_success,
 					],
 					true
 				);
@@ -218,9 +218,9 @@ class NewCustomerService {
 				$this->logger->error(
 					'Contact creation failed - no contact or UUID returned',
 					[
-						'user_id' => $user_id,
-						'email' => $user->user_email,
-						'contact_response' => $contact
+						'user_id'          => $user_id,
+						'email'            => $user->user_email,
+						'contact_response' => $contact,
 					],
 					true
 				);
@@ -351,8 +351,8 @@ class NewCustomerService {
 		$this->logger->info(
 			'Easy Login WooCommerce after register hook triggered',
 			[
-				'user_id' => $user_id,
-				'form_data' => $form_data
+				'user_id'   => $user_id,
+				'form_data' => $form_data,
 			],
 			true
 		);
@@ -371,7 +371,7 @@ class NewCustomerService {
 			'Easy Login WooCommerce fields save hook triggered',
 			[
 				'user_id' => $user_id,
-				'fields' => $fields
+				'fields'  => $fields,
 			],
 			true
 		);
@@ -391,7 +391,7 @@ class NewCustomerService {
 			'Delayed contact sync triggered',
 			[
 				'user_id' => $user_id,
-				'context' => $context
+				'context' => $context,
 			],
 			true
 		);
