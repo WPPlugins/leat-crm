@@ -47,11 +47,10 @@ class ApiService {
 	 * @param string                           $context Additional context for the error.
 	 */
 	public function log_exception( \Throwable|PiggyRequestException $e, string $context = '' ) {
-		$this->logger->info( 'API Error: ' . $e->getMessage(), [], true );
+		$this->logger->info( 'API Error: ' . $e->getMessage(), [] );
 
 		if ( $e instanceof PiggyRequestException ) {
 			$error_bag = $e->getErrorBag();
-
 			$this->logger->error(
 				'API Error Details: ' .
 					wp_json_encode(
@@ -61,6 +60,33 @@ class ApiService {
 							'error_bag'   => $error_bag ? wp_json_encode( $error_bag->all() ) : null,
 							'first_error' => $error_bag ? wp_json_encode( $error_bag->first() ) : null,
 							'context'     => $context,
+						],
+						JSON_PRETTY_PRINT,
+					),
+			);
+		} elseif ( $e instanceof \GuzzleHttp\Exception\RequestException ) {
+			$response = $e->getResponse();
+			$body_content = null;
+			if ( $response ) {
+				$body = $response->getBody();
+				if ( $body ) {
+					$body->rewind();
+					$body_content = $body->getContents();
+					// Try to decode JSON for better readability
+					$json = json_decode( $body_content, true );
+					if ( json_last_error() === JSON_ERROR_NONE ) {
+						$body_content = wp_json_encode( $json, JSON_PRETTY_PRINT );
+					}
+				}
+			}
+			$this->logger->error(
+				'Guzzle RequestException: ' .
+					wp_json_encode(
+						[
+							'error'   => $e->getMessage(),
+							'code'    => $e->getCode(),
+							'body'    => $body_content,
+							'context' => $context,
 						],
 						JSON_PRETTY_PRINT,
 					),

@@ -247,11 +247,12 @@ class LeatGiftCardManager {
 			}
 
 			return [
-				'success' => true,
-				'balance' => $balance,
-				'code'    => $code,
-				'uuid'    => $giftcard['uuid'],
-				'hash'    => $giftcard['hash'],
+				'success'          => true,
+				'balance'          => $balance,
+				'balance_formatted' => wc_price( $balance / 100 ),
+				'code'             => $code,
+				'uuid'             => $giftcard['uuid'],
+				'hash'             => $giftcard['hash'],
 			];
 
 		} catch ( \Exception $e ) {
@@ -654,6 +655,12 @@ class LeatGiftCardManager {
 			// Get the updated gift card data to return to frontend
 			$applied_cards = WC()->session->get( 'leat_gift_cards', [] );
 			$last_added_card = end( $applied_cards );
+			
+			// Add formatted prices for frontend display
+			if ( $last_added_card ) {
+				$last_added_card['amount_formatted'] = wc_price( $last_added_card['amount'] / 100 );
+				$last_added_card['balance_formatted'] = wc_price( ( $last_added_card['balance'] ?? $last_added_card['amount'] ?? 0 ) / 100 );
+			}
 
 			// Debug logging
 			$this->logger->info( 'AJAX: Gift card added successfully', [
@@ -705,6 +712,12 @@ class LeatGiftCardManager {
 		}
 
 		$applied_cards = WC()->session->get( 'leat_gift_cards', [] );
+		
+		// Add formatted prices for frontend display
+		foreach ( $applied_cards as &$card ) {
+			$card['amount_formatted'] = wc_price( $card['amount'] / 100 );
+			$card['balance_formatted'] = wc_price( ( $card['balance'] ?? $card['amount'] ?? 0 ) / 100 );
+		}
 
 		// Debug logging
 		$this->logger->info( 'AJAX: Getting applied gift cards', [

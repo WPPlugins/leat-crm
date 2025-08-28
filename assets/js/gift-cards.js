@@ -321,8 +321,8 @@ jQuery(($) => {
 					const listItem = `
 						<li data-code="${card.code}">
 							<span class="card-code">${card.code}</span>
-							<span class="card-amount">-${LeatGiftCards.formatPrice(card.amount)}</span>
-							<span class="card-balance">${leat_gift_cards.i18n.balance_text.replace("{{ balance }}", LeatGiftCards.formatPrice(card.balance || card.amount))}</span>
+							<span class="card-amount">-${card.amount_formatted}</span>
+							<span class="card-balance">${leat_gift_cards.i18n.balance_text.replace("{{ balance }}", card.balance_formatted)}</span>
 							<a href="#" class="remove-card" data-code="${card.code}">×</a>
 						</li>
 					`;
@@ -368,11 +368,6 @@ jQuery(($) => {
 			console.log("LeatGiftCards: Applied section created");
 		},
 
-		formatPrice(amountInCents) {
-			// Simple price formatting - you can enhance this as needed
-			const amount = (amountInCents / 100).toFixed(2);
-			return `$${amount}`;
-		},
 	};
 
 	// Initialize when DOM is ready

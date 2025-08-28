@@ -23863,6 +23863,7 @@ var zBasePluginOptions = z.object({
   giftcard_coupon_allow_acceptance: zSwitch,
   only_reward_known_contacts: zSwitch,
   giftcard_success_message: zTranslatableText,
+  giftcard_checking_balance_text: zTranslatableText,
   giftcard_form_title: zTranslatableText,
   giftcard_input_placeholder: zTranslatableText,
   giftcard_apply_button_text: zTranslatableText,
@@ -32869,13 +32870,13 @@ function create_if_block_2$3(ctx) {
     p(ctx2, dirty) {
       const settingssection0_changes = {};
       if (dirty & /*$$scope, $settingsState*/
-      33554434) {
+      67108866) {
         settingssection0_changes.$$scope = { dirty, ctx: ctx2 };
       }
       settingssection0.$set(settingssection0_changes);
       const settingssection1_changes = {};
       if (dirty & /*$$scope, $settingsState*/
-      33554434) {
+      67108866) {
         settingssection1_changes.$$scope = { dirty, ctx: ctx2 };
       }
       settingssection1.$set(settingssection1_changes);
@@ -33186,7 +33187,7 @@ function create_default_slot_1$5(ctx) {
     p(ctx2, dirty) {
       const alert_changes = {};
       if (dirty & /*$$scope*/
-      33554432) {
+      67108864) {
         alert_changes.$$scope = { dirty, ctx: ctx2 };
       }
       alert.$set(alert_changes);
@@ -33407,6 +33408,9 @@ function create_if_block_3$1(ctx) {
   let t14;
   let settingstranslateableinput14;
   let updating_value_15;
+  let t15;
+  let settingstranslateableinput15;
+  let updating_value_16;
   let current;
   const settingscheckboxes_spread_levels = [
     { class: "py-4" },
@@ -33754,6 +33758,29 @@ function create_if_block_3$1(ctx) {
     props: settingstranslateableinput14_props
   });
   binding_callbacks.push(() => bind(settingstranslateableinput14, "value", settingstranslateableinput14_value_binding));
+  const settingstranslateableinput15_spread_levels = [
+    { class: "pt-4" },
+    /*$settingsState*/
+    ctx[1].giftcard_checking_balance_text
+  ];
+  function settingstranslateableinput15_value_binding(value) {
+    ctx[24](value);
+  }
+  let settingstranslateableinput15_props = {};
+  for (let i = 0; i < settingstranslateableinput15_spread_levels.length; i += 1) {
+    settingstranslateableinput15_props = assign(settingstranslateableinput15_props, settingstranslateableinput15_spread_levels[i]);
+  }
+  if (
+    /*$settingsState*/
+    ctx[1].giftcard_checking_balance_text.value !== void 0
+  ) {
+    settingstranslateableinput15_props.value = /*$settingsState*/
+    ctx[1].giftcard_checking_balance_text.value;
+  }
+  settingstranslateableinput15 = new Settings_translateable_input({
+    props: settingstranslateableinput15_props
+  });
+  binding_callbacks.push(() => bind(settingstranslateableinput15, "value", settingstranslateableinput15_value_binding));
   return {
     c() {
       div = element("div");
@@ -33788,6 +33815,8 @@ function create_if_block_3$1(ctx) {
       create_component(settingstranslateableinput13.$$.fragment);
       t14 = space();
       create_component(settingstranslateableinput14.$$.fragment);
+      t15 = space();
+      create_component(settingstranslateableinput15.$$.fragment);
       attr(div, "class", "divide-border w-full divide-y");
     },
     m(target, anchor) {
@@ -33823,6 +33852,8 @@ function create_if_block_3$1(ctx) {
       mount_component(settingstranslateableinput13, div, null);
       append(div, t14);
       mount_component(settingstranslateableinput14, div, null);
+      append(div, t15);
+      mount_component(settingstranslateableinput15, div, null);
       current = true;
     },
     p(ctx2, dirty) {
@@ -34082,6 +34113,22 @@ function create_if_block_3$1(ctx) {
         add_flush_callback(() => updating_value_15 = false);
       }
       settingstranslateableinput14.$set(settingstranslateableinput14_changes);
+      const settingstranslateableinput15_changes = dirty & /*$settingsState*/
+      2 ? get_spread_update(settingstranslateableinput15_spread_levels, [
+        settingstranslateableinput15_spread_levels[0],
+        get_spread_object(
+          /*$settingsState*/
+          ctx2[1].giftcard_checking_balance_text
+        )
+      ]) : {};
+      if (!updating_value_16 && dirty & /*$settingsState*/
+      2) {
+        updating_value_16 = true;
+        settingstranslateableinput15_changes.value = /*$settingsState*/
+        ctx2[1].giftcard_checking_balance_text.value;
+        add_flush_callback(() => updating_value_16 = false);
+      }
+      settingstranslateableinput15.$set(settingstranslateableinput15_changes);
     },
     i(local) {
       if (current)
@@ -34102,6 +34149,7 @@ function create_if_block_3$1(ctx) {
       transition_in(settingstranslateableinput12.$$.fragment, local);
       transition_in(settingstranslateableinput13.$$.fragment, local);
       transition_in(settingstranslateableinput14.$$.fragment, local);
+      transition_in(settingstranslateableinput15.$$.fragment, local);
       current = true;
     },
     o(local) {
@@ -34121,6 +34169,7 @@ function create_if_block_3$1(ctx) {
       transition_out(settingstranslateableinput12.$$.fragment, local);
       transition_out(settingstranslateableinput13.$$.fragment, local);
       transition_out(settingstranslateableinput14.$$.fragment, local);
+      transition_out(settingstranslateableinput15.$$.fragment, local);
       current = false;
     },
     d(detaching) {
@@ -34143,6 +34192,7 @@ function create_if_block_3$1(ctx) {
       destroy_component(settingstranslateableinput12);
       destroy_component(settingstranslateableinput13);
       destroy_component(settingstranslateableinput14);
+      destroy_component(settingstranslateableinput15);
     }
   };
 }
@@ -34495,6 +34545,12 @@ function instance$d($$self, $$props, $$invalidate) {
       settingsState.set($settingsState);
     }
   }
+  function settingstranslateableinput15_value_binding(value) {
+    if ($$self.$$.not_equal($settingsState.giftcard_checking_balance_text.value, value)) {
+      $settingsState.giftcard_checking_balance_text.value = value;
+      settingsState.set($settingsState);
+    }
+  }
   $$self.$$.update = () => {
     if ($$self.$$.dirty & /*$query*/
     1) {
@@ -34527,7 +34583,8 @@ function instance$d($$self, $$props, $$invalidate) {
     settingstranslateableinput11_value_binding,
     settingstranslateableinput12_value_binding,
     settingstranslateableinput13_value_binding,
-    settingstranslateableinput14_value_binding
+    settingstranslateableinput14_value_binding,
+    settingstranslateableinput15_value_binding
   ];
 }
 class Settings_section_giftcard extends SvelteComponent {

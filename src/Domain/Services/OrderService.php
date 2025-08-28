@@ -284,7 +284,7 @@ class OrderService {
 			// Add product information if available.
 			if ( $product ) {
 				$line_item['product'] = [
-					'external_identifier' => 'WC_' . (string) $product->get_id(),
+					'external_identifier' => 'WC_ORDER_' . $order->get_id() . '_PRODUCT_' . $product->get_id(),
 					'name'                => $product->get_name(),
 				];
 			}
@@ -311,7 +311,7 @@ class OrderService {
 			$coupon = new \WC_Coupon( $coupon_code );
 
 			$discount = [
-				'external_identifier' => 'WC_' . $coupon_code,
+				'external_identifier' => 'WC_ORDER_' . $order->get_id() . '_' . $coupon_code,
 				'name'                => $coupon_code,
 				'amount'              => (int) round( $order->get_discount_total() * 100 ), // Total discount in cents.
 				'type'                => $coupon->is_type( 'percent' ) ? 'PERCENTAGE' : 'ABSOLUTE',

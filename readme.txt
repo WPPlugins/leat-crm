@@ -3,7 +3,7 @@ Contributors: leat
 Donate link: https://leat.com
 Tags: loyalty program, rewards, loyalty, vouchers, marketing automation
 Tested up to: 6.8.1
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -332,3 +332,7 @@ Before updating any version of this plugin, especially major versions (x.0.0), w
 
 * Enhancement: Improve Giftcards to use WooCommerce fees instead of coupons
 * Fix: Prefix Composer packages to prevent conflicts
+
+= 2.2.1 =
+
+* Fix: Ensure unique id's for applied discounts per order
