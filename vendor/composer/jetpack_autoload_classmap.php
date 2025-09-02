@@ -395,623 +395,623 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-latest-autoloader-guard.php'
 	),
 	'Leat\\Api\\Api' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Api.php'
 	),
 	'Leat\\Api\\Connection' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Connection.php'
 	),
 	'Leat\\Api\\Exceptions\\RouteException' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Exceptions/RouteException.php'
 	),
 	'Leat\\Api\\Formatters' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Formatters.php'
 	),
 	'Leat\\Api\\Formatters\\DefaultFormatter' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Formatters/DefaultFormatter.php'
 	),
 	'Leat\\Api\\Formatters\\FormatterInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Formatters/FormatterInterface.php'
 	),
 	'Leat\\Api\\RoutesController' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/RoutesController.php'
 	),
 	'Leat\\Api\\Routes\\RouteInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/RouteInterface.php'
 	),
 	'Leat\\Api\\Routes\\V1\\AbstractRoute' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/AbstractRoute.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Admin\\Settings' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Admin/Settings.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Admin\\Shops' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Admin/Shops.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Admin\\SpendRules' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Admin/SpendRules.php'
 	),
 	'Leat\\Api\\Routes\\V1\\ApplyCoupon' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/ApplyCoupon.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Contact' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Contact.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Coupons' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Coupons.php'
 	),
 	'Leat\\Api\\Routes\\V1\\EarnReward' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/EarnReward.php'
 	),
 	'Leat\\Api\\Routes\\V1\\EarnRules' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/EarnRules.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Giftcards' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Giftcards.php'
 	),
 	'Leat\\Api\\Routes\\V1\\JoinProgram' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/JoinProgram.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Middleware' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Middleware.php'
 	),
 	'Leat\\Api\\Routes\\V1\\PromotionRules' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/PromotionRules.php'
 	),
 	'Leat\\Api\\Routes\\V1\\SpendRules' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/SpendRules.php'
 	),
 	'Leat\\Api\\Routes\\V1\\SpendRulesClaim' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/SpendRulesClaim.php'
 	),
 	'Leat\\Api\\Routes\\V1\\SyncPromotions' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/SyncPromotions.php'
 	),
 	'Leat\\Api\\Routes\\V1\\SyncRewards' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/SyncRewards.php'
 	),
 	'Leat\\Api\\Routes\\V1\\SyncVouchers' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/SyncVouchers.php'
 	),
 	'Leat\\Api\\Routes\\V1\\SyncWebhooks' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/SyncWebhooks.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Tiers' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Tiers.php'
 	),
 	'Leat\\Api\\Routes\\V1\\WCCategoriesSearch' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/WCCategoriesSearch.php'
 	),
 	'Leat\\Api\\Routes\\V1\\WCProductsSearch' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/WCProductsSearch.php'
 	),
 	'Leat\\Api\\Routes\\V1\\Webhooks' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Routes/V1/Webhooks.php'
 	),
 	'Leat\\Api\\SchemaController' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/SchemaController.php'
 	),
 	'Leat\\Api\\Schemas\\ExtendSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/ExtendSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\AbstractSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/AbstractSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\Admin\\RewardsSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/Admin/RewardsSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\Admin\\SettingsSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/Admin/SettingsSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\Admin\\ShopsSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/Admin/ShopsSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\Admin\\SpendRulesSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/Admin/SpendRulesSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\ApplyCouponSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/ApplyCouponSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\ContactSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/ContactSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\CouponsSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/CouponsSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\EarnRewardSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/EarnRewardSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\EarnRulesSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/EarnRulesSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\GiftcardsSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/GiftcardsSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\JoinProgramSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/JoinProgramSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\PromotionRulesSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/PromotionRulesSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\SpendRulesClaimSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/SpendRulesClaimSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\SpendRulesSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/SpendRulesSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\SyncPromotionsSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/SyncPromotionsSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\SyncRewardsSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/SyncRewardsSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\SyncVouchersSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/SyncVouchersSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\SyncWebhooksSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/SyncWebhooksSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\TiersSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/TiersSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\WCCategoriesSearchSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/WCCategoriesSearchSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\WCProductsSearchSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/WCProductsSearchSchema.php'
 	),
 	'Leat\\Api\\Schemas\\V1\\WebhooksSchema' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Api/Schemas/V1/WebhooksSchema.php'
 	),
 	'Leat\\AssetsController' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/AssetsController.php'
 	),
 	'Leat\\Assets\\Api' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Assets/Api.php'
 	),
 	'Leat\\Assets\\Vite' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Assets/Vite.php'
 	),
 	'Leat\\Cli\\CategoryCommand' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Cli/CategoryCommand.php'
 	),
 	'Leat\\Cli\\CliRegistry' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Cli/CliRegistry.php'
 	),
 	'Leat\\Cli\\LeatCommand' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Cli/LeatCommand.php'
 	),
 	'Leat\\Cli\\ProductCommand' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Cli/ProductCommand.php'
 	),
 	'Leat\\Domain\\Bootstrap' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Bootstrap.php'
 	),
 	'Leat\\Domain\\Interfaces\\GiftcardProductServiceInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/GiftcardProductServiceInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\GiftcardRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/GiftcardRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\LeatCategoryRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/LeatCategoryRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\LeatContactRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/LeatContactRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\LeatGiftcardRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/LeatGiftcardRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\LeatOrderRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/LeatOrderRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\LeatOrderReturnRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/LeatOrderReturnRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\LeatPrepaidRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/LeatPrepaidRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\LeatProductRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/LeatProductRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\LeatTierRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/LeatTierRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\WPContactRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/WPContactRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\WPPromotionRuleRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/WPPromotionRuleRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Interfaces\\WPSpendRuleRepositoryInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Interfaces/WPSpendRuleRepositoryInterface.php'
 	),
 	'Leat\\Domain\\Package' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Package.php'
 	),
 	'Leat\\Domain\\Services\\ApiService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/ApiService.php'
 	),
 	'Leat\\Domain\\Services\\CategoryService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/CategoryService.php'
 	),
 	'Leat\\Domain\\Services\\ContactService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/ContactService.php'
 	),
 	'Leat\\Domain\\Services\\Customer\\CustomerAttributeSync' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/Customer/CustomerAttributeSync.php'
 	),
 	'Leat\\Domain\\Services\\Customer\\NewCustomerService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/Customer/NewCustomerService.php'
 	),
 	'Leat\\Domain\\Services\\EarnRules' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/EarnRules.php'
 	),
 	'Leat\\Domain\\Services\\GiftcardProductService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/GiftcardProductService.php'
 	),
 	'Leat\\Domain\\Services\\LeatGiftCardManager' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/LeatGiftCardManager.php'
 	),
 	'Leat\\Domain\\Services\\OrderProcessor' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/OrderProcessor.php'
 	),
 	'Leat\\Domain\\Services\\OrderReturnService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/OrderReturnService.php'
 	),
 	'Leat\\Domain\\Services\\OrderService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/OrderService.php'
 	),
 	'Leat\\Domain\\Services\\PrepaidProductService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/PrepaidProductService.php'
 	),
 	'Leat\\Domain\\Services\\ProductService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/ProductService.php'
 	),
 	'Leat\\Domain\\Services\\PromotionRulesService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/PromotionRulesService.php'
 	),
 	'Leat\\Domain\\Services\\ReferralTrackingService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/ReferralTrackingService.php'
 	),
 	'Leat\\Domain\\Services\\ReturnHandler' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/ReturnHandler.php'
 	),
 	'Leat\\Domain\\Services\\SpendRulesService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/SpendRulesService.php'
 	),
 	'Leat\\Domain\\Services\\TierService' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Services/TierService.php'
 	),
 	'Leat\\Domain\\Syncing\\AbstractSync' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Syncing/AbstractSync.php'
 	),
 	'Leat\\Domain\\Syncing\\AsyncRequest' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Syncing/AsyncRequest.php'
 	),
 	'Leat\\Domain\\Syncing\\BackgroundProcess' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Syncing/BackgroundProcess.php'
 	),
 	'Leat\\Domain\\Syncing\\SyncPromotions' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Syncing/SyncPromotions.php'
 	),
 	'Leat\\Domain\\Syncing\\SyncRewards' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Syncing/SyncRewards.php'
 	),
 	'Leat\\Domain\\Syncing\\SyncVouchers' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Domain/Syncing/SyncVouchers.php'
 	),
 	'Leat\\Infrastructure\\Blocks\\BlocksManager' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Blocks/BlocksManager.php'
 	),
 	'Leat\\Infrastructure\\Blocks\\ReferralBlock' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Blocks/ReferralBlock.php'
 	),
 	'Leat\\Infrastructure\\Constants\\WCCoupons' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Constants/WCCoupons.php'
 	),
 	'Leat\\Infrastructure\\Constants\\WCOrders' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Constants/WCOrders.php'
 	),
 	'Leat\\Infrastructure\\Constants\\WPPostTypes' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Constants/WPPostTypes.php'
 	),
 	'Leat\\Infrastructure\\Constants\\WPPromotionRuleMetaKeys' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Constants/WPPromotionRuleMetaKeys.php'
 	),
 	'Leat\\Infrastructure\\Constants\\WPSpendRuleMetaKeys' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Constants/WPSpendRuleMetaKeys.php'
 	),
 	'Leat\\Infrastructure\\Formatters\\GiftcardFormatter' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Formatters/GiftcardFormatter.php'
 	),
 	'Leat\\Infrastructure\\Formatters\\OrderFormatter' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Formatters/OrderFormatter.php'
 	),
 	'Leat\\Infrastructure\\Formatters\\OrderResultFormatter' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Formatters/OrderResultFormatter.php'
 	),
 	'Leat\\Infrastructure\\Formatters\\ReturnFormatter' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Formatters/ReturnFormatter.php'
 	),
 	'Leat\\Infrastructure\\Formatters\\TierFormatter' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Formatters/TierFormatter.php'
 	),
 	'Leat\\Infrastructure\\Formatters\\WPPromotionRuleFormatter' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Formatters/WPPromotionRuleFormatter.php'
 	),
 	'Leat\\Infrastructure\\Formatters\\WPSpendRuleFormatter' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Formatters/WPSpendRuleFormatter.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\LeatCategoryRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/LeatCategoryRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\LeatContactRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/LeatContactRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\LeatGiftcardRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/LeatGiftcardRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\LeatOrderRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/LeatOrderRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\LeatOrderReturnRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/LeatOrderReturnRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\LeatPrepaidRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/LeatPrepaidRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\LeatProductRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/LeatProductRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\LeatTierRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/LeatTierRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\WPContactRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/WPContactRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\WPGiftcardRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/WPGiftcardRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\WPPrepaidRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/WPPrepaidRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\WPPromotionRuleRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/WPPromotionRuleRepository.php'
 	),
 	'Leat\\Infrastructure\\Repositories\\WPSpendRuleRepository' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Infrastructure/Repositories/WPSpendRuleRepository.php'
 	),
 	'Leat\\Installer' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Installer.php'
 	),
 	'Leat\\Integrations\\IntegrationInterface' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Integrations/IntegrationInterface.php'
 	),
 	'Leat\\Integrations\\IntegrationRegistry' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Integrations/IntegrationRegistry.php'
 	),
 	'Leat\\Migration' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Migration.php'
 	),
 	'Leat\\Package' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Package.php'
 	),
 	'Leat\\PostTypeController' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/PostTypeController.php'
 	),
 	'Leat\\RedirectController' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/RedirectController.php'
 	),
 	'Leat\\Registry\\AbstractDependencyType' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Registry/AbstractDependencyType.php'
 	),
 	'Leat\\Registry\\Container' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Registry/Container.php'
 	),
 	'Leat\\Registry\\FactoryType' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Registry/FactoryType.php'
 	),
 	'Leat\\Registry\\SharedType' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Registry/SharedType.php'
 	),
 	'Leat\\Settings' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Settings.php'
 	),
 	'Leat\\Shortcodes\\AbstractShortcode' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Shortcodes/AbstractShortcode.php'
 	),
 	'Leat\\Shortcodes\\CustomerDashboardShortcode' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Shortcodes/CustomerDashboardShortcode.php'
 	),
 	'Leat\\Shortcodes\\ReferralShortcode' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Shortcodes/ReferralShortcode.php'
 	),
 	'Leat\\Shortcodes\\RewardPointsShortcode' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Shortcodes/RewardPointsShortcode.php'
 	),
 	'Leat\\Utils\\Common' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Utils/Common.php'
 	),
 	'Leat\\Utils\\Coupons' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Utils/Coupons.php'
 	),
 	'Leat\\Utils\\CreditDisplay' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Utils/CreditDisplay.php'
 	),
 	'Leat\\Utils\\Logger' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Utils/Logger.php'
 	),
 	'Leat\\Utils\\OrderNotes' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Utils/OrderNotes.php'
 	),
 	'Leat\\Utils\\Post' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Utils/Post.php'
 	),
 	'Leat\\Utils\\TranslatedText' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Utils/TranslatedText.php'
 	),
 	'Leat\\Utils\\Users' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/Utils/Users.php'
 	),
 	'Leat\\WebhookManager' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/WebhookManager.php'
 	),
 	'Leat\\WooCommerceAccountTab' => array(
-		'version' => '2.2.1.0',
+		'version' => '2.2.2.0',
 		'path'    => $baseDir . '/src/WooCommerceAccountTab.php'
 	),
 	'MabeEnum\\Enum' => array(

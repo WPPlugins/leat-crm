@@ -301,12 +301,45 @@ class OrderService {
 	/**
 	 * Transform discounts to Leat format.
 	 *
+	 * IMPORTANT: This method prevents double discount application by checking if
+	 * discounts are already applied at the line item level. If WooCommerce has
+	 * already reduced line item totals (which it does for product-specific coupons),
+	 * we skip sending the discount again as an order-level discount to avoid
+	 * double deduction in points calculation.
+	 *
 	 * @param \WC_Order $order The WooCommerce order.
 	 * @return array The transformed discounts.
 	 */
 	private function transform_discounts( \WC_Order $order ): array {
 		$discounts = [];
 
+		// Check if discounts are already applied at line item level.
+		// When WooCommerce applies coupons to line items, it reduces the item total.
+		// We detect this by comparing subtotal vs total for each line item.
+		$line_items_have_discounts = false;
+		foreach ( $order->get_items() as $item ) {
+			/** @var \WC_Order_Item_Product $item */
+			if ( $item->get_subtotal() != $item->get_total() ) {
+				$line_items_have_discounts = true;
+				break;
+			}
+		}
+
+		// If discounts are already applied at line item level, don't add them again
+		// as order-level discounts. This prevents double discount application.
+		if ( $line_items_have_discounts ) {
+			$this->logger->info(
+				'Skipping order-level discounts as they are already applied to line items',
+				[
+					'order_id'       => $order->get_id(),
+					'discount_total' => $order->get_discount_total(),
+				]
+			);
+			return $discounts;
+		}
+
+		// Only add order-level discounts if they haven't been applied to line items.
+		// This typically happens with cart-wide coupons that don't target specific products.
 		foreach ( $order->get_coupon_codes() as $coupon_code ) {
 			$coupon = new \WC_Coupon( $coupon_code );
 
@@ -316,7 +349,7 @@ class OrderService {
 				'amount'              => (int) round( $order->get_discount_total() * 100 ), // Total discount in cents.
 				'type'                => $coupon->is_type( 'percent' ) ? 'PERCENTAGE' : 'ABSOLUTE',
 				'value'               => $coupon->get_amount(),
-				'applied_to'          => 'ORDER', // TODO: Determine if applied to specific line items.
+				'applied_to'          => 'ORDER',
 				'line_items'          => [],
 				'sub_line_items'      => [],
 			];
