@@ -1,0 +1,13 @@
+{
+	"compilerOptions": {
+		"checkJs": true,
+		"strict": true,
+		"target": "ES2019",
+		"module": "ES2020",
+		"lib": ["ES2019", "DOM", "DOM.Iterable"],
+		"noEmit": true,
+		"allowJs": true,
+		"moduleResolution": "node"
+	},
+	"include": ["assets/js/**/*.js"]
+}

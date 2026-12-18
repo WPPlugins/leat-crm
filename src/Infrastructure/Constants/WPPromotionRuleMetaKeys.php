@@ -1,7 +1,19 @@
 <?php
+/**
+ * WordPress promotion rule meta key constants.
+ *
+ * @package Leat\Infrastructure\Constants
+ */
 
 namespace Leat\Infrastructure\Constants;
 
+/**
+ * Class WPPromotionRuleMetaKeys
+ *
+ * Constants for WordPress promotion rule meta keys.
+ *
+ * @package Leat\Infrastructure\Constants
+ */
 class WPPromotionRuleMetaKeys {
 
 	public const LABEL                   = '_leat_promotion_rule_label';

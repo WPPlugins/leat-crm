@@ -1,0 +1,20 @@
+/**
+ * Add to Wallet Button Block Styles
+ *
+ * Button styling is inherited from WordPress core button styles.
+ * These rules only cover the default "link" variant.
+ */
+.leat-add-to-wallet-button--link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #000;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: from-font;
+  cursor: pointer;
+}
+.leat-add-to-wallet-button--link:hover, .leat-add-to-wallet-button--link:focus {
+  color: #000;
+}

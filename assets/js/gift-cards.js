@@ -1,10 +1,4 @@
-/* eslint-disable eslint-comments/no-unlimited-disable */
-// @ts-nocheck - jQuery is defined in the global scope
-/* eslint-disable */
-
 jQuery(($) => {
-	"use strict";
-
 	const LeatGiftCards = {
 		init() {
 			// Wait a bit longer for the DOM to be fully ready
@@ -71,24 +65,19 @@ jQuery(($) => {
 
 			$button.prop("disabled", true).text(leat_gift_cards.i18n.checking);
 
-			LeatGiftCards.checkGiftCardBalance(code)
-				.then((response) => {
-					if (response.success) {
-						// Add to session via AJAX
-						return LeatGiftCards.addGiftCardToSession(response);
-					} else {
-						throw new Error(response.message || leat_gift_cards.i18n.error);
-					}
-				})
+			// The session handler validates the code server-side (unknown, inactive,
+			// expired, empty) and derives the card's balance itself.
+			LeatGiftCards.addGiftCardToSession({ code })
 				.then((ajaxResponse) => {
 					LeatGiftCards.showMessage(
-						leat_gift_cards.i18n.success_message || "Gift card applied successfully!",
-						"success"
+						leat_gift_cards.i18n.success_message ||
+							"Gift card applied successfully!",
+						"success",
 					);
 					$input.val("");
 
 					// Get the updated gift card data from the AJAX response
-					if (ajaxResponse && ajaxResponse.data) {
+					if (ajaxResponse?.data?.code) {
 						// If the AJAX response includes the updated gift card data, use it directly
 						LeatGiftCards.updateGiftCardDisplay([ajaxResponse.data]);
 					} else {
@@ -100,7 +89,10 @@ jQuery(($) => {
 					$(document.body).trigger("update_checkout");
 				})
 				.catch((error) => {
-					LeatGiftCards.showMessage(error.message || leat_gift_cards.i18n.error, "error");
+					LeatGiftCards.showMessage(
+						error.message || leat_gift_cards.i18n.error,
+						"error",
+					);
 				})
 				.finally(() => {
 					$button
@@ -133,45 +125,19 @@ jQuery(($) => {
 					$(document.body).trigger("update_checkout");
 				})
 				.catch((error) => {
-					LeatGiftCards.showMessage(error.message || leat_gift_cards.i18n.error, "error");
+					LeatGiftCards.showMessage(
+						error.message || leat_gift_cards.i18n.error,
+						"error",
+					);
 				});
-		},
-
-		checkGiftCardBalance(code) {
-			return new Promise((resolve, reject) => {
-				$.ajax({
-					url: leat_gift_cards.rest_url,
-					method: "POST",
-					headers: {
-						"Content-Type": "application/json",
-						"X-WP-Nonce": leat_gift_cards.nonce,
-					},
-					data: JSON.stringify({
-						couponCode: code,
-					}),
-					success(response) {
-						resolve({
-							success: true,
-							balance: response.amount,
-							code,
-							uuid: response.uuid,
-							hash: response.hash,
-						});
-					},
-					error(xhr) {
-						let message = leat_gift_cards.i18n.error;
-						if (xhr.responseJSON && xhr.responseJSON.message) {
-							message = xhr.responseJSON.message;
-						}
-						reject(new Error(message));
-					},
-				});
-			});
 		},
 
 		addGiftCardToSession(giftCardData) {
 			return new Promise((resolve, reject) => {
-				console.log("LeatGiftCards: Adding gift card to session:", giftCardData);
+				console.log(
+					"LeatGiftCards: Adding gift card to session:",
+					giftCardData,
+				);
 
 				$.ajax({
 					url: wc_checkout_params.ajax_url,
@@ -223,7 +189,8 @@ jQuery(($) => {
 
 		showMessage(message, type) {
 			const $container = $("#gift-card-messages");
-			const alertClass = type === "error" ? "woocommerce-error" : "woocommerce-message";
+			const alertClass =
+				type === "error" ? "woocommerce-error" : "woocommerce-message";
 
 			$container.html(`<div class="${alertClass}">${message}</div>`);
 
@@ -236,17 +203,26 @@ jQuery(($) => {
 		refreshDisplay() {
 			console.log("LeatGiftCards: Refreshing display...");
 
-			console.log("LeatGiftCards: Traditional checkout detected, using AJAX refresh method");
+			console.log(
+				"LeatGiftCards: Traditional checkout detected, using AJAX refresh method",
+			);
 
 			// Check if checkout parameters are available
-			if (typeof wc_checkout_params === "undefined" || !wc_checkout_params.ajax_url) {
-				console.log("LeatGiftCards: Checkout params not available, using DOM fallback");
+			if (
+				typeof wc_checkout_params === "undefined" ||
+				!wc_checkout_params.ajax_url
+			) {
+				console.log(
+					"LeatGiftCards: Checkout params not available, using DOM fallback",
+				);
 				// Fallback: try to get the data from the DOM if available
 				this.updateDisplayFromDOM();
 				return;
 			}
 
-			console.log("LeatGiftCards: Making AJAX request to get applied gift cards");
+			console.log(
+				"LeatGiftCards: Making AJAX request to get applied gift cards",
+			);
 
 			// Get current applied gift cards from session via AJAX
 			$.ajax({
@@ -259,11 +235,14 @@ jQuery(($) => {
 				success: (response) => {
 					console.log("LeatGiftCards: AJAX response received:", response);
 					if (response.success && response.data) {
-						console.log("LeatGiftCards: Updating display with data:", response.data);
+						console.log(
+							"LeatGiftCards: Updating display with data:",
+							response.data,
+						);
 						LeatGiftCards.updateGiftCardDisplay(response.data);
 					} else {
 						console.log(
-							"LeatGiftCards: No data in response or response not successful"
+							"LeatGiftCards: No data in response or response not successful",
 						);
 						LeatGiftCards.updateGiftCardDisplay([]);
 					}
@@ -286,7 +265,10 @@ jQuery(($) => {
 			// If the section is already visible and has items, keep it that way
 			// If it's hidden and should have items, this fallback won't help much
 			// but at least it won't break the display
-			if ($appliedSection.is(":visible") && $appliedList.find("li").length > 0) {
+			if (
+				$appliedSection.is(":visible") &&
+				$appliedList.find("li").length > 0
+			) {
 				// Display is already correct, do nothing
 			}
 		},
@@ -297,8 +279,14 @@ jQuery(($) => {
 			const $appliedSection = $("#applied-gift-cards");
 			const $appliedList = $appliedSection.find("ul");
 
-			console.log("LeatGiftCards: Found applied section:", $appliedSection.length > 0);
-			console.log("LeatGiftCards: Found applied list:", $appliedList.length > 0);
+			console.log(
+				"LeatGiftCards: Found applied section:",
+				$appliedSection.length > 0,
+			);
+			console.log(
+				"LeatGiftCards: Found applied list:",
+				$appliedList.length > 0,
+			);
 
 			// If the applied section doesn't exist, create it
 			if ($appliedSection.length === 0) {
@@ -314,7 +302,11 @@ jQuery(($) => {
 			$freshAppliedList.empty();
 
 			if (appliedCards && appliedCards.length > 0) {
-				console.log("LeatGiftCards: Adding", appliedCards.length, "cards to display");
+				console.log(
+					"LeatGiftCards: Adding",
+					appliedCards.length,
+					"cards to display",
+				);
 
 				// Add each applied gift card
 				appliedCards.forEach((card) => {
@@ -367,7 +359,6 @@ jQuery(($) => {
 
 			console.log("LeatGiftCards: Applied section created");
 		},
-
 	};
 
 	// Initialize when DOM is ready

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Giftcard product service interface.
+ *
+ * @package Leat\Domain\Interfaces
+ */
 
 namespace Leat\Domain\Interfaces;
 

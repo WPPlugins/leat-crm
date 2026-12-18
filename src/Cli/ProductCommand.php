@@ -1,4 +1,9 @@
 <?php
+/**
+ * Product CLI command.
+ *
+ * @package Leat\Cli
+ */
 
 namespace Leat\Cli;
 
@@ -105,7 +110,7 @@ class ProductCommand extends WP_CLI_Command {
 	private function delete_all_product_uuids( $dry_run ) {
 		global $wpdb;
 
-		// Get count of products with Leat UUID.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$count = $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(DISTINCT post_id)
@@ -134,6 +139,7 @@ class ProductCommand extends WP_CLI_Command {
 		$progress = \WP_CLI\Utils\make_progress_bar( 'Deleting Leat UUIDs', $count );
 
 		while ( $offset < $count ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$product_ids = $wpdb->get_col(
 				$wpdb->prepare(
 					"SELECT DISTINCT post_id
@@ -158,6 +164,7 @@ class ProductCommand extends WP_CLI_Command {
 					}
 
 					++$deleted;
+
 					WP_CLI::debug( sprintf( 'Deleted UUID %s from product %d', $uuid, $product_id ) );
 				}
 
@@ -200,6 +207,7 @@ class ProductCommand extends WP_CLI_Command {
 
 		$format = WP_CLI\Utils\get_flag_value( $assoc_args, 'format', 'table' );
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT p.ID as product_id, p.post_title as product_name, pm.meta_value as leat_uuid

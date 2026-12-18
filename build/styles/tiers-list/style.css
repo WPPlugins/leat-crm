@@ -1,0 +1,491 @@
+@charset "UTF-8";
+/**
+ * Tiers List Block - Editor Styles
+ */
+/**
+ * Item Component Styles
+ *
+ * Flexible card component for rule lists and similar layouts.
+ * Based on earn-rules-list card design with enhanced flexibility.
+ */
+.leat-item {
+  background: var(--leat-card-background, #fff);
+  border: 1px solid var(--leat-card-border, #ddd);
+  border-radius: 8px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 0 transparent;
+  transition: all 0.15s ease-out;
+}
+.leat-item:not(.leat-item--disabled):hover {
+  border-color: var(--leat-card-border-hover, #949494);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.leat-item--disabled {
+  pointer-events: none;
+}
+.leat-item--disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+.leat-item--compact {
+  min-height: 220px;
+}
+.leat-item--compact .leat-item__content {
+  padding: 16px 16px 12px;
+}
+.leat-item--compact .leat-item__media {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+}
+.leat-item--compact .leat-item__label {
+  font-size: 13px;
+  min-height: 32px;
+}
+.leat-item--compact .leat-item__meta {
+  font-size: 16px;
+}
+.leat-item--compact .leat-item__actions {
+  padding: 10px 12px;
+  min-height: 48px;
+}
+
+.leat-item__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 16px;
+  text-align: center;
+}
+
+.leat-item__media {
+  width: 48px;
+  height: 48px;
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--leat-icon-color, #1e1e1e);
+}
+.leat-item__media svg {
+  width: 100%;
+  height: 100%;
+}
+.leat-item__media img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.leat-item__label {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 8px 0;
+  color: var(--leat-text-primary, #1e1e1e);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wp-block-leat-earn-rules-list .leat-item__label, .wp-block-leat-spend-rules-list .leat-item__label {
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  text-transform: inherit;
+  text-decoration: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  margin: 0 0 8px 0;
+  color: var(--leat-text-primary, #1e1e1e);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leat-item__meta {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  margin: 4px 0 0 0;
+}
+.leat-item__meta--default {
+  color: var(--leat-primary-color, #2271b1);
+}
+.leat-item__meta--credits {
+  color: var(--leat-primary-color, #2271b1);
+}
+.leat-item__meta--cost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--leat-success-color, #059669);
+  background: var(--leat-success-bg, #d1fae5);
+  border-radius: 0.25rem;
+}
+.leat-item__meta--coupon-code {
+  margin-top: 12px;
+  pointer-events: auto;
+}
+
+.leat-item__description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--leat-text-secondary, #666);
+  margin: 8px 0 0 0;
+  text-align: center;
+}
+.wp-block-leat-earn-rules-list .leat-item__description, .wp-block-leat-spend-rules-list .leat-item__description {
+  font-family: inherit;
+  font-style: inherit;
+  text-transform: inherit;
+  text-decoration: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  font-size: 0.875em;
+  color: var(--leat-text-secondary, #666);
+  margin: 8px 0 0 0;
+  text-align: center;
+}
+
+.leat-item__actions {
+  border-top: 1px solid var(--leat-card-border, #ddd);
+  padding: 12px 16px;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--leat-card-footer-bg, #f9f9f9);
+  border-radius: 0 0 8px 8px;
+}
+.leat-item__actions .leat-button,
+.leat-item__actions .leat-block-components-button {
+  min-width: 140px;
+  width: auto;
+  min-height: 36px;
+}
+.leat-item__actions .leat-button.is-display-only,
+.leat-item__actions .leat-block-components-button.is-display-only {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  pointer-events: none;
+}
+.leat-item__actions .leat-button.is-display-only svg,
+.leat-item__actions .leat-block-components-button.is-display-only svg {
+  flex-shrink: 0;
+}
+.leat-item__actions .leat-button.leat-button--claimed,
+.leat-item__actions .leat-block-components-button.leat-button--claimed {
+  color: var(--leat-success-color, #00a32a);
+  background: var(--leat-success-bg, #f0f6fc);
+}
+.leat-item__actions .leat-button.leat-button--claimed:hover,
+.leat-item__actions .leat-block-components-button.leat-button--claimed:hover {
+  opacity: 1;
+}
+.leat-item__actions .leat-button.leat-button--automatic,
+.leat-item__actions .leat-block-components-button.leat-button--automatic {
+  color: var(--leat-info-color, #757575);
+  background: var(--leat-info-bg, #f0f0f0);
+}
+.leat-item__actions .leat-button.leat-button--automatic:hover,
+.leat-item__actions .leat-block-components-button.leat-button--automatic:hover {
+  opacity: 1;
+}
+
+.leat-item__error {
+  color: var(--leat-error-color, #cc1818);
+  font-size: 12px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.leat-item__success {
+  color: var(--leat-success-color, #00a32a);
+  background: var(--leat-success-bg, #f0f6fc);
+  font-size: 13px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.leat-item__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 9999px;
+  z-index: 1;
+  color: var(--leat-badge-text, #fff);
+  background: var(--leat-badge-background, #2271b1);
+  transition: all 0.15s ease-out;
+}
+
+.leat-item__insufficient {
+  font-size: 0.75rem;
+  color: var(--leat-error-color, #dc2626);
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+.leat-item--skeleton {
+  pointer-events: none;
+}
+.leat-item--skeleton .leat-block-components-skeleton__element {
+  animation: leat-item-skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes leat-item-skeleton-loading {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+@media (max-width: 768px) {
+  .leat-item {
+    min-height: auto;
+  }
+  .leat-item--compact {
+    min-height: auto;
+  }
+}
+/**
+ * Tiers List Block - Frontend & Editor Styles
+ *
+ * Layout (per Figma):
+ *  ┌──────────────────────────────────────────────┐
+ *  │  ┌────────────────────────────────────────┐  │
+ *  │  │           [tier image / icon]          │  │  ← media
+ *  │  └────────────────────────────────────────┘  │
+ *  │  Level 1                       [ ACHIEVED ]  │  ← header + badge
+ *  │  Unlock 500 points                           │
+ *  │  ─────────────────────────────────────────   │  ← separator
+ *  │  ✓ Premium giveaways                         │
+ *  │  ✓ Early access                              │  ← perks
+ *  └──────────────────────────────────────────────┘
+ */
+.leat-tiers-list__grid,
+.wp-block-leat-tiers-list__grid {
+  display: grid;
+  gap: 16px;
+  align-items: stretch;
+  min-width: 0;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.leat-tiers-list__grid > *,
+.wp-block-leat-tiers-list__grid > * {
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .leat-tiers-list__grid,
+  .wp-block-leat-tiers-list__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+.leat-tiers-list__cta, .leat-tiers-list__empty-state,
+.wp-block-leat-tiers-list__cta,
+.wp-block-leat-tiers-list__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.leat-tiers-list__cta p, .leat-tiers-list__empty-state p,
+.wp-block-leat-tiers-list__cta p,
+.wp-block-leat-tiers-list__empty-state p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1e1e1e;
+}
+.leat-tiers-list__cta,
+.wp-block-leat-tiers-list__cta {
+  padding: 1rem 0 2rem;
+}
+.leat-tiers-list__error, .leat-tiers-list__error-text,
+.wp-block-leat-tiers-list__error,
+.wp-block-leat-tiers-list__error-text {
+  text-align: center;
+  color: #dc2626;
+}
+.leat-tiers-list__error,
+.wp-block-leat-tiers-list__error {
+  padding: 2rem;
+}
+.leat-tiers-list__error p,
+.wp-block-leat-tiers-list__error p {
+  margin: 0 0 1rem;
+}
+
+.leat-tier-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.leat-tier-card__media {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: var(--leat-tier-image-height, 200px);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.leat-tier-card__media-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  -o-object-fit: var(--leat-tier-image-fit, cover);
+     object-fit: var(--leat-tier-image-fit, cover);
+  -o-object-position: center;
+     object-position: center;
+}
+.leat-tier-card__media-icon {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.leat-tier-card__media-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.leat-tier-card__media-fallback, .leat-tier-card__media-emoji {
+  font-size: 64px;
+  line-height: 1;
+}
+.leat-tier-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.leat-tier-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.leat-tier-card__name {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.19px;
+  color: #000000;
+}
+.leat-tier-card__subtitle {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.36px;
+  color: #000000;
+}
+.leat-tier-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 48px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.leat-tier-card__badge svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.leat-tier-card__badge--active {
+  background-color: #000000;
+  color: #ffffff;
+}
+.leat-tier-card__badge--achieved {
+  background-color: rgba(244, 216, 224, 0.8);
+  color: #000000;
+}
+.leat-tier-card__separator {
+  width: 100%;
+  height: 1px;
+  background-color: #ededed;
+}
+.leat-tier-card__perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.leat-tier-card__perk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #000000;
+  font-weight: 400;
+}
+.leat-tier-card__perk svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #000000;
+}
+.leat-tier-card__perk span {
+  min-width: 0;
+}
+
+.wp-block-leat-tiers-list .leat-tier-card__name,
+.wp-block-leat-tiers-list .leat-tier-card__subtitle {
+  font-family: inherit;
+}

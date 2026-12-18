@@ -1,4 +1,9 @@
 <?php
+/**
+ * Credit display utility class.
+ *
+ * @package Leat\Utils
+ */
 
 namespace Leat\Utils;
 
@@ -7,6 +12,11 @@ use Leat\Utils\TranslatedText;
 use Leat\Utils\Common;
 use Leat\Infrastructure\Repositories\LeatContactRepository;
 
+/**
+ * Class CreditDisplay
+ *
+ * @package Leat\Utils
+ */
 class CreditDisplay {
 
 	/**
@@ -26,8 +36,8 @@ class CreditDisplay {
 	/**
 	 * Constructor.
 	 *
-	 * @param Connection $connection Connection instance.
-	 * @param Settings   $settings   Settings instance.
+	 * @param Settings              $settings   Settings instance.
+	 * @param LeatContactRepository $leat_contact_repository LeatContactRepository instance.
 	 */
 	public function __construct( Settings $settings, LeatContactRepository $leat_contact_repository ) {
 		$this->settings                = $settings;
@@ -37,13 +47,13 @@ class CreditDisplay {
 	/**
 	 * Get formatted credit display for a user
 	 *
-	 * @param  int         $user_id   WordPress user ID
-	 * @param  string|null $format    Optional custom format string
-	 * @param  bool        $hide_zero Whether to hide zero credit balances
+	 * @param  int         $user_id   WordPress user ID.
+	 * @param  string|null $format    Optional custom format string.
+	 * @param  bool        $hide_zero Whether to hide zero credit balances.
 	 * @return string|null Formatted credit display or null if no display should be shown
 	 */
 	public function get_formatted_credits( $user_id, ?string $format = null, bool $hide_zero = false ): ?string {
-		if ( ! is_user_logged_in() && $user_id === 0 ) {
+		if ( ! is_user_logged_in() && 0 === $user_id ) {
 			return null;
 		}
 
@@ -51,10 +61,11 @@ class CreditDisplay {
 		$contact   = wp_cache_get( $cache_key );
 
 		if ( false === $contact ) {
-			$contact = $this->leat_contact_repository->get_by_wp_id( $user_id );
+			// Don't auto-create contact - respect auto-enroll setting.
+			$contact = $this->leat_contact_repository->get_by_wp_id( $user_id, false );
 
 			if ( $contact ) {
-				// Cache for 5 minutes
+				// Cache for 5 minutes.
 				wp_cache_set( $cache_key, $contact, '', 300 );
 			}
 		}
@@ -65,7 +76,7 @@ class CreditDisplay {
 
 		$points = $contact['balance']['credits'];
 
-		if ( $points === 0 && $hide_zero ) {
+		if ( 0 === $points && $hide_zero ) {
 			return null;
 		}
 

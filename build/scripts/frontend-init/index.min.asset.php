@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('leat-global-frontend', 'react', 'react-dom', 'react-jsx-runtime', 'wp-api-fetch', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-element', 'wp-i18n'), 'version' => 'fb3449618cf75cc261c3');

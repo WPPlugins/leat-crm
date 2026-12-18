@@ -1,13 +1,12 @@
 <?php
+/**
+ * WordPress Spend Rule Repository Interface
+ *
+ * @package Leat\Domain\Interfaces
+ */
 
 namespace Leat\Domain\Interfaces;
 
-/**
- * Interface for WordPress Spend Rule Repository operations.
- *
- * This interface defines the contract for managing spend rules in WordPress,
- * including CRUD operations and specialized queries for spend rule functionality.
- */
 interface WPSpendRuleRepositoryInterface {
 
 	/**
@@ -32,7 +31,7 @@ interface WPSpendRuleRepositoryInterface {
 	 * @param array $status Array of post statuses to filter by. Default ['publish'].
 	 * @return array Array of formatted spend rules.
 	 */
-	public function get_rules( array $status = [ 'publish' ] ): array;
+	public function get_rules( array $status = array( 'publish' ) ): array;
 
 	/**
 	 * Retrieves spend rules filtered by type and status.
@@ -41,7 +40,7 @@ interface WPSpendRuleRepositoryInterface {
 	 * @param array       $status Optional. Array of post statuses to include. Default ['publish'].
 	 * @return array|null Array of formatted spend rules or null if none found.
 	 */
-	public function get_rules_by_type( $type, array $status = [ 'publish' ] ): ?array;
+	public function get_rules_by_type( $type, array $status = array( 'publish' ) ): ?array;
 
 	/**
 	 * Retrieves all active spend rules.
@@ -86,4 +85,12 @@ interface WPSpendRuleRepositoryInterface {
 	 * @return array|null The applicable spend rule, or null if none found.
 	 */
 	public function get_applicable_rule( $credit_amount ): ?array;
+
+	/**
+	 * Retrieves valid coupons for a specific user.
+	 *
+	 * @param  int $user_id The WordPress user ID.
+	 * @return array Array of valid coupon data with associated spend rules.
+	 */
+	public function get_coupons_by_user_id( $user_id ): array;
 }

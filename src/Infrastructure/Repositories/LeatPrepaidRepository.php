@@ -1,24 +1,32 @@
 <?php
+/**
+ * Repository
+ *
+ * @package Leat\Infrastructure\Repositories
+ */
 
 namespace Leat\Infrastructure\Repositories;
 
+use Leat\Api\ApiException;
+use Leat\Api\Client;
 use Leat\Domain\Interfaces\LeatPrepaidRepositoryInterface;
-use Leat\Domain\Services\ApiService;
-use Leat\Utils\Logger;
-use Piggy\Api\ApiClient;
-use Piggy\Api\Models\Prepaid\PrepaidTransaction;
-use Piggy\Api\Exceptions\PiggyRequestException;
-use Piggy\Api\Models\Prepaid\PrepaidBalance;
-use DateTime;
+use Leat\Logger;
+use Leat\Traits\LogsExceptions;
 
 /**
  * Class LeatPrepaidRepository
  *
  * Leat-specific implementation for prepaid transaction data access.
  *
+ * Return shapes are the raw-API-payload alias declared on
+ * LeatPrepaidRepositoryInterface (no dedicated formatter).
+ *
  * @package Leat\Infrastructure\Repositories
+ *
+ * @phpstan-import-type LeatPrepaidTransaction from LeatPrepaidRepositoryInterface
  */
 class LeatPrepaidRepository implements LeatPrepaidRepositoryInterface {
+	use LogsExceptions;
 
 	/**
 	 * Logger instance.
@@ -28,20 +36,21 @@ class LeatPrepaidRepository implements LeatPrepaidRepositoryInterface {
 	private Logger $logger;
 
 	/**
-	 * Leat API service instance.
+	 * API client.
 	 *
-	 * @var ApiService
+	 * @var Client
 	 */
-	private ApiService $api_service;
+	private Client $client;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param ApiService $api_service The Leat API service instance.
+	 * @param Logger $logger The logger instance.
+	 * @param Client $client API client.
 	 */
-	public function __construct( ApiService $api_service ) {
-		$this->api_service = $api_service;
-		$this->logger      = new Logger();
+	public function __construct( Logger $logger, Client $client ) {
+		$this->logger = $logger;
+		$this->client = $client;
 	}
 
 	/**
@@ -50,51 +59,65 @@ class LeatPrepaidRepository implements LeatPrepaidRepositoryInterface {
 	 * @param  string $contact_uuid    The contact's UUID.
 	 * @param  int    $amount_in_cents The amount in cents.
 	 * @param  string $shop_uuid       The shop UUID.
-	 * @return PrepaidTransaction|null The created transaction or null on failure.
+	 * @return LeatPrepaidTransaction|null The created transaction (`created_at`
+	 *   normalized to DateTime), or null on failure.
 	 */
-	public function create_transaction( string $contact_uuid, int $amount_in_cents, string $shop_uuid ): ?PrepaidTransaction {
-		try {
-			$client = $this->api_service->init_client();
-			if ( ! $client ) {
-				$this->logger->error( 'Failed to initialize API client for creating prepaid transaction.', );
-				return null;
-			}
+	public function create_transaction( string $contact_uuid, int $amount_in_cents, string $shop_uuid ): ?array {
+		return $this->attempt_create_transaction( $contact_uuid, $amount_in_cents, $shop_uuid )['transaction'];
+	}
 
+	/**
+	 * Create prepaid transaction for a contact and say whether a failure was definite.
+	 *
+	 * Only a refused request (a decoded 4xx answer) is definite. Anything else after the request
+	 * left, such as a timeout, a 5xx or an unreadable answer, may still have credited the contact.
+	 *
+	 * @param  string $contact_uuid    The contact's UUID.
+	 * @param  int    $amount_in_cents The amount in cents.
+	 * @param  string $shop_uuid       The shop UUID.
+	 * @return array{transaction: LeatPrepaidTransaction|null, definite_failure: bool}
+	 */
+	public function attempt_create_transaction( string $contact_uuid, int $amount_in_cents, string $shop_uuid ): array {
+		try {
 			$this->logger->info(
 				'Creating prepaid transaction',
-				[
+				array(
 					'contact_uuid'    => $contact_uuid,
 					'amount_in_cents' => $amount_in_cents,
 					'shop_uuid'       => $shop_uuid,
-				]
+				)
 			);
 
-			// Use the SDK's static create method
-			$transaction = PrepaidTransaction::create(
-				[
+			$transaction = $this->client->post(
+				'/api/v3/oauth/clients/prepaid-transactions',
+				array(
 					'contact_uuid'    => $contact_uuid,
 					'amount_in_cents' => $amount_in_cents,
 					'shop_uuid'       => $shop_uuid,
-				]
+				)
 			);
 
-			$this->logger->info( 'Prepaid transaction created successfully', [ 'transaction_uuid' => $transaction->getUuid() ] );
-			return $transaction;
-		} catch ( PiggyRequestException $e ) {
-			// Log specific Piggy exceptions
-			$errorBag = $e->getErrorBag();
-			$this->logger->error(
-				'Piggy API request error creating prepaid transaction: ' . $e->getMessage(),
-				[
-					'error_details' => $errorBag ? $errorBag->all() : 'No details available',
-					'status_code'   => $e->getStatusCode(),
-				]
+			$transaction_data = $transaction->get_array_data();
+			if ( null === $transaction_data ) {
+				$this->logger->error( 'Failed to create prepaid transaction. Invalid or empty response.' );
+				return array(
+					'transaction'      => null,
+					'definite_failure' => false,
+				);
+			}
+
+			$data = $this->normalize_transaction( $transaction_data );
+			$this->logger->info( 'Prepaid transaction created successfully', array( 'transaction_uuid' => $data['uuid'] ) );
+			return array(
+				'transaction'      => $data,
+				'definite_failure' => false,
 			);
-			$this->api_service->log_exception( $e, 'Error creating prepaid transaction' );
-			return null;
-		} catch ( \Exception $e ) {
-			$this->api_service->log_exception( $e, 'Error creating prepaid transaction' );
-			return null;
+		} catch ( \Throwable $e ) {
+			$this->logger->error( 'Unexpected error in create_prepaid_transaction', $this->exception_context( $e ) );
+			return array(
+				'transaction'      => null,
+				'definite_failure' => $e instanceof ApiException && $e->was_rejected(),
+			);
 		}
 	}
 
@@ -102,108 +125,55 @@ class LeatPrepaidRepository implements LeatPrepaidRepositoryInterface {
 	 * Reverse a prepaid transaction.
 	 *
 	 * @param  string $transaction_uuid The UUID of the transaction to reverse.
-	 * @return PrepaidTransaction|null The new reversal transaction or null on failure.
+	 * @return LeatPrepaidTransaction|null The new reversal transaction (`created_at`
+	 *   normalized to DateTime), or null on failure.
+	 *
+	 * @throws \Exception If required fields are missing in the API response.
 	 */
-	public function reverse_transaction( string $transaction_uuid ): ?PrepaidTransaction {
+	public function reverse_transaction( string $transaction_uuid ): ?array {
 		try {
-			$client = $this->api_service->init_client();
-			if ( ! $client ) {
-				$this->logger->error( 'Failed to initialize API client for reversing prepaid transaction.' );
+			$this->logger->info( 'Reversing prepaid transaction', array( 'transaction_uuid' => $transaction_uuid ) );
+
+			$endpoint      = "/api/v3/oauth/clients/prepaid-transactions/{$transaction_uuid}/reverse";
+			$response      = $this->client->post( $endpoint, array() );
+			$response_data = $response->get_data();
+			if ( ! is_array( $response_data ) || empty( $response_data['uuid'] ) ) {
+				$this->logger->error( 'Failed to reverse prepaid transaction via API call. Invalid or empty response.' );
 				return null;
 			}
 
-			$this->logger->info( 'Reversing prepaid transaction', [ 'transaction_uuid' => $transaction_uuid ] );
-
-			$endpoint = "/api/v3/oauth/clients/prepaid-transactions/{$transaction_uuid}/reverse";
-			$response = ApiClient::post( $endpoint, [] );
-
-			if ( $response ) {
-				$response_data = $response->getData();
-
-				if ( is_object( $response_data ) ) {
-					try {
-						// Extract data from stdClass object
-						$uuid            = $response_data->uuid ?? null;
-						$amountInCents   = $response_data->amount_in_cents ?? null;
-						$balanceInCents  = $response_data->prepaid_balance->balance_in_cents ?? null;
-						$createdAtString = $response_data->created_at ?? null;
-
-						if ( $uuid === null || $amountInCents === null || $balanceInCents === null || $createdAtString === null ) {
-							throw new \Exception( 'Missing required fields in API response for reversing transaction.' );
-						}
-
-						$prepaidBalance = new PrepaidBalance( (int) $balanceInCents );
-						$createdAt      = new DateTime( $createdAtString );
-
-						$reversedTransaction = new PrepaidTransaction(
-							(int) $amountInCents,
-							$prepaidBalance,
-							(string) $uuid,
-							$createdAt
-						);
-					} catch ( \Exception $instantiationError ) {
-						$errorMessage = 'Failed to instantiate PrepaidTransaction from API response: ' . $instantiationError->getMessage();
-						$context      = [
-							'transaction_uuid' => $transaction_uuid,
-							'response'         => $response,
-						];
-						$this->logger->error( $errorMessage, $context );
-						return null;
-					}
-
-					// Check if UUID was successfully populated
-					if ( $reversedTransaction->getUuid() ) {
-						$this->logger->info(
-							'Prepaid transaction reversed successfully via API call',
-							[
-								'original_transaction_uuid' => $transaction_uuid,
-								'reversal_transaction_uuid' => $reversedTransaction->getUuid(),
-							]
-						);
-						return $reversedTransaction;
-					} else {
-						$errorMessage = 'Failed to reverse prepaid transaction: Could not instantiate transaction from API response.';
-						$context      = [
-							'transaction_uuid' => $transaction_uuid,
-							'response'         => $response,
-						];
-						$this->logger->error( $errorMessage, $context );
-						return null;
-					}
-				} else {
-					$errorMessage = 'Failed to reverse prepaid transaction via API call. Invalid or empty response.';
-					$context      = [
-						'transaction_uuid' => $transaction_uuid,
-						'response'         => $response,
-					];
-					$this->logger->error( $errorMessage, $context );
-					return null;
-				}
-			} else {
-				$errorMessage = 'Failed to reverse prepaid transaction via API call. Invalid or empty response.';
-				$context      = [
-					'transaction_uuid' => $transaction_uuid,
-					'response'         => $response,
-				];
-				$this->logger->error( $errorMessage, $context );
-				return null;
-			}
-		} catch ( PiggyRequestException $e ) {
-			// Log specific Piggy exceptions
-			$errorBag = $e->getErrorBag();
-			$this->logger->error(
-				'Piggy API request error reversing prepaid transaction: ' . $e->getMessage(),
-				[
-					'transaction_uuid' => $transaction_uuid,
-					'error_details'    => $errorBag ? $errorBag->all() : 'No details available',
-					'status_code'      => $e->getStatusCode(),
-				]
+			$reversed_transaction = $this->normalize_transaction( $response_data );
+			$this->logger->info(
+				'Prepaid transaction reversed successfully via API call',
+				array(
+					'original_transaction_uuid' => $transaction_uuid,
+					'reversal_transaction_uuid' => $reversed_transaction['uuid'],
+				)
 			);
-			$this->api_service->log_exception( $e, 'Error reversing prepaid transaction' );
-			return null;
-		} catch ( \Exception $e ) {
-			$this->api_service->log_exception( $e, 'Error reversing prepaid transaction' );
+			return $reversed_transaction;
+		} catch ( \Throwable $e ) {
+			$this->logger->error( 'Unexpected error in reverse_transaction', $this->exception_context( $e ) );
 			return null;
 		}
+	}
+
+	/**
+	 * Preserve DateTime behavior expected by transaction consumers.
+	 *
+	 * This is the trust boundary where the raw API transaction payload
+	 *  is blessed as LeatPrepaidTransaction.
+	 *
+	 * @param array $transaction Transaction response.
+	 * @return LeatPrepaidTransaction
+	 */
+	private function normalize_transaction( array $transaction ): array {
+		if ( ! empty( $transaction['created_at'] ) && ! ( $transaction['created_at'] instanceof \DateTime ) ) {
+			$transaction['created_at'] = new \DateTime( $transaction['created_at'] );
+		}
+
+		/** The blessed transaction shape. @var LeatPrepaidTransaction $normalized */
+		$normalized = $transaction;
+
+		return $normalized;
 	}
 }

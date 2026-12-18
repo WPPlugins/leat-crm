@@ -1,0 +1,15 @@
+/**
+ * Earn Rules List Block - Editor Styles
+ *
+ * Minimal editor-only adjustments. Layout is owned by style.scss
+ * and shared with the frontend so the editor preview matches.
+ */
+.editor-styles-wrapper .leat-earn-rules-list {
+  margin: 1rem 0;
+}
+.editor-styles-wrapper .leat-earn-rules-list__grid {
+  max-width: 100%;
+}
+.editor-styles-wrapper .leat-earn-rules-list__grid .leat-item__actions button[disabled] {
+  cursor: not-allowed;
+}

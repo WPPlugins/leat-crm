@@ -1,0 +1,39 @@
+.wc-block-components-text-input input[type="date"][data-leat-birthday-field] {
+	background-color: #fff;
+	border: 1px solid color-mix(in srgb, currentColor 80%, transparent);
+	border-radius: 4px;
+	box-sizing: border-box;
+	color: #2b2d2f;
+	font-family: inherit;
+	font-size: 16px;
+	font-style: inherit;
+	font-weight: inherit;
+	height: 50px;
+	letter-spacing: inherit;
+	line-height: 25px;
+	margin: 0;
+	min-height: 0;
+	padding: 24px 9px 8px;
+	text-decoration: inherit;
+	text-transform: inherit;
+	width: 100%;
+}
+
+.wc-block-components-text-input input[type="date"][data-leat-birthday-field]:focus {
+	background-color: #fff;
+	border: 1.5px solid;
+	color: #2b2d2f;
+	outline: 0;
+}
+
+.has-dark-controls .wc-block-components-text-input input[type="date"][data-leat-birthday-field] {
+	background-color: rgb(0 0 0 / 10%);
+	border-color: rgb(255 255 255 / 60%);
+	color: #fff;
+	color-scheme: dark;
+}
+
+.has-dark-controls .wc-block-components-text-input input[type="date"][data-leat-birthday-field]:focus {
+	background-color: rgb(0 0 0 / 10%);
+	color: #fff;
+}

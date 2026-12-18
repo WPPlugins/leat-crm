@@ -1,6 +1,13 @@
 <?php
+/**
+ * Settings.
+ *
+ * @package Leat
+ */
 
 namespace Leat;
+
+use Leat\Infrastructure\Constants\SettingsDefinitions;
 
 /**
  * Contains all the default options and options from the database.
@@ -8,677 +15,39 @@ namespace Leat;
 class Settings {
 
 	/**
-	 * Default settings.
+	 * Name of the constant that can hold the API key in wp-config.php.
+	 *
+	 * @var string
 	 */
-	public function get_all_settings() {
-		$settings = [];
-
-		$settings[] = array(
-			'title'   => __( 'Quick actions', 'leat-crm' ),
-			'id'      => 'plugin_enable',
-			'default' => 'on',
-			'type'    => 'switch',
-			'label'   => __( 'Enable plugin', 'leat-crm' ),
-			'tooltip' => __( 'If you disable this, the plugin will stop working on the front-end of your website. This is useful if you temporarily want to disable plugin functionality without deactivating the entire plugin.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'plugin_reset',
-			'default' => 'off',
-			'type'    => 'switch',
-			'label'   => __( 'Delete plugin settings upon deactivation', 'leat-crm' ),
-			'tooltip' => __( 'This will delete all plugins settings upon deactivation. Use with caution!', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'api_key',
-			'default'     => '',
-			'type'        => 'text',
-			'label'       => __( 'API Key', 'leat-crm' ),
-			'tooltip'     => __( 'Enter your API key here.', 'leat-crm' ),
-			'description' => sprintf(
-			/* translators: %1$s: opening link tag, %2$s: closing link tag */
-				__( 'You can generate an API key in your %1$sLeat Business Dashboard%2$s.', 'leat-crm' ),
-				'<a href="' . esc_url( 'https://business.leat.com/apps/integrations/personal-access-tokens' ) . '" target="_blank" rel="noopener noreferrer">',
-				'</a>'
-			),
-		);
-		$settings[] = array(
-			'id'      => 'shop_uuid',
-			'default' => '',
-			'type'    => 'text',
-			'label'   => __( 'Shop ID', 'leat-crm' ),
-			'tooltip' => __( 'Select the shop you want to connect to.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'credits_name',
-			'default'     => array(
-				'default' => __( 'Credits', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Credits name', 'leat-crm' ),
-			'description' => __( 'The name of the credits in your shop.', 'leat-crm' ),
-		);
-
-		$settings[] = array(
-			'id'          => 'credits_spend_rule_progress',
-			'default'     => array(
-				'default' => __( 'You have {{ credits }} {{ credits_currency }} out of {{ credits_required }}', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Credits balance', 'leat-crm' ),
-			/* translators: %s: a list of placeholders */
-			'description' => sprintf( __( 'The format of the credits balance message that will be displayed to the user. The following placeholders can be used: %s', 'leat-crm' ), '{{ credits }}, {{ credits_currency }} and {{ credits_required }}' ),
-		);
-		$settings[] = array(
-			'id'          => 'enable_order_processing',
-			'default'     => 'on',
-			'type'        => 'switch',
-			'label'       => __( 'Enable order processing', 'leat-crm' ),
-			'description' => __( 'Enable order processing for customers without an account (guests).', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'include_guests',
-			'default'     => 'off',
-			'type'        => 'switch',
-			'label'       => __( 'Include guests', 'leat-crm' ),
-			'description' => __( 'Add orders to Leat for customers without an account (guests).', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'reward_order_statuses',
-			'type'        => 'select',
-			'label'       => __( 'Reward order status', 'leat-crm' ),
-			'description' => __( 'Select which order status will trigger a credit reward for customers', 'leat-crm' ),
-			'default'     => 'completed',
-			'options'     => $this->woocommerce_order_statuses_options(),
-		);
-		$settings[] = array(
-			'id'          => 'withdraw_order_statuses',
-			'type'        => 'checkboxes',
-			'label'       => __( 'Withdraw credits order statuses', 'leat-crm' ),
-			'description' => __( 'Select which order statuses will trigger a credit refund to the customer. Credits will be refunded only once, when the order first reaches any of the selected statuses. For example, if both "Refunded" and "Cancelled" are selected, credits will be returned to the customer when the order is either refunded or cancelled, whichever happens first. Note that partial refunds are only supported for refunded orders.', 'leat-crm' ),
-			'default'     => array( 'refunded' => 'on' ),
-			'options'     => $this->woocommerce_order_statuses_options(),
-		);
-		$settings[] = array(
-			'id'          => 'reward_order_parts',
-			'type'        => 'checkboxes',
-			'label'       => __( 'Reward order parts', 'leat-crm' ),
-			'description' => __( 'Reward customers for the following parts of an order', 'leat-crm' ),
-			'default'     => array( 'subtotal' => 'on' ),
-			'options'     => array(
-				'subtotal' => array(
-					'label'   => __( 'Subtotal', 'leat-crm' ),
-					'tooltip' => __( 'The total amount of the order before taxes and shipping.', 'leat-crm' ),
-				),
-				'shipping' => array(
-					'label'   => __( 'Shipping', 'leat-crm' ),
-					'tooltip' => __( 'The cost of shipping the order.', 'leat-crm' ),
-				),
-				'tax'      => array(
-					'label'   => __( 'Tax', 'leat-crm' ),
-					'tooltip' => __( 'The amount of tax on the order.', 'leat-crm' ),
-				),
-				'discount' => array(
-					'label'   => __( 'Discount', 'leat-crm' ),
-					'tooltip' => __( 'The amount of discount on the order.', 'leat-crm' ),
-				),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'marketing_consent_subscription',
-			'type'        => 'select',
-			'label'       => __( 'Marketing consent subscription', 'leat-crm' ),
-			'description' => __( 'Opt-in users to receive marketing emails.', 'leat-crm' ),
-			'default'     => 'off',
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_title_logged_in',
-			'default'     => array(
-				'default' => __( 'You have {{ credits }} {{ credits_currency }}', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Title (Logged in)', 'leat-crm' ),
-			/* translators: %s: a list of placeholders */
-			'description' => sprintf( __( 'The title that will be displayed on the dashboard when the user is logged in. You can use the following placeholders: %s', 'leat-crm' ), '{{ credits }} {{ credits_currency }}' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_title_logged_out',
-			'default'     => array(
-				'default' => __( 'Join our Loyalty Program and get rewarded when you shop with us. ', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Title (Logged out)', 'leat-crm' ),
-			/* translators: %s: a list of placeholders */
-			'description' => sprintf( __( 'The title that will be displayed on the dashboard when the user is logged out. You can use the following placeholders: %s', 'leat-crm' ), '{{ credits }} {{ credits_currency }}' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_join_cta',
-			'default'     => array(
-				'default' => __( 'Join now', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Join program button', 'leat-crm' ),
-			'description' => __( 'The text that will be displayed on the button that allows users to join the loyalty program.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_title_join_program',
-			'default' => array(
-				'default' => __( 'Join our Loyalty Program and get rewarded when you shop with us.', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Title (Join program)', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_join_program_cta',
-			'default'     => array(
-				'default' => __( 'Join program', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Join program button', 'leat-crm' ),
-			'description' => __( 'The text that will be displayed on the button that allows users to join the loyalty program.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_show_join_program_cta',
-			'default'     => 'on',
-			'type'        => 'switch',
-			'label'       => __( 'Show join program CTA', 'leat-crm' ),
-			'description' => sprintf(
-			/* translators: %1$s: opening link tag, %2$s: closing link tag */
-				esc_html__( 'Show the join program CTA on the dashboard. You must enable customer registration in %1$sWooCommerce Account Settings%2$s to use this feature.', 'leat-crm' ),
-				'<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=account' ) ) . '">',
-				'</a>'
-			),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_show_tiers',
-			'default'     => 'on',
-			'type'        => 'switch',
-			'label'       => __( 'Show tiers', 'leat-crm' ),
-			'description' => __( 'Show the tiers on the dashboard.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_show_referrals',
-			'default'     => 'on',
-			'type'        => 'switch',
-			'label'       => __( 'Show referrals', 'leat-crm' ),
-			'description' => __( 'Show the referrals on the dashboard.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_myaccount_title',
-			'default'     => array(
-				'default' => __( 'Loyalty Program', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Loyalty Program title', 'leat-crm' ),
-			'description' => __( 'The title for the WooCommerce My Account page that displays the loyalty program.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_login_cta',
-			'default'     => array(
-				'default' => __( 'Log in', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Log in button', 'leat-crm' ),
-			'description' => __( 'The text that will be displayed on the button that allows users to log in.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_nav_coupons',
-			'default' => array(
-				'default' => __( 'Your coupons', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Coupons navigation item', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_nav_coupons_empty_state',
-			'default' => array(
-				'default' => __( 'You don\'t have any coupons yet.', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Coupons empty state', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_nav_tiers',
-			'default' => array(
-				'default' => __( 'Tiers', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Tiers navigation item', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_coupons_loading_state',
-			'default' => array(
-				'default' => __( 'Loading your coupons...', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Coupons loading state', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_nav_earn',
-			'default'     => array(
-				'default' => __( 'Earn {{ credits_currency }}', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Earn navigation item', 'leat-crm' ),
-			/* translators: %s: a list of placeholders */
-			'description' => sprintf( __( 'The text that will be displayed on the navigation item that allows users to earn credits. You can use the following placeholders: %s', 'leat-crm' ), '{{ credits_currency }}' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_nav_rewards',
-			'default' => array(
-				'default' => __( 'Rewards', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Rewards navigation item', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_nav_activity',
-			'default' => array(
-				'default' => __( 'Your activity', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Activity navigation item', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_nav_referrals',
-			'default' => array(
-				'default' => __( 'Referrals', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Referrals navigation item', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_referrals_description',
-			'default' => array(
-				'default' => __( 'Share your referral link with friends and earn rewards when they sign up!', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Referrals description', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_referrals_link_title',
-			'default' => array(
-				'default' => __( 'Your Referral Link', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Referral link title', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_referrals_share_button',
-			'default' => array(
-				'default' => __( 'Share Link', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Share link button', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_referrals_share_text',
-			'default' => array(
-				'default' => __( 'Join me and start earning rewards!', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Share text', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_referrals_share_title',
-			'default' => array(
-				'default' => __( 'Referral Link', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Share title', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_referrals_referred_title',
-			'default' => array(
-				'default' => __( 'People Referred', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'People referred title', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_referrals_completed_title',
-			'default' => array(
-				'default' => __( 'Successful Referrals', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Successful referrals title', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'      => 'dashboard_referrals_copied',
-			'default' => array(
-				'default' => __( 'Copied!', 'leat-crm' ),
-			),
-			'type'    => 'translatable_text',
-			'label'   => __( 'Copied message', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_earn_cta',
-			'default'     => array(
-				'default' => __( 'Claim reward', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Claim reward button', 'leat-crm' ),
-			'description' => __( 'The text that will be displayed on the button that allows users to claim their reward.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_coupon_cta',
-			'default'     => array(
-				'default' => __( 'Use coupon', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Use coupon button', 'leat-crm' ),
-			'description' => __( 'The text that will be displayed on the button that allows users to use a coupon.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'dashboard_spend_cta',
-			'default'     => array(
-				'default' => __( 'Unlock', 'leat-crm' ),
-			),
-			'type'        => 'translatable_text',
-			'label'       => __( 'Spend credits button', 'leat-crm' ),
-			'description' => __( 'The text that will be displayed on the button that allows users to spend their credits.', 'leat-crm' ),
-		);
-		$settings[] = array(
-			'id'          => 'giftcard_order_status',
-			'type'        => 'select',
-			'label'       => __( 'Gift Card Order Status', 'leat-crm' ),
-			'description' => __( 'When should gift cards be created and sent to customers?', 'leat-crm' ),
-			'default'     => 'completed',
-			'options'     => $this->woocommerce_order_statuses_options(),
-		);
-		$settings[] = array(
-			'id'          => 'giftcard_withdraw_order_statuses',
-			'type'        => 'checkboxes',
-			'label'       => __( 'Cancel gift cards on these order statuses', 'leat-crm' ),
-			'description' => __( 'Select which order statuses will invalidate previously issued gift cards. When an order containing a gift card purchase changes to any of these statuses, the gift card will be canceled. This happens only once, when the order first reaches any selected status.', 'leat-crm' ),
-			'default'     => array( 'refunded' => 'on' ),
-			'options'     => $this->woocommerce_order_statuses_options(),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_coupon_balance_update_order_statuses',
-			'type'        => 'checkboxes',
-			'label'       => __( 'Update gift card balance on these order statuses:', 'leat-crm' ),
-			'description' => __( 'Select which order statuses will update a purchased gift card\'s balance in the system. For example, if both "Processing" and "Completed" are selected, the gift card balance will be updated when the order reaches either status. The system prevents duplicate processing.', 'leat-crm' ),
-			'default'     => array(
-				'processing' => 'on',
-				'completed'  => 'on',
-			),
-			'options'     => $this->woocommerce_order_statuses_options(),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_coupon_allow_acceptance',
-			'type'        => 'switch',
-			'label'       => __( 'Accept gift cards', 'leat-crm' ),
-			'description' => __( 'If enabled, customers will be able to redeem Leat gift cards.', 'leat-crm' ),
-			'default'     => 'on',
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_disable_recipient_email',
-			'type'        => 'switch',
-			'label'       => __( 'Disable gift card recipient email', 'leat-crm' ),
-			'description' => __( 'If enabled, customers will not be asked for a recipient email during checkout when purchasing gift cards. The gift card will be sent to the customer\'s own email address.', 'leat-crm' ),
-			'default'     => 'off',
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_disable_recipient_message',
-			'type'        => 'switch',
-			'label'       => __( 'Disable gift card recipient message', 'leat-crm' ),
-			'description' => __( 'If enabled, customers will not be asked for an optional custom message to be added to the gift card when purchasing a gift card.', 'leat-crm' ),
-			'default'     => 'on',
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_checking_balance_text',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Checking balance text', 'leat-crm' ),
-			'description' => __( 'The text shown while checking a gift card balance.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Checking gift card balance...', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_success_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card success message', 'leat-crm' ),
-			'description' => __( 'The success message shown when a gift card is applied successfully.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Gift card applied successfully!', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_form_title',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card form title', 'leat-crm' ),
-			'description' => __( 'The title displayed above the gift card input field on checkout.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Have a gift card?', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_input_placeholder',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card input placeholder', 'leat-crm' ),
-			'description' => __( 'The placeholder text shown in the gift card code input field.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Enter gift card code', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_apply_button_text',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card apply button text', 'leat-crm' ),
-			'description' => __( 'The text displayed on the button to apply a gift card.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Apply', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_applied_section_title',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Applied gift cards section title', 'leat-crm' ),
-			'description' => __( 'The title for the section that shows applied gift cards.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Applied gift cards:', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_balance_text',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card balance text', 'leat-crm' ),
-			'description' => __( 'The text shown for gift card balance. Use placeholder: {{ balance }}', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Balance: {{ balance }}', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_invalid_code_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Invalid gift card code message', 'leat-crm' ),
-			'description' => __( 'The error message shown when an invalid gift card code is entered.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Please enter a valid gift card code', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_no_balance_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card no balance message', 'leat-crm' ),
-			'description' => __( 'The error message shown when a gift card has no remaining balance.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Gift card has no balance', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_check_error_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card check error message', 'leat-crm' ),
-			'description' => __( 'The error message shown when there is an error checking a gift card balance.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Error checking gift card', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_already_applied_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card already applied message', 'leat-crm' ),
-			'description' => __( 'The error message shown when a gift card has already been applied.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'This gift card has already been applied', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_exceeds_total_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card exceeds total message', 'leat-crm' ),
-			'description' => __( 'The error message shown when a gift card amount exceeds the remaining order total.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'The gift card amount exceeds the remaining order total', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_generic_error_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Generic gift card error message', 'leat-crm' ),
-			'description' => __( 'The generic error message shown when an error occurs with gift card operations.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'An error occurred. Please try again.', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_invalid_data_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Invalid gift card data message', 'leat-crm' ),
-			'description' => __( 'The error message shown when invalid gift card data is received.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Invalid gift card data', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_unable_to_apply_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Unable to apply gift card message', 'leat-crm' ),
-			'description' => __( 'The error message shown when a gift card cannot be applied.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Unable to apply this gift card. Please try again.', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'giftcard_removed_message',
-			'type'        => 'translatable_text',
-			'label'       => __( 'Gift card removed message', 'leat-crm' ),
-			'description' => __( 'The success message shown when a gift card is removed from the session.', 'leat-crm' ),
-			'default'     => array(
-				'default' => __( 'Gift card removed', 'leat-crm' ),
-			),
-		);
-
-		$settings[] = array(
-			'id'          => 'only_reward_known_contacts',
-			'type'        => 'switch',
-			'label'       => __( 'Only Reward Known Contacts', 'leat-crm' ),
-			'description' => __( 'If enabled, credits will only be attributed to contacts that already exist in Leat. New contacts will not be created automatically.', 'leat-crm' ),
-			'default'     => 'off',
-		);
-
-		// Prepaid Settings
-		$settings[] = array(
-			'id'          => 'prepaid_order_status',
-			'type'        => 'select',
-			'label'       => __( 'Prepaid Top-up Order Status', 'leat-crm' ),
-			'description' => __( 'Select the order status that triggers adding value to the customer\'s prepaid balance.', 'leat-crm' ),
-			'default'     => 'completed',
-			'options'     => $this->woocommerce_order_statuses_options(),
-		);
-		$settings[] = array(
-			'id'          => 'prepaid_withdraw_order_statuses',
-			'type'        => 'checkboxes',
-			'label'       => __( 'Reverse Prepaid Top-up Statuses', 'leat-crm' ),
-			'description' => __( 'Select order statuses that should reverse a previously completed prepaid top-up transaction.', 'leat-crm' ),
-			'default'     => array(
-				'refunded'  => 'on',
-				'cancelled' => 'on',
-			), // Default to refunded and cancelled
-			'options'     => $this->woocommerce_order_statuses_options(),
-		);
-
-		/**
-		 * Filter the default settings.
-			*/
-		return apply_filters( 'leat_default_settings', $settings, $this );
-	}
+	const API_KEY_CONSTANT = 'LEAT_API_KEY';
 
 	/**
-	 * Taken directly from WooCommerce (This class has no access to the wc_get_order_statuses function.
+	 * Character a masked API key is padded with.
 	 *
-	 * @see https://github.com/woocommerce/woocommerce/blob/5c800958781a6e699d17f28932c296c51e074a14/plugins/woocommerce/includes/wc-order-functions.php#L100
+	 * @var string
 	 */
-	private function woocommerce_order_statuses_options() {
-		$order_statuses     = wc_get_order_statuses();
-		$formatted_statuses = array();
-
-		foreach ( $order_statuses as $status_key => $status_label ) {
-			$clean_key                        = str_replace( 'wc-', '', $status_key );
-			$formatted_statuses[ $clean_key ] = array(
-				'label' => $status_label,
-			);
-		}
-
-		/**
-		 * Filter the available order statuses for the plugin settings
-		 *
-		 * @param  array $formatted_statuses Array of order statuses
-		 * @return array
-		 */
-		return apply_filters( 'leat_order_statuses_options', $formatted_statuses );
-	}
+	const API_KEY_MASK_CHAR = '•';
 
 	/**
-	 * The plugin's Settings page URL.
+	 * Get all settings definitions.
 	 *
-	 * @return string
+	 * @param  bool $with_options Whether to include the select choices that need a query
+	 *                            (only the settings screen and REST response show them).
+	 * @return array
 	 */
-	public function get_main_settings_page_url(): string {
-		$url = 'options-general.php?page=' . $this->get_settings_page_slug();
-
-		return admin_url( $url );
-	}
-
-	/**
-	 * The plugin's Settings page slug.
-	 *
-	 * @return string
-	 */
-	public function get_settings_page_slug(): string {
-		return 'leat--settings';
+	public function get_settings_definitions( $with_options = true ) {
+		return SettingsDefinitions::get_definitions( (bool) $with_options );
 	}
 
 	/**
 	 * Get all settings with their current values.
 	 *
 	 * @param  bool $include_api_key Whether to include the API key in the settings.
+	 * @param  bool $with_options    Whether to include the select choices that need a query.
 	 * @return array
 	 */
-	public function get_all_settings_with_values( $include_api_key = true ) {
-		$all_settings = $this->get_all_settings();
+	public function get_all_settings( $include_api_key = true, $with_options = true ) {
+		$all_settings = $this->get_settings_definitions( $with_options );
 
 		if ( ! $include_api_key ) {
 			$all_settings = array_filter(
@@ -689,7 +58,52 @@ class Settings {
 			);
 		}
 
-		return array_map( [ $this, 'get_setting_with_value' ], $all_settings );
+		return array_map( array( $this, 'get_setting_with_value' ), $all_settings );
+	}
+
+	/**
+	 * Get all settings as an object.
+	 *
+	 * @param  bool $include_api_key Whether to include the API key in the settings.
+	 */
+	public function get_all_settings_as_object( $include_api_key = true ) {
+		$settings = $this->get_all_settings( $include_api_key );
+
+		if ( ! $settings ) {
+			return array();
+		}
+
+		return array_reduce(
+			$settings,
+			function ( $carry, $item ) {
+				$carry[ $item['id'] ] = $item['value'];
+				return $carry;
+			},
+			array()
+		);
+	}
+
+	/**
+	 * Get all settings as an object keyed by ID with full definitions.
+	 *
+	 * Returns the same shape as the GET /leat/v1/settings REST endpoint.
+	 *
+	 * @param  bool $include_api_key Whether to include the API key.
+	 * @return array<string, array>
+	 */
+	public function get_all_settings_keyed( $include_api_key = true ) {
+		$settings = $this->get_all_settings( $include_api_key );
+
+		if ( ! $settings ) {
+			return array();
+		}
+
+		$keyed = array();
+		foreach ( $settings as $item ) {
+			$keyed[ $item['id'] ] = $item;
+		}
+
+		return $keyed;
 	}
 
 	/**
@@ -699,7 +113,7 @@ class Settings {
 	 * @return array|null
 	 */
 	public function get_setting_by_id( $id ) {
-		$all_settings = $this->get_all_settings();
+		$all_settings = $this->get_settings_definitions( false );
 
 		$setting = current(
 			array_filter(
@@ -717,6 +131,12 @@ class Settings {
 		return $setting ? $this->get_setting_with_value( $setting ) : null;
 	}
 
+	/**
+	 * Get the value of a specific setting by its ID.
+	 *
+	 * @param  string $id The setting ID.
+	 * @return mixed|null
+	 */
 	public function get_setting_value_by_id( $id ) {
 		$setting = $this->get_setting_by_id( $id );
 
@@ -733,7 +153,28 @@ class Settings {
 		$default = isset( $setting['default'] ) ? $setting['default'] : null;
 		$id      = $setting['id'];
 
+		// The full key never leaves the server through a settings payload. The UI
+		// gets a masked value and flags, and sends a key back only when it changes.
+		if ( 'api_key' === $id ) {
+			$api_key = trim( (string) $this->get_api_key() );
+
+			$setting['value']     = self::mask_api_key( $api_key );
+			$setting['is_set']    = '' !== $api_key;
+			$setting['read_only'] = $this->is_api_key_from_constant();
+
+			return $setting;
+		}
+
 		$setting['value'] = get_option( 'leat_' . $id, $default );
+
+		// Saved as a single select before it became checkboxes: show the saved status, or the
+		// default that applies when none is, as ticked.
+		if ( \Leat\Domain\Services\RewardOrderStatuses::SETTING_ID === $id ) {
+			$selected         = \Leat\Domain\Services\RewardOrderStatuses::from_setting( $setting['value'] );
+			$setting['value'] = \Leat\Domain\Services\RewardOrderStatuses::to_map( array() !== $selected ? $selected : array( \Leat\Domain\Services\RewardOrderStatuses::DEFAULT_STATUS ) );
+
+			return $setting;
+		}
 
 		if ( 'translatable_text' === $setting['type'] && is_string( $setting['value'] ) ) {
 			$setting['value'] = json_decode( $setting['value'], true );
@@ -743,27 +184,11 @@ class Settings {
 			$setting['value'] = json_decode( $setting['value'], true );
 		}
 
+		if ( self::is_id_list_type( $setting['type'] ) ) {
+			$setting['value'] = array_map( 'strval', \Leat\Domain\Services\LoyaltyExclusions::normalize_ids( $setting['value'] ) );
+		}
+
 		return $setting;
-	}
-
-	/**
-	 * Get route response for all settings.
-	 *
-	 * @param  bool $include_api_key Whether to include the API key in the response.
-	 * @return array
-	 */
-	public function get_route_response( $include_api_key = true ) {
-		return $this->get_all_settings_with_values( $include_api_key );
-	}
-
-	/**
-	 * Get item response for a specific setting.
-	 *
-	 * @param  string $id The setting ID.
-	 * @return array|null
-	 */
-	public function get_item_response( $id ) {
-		return $this->get_setting_by_id( $id );
 	}
 
 	/**
@@ -773,22 +198,22 @@ class Settings {
 	 */
 	public function get_all_translatable_languages() {
 		$languages    = array();
-		$all_settings = $this->get_all_settings();
+		$all_settings = $this->get_settings_definitions( false );
 
-		// Find all translatable text settings
+		// Find all translatable text settings.
 		$translatable_settings = array_filter(
 			$all_settings,
 			function ( $setting ) {
-				return isset( $setting['type'] ) && $setting['type'] === 'translatable_text';
+				return isset( $setting['type'] ) && 'translatable_text' === $setting['type'];
 			}
 		);
 
-		// Get values and extract languages
+		// Get values and extract languages.
 		foreach ( $translatable_settings as $setting ) {
 			$id    = $setting['id'];
 			$value = get_option( 'leat_' . $id, array() );
 
-			// Handle stored JSON strings
+			// Handle stored JSON strings.
 			if ( is_string( $value ) ) {
 				$value = json_decode( $value, true );
 			}
@@ -798,11 +223,11 @@ class Settings {
 			}
 		}
 
-		// Filter out 'default' as it's not a real language code
+		// Filter out 'default' as it's not a real language code.
 		$languages = array_filter(
 			$languages,
 			function ( $lang ) {
-				return $lang !== 'default';
+				return 'default' !== $lang;
 			}
 		);
 
@@ -816,21 +241,355 @@ class Settings {
 	 * @return bool
 	 */
 	public function update_settings( $settings ) {
-		foreach ( $settings as $setting ) {
+		// Write the API key first. Connecting a key decides whether this subsite
+		// may inherit legacy contact UUIDs, and that decision treats a stored shop
+		// as proof of an earlier connection; a shop saved earlier in the same
+		// request would make a brand-new subsite look like a reconnect.
+		//
+		// The option name and encoding come from the setting's definition, looked up
+		// by its key, never from the 'id' or 'type' the caller put in the entry.
+		$types = array_column( $this->get_settings_definitions( false ), 'type', 'id' );
+
+		$api_key_settings = array();
+		$other_settings   = array();
+		foreach ( $settings as $key => $setting ) {
+			if ( ! is_string( $key ) || ! isset( $types[ $key ] ) || ! is_array( $setting ) || ! array_key_exists( 'value', $setting ) ) {
+				continue;
+			}
+
+			$setting = array(
+				'id'    => $key,
+				'type'  => $types[ $key ],
+				'value' => $setting['value'],
+			);
+
+			if ( 'api_key' === $key ) {
+				// A key defined in wp-config.php is never copied into the options
+				// table, and a masked or empty value means "leave the stored key".
+				if ( $this->is_api_key_from_constant() || self::is_unchanged_api_key_value( $setting['value'] ) ) {
+					continue;
+				}
+
+				$api_key_settings[ $key ] = $setting;
+			} else {
+				$other_settings[ $key ] = $setting;
+			}
+		}
+
+		foreach ( $api_key_settings + $other_settings as $setting ) {
 			$value = $setting['value'];
 
 			if ( 'translatable_text' === $setting['type'] && is_array( $value ) ) {
 				$value = wp_json_encode( $value );
 			}
 
+			// One status is stored as its bare string, which 5.9.0 and earlier still read on a rollback.
+			if ( \Leat\Domain\Services\RewardOrderStatuses::SETTING_ID === $setting['id'] ) {
+				$value = \Leat\Domain\Services\RewardOrderStatuses::to_stored( $value );
+			}
+
 			if ( 'checkboxes' === $setting['type'] && is_array( $value ) ) {
 				$value = wp_json_encode( $value );
+			}
+
+			// Product and category pickers hold IDs only: unique positive integers, stored as strings.
+			if ( self::is_id_list_type( $setting['type'] ) ) {
+				$value = array_map( 'strval', \Leat\Domain\Services\LoyaltyExclusions::normalize_ids( $value ) );
 			}
 
 			update_option( 'leat_' . $setting['id'], $value );
 		}
 
+		// Lists and failures cached with the previous key, which would hide that the new one works.
+		delete_transient( 'leat_subscription_types_options' );
+		delete_transient( 'leat_giftcard_program_expiry_map' );
+		delete_transient( 'leat_giftcard_program_limits_map' );
+		delete_transient( 'leat_pts_cooldown' );
+		delete_transient( 'leat_customers_tiers_unreachable' );
+
 		do_action( 'leat_settings_updated' );
+
+		return true;
+	}
+
+	/**
+	 * Whether a setting type holds a list of product or category IDs.
+	 *
+	 * @param string $type The setting type.
+	 * @return bool
+	 */
+	private static function is_id_list_type( $type ): bool {
+		return 'products_select' === $type || 'categories_select' === $type;
+	}
+
+	/**
+	 * Get the Leat API key.
+	 *
+	 * A LEAT_API_KEY constant in wp-config.php wins over the stored options.
+	 * This is the only place the key is read: every caller that needs the real
+	 * key goes through here, so the precedence cannot drift between call sites.
+	 *
+	 * @return string|null The Leat API key.
+	 */
+	public function get_api_key() {
+		return self::resolve_api_key();
+	}
+
+	/**
+	 * Resolve the Leat API key: the constant, then leat_api_key, then piggy_api_key.
+	 *
+	 * Static so call sites without a Settings instance share the same precedence.
+	 *
+	 * @return string|null The Leat API key, or null when none is set.
+	 */
+	public static function resolve_api_key() {
+		$from_constant = self::api_key_from_constant();
+
+		if ( '' !== $from_constant ) {
+			return $from_constant;
+		}
+
+		$api_key = get_option( 'leat_api_key', null );
+
+		if ( ! $api_key ) {
+			/**
+			 * For shops running prior to the rename to Leat.
+			 */
+			$api_key = get_option( 'piggy_api_key', null );
+		}
+
+		return $api_key;
+	}
+
+	/**
+	 * The API key defined as a constant, or an empty string when there is none.
+	 *
+	 * @return string
+	 */
+	public static function api_key_from_constant(): string {
+		$name = static::API_KEY_CONSTANT;
+
+		if ( ! defined( $name ) ) {
+			return '';
+		}
+
+		$value = constant( $name );
+
+		return is_string( $value ) ? trim( $value ) : '';
+	}
+
+	/**
+	 * Whether the API key comes from the LEAT_API_KEY constant.
+	 *
+	 * @return bool
+	 */
+	public function is_api_key_from_constant(): bool {
+		return '' !== self::api_key_from_constant();
+	}
+
+	/**
+	 * Mask an API key for display, keeping at most the last 4 characters.
+	 *
+	 * The mask has a fixed length so it does not reveal how long the key is, and
+	 * a short key is hidden completely.
+	 *
+	 * @param  string $api_key The API key.
+	 * @return string The masked key, or an empty string when there is no key.
+	 */
+	public static function mask_api_key( $api_key ): string {
+		$api_key = (string) $api_key;
+
+		if ( '' === $api_key ) {
+			return '';
+		}
+
+		$visible = strlen( $api_key ) >= 12 ? substr( $api_key, -4 ) : '';
+
+		return str_repeat( self::API_KEY_MASK_CHAR, 8 ) . $visible;
+	}
+
+	/**
+	 * Whether a submitted API key value means "keep the stored key".
+	 *
+	 * That is an empty value, or one that still carries the mask the settings
+	 * page was rendered with. A real key never contains the mask character.
+	 *
+	 * @param  mixed $value The submitted value.
+	 * @return bool
+	 */
+	public static function is_unchanged_api_key_value( $value ): bool {
+		if ( ! is_string( $value ) ) {
+			return true;
+		}
+
+		$value = trim( $value );
+
+		return '' === $value || false !== strpos( $value, self::API_KEY_MASK_CHAR );
+	}
+
+	/**
+	 * Check if the Leat API key is set.
+	 *
+	 * @return bool True if the API key is set, false otherwise.
+	 */
+	public function has_api_key() {
+		$api_key = $this->get_api_key();
+		return ! empty( $api_key );
+	}
+
+	/**
+	 * Delete all posts of a given post type (hard delete).
+	 *
+	 * @param string $post_type The post type to delete.
+	 * @return int Number of posts deleted.
+	 */
+	private function delete_all_posts_of_type( $post_type ) {
+		$posts = get_posts(
+			array(
+				'post_type'      => $post_type,
+				'posts_per_page' => -1,
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+			)
+		);
+
+		$deleted_count = 0;
+
+		foreach ( $posts as $post_id ) {
+			// Force delete (bypass trash).
+			$result = wp_delete_post( $post_id, true );
+			if ( $result ) {
+				++$deleted_count;
+			}
+		}
+
+		return $deleted_count;
+	}
+
+	/**
+	 * Delete all Leat custom post types.
+	 *
+	 * @return array Array with counts of deleted posts per type.
+	 */
+	private function delete_all_leat_posts() {
+		$post_types = array(
+			'leat_earn_rule',
+			'leat_spend_rule',
+			'leat_promotion_rule',
+		);
+
+		$deleted = array();
+
+		foreach ( $post_types as $post_type ) {
+			$count                 = $this->delete_all_posts_of_type( $post_type );
+			$deleted[ $post_type ] = $count;
+		}
+
+		return $deleted;
+	}
+
+	/**
+	 * Disconnect this site from Leat by removing the saved API key and shop.
+	 *
+	 * Deletes only the stored connection (the key, the legacy key of installs that
+	 * predate the rename, and the shop). Every other setting, reward, earn rule and
+	 * promotion stays, and nothing is sent to Leat, so webhooks registered there are
+	 * left alone. A key defined in wp-config.php is not stored here and stays too.
+	 *
+	 * @return bool True once the stored connection is removed.
+	 */
+	public function disconnect() {
+		// delete_option() rather than a direct query keeps the delete_option hook
+		// that ContactIdentityStore listens on.
+		delete_option( 'leat_api_key' );
+		delete_option( 'piggy_api_key' );
+		delete_option( 'leat_shop_uuid' );
+
+		// Leat keeps delivering to this site's subscriptions after a disconnect, and the
+		// next connection may be another Leat account. A new secret, made and sent to
+		// Leat on the next webhook sync, makes deliveries signed with this one fail.
+		\Leat\Infrastructure\Services\WebhookManager::forget_secret();
+
+		do_action( 'leat_settings_disconnected' );
+
+		return true;
+	}
+
+	/**
+	 * The value a reset stores for a setting: its default, in the shape it is saved in.
+	 *
+	 * The reward order statuses default is stored as the bare string 'completed', as a save with
+	 * one status ticked stores it, so a rollback to 5.9.0 or earlier still awards on Completed.
+	 *
+	 * @param array $setting The setting definition.
+	 * @return mixed Null when the setting has no default.
+	 */
+	private static function default_to_store( array $setting ) {
+		$default = isset( $setting['default'] ) ? $setting['default'] : null;
+
+		if ( null !== $default && \Leat\Domain\Services\RewardOrderStatuses::SETTING_ID === ( $setting['id'] ?? '' ) ) {
+			return \Leat\Domain\Services\RewardOrderStatuses::to_stored( $default );
+		}
+
+		return $default;
+	}
+
+	/**
+	 * Reset all settings to their defaults.
+	 *
+	 * @return bool True on success.
+	 */
+	public function reset_all_settings() {
+		$all_settings = $this->get_settings_definitions( false );
+
+		foreach ( $all_settings as $setting ) {
+			$default = self::default_to_store( $setting );
+
+			if ( null !== $default ) {
+				update_option( 'leat_' . $setting['id'], $default );
+			} else {
+				delete_option( 'leat_' . $setting['id'] );
+			}
+		}
+
+		// Delete all custom post types.
+		$deleted_posts = $this->delete_all_leat_posts();
+
+		do_action( 'leat_settings_reset_all', $deleted_posts );
+
+		return true;
+	}
+
+	/**
+	 * Reset all settings except API key and shop UUID.
+	 *
+	 * @return bool True on success.
+	 */
+	public function reset_settings_except_key() {
+		$all_settings = $this->get_settings_definitions( false );
+
+		// Settings to preserve.
+		$preserve = array( 'api_key', 'shop_uuid' );
+
+		foreach ( $all_settings as $setting ) {
+			// Skip preserved settings.
+			if ( in_array( $setting['id'], $preserve, true ) ) {
+				continue;
+			}
+
+			$default = self::default_to_store( $setting );
+
+			if ( null !== $default ) {
+				update_option( 'leat_' . $setting['id'], $default );
+			} else {
+				delete_option( 'leat_' . $setting['id'] );
+			}
+		}
+
+		// Delete all custom post types.
+		$deleted_posts = $this->delete_all_leat_posts();
+
+		do_action( 'leat_settings_reset_except_key', $deleted_posts );
 
 		return true;
 	}

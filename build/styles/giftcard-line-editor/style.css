@@ -1,0 +1,164 @@
+.leat-gc-lines {
+  margin: 0;
+  padding: 16px 0;
+}
+.leat-gc-lines__title {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.leat-gc-lines__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.leat-gc-lines__line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.leat-gc-lines__line:first-child {
+  border-top: 0;
+}
+.leat-gc-lines__name {
+  font-weight: 500;
+}
+.leat-gc-lines__summary {
+  grid-column: 1;
+  font-size: 0.875em;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+.leat-gc-lines__edit {
+  grid-column: 2;
+  grid-row: 1/span 2;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875em;
+}
+
+.wp-block-woocommerce-checkout-order-summary-block .wc-block-components-totals-wrapper.slot-wrapper > .wc-block-components-order-meta > .leat-gc-lines {
+  padding: 16px;
+}
+
+.leat-giftcard-line-edit {
+  display: block;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875em;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.leat-gc-editor {
+  width: min(480px, 100vw - 32px);
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+  color: inherit;
+  background: #fff;
+}
+.leat-gc-editor::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.leat-gc-editor__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+.leat-gc-editor__title {
+  font-size: 1.125em;
+  margin: 0;
+}
+.leat-gc-editor__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.leat-gc-editor__row label,
+.leat-gc-editor__row legend {
+  font-weight: 500;
+}
+.leat-gc-editor__row input[type=email],
+.leat-gc-editor__row input[type=text],
+.leat-gc-editor__row input[type=number],
+.leat-gc-editor__row input[type=datetime-local],
+.leat-gc-editor__row input[type=date],
+.leat-gc-editor__row textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  font: inherit;
+}
+.leat-gc-editor__row small {
+  opacity: 0.75;
+}
+.leat-gc-editor__amounts {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.leat-gc-editor__amounts legend {
+  width: 100%;
+  margin-bottom: 4px;
+}
+.leat-gc-editor__amount {
+  font-weight: 400 !important;
+}
+.leat-gc-editor__split p {
+  margin: 0;
+  font-size: 0.875em;
+}
+.leat-gc-editor__split button {
+  align-self: flex-start;
+}
+.leat-gc-editor__error {
+  margin: 0;
+  color: #b32d2e;
+}
+.leat-gc-editor__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+.leat-gc-editor__primary, .leat-gc-editor__secondary {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.leat-gc-editor__primary:disabled, .leat-gc-editor__secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.leat-gc-editor__primary {
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+}
+.leat-gc-editor__secondary {
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  background: transparent;
+  color: inherit;
+}

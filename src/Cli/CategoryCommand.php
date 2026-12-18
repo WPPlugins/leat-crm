@@ -1,4 +1,9 @@
 <?php
+/**
+ * Category CLI command.
+ *
+ * @package Leat\Cli
+ */
 
 namespace Leat\Cli;
 
@@ -104,7 +109,7 @@ class CategoryCommand extends WP_CLI_Command {
 	private function delete_all_category_uuids( $dry_run ) {
 		global $wpdb;
 
-		// Get count of categories with Leat UUID.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$count = $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(DISTINCT term_id)
@@ -133,6 +138,7 @@ class CategoryCommand extends WP_CLI_Command {
 		$progress = \WP_CLI\Utils\make_progress_bar( 'Deleting Leat UUIDs', $count );
 
 		while ( $offset < $count ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$category_ids = $wpdb->get_col(
 				$wpdb->prepare(
 					"SELECT DISTINCT term_id
@@ -156,6 +162,7 @@ class CategoryCommand extends WP_CLI_Command {
 					}
 
 					++$deleted;
+
 					WP_CLI::debug( sprintf( 'Deleted UUID %s from category "%s" (ID: %d)', $uuid, $term->name, $category_id ) );
 				}
 
@@ -198,6 +205,7 @@ class CategoryCommand extends WP_CLI_Command {
 
 		$format = WP_CLI\Utils\get_flag_value( $assoc_args, 'format', 'table' );
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT t.term_id as category_id, t.name as category_name, tm.meta_value as leat_uuid

@@ -1,76 +1,72 @@
 <?php
+/**
+ * Repository
+ *
+ * @package Leat\Infrastructure\Repositories
+ */
 
 namespace Leat\Infrastructure\Repositories;
 
-use Leat\Domain\Services\ApiService;
+use Leat\Api\Client;
 use Leat\Domain\Interfaces\LeatProductRepositoryInterface;
-use Piggy\Api\ApiClient;
+use Leat\Logger;
+use Leat\Traits\LogsExceptions;
 
 /**
  * Class LeatProductRepository
  *
  * Leat-specific implementation for product data access.
  *
+ * Return shapes are the raw-API-payload alias declared on
+ * LeatProductRepositoryInterface (no dedicated formatter).
+ *
  * @package Leat\Infrastructure\Repositories
+ *
+ * @phpstan-import-type LeatProduct from LeatProductRepositoryInterface
  */
 class LeatProductRepository implements LeatProductRepositoryInterface {
+	use LogsExceptions;
 
 	/**
 	 * Leat API service instance.
 	 *
-	 * @var ApiService
+	 * @var Logger
 	 */
-	private $api_service;
+	private $logger;
+
+	/**
+	 * API client.
+	 *
+	 * @var Client
+	 */
+	private $client;
 
 	/**
 	 * Constructor.
 	 *
-	 * @param ApiService $api_service The Leat API service instance.
+	 * @param Logger $logger The logger instance.
+	 * @param Client $client API client.
 	 */
-	public function __construct( ApiService $api_service ) {
-		$this->api_service = $api_service;
+	public function __construct( Logger $logger, Client $client ) {
+		$this->logger = $logger;
+		$this->client = $client;
 	}
 
 	/**
 	 * Create a product in Leat.
 	 *
 	 * @param array $product_data The product data to send to the API.
-	 * @return array|null The API response or null on failure.
+	 * @return LeatProduct|null The created product, or null on failure.
 	 */
 	public function create( array $product_data ): ?array {
 		try {
-			$client = $this->api_service->init_client();
+			$response = $this->client->post( '/api/v3/oauth/clients/products', $product_data );
 
-			if ( ! $client ) {
-				return null;
-			}
-
-			$response = ApiClient::post( '/api/v3/oauth/clients/products', $product_data );
-
-			if ( $response && $response->getData() ) {
-				$response_data = $response->getData();
-
-				return json_decode( wp_json_encode( $response_data ), true );
-			}
-
-			return null;
-		} catch ( \Piggy\Api\Exceptions\PiggyRequestException $e ) {
-			$this->api_service->log_exception( $e, 'Error creating product' );
-
-			return null;
-		} catch ( \Exception $e ) {
-			// Try to get more details from GuzzleHttp exceptions.
-			if ( $e instanceof \GuzzleHttp\Exception\RequestException ) {
-				$response = $e->getResponse();
-				if ( $response ) {
-					$body = $response->getBody();
-					if ( $body ) {
-						$body->rewind(); // Reset the stream position.
-					}
-				}
-			}
-
-			$this->api_service->log_exception( $e, 'Error creating product' );
+			/** The raw API product payload. @var LeatProduct|null $data */
+			$data = $response->get_array_data();
+			return empty( $data ) ? null : $data;
+		} catch ( \Throwable $e ) {
+			$this->logger->error( 'Unexpected error in create', $this->exception_context( $e ) );
 			return null;
 		}
 	}
@@ -80,41 +76,19 @@ class LeatProductRepository implements LeatProductRepositoryInterface {
 	 *
 	 * @param string $product_uuid The UUID of the product to update.
 	 * @param array  $product_data The product data to update.
-	 * @return array|null The API response or null on failure.
+	 * @return LeatProduct|null The updated product, or null on failure.
 	 */
 	public function update( string $product_uuid, array $product_data ): ?array {
 		try {
-			$client = $this->api_service->init_client();
+			$response = $this->client->put( "/api/v3/oauth/clients/products/{$product_uuid}", $product_data );
 
-			if ( ! $client ) {
-				return null;
-			}
-
-			$response = ApiClient::put( "/api/v3/oauth/clients/products/{$product_uuid}", $product_data );
-
-			if ( $response && $response->getData() ) {
-				// Convert the response data to array format.
-				return json_decode( wp_json_encode( $response->getData() ), true );
-			}
-
-			return null;
-		} catch ( \Exception $e ) {
-			$this->api_service->log_exception( $e, 'Error updating product' );
+			/** The raw API product payload. @var LeatProduct|null $data */
+			$data = $response->get_array_data();
+			return empty( $data ) ? null : $data;
+		} catch ( \Throwable $e ) {
+			$this->logger->error( 'Unexpected error in update', $this->exception_context( $e ) );
 			return null;
 		}
-	}
-
-	/**
-	 * Get a product by its external identifier.
-	 *
-	 * @deprecated This endpoint does not exist in the Leat API.
-	 * @param string $external_identifier The external identifier.
-	 * @return array|null The product data or null if not found.
-	 */
-	public function get_by_external_identifier( string $external_identifier ): ?array {
-		// This endpoint doesn't exist in the Leat API.
-		// Products can only be created, not retrieved.
-		return null;
 	}
 
 	/**
@@ -125,17 +99,37 @@ class LeatProductRepository implements LeatProductRepositoryInterface {
 	 */
 	public function delete( string $product_uuid ): bool {
 		try {
-			$client = $this->api_service->init_client();
+			$this->client->delete( "/api/v3/oauth/clients/products/{$product_uuid}" );
+			return true;
+		} catch ( \Throwable $e ) {
+			$this->logger->error( 'Unexpected error in delete', $this->exception_context( $e ) );
+			return false;
+		}
+	}
 
-			if ( ! $client ) {
-				return false;
+	/**
+	 * Batch create products in Leat.
+	 *
+	 * @param array $products_data Array of product data to send to the API.
+	 * @return array<string, mixed>|null The API response, or null on failure.
+	 *   Shape intentionally left loose: never fully live-verified beyond the
+	 *   `status`/`data` branches ProductService already handles at runtime.
+	 */
+	public function batch_create( array $products_data ): ?array {
+		try {
+			$response = $this->client->post(
+				'/api/v3/oauth/clients/products/batch',
+				array( 'products' => $products_data )
+			);
+
+			if ( $response->get_data() ) {
+				return $response->get_data();
 			}
 
-			ApiClient::delete( "/api/v3/oauth/clients/products/{$product_uuid}" );
-			return true;
-		} catch ( \Exception $e ) {
-			$this->api_service->log_exception( $e, 'Error deleting product' );
-			return false;
+			return null;
+		} catch ( \Throwable $e ) {
+			$this->logger->error( 'Unexpected error in batch_create', $this->exception_context( $e ) );
+			return null;
 		}
 	}
 }

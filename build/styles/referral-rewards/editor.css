@@ -1,0 +1,8 @@
+/**
+ * Referral Rewards Block - Editor Styles
+ *
+ * Editor-specific tweaks layered on top of the shared frontend styles.
+ */
+.editor-styles-wrapper .leat-referral-rewards__share-toggle[disabled], .editor-styles-wrapper .leat-referral-rewards__pill[disabled] {
+  cursor: default;
+}

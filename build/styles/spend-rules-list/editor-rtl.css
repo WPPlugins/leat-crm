@@ -1,0 +1,23 @@
+/**
+ * Spend Rules List Block - Editor Styles
+ *
+ * Additional styles specific to the block editor.
+ */
+.editor-styles-wrapper .leat-spend-rules-list {
+  margin: 1rem 0;
+}
+.editor-styles-wrapper .leat-spend-rules-list__grid {
+  max-width: 100%;
+}
+.editor-styles-wrapper .leat-spend-rules-list__grid .leat-item__actions button[disabled] {
+  cursor: not-allowed;
+}
+.editor-styles-wrapper .leat-spend-rules-list__empty-state {
+  border: 1px dashed #cbd5e0;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+.editor-styles-wrapper .leat-spend-rules-list__empty-state .components-notice {
+  margin: 0 !important;
+  box-shadow: none !important;
+}

@@ -1,0 +1,125 @@
+/**
+ * Product Points Display Block Styles
+ * Matches the original ProductPointsDisplay styling
+ */
+.wp-block-leat-product-points,
+.leat-product-points {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  width: -moz-fit-content;
+  width: fit-content;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+.wp-block-leat-product-points__content,
+.leat-product-points__content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wp-block-leat-product-points__icon,
+.leat-product-points__icon {
+  flex-shrink: 0;
+  color: #ff6900;
+}
+.wp-block-leat-product-points__text,
+.leat-product-points__text {
+  margin: 0;
+  color: inherit;
+}
+.wp-block-leat-product-points__text strong,
+.leat-product-points__text strong {
+  font-weight: 600;
+}
+.wp-block-leat-product-points__join-link,
+.leat-product-points__join-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: opacity 0.2s ease;
+}
+.wp-block-leat-product-points__join-link:hover, .wp-block-leat-product-points__join-link:focus,
+.leat-product-points__join-link:hover,
+.leat-product-points__join-link:focus {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+.wp-block-leat-product-points__preview-note,
+.leat-product-points__preview-note {
+  margin: 0.5em 0 0;
+  font-size: 0.85em;
+  color: inherit;
+  opacity: 0.7;
+  font-style: italic;
+}
+.wp-block-leat-product-points.has-text-color .leat-product-points__icon,
+.leat-product-points.has-text-color .leat-product-points__icon {
+  color: currentColor;
+}
+.wp-block-leat-product-points.has-link-color .leat-product-points__join-link,
+.leat-product-points.has-link-color .leat-product-points__join-link {
+  color: var(--wp--style--elements--link--color, inherit);
+}
+.wp-block-leat-product-points__join-button,
+.leat-product-points__join-button {
+  display: inline-block;
+  margin-right: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  background-color: #ff6900;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: center;
+  flex-shrink: 0;
+}
+.wp-block-leat-product-points__join-button:hover:not(:disabled),
+.leat-product-points__join-button:hover:not(:disabled) {
+  background-color: #e55f00;
+}
+.wp-block-leat-product-points__join-button:disabled,
+.leat-product-points__join-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.wp-block-leat-product-points__error,
+.leat-product-points__error {
+  display: block;
+  margin-top: 0.5rem;
+  color: #d32f2f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.woocommerce ul.products li.product .wp-block-leat-product-points,
+.woocommerce ul.products li.product .leat-product-points {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .wp-block-leat-product-points,
+  .leat-product-points {
+    padding: 0.625rem 0.875rem;
+    font-size: 13px;
+  }
+}
+.block-editor-block-list__block .leat-product-points,
+.block-editor-block-list__block .wp-block-leat-product-points {
+  border: 1px dashed #c3c4c7;
+}
+.block-editor-block-list__block .leat-product-points__preview-note,
+.block-editor-block-list__block .wp-block-leat-product-points__preview-note {
+  color: #949494;
+  border-top: 1px dashed #ddd;
+  padding-top: 0.5em;
+  margin-top: 0.75em;
+}

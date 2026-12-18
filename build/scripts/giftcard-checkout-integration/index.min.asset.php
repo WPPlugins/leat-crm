@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('react', 'react-jsx-runtime', 'wc-blocks-checkout', 'wp-i18n', 'wp-plugins'), 'version' => 'da93baf6c2b4289e0652');

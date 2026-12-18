@@ -1,0 +1,689 @@
+/**
+ * Leat Debug Toolbar Styles
+ *
+ * Light theme. Every colour the panel uses is declared once as a custom
+ * property on `.leat-debug-toolbar` below, so the palette can be retuned in one
+ * place instead of hunting literals through the rules.
+ *
+ * @package Leat\Admin
+ */
+
+.leat-debug-toolbar {
+	/* Surfaces. */
+	--leat-debug-surface: #ffffff;
+	--leat-debug-surface-raised: #f9fafb;
+	--leat-debug-surface-sunken: #f3f4f6;
+
+	/* Lines. */
+	--leat-debug-border: #e5e7eb;
+	--leat-debug-border-strong: #d1d5db;
+
+	/* Text. */
+	--leat-debug-text: #1f2937;
+	--leat-debug-text-muted: #6b7280;
+	--leat-debug-text-subtle: #9ca3af;
+
+	/* Accent (indigo — darkened from the old #667eea so it clears 4.5:1 on white). */
+	--leat-debug-accent: #4f46e5;
+	--leat-debug-accent-strong: #4338ca;
+	--leat-debug-accent-tint: #eef2ff;
+	--leat-debug-accent-line: #c7d2fe;
+
+	/* Status: pale fill + dark ink, the light-mode inverse of the old scheme. */
+	--leat-debug-success-tint: #d1fae5;
+	--leat-debug-success-ink: #065f46;
+	--leat-debug-danger-tint: #fee2e2;
+	--leat-debug-danger-ink: #991b1b;
+	--leat-debug-warning-tint: #fef3c7;
+	--leat-debug-warning-ink: #92400e;
+	--leat-debug-neutral-tint: #f3f4f6;
+	--leat-debug-neutral-ink: #4b5563;
+	--leat-debug-local-tint: #ede9fe;
+	--leat-debug-local-ink: #5b21b6;
+
+	--leat-debug-link: #2563eb;
+	--leat-debug-link-hover: #1d4ed8;
+
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 999999;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-size: 13px;
+}
+
+/* When toolbar is positioned inline (on order page) */
+.leat-debug-toolbar.leat-debug-inline {
+	position: relative;
+	display: inline-block;
+	vertical-align: middle;
+	margin-left: 12px;
+	bottom: auto;
+	right: auto;
+}
+
+/* Hide toolbar while JavaScript is repositioning it to prevent flash */
+.leat-debug-toolbar.leat-debug-positioning {
+	visibility: hidden;
+}
+
+/* Adjust heading container to allow inline elements */
+.woocommerce-order-data__heading {
+	display: inline-block;
+}
+
+/* The launcher stays a dark disc: it sits on the host page, not inside the
+   panel, and a light circle would disappear against wp-admin's own white. */
+.leat-debug-launcher {
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	background: #000000;
+	border: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow:
+		0 1px 6px rgba(0, 0, 0, 0.06),
+		0 2px 32px rgba(0, 0, 0, 0.16);
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	padding: 14px;
+	position: relative;
+}
+
+/* Smaller launcher for inline positioning */
+.leat-debug-toolbar.leat-debug-inline .leat-debug-launcher {
+	width: 24px;
+	height: 24px;
+	padding: 5px;
+	position: relative;
+	top: -3px;
+	box-shadow:
+		0 1px 3px rgba(0, 0, 0, 0.1),
+		0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.leat-debug-launcher:hover {
+	transform: scale(1.1);
+	box-shadow:
+		0 2px 8px rgba(0, 0, 0, 0.1),
+		0 4px 40px rgba(0, 0, 0, 0.2);
+}
+
+.leat-debug-toolbar.leat-debug-inline .leat-debug-launcher:hover {
+	transform: scale(1.15);
+	box-shadow:
+		0 2px 6px rgba(0, 0, 0, 0.15),
+		0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.leat-debug-launcher:active {
+	transform: scale(1.05);
+}
+
+.leat-debug-launcher-icon {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.leat-debug-toolbar.leat-debug-collapsed .leat-debug-panel {
+	display: none;
+}
+
+.leat-debug-toolbar:not(.leat-debug-collapsed) .leat-debug-launcher {
+	display: none;
+}
+
+/* A white panel over wp-admin's white needs a real edge, so the border is a
+   full shade darker than the dividers used inside it and the shadow is kept. */
+.leat-debug-panel {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 420px;
+	max-height: 704px;
+	background: var(--leat-debug-surface);
+	color: var(--leat-debug-text);
+	border-radius: 16px;
+	border: 1px solid var(--leat-debug-border-strong);
+	box-shadow:
+		0 1px 2px rgba(16, 24, 40, 0.06),
+		0 12px 32px rgba(16, 24, 40, 0.12),
+		0 24px 60px rgba(16, 24, 40, 0.10);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Panel positioning when toolbar is inline */
+.leat-debug-toolbar.leat-debug-inline .leat-debug-panel {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	top: auto;
+	left: auto;
+}
+
+.leat-debug-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	background: var(--leat-debug-surface-raised);
+	border-bottom: 1px solid var(--leat-debug-border);
+	user-select: none;
+	flex-shrink: 0;
+}
+
+.leat-debug-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 600;
+	font-size: 14px;
+	color: #111827;
+	letter-spacing: 0.3px;
+	line-height: 1;
+}
+
+/* The shipped mark is white-on-transparent (icon-white.svg); there is no dark
+   variant, so it is knocked back to black for the now-light header. */
+.leat-debug-title-icon {
+	width: 20px;
+	height: 20px;
+	filter: brightness(0);
+}
+
+.leat-debug-close {
+	background: transparent;
+	border: none;
+	color: var(--leat-debug-text-muted);
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.2s;
+	flex-shrink: 0;
+	padding: 0;
+}
+
+.leat-debug-close:hover {
+	background: var(--leat-debug-surface-sunken);
+	color: var(--leat-debug-text);
+}
+
+.leat-debug-body {
+	flex: 1;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.leat-debug-body::-webkit-scrollbar {
+	width: 6px;
+}
+
+.leat-debug-body::-webkit-scrollbar-track {
+	background: var(--leat-debug-surface-raised);
+}
+
+.leat-debug-body::-webkit-scrollbar-thumb {
+	background: var(--leat-debug-border-strong);
+	border-radius: 3px;
+}
+
+.leat-debug-body::-webkit-scrollbar-thumb:hover {
+	background: var(--leat-debug-text-subtle);
+}
+
+.leat-debug-section {
+	padding: 18px;
+	border-bottom: 1px solid var(--leat-debug-border);
+	background: var(--leat-debug-surface);
+}
+
+.leat-debug-section:last-child {
+	border-bottom: none;
+}
+
+/* Hover lifts the row rather than darkening it — the old gradient was built
+   from rgba(0,0,0,.3) and would have muddied a light panel. */
+.leat-debug-section:hover {
+	background: var(--leat-debug-accent-tint);
+}
+
+.leat-debug-section-title {
+	margin: 0 0 14px 0;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: var(--leat-debug-accent);
+}
+
+#order_data .leat-debug-section-title {
+	color: var(--leat-debug-accent);
+}
+
+.leat-debug-subsection-title {
+	margin: 12px 0 8px 0;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--leat-debug-text-muted);
+}
+
+.leat-debug-table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.leat-debug-table th {
+	text-align: left;
+	padding: 6px 8px 6px 0;
+	font-weight: 500;
+	color: var(--leat-debug-text-muted);
+	font-size: 12px;
+	white-space: nowrap;
+	vertical-align: top;
+	width: 35%;
+}
+
+.leat-debug-table td {
+	padding: 6px 0;
+	color: var(--leat-debug-text);
+	word-break: break-word;
+	overflow-wrap: break-word;
+	max-width: 0;
+}
+
+.leat-debug-table-small th,
+.leat-debug-table-small td {
+	padding: 4px 0;
+	font-size: 11px;
+}
+
+.leat-debug-table thead th {
+	border-bottom: 1px solid var(--leat-debug-border);
+	padding-bottom: 8px;
+}
+
+.leat-debug-table tbody tr:not(:last-child) td {
+	border-bottom: 1px solid var(--leat-debug-border);
+}
+
+/* Inline `code` inherits the host theme's styling in wp-admin, which is dark
+   and boxy; normalise it to the panel's own surface. */
+.leat-debug-panel code {
+	background: var(--leat-debug-surface-sunken);
+	color: var(--leat-debug-text);
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-family: 'Monaco', 'Menlo', monospace;
+}
+
+.leat-debug-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 12px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+}
+
+.leat-debug-badge-success {
+	background: var(--leat-debug-success-tint);
+	color: var(--leat-debug-success-ink);
+}
+
+.leat-debug-badge-error {
+	background: var(--leat-debug-danger-tint);
+	color: var(--leat-debug-danger-ink);
+}
+
+.leat-debug-badge-warning {
+	background: var(--leat-debug-warning-tint);
+	color: var(--leat-debug-warning-ink);
+}
+
+.leat-debug-badge-local {
+	background: var(--leat-debug-local-tint);
+	color: var(--leat-debug-local-ink);
+}
+
+.leat-debug-badge-pending,
+.leat-debug-badge-processing,
+.leat-debug-badge-on-hold {
+	background: var(--leat-debug-warning-tint);
+	color: var(--leat-debug-warning-ink);
+}
+
+.leat-debug-badge-completed {
+	background: var(--leat-debug-success-tint);
+	color: var(--leat-debug-success-ink);
+}
+
+.leat-debug-badge-cancelled,
+.leat-debug-badge-refunded,
+.leat-debug-badge-failed {
+	background: var(--leat-debug-danger-tint);
+	color: var(--leat-debug-danger-ink);
+}
+
+.leat-debug-badge-draft,
+.leat-debug-badge-checkout-draft {
+	background: var(--leat-debug-neutral-tint);
+	color: var(--leat-debug-neutral-ink);
+}
+
+.leat-debug-panel code.leat-debug-uuid {
+	font-family: 'Monaco', 'Menlo', monospace;
+	font-size: 11px;
+	background: var(--leat-debug-accent-tint);
+	border: 1px solid var(--leat-debug-accent-line);
+	padding: 3px 8px;
+	border-radius: 4px;
+	color: var(--leat-debug-accent-strong);
+	/* UUIDs have no break opportunities, so without this they punch out of the
+	   420px panel and collide with the line below. */
+	display: inline-block;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	vertical-align: top;
+}
+
+.leat-debug-empty {
+	color: var(--leat-debug-text-subtle);
+	font-style: italic;
+}
+
+.leat-debug-points {
+	color: #047857;
+	font-size: 14px;
+}
+
+.leat-debug-danger {
+	color: var(--leat-debug-danger-ink);
+	font-weight: 600;
+}
+
+/* Muted inline text — replaces the hardcoded #9ca3af inline styles that used
+   to live in DebugToolbar.php. */
+.leat-debug-muted {
+	color: var(--leat-debug-text-subtle);
+}
+
+.leat-debug-muted-sm {
+	color: var(--leat-debug-text-subtle);
+	font-size: 11px;
+}
+
+.leat-debug-cell-muted {
+	font-size: 11px;
+	color: var(--leat-debug-text-muted);
+}
+
+.leat-debug-meta-note {
+	color: var(--leat-debug-text-muted);
+	display: block;
+	margin-top: 4px;
+	/* Roomy enough that a wrapped UUID chip cannot overlap the next label. */
+	line-height: 1.9;
+}
+
+.leat-debug-promo {
+	color: var(--leat-debug-warning-ink);
+}
+
+.leat-debug-link {
+	display: inline-block;
+	margin-left: 8px;
+	color: var(--leat-debug-link);
+	text-decoration: none;
+	font-size: 14px;
+	transition: color 0.2s;
+}
+
+.leat-debug-link:hover {
+	color: var(--leat-debug-link-hover);
+	text-decoration: underline;
+}
+
+.leat-debug-no-data {
+	color: var(--leat-debug-text-muted);
+	margin: 0 0 8px 0;
+}
+
+.leat-debug-hint {
+	color: var(--leat-debug-text-muted);
+	font-size: 12px;
+	margin: 0;
+}
+
+.leat-debug-pre {
+	background: var(--leat-debug-surface-raised);
+	padding: 10px;
+	border-radius: 6px;
+	border: 1px solid var(--leat-debug-border);
+	font-size: 11px;
+	font-family: 'Monaco', 'Menlo', monospace;
+	overflow-x: auto;
+	overflow-y: auto;
+	max-height: 200px;
+	margin: 0;
+	color: #374151;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	max-width: 100%;
+}
+
+.leat-debug-pre::-webkit-scrollbar {
+	width: 4px;
+	height: 4px;
+}
+
+.leat-debug-pre::-webkit-scrollbar-track {
+	background: transparent;
+	border-radius: 2px;
+}
+
+.leat-debug-pre::-webkit-scrollbar-thumb {
+	background: var(--leat-debug-border-strong);
+	border-radius: 2px;
+}
+
+.leat-debug-pre::-webkit-scrollbar-thumb:hover {
+	background: var(--leat-debug-text-subtle);
+}
+
+.leat-debug-meta-item {
+	margin-bottom: 14px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--leat-debug-border);
+}
+
+.leat-debug-meta-item:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+
+.leat-debug-meta-item:hover {
+	padding-left: 4px;
+	border-left: 2px solid var(--leat-debug-accent-line);
+	transition: all 0.2s;
+}
+
+.leat-debug-meta-key {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--leat-debug-text-muted);
+	margin-bottom: 6px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.leat-debug-copy {
+	background: var(--leat-debug-surface-sunken);
+	border: 1px solid var(--leat-debug-border);
+	color: var(--leat-debug-text-muted);
+	padding: 4px;
+	border-radius: 3px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.2s;
+	opacity: 0.8;
+}
+
+.leat-debug-copy:hover {
+	background: var(--leat-debug-border);
+	color: var(--leat-debug-text);
+	opacity: 1;
+}
+
+.leat-debug-copy:active {
+	transform: scale(0.95);
+}
+
+.leat-debug-copy.copied {
+	background: var(--leat-debug-success-tint);
+	border-color: var(--leat-debug-success-tint);
+	color: var(--leat-debug-success-ink);
+}
+
+.leat-debug-meta-value {
+	max-width: 100%;
+	overflow: hidden;
+}
+
+.leat-debug-transaction {
+	margin: 4px 0;
+}
+
+.leat-debug-section-footer {
+	background: var(--leat-debug-surface-raised);
+	border-top: 1px solid var(--leat-debug-border);
+}
+
+.leat-debug-section-footer:hover {
+	background: var(--leat-debug-surface-raised);
+}
+
+.leat-debug-collapsible .leat-debug-section-title {
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	transition: color 0.2s;
+}
+
+.leat-debug-collapsible .leat-debug-section-title:hover {
+	color: var(--leat-debug-accent-strong);
+}
+
+.leat-debug-toggle-section .leat-debug-toggle-icon {
+	font-size: 10px;
+	transition: transform 0.3s;
+}
+
+.leat-debug-section-content.leat-debug-expanded + .leat-debug-toggle-icon {
+	transform: rotate(180deg);
+}
+
+.leat-debug-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.leat-debug-action-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 14px;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #b91c1c;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 600;
+	transition: all 0.2s;
+	text-align: center;
+	width: 100%;
+}
+
+.leat-debug-action-button:hover {
+	background: var(--leat-debug-danger-tint);
+	border-color: #fca5a5;
+	color: var(--leat-debug-danger-ink);
+}
+
+.leat-debug-action-button:active {
+	transform: scale(0.98);
+}
+
+.leat-debug-action-button svg {
+	flex-shrink: 0;
+}
+
+.leat-debug-action-button.leat-debug-action-loading {
+	opacity: 0.6;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.leat-debug-order-sync {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 8px 14px;
+	background: var(--leat-debug-accent-tint);
+	border: 1px solid var(--leat-debug-accent-line);
+	color: var(--leat-debug-accent-strong);
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 600;
+	transition: all 0.2s;
+	text-align: center;
+	width: 100%;
+}
+
+.leat-debug-order-sync:hover:not(:disabled) {
+	background: #e0e7ff;
+	border-color: #a5b4fc;
+	color: #3730a3;
+}
+
+.leat-debug-order-sync:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+.leat-debug-order-sync:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.leat-debug-order-sync-result {
+	color: var(--leat-debug-text-muted);
+	font-size: 12px;
+	margin: 4px 0 0 0;
+	min-height: 14px;
+}

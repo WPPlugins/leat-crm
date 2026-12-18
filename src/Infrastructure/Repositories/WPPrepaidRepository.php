@@ -1,7 +1,13 @@
 <?php
+/**
+ * Repository
+ *
+ * @package Leat\Infrastructure\Repositories
+ */
 
 namespace Leat\Infrastructure\Repositories;
 
+use Leat\Domain\Interfaces\WPPrepaidRepositoryInterface;
 use Leat\Infrastructure\Constants\WCOrders;
 use WC_Order;
 use WC_Product;
@@ -15,7 +21,7 @@ use WC_Order_Item_Product;
  *
  * @package Leat\Infrastructure\Repositories
  */
-class WPPrepaidRepository {
+class WPPrepaidRepository implements WPPrepaidRepositoryInterface {
 
 	/**
 	 * Check if a product is marked as a prepaid product.
@@ -57,7 +63,7 @@ class WPPrepaidRepository {
 	public function get_order_items( int $order_id ): array {
 		$order = $this->get_order( $order_id );
 		if ( ! $order ) {
-			return [];
+			return array();
 		}
 		return $order->get_items();
 	}
@@ -72,8 +78,9 @@ class WPPrepaidRepository {
 	 */
 	public function save_transaction_uuid_for_item( int $item_id, string $transaction_uuid, int $index = 1 ): void {
 		wc_add_order_item_meta( $item_id, WCOrders::PREPAID_TRANSACTION_UUID . '_' . $index, $transaction_uuid );
-		// Also save the last one without index for potential simpler lookups if only one exists
-		if ( $index === 1 ) {
+
+		// Also save the last one without index for potential simpler lookups if only one exists.
+		if ( 1 === $index ) {
 			wc_add_order_item_meta( $item_id, WCOrders::PREPAID_TRANSACTION_UUID, $transaction_uuid );
 		} else {
 			wc_update_order_item_meta( $item_id, WCOrders::PREPAID_TRANSACTION_UUID, $transaction_uuid );
@@ -88,9 +95,47 @@ class WPPrepaidRepository {
 	 * @return string|null The UUID or null if not found.
 	 */
 	public function get_transaction_uuid_for_item( int $item_id, int $index = 1 ): ?string {
-		$meta_key = WCOrders::PREPAID_TRANSACTION_UUID . ( $index > 1 ? '_' . $index : '' );
+		$meta_key = WCOrders::PREPAID_TRANSACTION_UUID . '_' . $index;
 		$uuid     = wc_get_order_item_meta( $item_id, $meta_key, true );
-		return $uuid ?: null;
+
+		if ( ! $uuid && 1 === $index ) {
+			$uuid = wc_get_order_item_meta( $item_id, WCOrders::PREPAID_TRANSACTION_UUID, true );
+
+			// Every later unit also writes the un-indexed key, so when unit 1 failed it holds a later
+			// unit's UUID. Unit 1 may only borrow it on a line written before UUIDs were indexed.
+			if ( $uuid && $this->is_stored_for_later_unit( $item_id, (string) $uuid ) ) {
+				$uuid = null;
+			}
+		}
+
+		return $uuid ? $uuid : null;
+	}
+
+	/**
+	 * Whether an indexed key of units 2 and up holds the given transaction UUID.
+	 *
+	 * @param  int    $item_id          The order item ID.
+	 * @param  string $transaction_uuid The Leat prepaid transaction UUID.
+	 * @return bool
+	 */
+	private function is_stored_for_later_unit( int $item_id, string $transaction_uuid ): bool {
+		$all_meta = wc_get_order_item_meta( $item_id, '', false );
+		if ( ! is_array( $all_meta ) ) {
+			return false;
+		}
+
+		foreach ( $all_meta as $key => $values ) {
+			$suffix = substr( (string) $key, strlen( WCOrders::PREPAID_TRANSACTION_UUID ) + 1 );
+			if ( 0 !== strpos( (string) $key, WCOrders::PREPAID_TRANSACTION_UUID . '_' ) || 1 !== preg_match( '/^\d+$/', $suffix ) || (int) $suffix < 2 ) {
+				continue;
+			}
+
+			if ( in_array( $transaction_uuid, (array) $values, true ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -100,7 +145,11 @@ class WPPrepaidRepository {
 	 * @return bool True if created, false otherwise.
 	 */
 	public function were_prepaid_transactions_created( int $order_id ): bool {
-		return get_post_meta( $order_id, WCOrders::PREPAID_TRANSACTIONS_CREATED, true ) === 'yes';
+		$order = $this->get_order( $order_id );
+		if ( ! $order ) {
+			return false;
+		}
+		return $order->get_meta( WCOrders::PREPAID_TRANSACTIONS_CREATED, true ) === 'yes';
 	}
 
 	/**
@@ -110,7 +159,12 @@ class WPPrepaidRepository {
 	 * @return void
 	 */
 	public function mark_prepaid_transactions_created( int $order_id ): void {
-		update_post_meta( $order_id, WCOrders::PREPAID_TRANSACTIONS_CREATED, 'yes' );
+		$order = $this->get_order( $order_id );
+		if ( ! $order ) {
+			return;
+		}
+		$order->update_meta_data( WCOrders::PREPAID_TRANSACTIONS_CREATED, 'yes' );
+		$order->save();
 	}
 
 	/**
@@ -133,7 +187,7 @@ class WPPrepaidRepository {
 	/**
 	 * Get a product object.
 	 *
-	 * @param  int $product_id
+	 * @param  int $product_id The product ID.
 	 * @return WC_Product|false
 	 */
 	public function get_product( int $product_id ) {
@@ -165,7 +219,7 @@ class WPPrepaidRepository {
 	public function get_buyer_contact_uuid( int $order_id ): ?string {
 		$order = $this->get_order( $order_id );
 		if ( ! $order ) {
-			return null; // Order not found
+			return null;
 		}
 
 		// 1. Try getting UUID directly from order meta (preferred)
@@ -178,10 +232,11 @@ class WPPrepaidRepository {
 		// 2. Fallback: Try getting UUID from the associated WP User meta
 		$user_id = $order->get_user_id();
 		if ( ! $user_id ) {
-			return null; // Guest order or user ID not found
+			return null;
 		}
+
 		// Adjust the meta key if it's different.
 		$contact_uuid = get_user_meta( $user_id, 'leat_contact_uuid', true );
-		return $contact_uuid ?: null;
+		return $contact_uuid ? $contact_uuid : null;
 	}
 }

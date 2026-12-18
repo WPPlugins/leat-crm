@@ -1,9 +1,16 @@
 <?php
+/**
+ * Helper
+ *
+ * @package Leat\Utils
+ */
 
 namespace Leat\Utils;
 
 /**
  * Post Helper class.
+ *
+ * @package Leat\Utils
  */
 class Post {
 
@@ -13,6 +20,7 @@ class Post {
 	 * @param  int    $post_id        The post ID.
 	 * @param  string $key            The meta key to retrieve.
 	 * @param  mixed  $fallback_value Optional. Default value if meta is empty.
+	 * @param  bool   $single         Whether to return a single value.
 	 * @return mixed The meta value or fallback value.
 	 */
 	public static function get_post_meta_data( $post_id, $key, $fallback_value = null, $single = true ) {
@@ -27,7 +35,7 @@ class Post {
 	 * @param  int    $post_id        The post ID.
 	 * @param  string $key            The meta key to retrieve.
 	 * @param  mixed  $fallback_value Optional. Default value if meta is empty.
-	 * @return array The meta value or fallback value.
+	 * @return array|null The meta value or fallback value.
 	 */
 	public static function get_post_meta_data_array( $post_id, $key, $fallback_value = null ) {
 		return self::get_post_meta_data( $post_id, $key, $fallback_value, false );

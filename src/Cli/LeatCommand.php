@@ -1,4 +1,9 @@
 <?php
+/**
+ * General Leat CLI command.
+ *
+ * @package Leat\Cli
+ */
 
 namespace Leat\Cli;
 
@@ -91,7 +96,7 @@ class LeatCommand extends WP_CLI_Command {
 
 		$format = WP_CLI\Utils\get_flag_value( $assoc_args, 'format', 'table' );
 
-		// Get all UUIDs from both products and categories.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$results = $wpdb->get_results(
 			"
 			SELECT
@@ -132,7 +137,7 @@ class LeatCommand extends WP_CLI_Command {
 		$category_count = 0;
 
 		foreach ( $results as $result ) {
-			if ( $result['type'] === 'product' ) {
+			if ( 'product' === $result['type'] ) {
 				++$product_count;
 			} else {
 				++$category_count;

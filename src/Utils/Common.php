@@ -1,4 +1,9 @@
 <?php
+/**
+ * Common utilities.
+ *
+ * @package Leat\Utils
+ */
 
 namespace Leat\Utils;
 
@@ -10,11 +15,11 @@ class Common {
 	/**
 	 * Check if the resource is array.
 	 *
-	 * @param  mixed $resource The resource to check.
+	 * @param  mixed $incoming The incoming resource to check.
 	 * @return bool
 	 */
-	public static function is_not_empty_array( $resource ) {
-		return ( is_array( $resource ) && ! empty( $resource ) );
+	public static function is_not_empty_array( $incoming ) {
+		return ( is_array( $incoming ) && ! empty( $incoming ) );
 	}
 
 	/**
@@ -27,7 +32,6 @@ class Common {
 		return ( $product instanceof \WC_Product );
 	}
 
-
 	/**
 	 * Get the languages. Supports;
 	 * - WPML
@@ -37,7 +41,8 @@ class Common {
 		$languages = array();
 
 		if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
-			// WPML.
+			// WPML integration hook provided by WPML plugin.
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External hook.
 			$wpml_languages = apply_filters( 'wpml_active_languages', null, 'orderby=id&order=desc' );
 			if ( ! empty( $wpml_languages ) ) {
 				foreach ( $wpml_languages as $language ) {
@@ -46,7 +51,7 @@ class Common {
 			}
 		} elseif ( function_exists( 'pll_languages_list' ) ) {
 			// Polylang.
-			/** @phpstan-ignore-next-line */
+			/** Polylang languages list call. @phpstan-ignore-next-line */
 			$pll_languages = call_user_func( 'pll_languages_list', array( 'fields' => 'locale' ) );
 			if ( ! empty( $pll_languages ) ) {
 				$languages = $pll_languages;
@@ -68,9 +73,11 @@ class Common {
 		$current_language = '';
 
 		if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
-			// WPML.
+			// WPML integration hooks provided by WPML plugin.
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External hook.
 			$current_language = apply_filters( 'wpml_current_language', null );
 			if ( $current_language ) {
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- External hook.
 				$wpml_languages = apply_filters( 'wpml_active_languages', null, 'orderby=id&order=desc' );
 				if ( ! empty( $wpml_languages ) && isset( $wpml_languages[ $current_language ] ) ) {
 					$current_language = $wpml_languages[ $current_language ]['default_locale'];
@@ -78,7 +85,7 @@ class Common {
 			}
 		} elseif ( function_exists( 'pll_current_language' ) ) {
 			// Polylang.
-			/** @phpstan-ignore-next-line */
+			/** Polylang current language call. @phpstan-ignore-next-line */
 			$current_language = call_user_func( 'pll_current_language', 'locale' );
 		}
 
@@ -110,8 +117,9 @@ class Common {
 	 * @param  array $array The array to convert.
 	 * @return object
 	 */
-	public static function array_to_object( $array ) {
-		return json_decode( json_encode( $array ) );
+	public static function array_to_object( $array ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode
+		return json_decode( wp_json_encode( $array ) );
 	}
 
 	/**
@@ -130,8 +138,8 @@ class Common {
 	 */
 	public static function replace_placeholders( $text, $replacements ) {
 		foreach ( $replacements as $key => $value ) {
-			// Match any variation of the placeholder with optional spaces
-			// Matches: {{key}}, {{ key }}, {{key }}, {{ key}}
+			// Match any variation of the placeholder with optional spaces.
+			// Matches: {{key}}, {{ key }}, {{key }}, {{ key}}.
 			$pattern = '/{{\\s*' . preg_quote( $key, '/' ) . '\\s*}}/';
 			$text    = preg_replace( $pattern, $value ?? '', $text );
 		}

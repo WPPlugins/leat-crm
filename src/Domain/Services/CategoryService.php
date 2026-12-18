@@ -1,9 +1,14 @@
 <?php
+/**
+ * Category service.
+ *
+ * @package Leat\Domain\Services
+ */
 
 namespace Leat\Domain\Services;
 
 use Leat\Domain\Interfaces\LeatCategoryRepositoryInterface;
-use Leat\Utils\Logger;
+use Leat\Logger;
 
 /**
  * Class CategoryService
@@ -53,15 +58,15 @@ class CategoryService {
 			// We have a stored UUID, so the category should exist in Leat.
 			$this->logger->info(
 				'Category has stored Leat UUID',
-				[
+				array(
 					'category_id' => $category_id,
 					'leat_uuid'   => $stored_uuid,
-				]
+				)
 			);
-			return [
+			return array(
 				'uuid'                => $stored_uuid,
 				'external_identifier' => $external_identifier,
-			];
+			);
 		}
 
 		// Category doesn't exist, create it.
@@ -80,7 +85,7 @@ class CategoryService {
 			if ( ! $term || is_wp_error( $term ) ) {
 				$this->logger->error(
 					'Category not found in WooCommerce',
-					[ 'category_id' => $category_id ]
+					array( 'category_id' => $category_id )
 				);
 				return null;
 			}
@@ -90,10 +95,10 @@ class CategoryService {
 			// Log the category data being sent for debugging.
 			$this->logger->info(
 				'Sending category data to Leat API',
-				[
+				array(
 					'category_id'   => $category_id,
 					'category_data' => $category_data,
-				]
+				)
 			);
 
 			$result = $this->category_repository->create( $category_data );
@@ -101,10 +106,10 @@ class CategoryService {
 			if ( ! $result ) {
 				$this->logger->error(
 					'Failed to create category in Leat',
-					[
+					array(
 						'category_id'   => $category_id,
 						'category_name' => $term->name,
-					]
+					)
 				);
 				return null;
 			}
@@ -116,20 +121,20 @@ class CategoryService {
 
 			$this->logger->info(
 				'Successfully created category in Leat',
-				[
+				array(
 					'category_id'   => $category_id,
 					'category_name' => $term->name,
 					'leat_uuid'     => $result['uuid'] ?? '',
-				]
+				)
 			);
 
 			return $result;
 		} catch ( \Exception $e ) {
 			$this->logger->error(
 				'Exception while creating category: ' . $e->getMessage(),
-				[
+				array(
 					'category_id' => $category_id,
-				]
+				)
 			);
 			return null;
 		}
@@ -142,10 +147,10 @@ class CategoryService {
 	 * @return array The transformed category data.
 	 */
 	private function transform_category( \WP_Term $term ): array {
-		return [
+		return array(
 			'external_identifier' => 'WC_' . (string) $term->term_id,
 			'name'                => $term->name,
-		];
+		);
 	}
 
 	/**
@@ -156,14 +161,14 @@ class CategoryService {
 	 */
 	public function sync_product_categories( \WC_Product $product ): array {
 		$category_ids      = $product->get_category_ids();
-		$synced_categories = [];
+		$synced_categories = array();
 
 		foreach ( $category_ids as $category_id ) {
 			$result = $this->ensure_category_exists( $category_id );
 			if ( $result && isset( $result['uuid'] ) ) {
-				$synced_categories[] = [
+				$synced_categories[] = array(
 					'uuid' => $result['uuid'],
-				];
+				);
 			}
 		}
 

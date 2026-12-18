@@ -1,9 +1,16 @@
 <?php
+/**
+ * Manages global block functionality for Leat CRM.
+ *
+ * @package Leat\Infrastructure\Blocks
+ */
 
 namespace Leat\Infrastructure\Blocks;
 
 /**
  * Manages global block functionality for Leat CRM.
+ *
+ * @package Leat\Infrastructure\Blocks
  */
 class BlocksManager {
 
@@ -11,35 +18,33 @@ class BlocksManager {
 	 * Initialize the blocks manager.
 	 */
 	public function init() {
-		add_filter( 'block_categories_all', [ $this, 'add_block_category' ], 10, 2 );
+		add_filter( 'block_categories_all', array( $this, 'add_block_category' ), 30, 2 );
 	}
 
 	/**
 	 * Add custom block category for Leat blocks.
 	 *
-	 * @param array   $categories Array of block categories.
-	 * @param WP_Post $post       Post being edited.
+	 * @param array $categories Array of block categories.
 	 * @return array Modified categories.
 	 */
-	public function add_block_category( $categories, $post ) {
-		// Check if our category already exists
+	public function add_block_category( $categories ) {
 		$found = false;
+
 		foreach ( $categories as $category ) {
-			if ( $category['slug'] === 'leat' ) {
+			if ( 'leat' === $category['slug'] ) {
 				$found = true;
 				break;
 			}
 		}
 
 		if ( ! $found ) {
-			// Add our category at the beginning
 			array_unshift(
 				$categories,
-				[
+				array(
 					'slug'  => 'leat',
-					'title' => __( 'Leat CRM', 'leat-crm' ),
+					'title' => __( 'Leat', 'leat-crm' ),
 					'icon'  => 'dashicons-groups',
-				]
+				)
 			);
 		}
 

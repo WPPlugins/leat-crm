@@ -100,6 +100,35 @@
 	color: #c82333;
 }
 
+/* Gift card totals display in cart/checkout */
+.gift-card-total {
+	color: #28a745;
+}
+
+.gift-card-total th,
+.gift-card-total td {
+	padding: 8px 0;
+}
+
+.gift-card-total td {
+	color: #28a745;
+	font-weight: 600;
+}
+
+/* Admin order display styles */
+.leat-order-totals {
+	border-bottom: 1px solid #999;
+}
+
+.gift-card td.total {
+	color: #333;
+}
+
+.gift-card small {
+	color: #666;
+	font-weight: normal;
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
 	.gift-card-input {
